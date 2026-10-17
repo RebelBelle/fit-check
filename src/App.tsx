@@ -1,29 +1,36 @@
-import { useState } from 'react'
-import type { ProductTheme } from './theming/types'
-import './App.scss'
+import { useState } from 'react';
+import type { ProductTheme } from './theming/types';
+import './App.scss';
 
 type ExampleModule = {
-  title: string
-  description: string
-  Example: (props: { theme: ProductTheme }) => React.JSX.Element
-}
+  title: string;
+  description: string;
+  Example: (props: { theme: ProductTheme }) => React.JSX.Element;
+};
 
-const exampleModules = import.meta.glob<ExampleModule>('./docs/*.examples.tsx', {
-  eager: true,
-  import: 'default',
-})
+const exampleModules = import.meta.glob<ExampleModule>(
+  './docs/*.examples.tsx',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
 
-const buttonExample = Object.values(exampleModules)[0]
+const buttonExample = Object.values(exampleModules)[0];
 
 function App() {
-  const [theme, setTheme] = useState<ProductTheme>('theme-1')
+  const [theme, setTheme] = useState<ProductTheme>('theme-1');
 
   return (
     <div className="app-shell" id="top">
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <header className="topbar">
         <a className="wordmark" href="#top" aria-label="Fit-Check home">
-          <span className="wordmark-mark" aria-hidden="true">f</span>
+          <span className="wordmark-mark" aria-hidden="true">
+            f
+          </span>
           <span>Fit Check</span>
         </a>
         <div className="topbar-actions">
@@ -32,8 +39,9 @@ function App() {
             <select
               aria-label="Choose product theme"
               value={theme}
-              onChange={(event) => setTheme(event.currentTarget.value as ProductTheme)}
-            >
+              onChange={(event) =>
+                setTheme(event.currentTarget.value as ProductTheme)
+              }>
               <option value="theme-1">Theme 1</option>
               <option value="theme-2">Theme 2</option>
             </select>
@@ -51,36 +59,63 @@ function App() {
             <span className="sidebar-eyebrow">Components</span>
           </div>
           <nav className="side-nav">
-            <a className="nav-link nav-link-active" href="#button" aria-current="page"><span className="nav-symbol nav-symbol-button" aria-hidden="true">●</span>Button<span className="nav-count">01</span></a>
+            <a
+              className="nav-link nav-link-active"
+              href="#button"
+              aria-current="page">
+              <span className="nav-symbol nav-symbol-button" aria-hidden="true">
+                ●
+              </span>
+              Button<span className="nav-count">01</span>
+            </a>
           </nav>
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
           <div className="page-container">
-            <div className="breadcrumbs">Components <span aria-hidden="true">/</span> Button</div>
+            <div className="breadcrumbs">
+              Components <span aria-hidden="true">/</span> Button
+            </div>
 
             <section id="button" className="page-heading">
               <div>
                 <h1>Button</h1>
-                <p className="page-description">A clear invitation to take action. Explore its shape, states, and the small details that make it feel right.</p>
+                <p className="page-description">
+                  A clear invitation to take action. Explore its shape, states,
+                  and the small details that make it feel right.
+                </p>
               </div>
             </section>
 
-            {buttonExample ? <buttonExample.Example theme={theme} /> : <p className="missing-example">Add a `*.examples.tsx` file to register a live example.</p>}
+            {buttonExample ? (
+              <buttonExample.Example theme={theme} />
+            ) : (
+              <p className="missing-example">
+                Add a `*.examples.tsx` file to register a live example.
+              </p>
+            )}
 
-            <section id="accessibility" className="accessibility-note" aria-labelledby="accessibility-heading">
+            <section
+              id="accessibility"
+              className="accessibility-note"
+              aria-labelledby="accessibility-heading">
               <div>
                 <span className="section-kicker">ACCESSIBILITY</span>
-                <h2 id="accessibility-heading">Built for the whole keyboard.</h2>
+                <h2 id="accessibility-heading">
+                  Built for the whole keyboard.
+                </h2>
               </div>
-              <p>Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.</p>
+              <p>
+                Button uses native keyboard behavior, a visible focus ring, and
+                the native disabled state. Its transitions stop when reduced
+                motion is preferred.
+              </p>
             </section>
-
           </div>
         </main>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

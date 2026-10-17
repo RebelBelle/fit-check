@@ -6,22 +6,14 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [
-            0.91,
-            0.009,
-            62
-          ]
+          "components": [0.91, 0.009, 62]
         }
       },
       "text": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [
-            0.47,
-            0.016,
-            55
-          ]
+          "components": [0.47, 0.016, 55]
         }
       }
     }
@@ -42,11 +34,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [
-              0.29,
-              0.025,
-              48
-            ],
+            "components": [0.29, 0.025, 48],
             "alpha": 0.07
           },
           "offsetX": {
@@ -69,11 +57,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [
-              0.29,
-              0.025,
-              48
-            ],
+            "components": [0.29, 0.025, 48],
             "alpha": 0.04
           },
           "offsetX": {

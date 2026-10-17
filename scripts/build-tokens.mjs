@@ -1,22 +1,28 @@
 // Builds one CSS file per theme from tokens/. Only component tokens are emitted;
 // foundation and semantic tiers are resolved into them.
-import StyleDictionary from 'style-dictionary'
-import { readdirSync } from 'node:fs'
+import StyleDictionary from 'style-dictionary';
+import { readdirSync } from 'node:fs';
 
 const themes = readdirSync('tokens/themes')
   .filter((file) => file.endsWith('.json'))
-  .map((file) => file.replace('.json', ''))
+  .map((file) => file.replace('.json', ''));
 
 StyleDictionary.registerTransform({
   name: 'name/product',
   type: 'name',
   transform: (token) => ['product', ...token.path].join('-'),
-})
+});
 
 StyleDictionary.registerTransformGroup({
   name: 'fit-check/css',
-  transforms: ['attribute/cti', 'name/product', 'color/oklch', 'size/rem', 'shadow/css/shorthand'],
-})
+  transforms: [
+    'attribute/cti',
+    'name/product',
+    'color/oklch',
+    'size/rem',
+    'shadow/css/shorthand',
+  ],
+});
 
 for (const theme of themes) {
   const sd = new StyleDictionary({
@@ -45,7 +51,7 @@ for (const theme of themes) {
       },
     },
     log: { verbosity: 'silent' },
-  })
-  await sd.buildAllPlatforms()
+  });
+  await sd.buildAllPlatforms();
 }
-console.log(`Built themes: ${themes.join(', ')}`)
+console.log(`Built themes: ${themes.join(', ')}`);

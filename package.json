@@ -12,7 +12,9 @@
     "tokens:build": "node scripts/build-tokens.mjs",
     "generate": "echo \"generate: not implemented yet\"",
     "check": "echo \"check: not implemented yet\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -25,9 +27,11 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.6",
     "globals": "^17.12.0",
+    "prettier": "^3.9.10",
     "sass": "^1.105.2",
     "style-dictionary": "^5.7.0",
     "stylelint": "^17.16.0",

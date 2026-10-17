@@ -1,6 +1,7 @@
 # Decisions
 
 ## 2026-10-17
+
 - Repo is private for now.
 - Scope: Button first, then Input, Card, Dialog. Layout primitives and AppShell components are deferred until a component needs them.
 - Brands live in theme files only. Success test: swap themes with zero component edits.
