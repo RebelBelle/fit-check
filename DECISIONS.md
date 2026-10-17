@@ -2,10 +2,12 @@
 
 ## 2026-10-17
 - Repo is private for now.
-- Scope cap for week one: 4 layout primitives, 1 AppShell, 4 components (Button, Input, Card, Dialog).
-- Brands live in theme files only. Success test: swap brands with zero component edits.
-- Docs: custom lightweight page (glob-registered `*.examples.tsx`, one example per state) instead of Storybook, for now.
-- Design-tool agnostic: the docs page and component examples must work independently of Figma or any other design source.
-- Contracts: typed, data-only *.contract.ts files are the source of truth; generate and commit contracts.generated.json for downstream tooling. Rules declare enforcement via type, lint, check, or none.
-- Accepted: GHSA-vfj7-8cjw-p6xm (braces) via stylelint. Dev-only, no untrusted input, no patched version exists. Recheck around 2026-10-31.
-- Fit-Check owns persistent `--tool-*` tokens for its docs UI. Product themes provide `--product-*` tokens inside `ProductThemeScope` for rendered examples only; changing the picker must not rebrand the documentation shell or require component edits.
+- Scope: Button first, then Input, Card, Dialog. Layout primitives and AppShell components are deferred until a component needs them.
+- Brands live in theme files only. Success test: swap themes with zero component edits.
+- Tokens: DTCG JSON in three tiers (foundation, semantic, component), compiled to CSS variables. Themes change foundation values only.
+- Docs: custom lightweight page with glob-registered `*.examples.tsx`, not Storybook. Extract a shared playground template after the second component.
+- Docs UI owns `--tool-*` tokens; product themes provide `--product-*` tokens only inside `ProductThemeScope`. Switching themes never restyles the docs shell.
+- Styles are SCSS; generated token CSS is the exception.
+- Design-tool agnostic: nothing depends on a specific design source.
+- Contracts (`*.contract.ts` plus a generated JSON snapshot) are planned but deferred until the vertical slice is validated.
+- Accepted risk: GHSA-vfj7-8cjw-p6xm (braces) via stylelint. Dev-only, no untrusted input, no patched version. Recheck around 2026-10-31.

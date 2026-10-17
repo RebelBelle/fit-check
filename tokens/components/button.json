@@ -1,0 +1,91 @@
+{
+  "$description": "Button component tokens. References semantic tokens only. Output names match the existing --product-button-* variables.",
+  "button": {
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": "{action.primary.background}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{action.primary.hover}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.primary.foreground}"
+      }
+    },
+    "secondary": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{surface.hover}"
+      }
+    },
+    "outline": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.strong}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      }
+    },
+    "ghost": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.muted}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{surface.hover}"
+      }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "{action.accent-ink}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.ring}"
+    },
+    "disabled": {
+      "background": {
+        "$type": "color",
+        "$value": "{disabled.surface}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{disabled.text}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.low}"
+    }
+  }
+}

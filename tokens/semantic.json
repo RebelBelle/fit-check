@@ -1,0 +1,85 @@
+{
+  "$description": "Shared semantic layer. Names meaning, not color. References foundation tokens only.",
+  "action": {
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.brand.600}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.brand.700}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.brand.contrast}"
+      }
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "{color.brand.800}"
+    }
+  },
+  "surface": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.neutral.0}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.neutral.50}"
+    },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": "{color.brand.50}"
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.neutral.900}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.neutral.600}"
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.neutral.100}"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.neutral.200}"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{color.brand.400}"
+    }
+  },
+  "disabled": {
+    "surface": {
+      "$type": "color",
+      "$value": "{color.disabled.surface}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.disabled.text}"
+    }
+  },
+  "control": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    }
+  },
+  "elevation": {
+    "low": {
+      "$type": "shadow",
+      "$value": "{shadow.low}"
+    }
+  }
+}

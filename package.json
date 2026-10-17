@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
-    "tokens:build": "echo \"tokens:build: not implemented yet\"",
+    "tokens:build": "node scripts/build-tokens.mjs",
     "generate": "echo \"generate: not implemented yet\"",
     "check": "echo \"check: not implemented yet\"",
     "preview": "vite preview"
