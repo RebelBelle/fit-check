@@ -1,8 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react'
 import { Button, type ButtonSize, type ButtonVariant } from '../components/Button'
-import { ProductThemeScope } from '../themes/ProductThemeScope'
-import type { ProductTheme } from '../themes/types'
+import { ProductThemeScope } from '../theming/ProductThemeScope'
+import type { ProductTheme } from '../theming/types'
 
 type ButtonState = 'default' | 'hover' | 'focus' | 'disabled'
 type ExampleModule = {
@@ -39,8 +39,6 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
     <section className="playground" id="preview" aria-label="Interactive Button example">
       <div className="playground-canvas">
         <div className="canvas-caption">COMPONENT PREVIEW</div>
-        <div className="canvas-corner canvas-corner-top" aria-hidden="true" />
-        <div className="canvas-corner canvas-corner-bottom" aria-hidden="true" />
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>
             <Button

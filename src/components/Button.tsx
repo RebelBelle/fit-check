@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import './Button.css'
+import './Button.scss'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'

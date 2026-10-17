@@ -6,5 +6,11 @@ type ProductThemeScopeProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 export function ProductThemeScope({ theme, className = '', ...props }: ProductThemeScopeProps) {
-  return <div className={`product-theme-scope ${className}`.trim()} data-product-theme={theme} {...props} />
+  return (
+    <div
+      {...props}
+      className={`product-theme-scope ${className}`.trim()}
+      data-product-theme={theme}
+    />
+  )
 }

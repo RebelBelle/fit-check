@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { AppShell } from './layout/AppShell'
-import { Container } from './layout/Container'
-import type { ProductTheme } from './themes/types'
-import './App.css'
+import type { ProductTheme } from './theming/types'
+import './App.scss'
 
 type ExampleModule = {
   title: string
@@ -21,7 +19,7 @@ function App() {
   const [theme, setTheme] = useState<ProductTheme>('theme-1')
 
   return (
-    <AppShell id="top">
+    <div className="app-shell" id="top">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="topbar">
         <a className="wordmark" href="#top" aria-label="Fit-Check home">
@@ -58,8 +56,9 @@ function App() {
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
-          <Container size="wide" className="page-container">
+          <div className="page-container">
             <div className="breadcrumbs">Components <span aria-hidden="true">/</span> Button</div>
+
             <section id="button" className="page-heading">
               <div>
                 <h1>Button</h1>
@@ -77,10 +76,10 @@ function App() {
               <p>Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.</p>
             </section>
 
-          </Container>
+          </div>
         </main>
       </div>
-    </AppShell>
+    </div>
   )
 }
 
