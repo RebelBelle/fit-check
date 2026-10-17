@@ -1,121 +1,86 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { AppShell } from './layout/AppShell'
+import { Container } from './layout/Container'
+import type { ProductTheme } from './themes/types'
 import './App.css'
 
+type ExampleModule = {
+  title: string
+  description: string
+  Example: (props: { theme: ProductTheme }) => React.JSX.Element
+}
+
+const exampleModules = import.meta.glob<ExampleModule>('./docs/*.examples.tsx', {
+  eager: true,
+  import: 'default',
+})
+
+const buttonExample = Object.values(exampleModules)[0]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [theme, setTheme] = useState<ProductTheme>('theme-1')
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <AppShell id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="topbar">
+        <a className="wordmark" href="#top" aria-label="Fit-Check home">
+          <span className="wordmark-mark" aria-hidden="true">f</span>
+          <span>Fit Check</span>
+        </a>
+        <div className="topbar-actions">
+          <label className="theme-control">
+            <span className="theme-control-label">Theme Picker</span>
+            <select
+              aria-label="Choose product theme"
+              value={theme}
+              onChange={(event) => setTheme(event.currentTarget.value as ProductTheme)}
+            >
+              <option value="theme-1">Theme 1</option>
+              <option value="theme-2">Theme 2</option>
+            </select>
+          </label>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <div className="workbench">
+        <aside className="sidebar" aria-label="Documentation navigation">
+          <div className="sidebar-theme-indicator" aria-live="polite">
+            <span className="sidebar-eyebrow">Theme</span>
+            <strong>{theme === 'theme-1' ? 'Theme 1' : 'Theme 2'}</strong>
+          </div>
+          <div className="sidebar-topline">
+            <span className="sidebar-eyebrow">Components</span>
+          </div>
+          <nav className="side-nav">
+            <a className="nav-link nav-link-active" href="#button" aria-current="page"><span className="nav-symbol nav-symbol-button" aria-hidden="true">●</span>Button<span className="nav-count">01</span></a>
+          </nav>
+        </aside>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <main id="main-content" className="main-content" tabIndex={-1}>
+          <Container size="wide" className="page-container">
+            <div className="breadcrumbs">Components <span aria-hidden="true">/</span> Button</div>
+            <section id="button" className="page-heading">
+              <div>
+                <h1>Button</h1>
+                <p className="page-description">A clear invitation to take action. Explore its shape, states, and the small details that make it feel right.</p>
+              </div>
+            </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            {buttonExample ? <buttonExample.Example theme={theme} /> : <p className="missing-example">Add a `*.examples.tsx` file to register a live example.</p>}
+
+            <section id="accessibility" className="accessibility-note" aria-labelledby="accessibility-heading">
+              <div>
+                <span className="section-kicker">ACCESSIBILITY</span>
+                <h2 id="accessibility-heading">Built for the whole keyboard.</h2>
+              </div>
+              <p>Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.</p>
+            </section>
+
+          </Container>
+        </main>
+      </div>
+    </AppShell>
   )
 }
 

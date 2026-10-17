@@ -1,0 +1,22 @@
+/* Provisional semantic product tokens until actual tokens are audited and imported. */
+.product-theme-scope[data-product-theme='theme-2'] {
+  --product-button-primary-background: oklch(0.45 0.13 151);
+  --product-button-primary-hover: oklch(0.40 0.13 151);
+  --product-button-primary-foreground: oklch(0.99 0.004 78);
+  --product-button-secondary-background: oklch(0.999 0.003 145);
+  --product-button-secondary-foreground: oklch(0.25 0.027 151);
+  --product-button-secondary-border: oklch(0.89 0.022 148);
+  --product-button-secondary-hover: oklch(0.95 0.021 145);
+  --product-button-outline-foreground: oklch(0.25 0.027 151);
+  --product-button-outline-border: oklch(0.80 0.031 149);
+  --product-button-outline-hover: oklch(0.93 0.05 150);
+  --product-button-ghost-foreground: oklch(0.48 0.033 151);
+  --product-button-ghost-hover: oklch(0.95 0.021 145);
+  --product-button-foreground: oklch(0.25 0.027 151);
+  --product-button-accent-ink: oklch(0.38 0.11 151);
+  --product-button-focus: oklch(0.61 0.14 151);
+  --product-button-disabled-background: oklch(0.91 0.009 62);
+  --product-button-disabled-foreground: oklch(0.47 0.016 55);
+  --product-button-radius: 0.625rem;
+  --product-button-shadow: 0 1px 2px oklch(0.29 0.025 48 / 7%), 0 1px 1px oklch(0.29 0.025 48 / 4%);
+}
