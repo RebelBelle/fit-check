@@ -15,89 +15,96 @@
     box-shadow 140ms ease,
     transform 140ms ease;
   white-space: nowrap;
-}
 
-.button-sm {
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  font-size: 0.75rem;
-}
-.button-md {
-  min-height: 2.5rem;
-  padding: 0 1rem;
-  font-size: 0.8125rem;
-}
-.button-lg {
-  min-height: 2.875rem;
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-}
+  &:focus-visible,
+  &.is-focused {
+    outline: 3px solid var(--product-button-focus);
+    outline-offset: 3px;
+  }
 
-.button-primary {
-  background: var(--product-button-primary-background);
-  box-shadow: 0 2px 0
-    color-mix(
-      in oklab,
-      var(--product-button-primary-background) 68%,
-      var(--product-button-foreground)
-    );
-  color: var(--product-button-primary-foreground);
-}
-.button-primary:hover,
-.button-primary.is-hovered {
-  background: var(--product-button-primary-hover);
-  transform: translateY(-1px);
-}
-.button-secondary {
-  background: var(--product-button-secondary-background);
-  border-color: var(--product-button-secondary-border);
-  color: var(--product-button-secondary-foreground);
-  box-shadow: var(--product-button-shadow);
-}
-.button-secondary:hover,
-.button-secondary.is-hovered {
-  background: var(--product-button-secondary-hover);
-  border-color: var(--product-button-secondary-border);
-}
-.button-outline {
-  background: transparent;
-  border-color: var(--product-button-outline-border);
-  color: var(--product-button-outline-foreground);
-}
-.button-outline:hover,
-.button-outline.is-hovered {
-  background: var(--product-button-outline-hover);
-  border-color: var(--product-button-accent-ink);
-  color: var(--product-button-accent-ink);
-}
-.button-ghost {
-  background: transparent;
-  color: var(--product-button-ghost-foreground);
-}
-.button-ghost:hover,
-.button-ghost.is-hovered {
-  background: var(--product-button-ghost-hover);
-  color: var(--product-button-foreground);
-}
-.button:focus-visible,
-.button.is-focused {
-  outline: 3px solid var(--product-button-focus);
-  outline-offset: 3px;
-}
-.button:disabled,
-.button.is-disabled {
-  background: var(--product-button-disabled-background);
-  border-color: transparent;
-  box-shadow: none;
-  color: var(--product-button-disabled-foreground);
-  cursor: not-allowed;
-  transform: none;
+  &:disabled,
+  &.is-disabled {
+    background: var(--product-button-disabled-background);
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--product-button-disabled-foreground);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.button-sm {
+    font-size: var(--product-button-sm-font-size);
+    min-height: var(--product-button-sm-min-height);
+    padding: 0 var(--product-button-sm-padding-inline);
+  }
+
+  &.button-md {
+    font-size: var(--product-button-md-font-size);
+    min-height: var(--product-button-md-min-height);
+    padding: 0 var(--product-button-md-padding-inline);
+  }
+
+  &.button-lg {
+    font-size: var(--product-button-lg-font-size);
+    min-height: var(--product-button-lg-min-height);
+    padding: 0 var(--product-button-lg-padding-inline);
+  }
+
+  &.button-primary {
+    background: var(--product-button-primary-background);
+    box-shadow: var(--product-button-primary-shadow);
+    color: var(--product-button-primary-foreground);
+
+    &:hover,
+    &.is-hovered {
+      background: var(--product-button-primary-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  &.button-secondary {
+    background: var(--product-button-secondary-background);
+    border-color: var(--product-button-secondary-border);
+    box-shadow: var(--product-button-shadow);
+    color: var(--product-button-secondary-foreground);
+
+    &:hover,
+    &.is-hovered {
+      background: var(--product-button-secondary-hover);
+      border-color: var(--product-button-secondary-border);
+    }
+  }
+
+  &.button-outline {
+    background: transparent;
+    border-color: var(--product-button-outline-border);
+    color: var(--product-button-outline-foreground);
+
+    &:hover,
+    &.is-hovered {
+      background: var(--product-button-outline-hover);
+      border-color: var(--product-button-accent-ink);
+      color: var(--product-button-accent-ink);
+    }
+  }
+
+  &.button-ghost {
+    background: transparent;
+    color: var(--product-button-ghost-foreground);
+
+    &:hover,
+    &.is-hovered {
+      background: var(--product-button-ghost-hover);
+      color: var(--product-button-foreground);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
   }
+
   .button-primary:hover,
   .button-primary.is-hovered {
     transform: none;

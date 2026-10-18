@@ -6,6 +6,7 @@
   --product-button-primary-background: oklch(0.4500 0.1300 151.00);
   --product-button-primary-hover: oklch(0.4000 0.1300 151.00);
   --product-button-primary-foreground: oklch(0.9900 0.0040 78.00);
+  --product-button-primary-shadow: 0px 2px 0px 0px oklch(0.3800 0.1100 151.00);
   --product-button-secondary-background: oklch(0.9990 0.0030 145.00);
   --product-button-secondary-foreground: oklch(0.2500 0.0270 151.00);
   --product-button-secondary-border: oklch(0.8900 0.0220 148.00);
@@ -22,4 +23,13 @@
   --product-button-disabled-foreground: oklch(0.4700 0.0160 55.00);
   --product-button-radius: 0.625rem;
   --product-button-shadow: 0px 1px 2px 0px oklch(29% 0.025 48 / 0.07), 0px 1px 1px 0px oklch(29% 0.025 48 / 0.04);
+  --product-button-sm-font-size: 0.75rem;
+  --product-button-sm-min-height: 2rem;
+  --product-button-sm-padding-inline: 0.75rem;
+  --product-button-md-font-size: 0.8125rem;
+  --product-button-md-min-height: 2.5rem;
+  --product-button-md-padding-inline: 1rem;
+  --product-button-lg-font-size: 0.875rem;
+  --product-button-lg-min-height: 2.875rem;
+  --product-button-lg-padding-inline: 1.25rem;
 }

@@ -74,12 +74,37 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.control}"
+    },
+    "sm": {
+      "font-size": { "$type": "dimension", "$value": "{font-size.xs}" },
+      "height": { "$type": "dimension", "$value": "{size.control.sm}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.inline.sm}" }
+    },
+    "md": {
+      "font-size": { "$type": "dimension", "$value": "{font-size.sm}" },
+      "height": { "$type": "dimension", "$value": "{size.control.md}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.inline.md}" }
+    },
+    "lg": {
+      "font-size": { "$type": "dimension", "$value": "{font-size.md}" },
+      "height": { "$type": "dimension", "$value": "{size.control.lg}" },
+      "padding-inline": { "$type": "dimension", "$value": "{space.inline.lg}" }
     }
   },
   "elevation": {
     "low": {
       "$type": "shadow",
       "$value": "{shadow.low}"
+    },
+    "edge": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{color.brand.800}",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 2, "unit": "px" },
+        "blur": { "value": 0, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
     }
   }
 }
