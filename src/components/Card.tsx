@@ -1,16 +1,73 @@
-import { forwardRef, type HTMLAttributes } from 'react';
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Button } from './Button';
 import './Card.scss';
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  image?: ReactNode;
+  title?: ReactNode;
   onCancel?: () => void;
   onSave?: () => void;
 }
 
+type CardImageProps =
+  | { src: string; alt: string }
+  | { src?: undefined; alt?: never };
+
+type Point = [number, number];
+
+const ART_WIDTH = 320;
+const ART_HEIGHT = 180;
+
+// jittered vertex grid: moving a point reshapes the facets around it
+const artRows: Point[][] = [
+  [[0, 0], [70, 0], [150, 0], [235, 0], [320, 0]],
+  [[0, 50], [60, 70], [140, 45], [220, 75], [320, 55]],
+  [[0, 110], [80, 125], [165, 105], [250, 130], [320, 115]],
+  [[0, 180], [90, 180], [170, 180], [260, 180], [320, 180]],
+];
+
+// tone follows a top-left to bottom-right sweep (pale -> primary -> ink) with deterministic jitter
+const artFacets = artRows.slice(0, -1).flatMap((top, r) =>
+  top.slice(0, -1).flatMap((_, c): Point[][] => {
+    const [a, b] = [top[c], top[c + 1]];
+    const [d, e] = [artRows[r + 1][c], artRows[r + 1][c + 1]];
+    return (r + c) % 2 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]];
+  }),
+).map((pts, i) => {
+  const cx = (pts[0][0] + pts[1][0] + pts[2][0]) / 3;
+  const cy = (pts[0][1] + pts[1][1] + pts[2][1]) / 3;
+  const t = (cx / ART_WIDTH + cy / ART_HEIGHT) / 2;
+  const jitter = ((i * 7) % 5) / 4;
+  const [tone, opacity] =
+    t < 0.34 ? ['primary', 0.05 + jitter * 0.15]
+    : t < 0.67 ? ['primary', 0.4 + jitter * 0.3]
+    : ['ink', 0.6 + jitter * 0.35];
+  return { points: pts.map((p) => p.join(',')).join(' '), tone, opacity };
+});
+
+export const CardImage = ({ src, alt }: CardImageProps) =>
+  src ? (
+    <img className="card-image" src={src} alt={alt} />
+  ) : (
+    <svg
+      className="card-image card-image-art"
+      viewBox={`0 0 ${ART_WIDTH} ${ART_HEIGHT}`}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true">
+      {artFacets.map((f) => (
+        <polygon key={f.points} className={`card-art-${f.tone}`} points={f.points} fillOpacity={f.opacity} />
+      ))}
+    </svg>
+  );
+
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ onCancel, onSave, className, children, ...props }, ref) => (
+  ({ image, title, onCancel, onSave, className, children, ...props }, ref) => (
     <div ref={ref} className={className ? `card ${className}` : 'card'} {...props}>
-        <div className="card-body">{children}</div>
+      {image}
+      <div className="card-body">
+        {title && <h3 className="card-title">{title}</h3>}
+        {children}
+      </div>
       {(onCancel || onSave) && (
         <div className="card-footer">
           <Button variant="secondary" onClick={onCancel}>Cancel</Button>

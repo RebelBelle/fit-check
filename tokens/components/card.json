@@ -10,6 +10,12 @@
         "width": "{border-width.default}",
         "style": "solid"
       }
-    }
+    },
+    "image-aspect-ratio": { "$type": "number", "$value": 1.78 },
+    "image-color-1": { "$type": "color", "$value": "{action.primary.background}" },
+    "image-color-2": { "$type": "color", "$value": "{action.accent-ink}" },
+    "image-color-3": { "$type": "color", "$value": "{surface.accent-subtle}" },
+    "title-font-size": { "$type": "dimension", "$value": "{font-size.lg}" },
+    "title-color": { "$type": "color", "$value": "{text.default}" }
   }
 }

@@ -7,7 +7,7 @@
   --product-control-foreground: oklch(0.2500 0.0220 44.00);
   --product-control-placeholder: oklch(0.4900 0.0220 51.00);
   --product-control-border: oklch(0.8200 0.0180 59.00);
-  --product-control-border-hover: oklch(0.8200 0.0180 59.00);
+  --product-control-border-hover: oklch(0.4900 0.0220 51.00);
   --product-control-border-invalid: oklch(0.5800 0.2200 27.00);
   --product-control-border-width: 1px;
   --product-control-focus-width: 2px;
@@ -57,4 +57,10 @@
   --product-card-radius: 0.625rem;
   --product-card-padding: 1rem;
   --product-card-footer-border: [object Object];
+  --product-card-image-aspect-ratio: 1.78;
+  --product-card-image-color-1: oklch(0.4900 0.1500 43.00);
+  --product-card-image-color-2: oklch(0.4100 0.1300 43.00);
+  --product-card-image-color-3: oklch(0.9400 0.0450 60.00);
+  --product-card-title-font-size: 1.125rem;
+  --product-card-title-color: oklch(0.2500 0.0220 44.00);
 }

@@ -1,20 +1,29 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
-import { Card } from '../components/Card';
+import { Card, CardImage } from '../components/Card';
 import { Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
-type CardActions = 'no' | 'yes';
-const actionsOptions: CardActions[] = ['no', 'yes'];
+type Toggle = 'no' | 'yes';
+const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
+const titleText = 'Title';
+const body = 'A card description is a concise overview of the functionality or context referenced in the title.';
 
 function CardExample({ theme }: { theme: ProductTheme }) {
-  const [actions, setActions] = useState<CardActions>('no');
-  const propsText =
-    actions === 'yes' ? 'onCancel={handleCancel} onSave={handleSave}' : '';
-  const body = 'Your card content goes here.';
+  const [image, setImage] = useState<Toggle>('yes');
+  const [title, setTitle] = useState<Toggle>('yes');
+  const [actions, setActions] = useState<Toggle>('no');
+
+  const propsText = [
+    image === 'yes' && 'image={<CardImage />}',
+    title === 'yes' && `title="${titleText}"`,
+    actions === 'yes' && 'onCancel={handleCancel} onSave={handleSave}',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <Playground
@@ -22,14 +31,19 @@ function CardExample({ theme }: { theme: ProductTheme }) {
       theme={theme}
       preview={
         <Card
+          image={image === 'yes' ? <CardImage /> : undefined}
+          title={title === 'yes' ? titleText : undefined}
           onCancel={actions === 'yes' ? noop : undefined}
           onSave={actions === 'yes' ? noop : undefined}>
           {body}
         </Card>
       }
       inspector={
-        <SegmentedControl legend="Actions" options={actionsOptions}
-      value={actions} onChange={setActions} />
+        <>
+          <SegmentedControl legend="Image" options={toggleOptions} value={image} onChange={setImage} />
+          <SegmentedControl legend="Title" options={toggleOptions} value={title} onChange={setTitle} />
+          <SegmentedControl legend="Actions" options={toggleOptions} value={actions} onChange={setActions} />
+        </>
       }
       code={{
         component: 'Card',
@@ -42,8 +56,9 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 
 const cardExample: ExampleModule = {
   title: 'Card',
-  description: 'A container for grouping related content and controls.',
-  accessibility: 'Cards should be clearly labeled and provide a logical structure for screen reader users.',
+  description: 'A container for grouping related content and controls, with optional image and title slots.',
+  accessibility:
+    'Cards should be clearly labeled and provide a logical structure for screen reader users. The default image is decorative and hidden from assistive tech; when you pass a src, alt is required.',
   Example: CardExample,
 };
 

@@ -1,5 +1,5 @@
 {
-  "$description": "Shared semantic layer. Names meaning, not color. References foundation tokens only.",
+  "$description": "Shared semantic layer. Names meaning, not color. References foundation tokens and other semantic tokens, never component tokens.",
   "action": {
     "primary": {
       "background": {
@@ -72,14 +72,14 @@
   },
   "danger": {
     "$type": "color",
-    "$value": { "colorSpace": "oklch", "components": [0.58, 0.22, 27] }
+    "$value": "{color.danger}"
   },
   "control": {
     "background": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
     "placeholder": { "$type": "color", "$value": "{text.muted}" },
     "border": { "$type": "color", "$value": "{border.strong}" },
-    "border-hover": { "$type": "color", "$value": "{color.neutral.200}" },
+    "border-hover": { "$type": "color", "$value": "{color.neutral.600}" },
     "border-invalid": { "$type": "color", "$value": "{color.danger}" },
     "border-width": { "$type": "dimension", "$value": "{border-width.default}" },
     "focus-width": { "$type": "dimension", "$value": "{border-width.focus}" },
