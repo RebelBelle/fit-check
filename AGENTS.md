@@ -6,6 +6,7 @@
 - Before adding a file, folder, dependency, prop, variant, or utility class, state why it is needed now. If the task didn't name it, don't add it.
 - Keep diffs small. If a task needs more than ~6 files, stop and explain.
 - Don't refactor, rename, or reformat code outside the task.
+- Run `npm run lint` and `npm run format` before finishing. Format should only change files you edited; if it touches others, stop and ask.
 
 ## Structure (fixed)
 

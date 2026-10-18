@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && stylelint \"src/**/*.scss\"",
     "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
     "tokens:build": "node scripts/build-tokens.mjs",

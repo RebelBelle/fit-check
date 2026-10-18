@@ -7,6 +7,13 @@ import tseslint from 'typescript-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
+  {
+    files: ['scripts/**/*.{js,mjs}', '*.config.{js,mjs}'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
