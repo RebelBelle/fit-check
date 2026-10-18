@@ -1,12 +1,7 @@
 import { useState } from 'react';
+import type { ExampleModule } from './docs/types';
 import type { ProductTheme } from './theming/types';
 import './App.scss';
-
-type ExampleModule = {
-  title: string;
-  description: string;
-  Example: (props: { theme: ProductTheme }) => React.JSX.Element;
-};
 
 const exampleModules = import.meta.glob<ExampleModule>(
   './docs/*.examples.tsx',

@@ -7,13 +7,9 @@ import {
 } from '../components/Button';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { ProductTheme } from '../theming/types';
+import type { ExampleModule } from './types';
 
 type ButtonState = 'default' | 'hover' | 'focus' | 'disabled';
-type ExampleModule = {
-  title: string;
-  description: string;
-  Example: (props: { theme: ProductTheme }) => React.JSX.Element;
-};
 
 const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
@@ -43,7 +39,6 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
   return (
     <section
       className="playground"
-      id="preview"
       aria-label="Interactive Button example">
       <div className="playground-canvas">
         <div className="canvas-caption">COMPONENT PREVIEW</div>
@@ -105,7 +100,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             ))}
           </div>
         </fieldset>
-        <fieldset className="control-group control-group-inline">
+        <fieldset className="control-group">
           <legend>Size</legend>
           <div className="segmented-control segmented-size">
             {sizes.map((option) => (
@@ -122,7 +117,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             ))}
           </div>
         </fieldset>
-        <fieldset className="control-group control-group-inline">
+        <fieldset className="control-group">
           <legend>State</legend>
           <div className="segmented-control segmented-state">
             {(['default', 'hover', 'focus', 'disabled'] as const).map(
@@ -143,7 +138,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
         </fieldset>
       </div>
 
-      <div className="code-panel" id="code">
+      <div className="code-panel">
         <div className="code-heading">
           <span>
             <span className="code-mark" aria-hidden="true">
