@@ -4,7 +4,7 @@ import type { ProductTheme } from '../theming/types';
 
 type CodeSampleProps = {
   component: string;
-  props: string;
+  props?: string;
   comment?: string;
   children?: ReactNode; // omit for self-closing components like Input
 };
@@ -30,8 +30,13 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
             </>
           )}
           <span className="code-muted">&lt;</span>
-          <span className="code-component">{component}</span>{' '}
-          <span className="code-attribute">{props}</span>
+          <span className="code-component">{component}</span>
+            {props && (
+              <>
+                {' '}
+                <span className="code-attribute">{props}</span>
+              </>
+            )}
           {children ? (
             <>
               <span className="code-muted">&gt;</span>
@@ -59,7 +64,7 @@ type PlaygroundProps = {
   label: string;
   theme: ProductTheme;
   preview: ReactNode;
-  note: ReactNode;
+  note?: ReactNode;
   inspector: ReactNode;
   code: CodeSampleProps;
 };
@@ -78,9 +83,11 @@ export function Playground({
         <div className="section-kicker">Preview</div>
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
-          <span className="preview-note" aria-live="polite">
-            {note}
-          </span>
+          {note && (
+            <span className="preview-note" aria-live="polite">
+              {note}
+            </span>
+          )}
         </div>
       </div>
 

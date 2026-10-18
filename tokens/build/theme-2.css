@@ -53,4 +53,8 @@
   --product-button-lg-font-size: 0.875rem;
   --product-button-lg-min-height: 2.875rem;
   --product-button-lg-padding-inline: 1.25rem;
+  --product-card-shadow: 0px 1px 2px 0px oklch(29% 0.025 48 / 0.07), 0px 1px 1px 0px oklch(29% 0.025 48 / 0.04);
+  --product-card-radius: 0.625rem;
+  --product-card-padding: 1rem;
+  --product-card-footer-border: [object Object];
 }

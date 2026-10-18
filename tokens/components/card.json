@@ -1,0 +1,15 @@
+{
+  "card": {
+    "shadow": { "$type": "shadow", "$value": "{elevation.low}" },
+    "radius": { "$type": "dimension", "$value": "{control.radius}" },
+    "padding": { "$type": "dimension", "$value": "{space.inline.md}" },
+    "footer-border": {
+      "$type": "border",
+      "$value": {
+        "color": "{border.default}",
+        "width": "{border-width.default}",
+        "style": "solid"
+      }
+    }
+  }
+}
