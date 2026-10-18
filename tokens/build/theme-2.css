@@ -3,6 +3,27 @@
  */
 
 .product-theme-scope[data-product-theme='theme-2'] {
+  --product-control-background: oklch(0.9990 0.0030 145.00);
+  --product-control-foreground: oklch(0.2500 0.0270 151.00);
+  --product-control-placeholder: oklch(0.4800 0.0330 151.00);
+  --product-control-border: oklch(0.8000 0.0310 149.00);
+  --product-control-border-hover: oklch(0.8000 0.0310 149.00);
+  --product-control-border-invalid: oklch(0.5800 0.2200 27.00);
+  --product-control-border-width: 1px;
+  --product-control-focus-width: 2px;
+  --product-control-focus: oklch(0.6100 0.1400 151.00);
+  --product-control-disabled-background: oklch(0.9100 0.0090 62.00);
+  --product-control-disabled-foreground: oklch(0.4700 0.0160 55.00);
+  --product-control-radius: 0.625rem;
+  --product-control-sm-font-size: 0.75rem;
+  --product-control-sm-height: 2rem;
+  --product-control-sm-padding-inline: 0.75rem;
+  --product-control-md-font-size: 0.8125rem;
+  --product-control-md-height: 2.5rem;
+  --product-control-md-padding-inline: 1rem;
+  --product-control-lg-font-size: 0.875rem;
+  --product-control-lg-height: 2.875rem;
+  --product-control-lg-padding-inline: 1.25rem;
   --product-button-primary-background: oklch(0.4500 0.1300 151.00);
   --product-button-primary-hover: oklch(0.4000 0.1300 151.00);
   --product-button-primary-foreground: oklch(0.9900 0.0040 78.00);

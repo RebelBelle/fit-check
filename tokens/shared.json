@@ -44,7 +44,15 @@
           "components": [0.47, 0.016, 55]
         }
       }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": { "colorSpace": "oklch", "components": [0.58, 0.22, 27] }
     }
+  },
+  "border-width": {
+    "default": { "$type": "dimension", "$value": { "value": 1, "unit": "px" } },
+    "focus": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
   },
   "radius": {
     "control": {

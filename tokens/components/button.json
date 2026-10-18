@@ -71,16 +71,16 @@
     },
     "focus": {
       "$type": "color",
-      "$value": "{focus.ring}"
+      "$value": "{control.focus}"
     },
     "disabled": {
       "background": {
         "$type": "color",
-        "$value": "{disabled.surface}"
+        "$value": "{control.disabled.background}"
       },
       "foreground": {
         "$type": "color",
-        "$value": "{disabled.text}"
+        "$value": "{control.disabled.foreground}"
       }
     },
     "radius": {

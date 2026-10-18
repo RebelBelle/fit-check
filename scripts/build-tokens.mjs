@@ -1,5 +1,5 @@
-// Builds one CSS file per theme from tokens/. Only component tokens are emitted;
-// foundation and semantic tiers are resolved into them.
+// Builds one CSS file per theme from tokens/. Component tokens and the shared
+// control group are emitted; foundation and other semantic tokens resolve into them.them.
 import StyleDictionary from 'style-dictionary';
 import { readdirSync } from 'node:fs';
 
@@ -41,7 +41,8 @@ for (const theme of themes) {
           {
             destination: `${theme}.css`,
             format: 'css/variables',
-            filter: (token) => token.path[0] === 'button',
+            filter: (token) =>
+              token.path[0] === 'control' || token.filePath.includes('/components/'),
             options: {
               outputReferences: false,
               selector: `.product-theme-scope[data-product-theme='${theme}']`,
@@ -50,7 +51,7 @@ for (const theme of themes) {
         ],
       },
     },
-    log: { verbosity: 'silent' },
+    log: { verbosity: 'verbose' },
   });
   await sd.buildAllPlatforms();
 }
