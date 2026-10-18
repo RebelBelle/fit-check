@@ -41,7 +41,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       className="playground"
       aria-label="Interactive Button example">
       <div className="playground-canvas">
-        <div className="canvas-caption">PREVIEW</div>
+        <div className="section-kicker">Preview</div>
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>
             <Button
@@ -76,7 +76,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       <div className="playground-inspector">
         <div className="inspector-heading">
           <div>
-            <span className="section-kicker">PLAYGROUND</span>
+            <span className="section-kicker">Playground</span>
           </div>
           <span className="inspector-live">
             <span /> Live
@@ -180,7 +180,8 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 
 const buttonExample: ExampleModule = {
   title: 'Button',
-  description: 'Try variants, sizes, and states.',
+  description: 'An interactive UI element that triggers a specific action when clicked. Because they drive interaction, they should always look clickable and should use clear action-oriented text.',
+  accessibility: 'Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.',
   Example: ButtonExample,
 };
 

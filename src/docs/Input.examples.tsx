@@ -43,7 +43,7 @@ function InputExample({ theme }: { theme: ProductTheme }) {
       className="playground"
       aria-label="Interactive Input example">
       <div className="playground-canvas">
-        <div className="canvas-caption">PREVIEW</div>
+        <div className="section-kicker">Preview</div>
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>
             <Input
@@ -68,7 +68,7 @@ function InputExample({ theme }: { theme: ProductTheme }) {
       <div className="playground-inspector">
         <div className="inspector-heading">
           <div>
-            <span className="section-kicker">PLAYGROUND</span>
+            <span className="section-kicker">Playground</span>
           </div>
           <span className="inspector-live">
             <span /> Live
@@ -144,7 +144,8 @@ function InputExample({ theme }: { theme: ProductTheme }) {
 
 const inputExample: ExampleModule = {
   title: 'Input',
-  description: 'Try sizes and states.',
+  description: 'An interactive control that lets users type or edit a single line of information.',
+  accessibility: 'Input uses native keyboard behavior, a visible focus ring, and associated labels and error messages. It preserves native validation semantics and supports disabled and read-only states.',
   Example: InputExample,
 };
 

@@ -1,21 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ExampleModule } from './docs/types';
 import type { ProductTheme } from './theming/types';
 import './App.scss';
 
-const exampleModules = import.meta.glob<ExampleModule>(
-  './docs/*.examples.tsx',
-  {
+const examples = Object.entries(
+  import.meta.glob<ExampleModule>('./docs/*.examples.tsx', {
     eager: true,
     import: 'default',
-  },
-);
+  }),
+)
+  .map(([path, example]) => ({
+    ...example,
+    slug: path.split('/').pop()!.replace('.examples.tsx', '').toLowerCase(),
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title));
 
-const buttonExample = Object.values(exampleModules)[0];
-const inputExample = Object.values(exampleModules)[1];
+const readHash = () => window.location.hash.slice(1);
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>('theme-1');
+  const [slug, setSlug] = useState(readHash);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = readHash();
+      if (examples.some((example) => example.slug === next)) {
+        setSlug(next);
+        window.scrollTo(0, 0);
+      }
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const active = examples.find((example) => example.slug === slug) ?? examples[0];
 
   return (
     <div className="app-shell" id="top">
@@ -54,101 +73,53 @@ function App() {
           <div className="sidebar-topline">
             <span className="sidebar-eyebrow">Components</span>
           </div>
-          <nav className="side-nav">
-            <a
-              className="nav-link nav-link-active"
-              href="#button"
-              aria-current="page">
-              <span className="nav-symbol nav-symbol-button" aria-hidden="true">
-                ●
-              </span>
-              Button<span className="nav-count">01</span>
-            </a>
-          </nav>
-          <nav className="side-nav">
-            <a
-              className="nav-link"
-              href="#input"
-              aria-current="page">
-              <span className="nav-symbol nav-symbol-input" aria-hidden="true">
-                ●
-              </span>
-              Input<span className="nav-count">02</span>
-            </a>
+          <nav className="side-nav" aria-label="Components">
+            {examples.map((example, index) => (
+              <a
+                key={example.slug}
+                className={
+                  example === active ? 'nav-link nav-link-active' : 'nav-link'
+                }
+                href={`#${example.slug}`}
+                aria-current={example === active ? 'page' : undefined}>
+                <span className={`nav-symbol nav-symbol-${example.slug}`} aria-hidden="true">
+                  ●
+                </span>
+                {example.title}
+                <span className="nav-count">{String(index + 1).padStart(2, '0')}</span>
+              </a>
+            ))}
           </nav>
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
           <div className="page-container">
-            <div className="breadcrumbs">
-              Components <span aria-hidden="true">/</span> Button
-            </div>
-
-            <section id="button" className="page-heading">
-              <div>
-                <h1>Button</h1>
-                <p className="page-description">
-                  An interactive UI element that triggers a specific action when clicked. Because they drive interaction, they should always look clickable and should use clear action-oriented text. 
-                </p>
-              </div>
-            </section>
-
-            {buttonExample ? (
-              <buttonExample.Example theme={theme} />
+            {active ? (
+              <>
+                <div className="breadcrumbs">
+                  Components <span aria-hidden="true">/</span> {active.title}
+                </div>
+                <section id={active.slug} className="page-heading">
+                  <div>
+                    <h1>{active.title}</h1>
+                    <p className="page-description">{active.description}</p>
+                  </div>
+                </section>
+                <active.Example key={active.slug} theme={theme} />
+                <section
+                  className="accessibility-note"
+                  aria-labelledby={`${active.slug}-accessibility`}>
+                  <div>
+                    <h2 id={`${active.slug}-accessibility`}>Accessibility</h2>
+                  </div>
+                  <p>{active.accessibility}</p>
+                </section>
+              </>
             ) : (
               <p className="missing-example">
                 Add a `*.examples.tsx` file to register a live example.
               </p>
             )}
-
-                        <section
-              id="accessibility"
-              className="accessibility-note"
-              aria-labelledby="accessibility-heading">
-              <div>
-                <h2 id="accessibility-heading">
-                  Accessibility
-                </h2>
-              </div>
-              <p>
-                Button uses native keyboard behavior, a visible focus ring, and
-                the native disabled state. Its transitions stop when reduced
-                motion is preferred.
-              </p>
-            </section>
-
-            <section id="input" className="page-heading">
-              <div>
-                <h1>Input</h1>
-                <p className="page-description">
-                  An interactive control that lets users type or edit a single line of information.
-                </p>
-              </div>
-            </section>
-
-            {inputExample ? (
-              <inputExample.Example theme={theme} />
-            ) : (
-              <p className="missing-example">
-                Add a `*.examples.tsx` file to register a live example.
-              </p>
-            )}
-
-            <section
-              id="accessibility"
-              className="accessibility-note"
-              aria-labelledby="accessibility-heading">
-              <div>
-                <h2 id="accessibility-heading">
-                  Accessibility
-                </h2>
-              </div>
-              <p>
-                Input uses native keyboard behavior, a visible focus ring, and
-                associated labels and error messages. It preserves native
-                validation semantics and supports disabled and read-only states.
-              </p>
-            </section>
           </div>
         </main>
       </div>
