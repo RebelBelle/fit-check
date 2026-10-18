@@ -12,6 +12,7 @@ const exampleModules = import.meta.glob<ExampleModule>(
 );
 
 const buttonExample = Object.values(exampleModules)[0];
+const inputExample = Object.values(exampleModules)[1];
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>('theme-1');
@@ -64,6 +65,17 @@ function App() {
               Button<span className="nav-count">01</span>
             </a>
           </nav>
+          <nav className="side-nav">
+            <a
+              className="nav-link"
+              href="#input"
+              aria-current="page">
+              <span className="nav-symbol nav-symbol-input" aria-hidden="true">
+                ●
+              </span>
+              Input<span className="nav-count">02</span>
+            </a>
+          </nav>
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
@@ -76,8 +88,7 @@ function App() {
               <div>
                 <h1>Button</h1>
                 <p className="page-description">
-                  A clear invitation to take action. Explore its shape, states,
-                  and the small details that make it feel right.
+                  An interactive UI element that triggers a specific action when clicked. Because they drive interaction, they should always look clickable and should use clear action-oriented text. 
                 </p>
               </div>
             </section>
@@ -90,20 +101,52 @@ function App() {
               </p>
             )}
 
-            <section
+                        <section
               id="accessibility"
               className="accessibility-note"
               aria-labelledby="accessibility-heading">
               <div>
-                <span className="section-kicker">ACCESSIBILITY</span>
                 <h2 id="accessibility-heading">
-                  Built for the whole keyboard.
+                  Accessibility
                 </h2>
               </div>
               <p>
                 Button uses native keyboard behavior, a visible focus ring, and
                 the native disabled state. Its transitions stop when reduced
                 motion is preferred.
+              </p>
+            </section>
+
+            <section id="input" className="page-heading">
+              <div>
+                <h1>Input</h1>
+                <p className="page-description">
+                  An interactive control that lets users type or edit a single line of information.
+                </p>
+              </div>
+            </section>
+
+            {inputExample ? (
+              <inputExample.Example theme={theme} />
+            ) : (
+              <p className="missing-example">
+                Add a `*.examples.tsx` file to register a live example.
+              </p>
+            )}
+
+            <section
+              id="accessibility"
+              className="accessibility-note"
+              aria-labelledby="accessibility-heading">
+              <div>
+                <h2 id="accessibility-heading">
+                  Accessibility
+                </h2>
+              </div>
+              <p>
+                Input uses native keyboard behavior, a visible focus ring, and
+                associated labels and error messages. It preserves native
+                validation semantics and supports disabled and read-only states.
               </p>
             </section>
           </div>

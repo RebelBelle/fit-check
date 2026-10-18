@@ -41,7 +41,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       className="playground"
       aria-label="Interactive Button example">
       <div className="playground-canvas">
-        <div className="canvas-caption">COMPONENT PREVIEW</div>
+        <div className="canvas-caption">PREVIEW</div>
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>
             <Button
@@ -77,7 +77,6 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
         <div className="inspector-heading">
           <div>
             <span className="section-kicker">PLAYGROUND</span>
-            <h2>Make it yours.</h2>
           </div>
           <span className="inspector-live">
             <span /> Live
@@ -144,10 +143,10 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             <span className="code-mark" aria-hidden="true">
               ⌘
             </span>{' '}
-            Example code
+            Example Code
           </span>
           <span className="code-language">
-            TSX <span aria-hidden="true">⌄</span>
+            TSX
           </span>
         </div>
         <pre>
