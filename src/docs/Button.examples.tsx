@@ -5,7 +5,8 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '../components/Button';
-import { ProductThemeScope } from '../theming/ProductThemeScope';
+import { Playground } from './Playground';
+import { forcedClass, stateComments } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
@@ -27,154 +28,96 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
     'onClick={handleSave}',
     ...(state === 'disabled' ? ['disabled'] : []),
   ].join(' ');
-  const stateComment =
-    state === 'default'
-      ? ''
-      : state === 'focus'
-        ? '{/* Keyboard focus preview */}'
-        : state === 'hover'
-          ? '{/* Pointer hover preview */}'
-          : '{/* Disabled preview */}';
+
+  const label =
+    state === 'disabled' ? 'Unavailable' : saved ? 'Saved' : 'Save changes';
+  const stateComment = stateComments[state] ?? '';
 
   return (
-    <section
-      className="playground"
-      aria-label="Interactive Button example">
-      <div className="playground-canvas">
-        <div className="section-kicker">Preview</div>
-        <div className="preview-stage">
-          <ProductThemeScope theme={theme}>
-            <Button
-              variant={variant}
-              size={size}
-              disabled={state === 'disabled'}
-              onClick={handleSave}
-              className={
-                state === 'hover'
-                  ? 'is-hovered'
-                  : state === 'focus'
-                    ? 'is-focused'
-                    : ''
-              }>
-              {state === 'disabled'
-                ? 'Unavailable'
-                : saved
-                  ? 'Saved'
-                  : 'Save changes'}
-            </Button>
-          </ProductThemeScope>
-          <span className="preview-note" aria-live="polite">
-            {state === 'disabled'
-              ? 'This button is disabled.'
-              : saved
-                ? 'Changes saved.'
-                : 'Select a button to preview its action.'}
-          </span>
-        </div>
-      </div>
-
-      <div className="playground-inspector">
-        <div className="inspector-heading">
-          <div>
-            <span className="section-kicker">Playground</span>
-          </div>
-          <span className="inspector-live">
-            <span /> Live
-          </span>
-        </div>
-        <fieldset className="control-group">
-          <legend>Variant</legend>
-          <div className="segmented-control">
-            {variants.map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={variant === option}
-                className={
-                  variant === option ? 'segment segment-active' : 'segment'
-                }
-                onClick={() => setVariant(option)}>
-                {option}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="control-group">
-          <legend>Size</legend>
-          <div className="segmented-control segmented-size">
-            {sizes.map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={size === option}
-                className={
-                  size === option ? 'segment segment-active' : 'segment'
-                }
-                onClick={() => setSize(option)}>
-                {option}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="control-group">
-          <legend>State</legend>
-          <div className="segmented-control segmented-state">
-            {(['default', 'hover', 'focus', 'disabled'] as const).map(
-              (option) => (
+    <Playground
+      label="Interactive Button example"
+      theme={theme}
+      preview={
+        <Button
+          variant={variant}
+          size={size}
+          disabled={state === 'disabled'}
+          onClick={handleSave}
+          className={forcedClass[state]}>
+          {label}
+        </Button>
+      }
+      note={
+        state === 'disabled'
+          ? 'This button is disabled.'
+          : saved
+            ? 'Changes saved.'
+            : 'Select a button to preview its action.'
+      }
+      inspector={
+        <>
+          <fieldset className="control-group">
+            <legend>Variant</legend>
+            <div className="segmented-control">
+              {variants.map((option) => (
                 <button
                   key={option}
                   type="button"
-                  aria-pressed={state === option}
+                  aria-pressed={variant === option}
                   className={
-                    state === option ? 'segment segment-active' : 'segment'
+                    variant === option ? 'segment segment-active' : 'segment'
                   }
-                  onClick={() => setState(option)}>
+                  onClick={() => setVariant(option)}>
                   {option}
                 </button>
-              ),
-            )}
-          </div>
-        </fieldset>
-      </div>
-
-      <div className="code-panel">
-        <div className="code-heading">
-          <span>
-            <span className="code-mark" aria-hidden="true">
-              ⌘
-            </span>{' '}
-            Example Code
-          </span>
-          <span className="code-language">
-            TSX
-          </span>
-        </div>
-        <pre>
-          <code>
-            {stateComment && (
-              <>
-                <span className="code-muted">{stateComment}</span>
-                {'\n'}
-              </>
-            )}
-            <span className="code-muted">&lt;</span>
-            <span className="code-component">Button</span>{' '}
-            <span className="code-attribute">{propsText}</span>
-            <span className="code-muted">&gt;</span>
-            {'\n'}{' '}
-            {state === 'disabled'
-              ? 'Unavailable'
-              : saved
-                ? 'Saved'
-                : 'Save changes'}
-            {'\n'}
-            <span className="code-muted">&lt;/</span>
-            <span className="code-component">Button</span>
-            <span className="code-muted">&gt;</span>
-          </code>
-        </pre>
-      </div>
-    </section>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="control-group">
+            <legend>Size</legend>
+            <div className="segmented-control segmented-size">
+              {sizes.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={size === option}
+                  className={
+                    size === option ? 'segment segment-active' : 'segment'
+                  }
+                  onClick={() => setSize(option)}>
+                  {option}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="control-group">
+            <legend>State</legend>
+            <div className="segmented-control segmented-state">
+              {(['default', 'hover', 'focus', 'disabled'] as const).map(
+                (option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={state === option}
+                    className={
+                      state === option ? 'segment segment-active' : 'segment'
+                    }
+                    onClick={() => setState(option)}>
+                    {option}
+                  </button>
+                ),
+              )}
+            </div>
+          </fieldset>
+        </>
+      }
+      code={{
+        component: 'Button',
+        props: propsText,
+        comment: stateComment,
+        children: label,
+      }}
+    />
   );
 }
 

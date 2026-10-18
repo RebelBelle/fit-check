@@ -1,0 +1,100 @@
+import type { ReactNode } from 'react';
+import { ProductThemeScope } from '../theming/ProductThemeScope';
+import type { ProductTheme } from '../theming/types';
+
+type CodeSampleProps = {
+  component: string;
+  props: string;
+  comment?: string;
+  children?: ReactNode; // omit for self-closing components like Input
+};
+
+function CodeSample({ component, props, comment, children }: CodeSampleProps) {
+  return (
+    <div className="code-panel">
+      <div className="code-heading">
+        <span>
+          <span className="code-mark" aria-hidden="true">
+            ⌘
+          </span>{' '}
+          Example Code
+        </span>
+        <span className="code-language">TSX</span>
+      </div>
+      <pre>
+        <code>
+          {comment && (
+            <>
+              <span className="code-muted">{comment}</span>
+              {'\n'}
+            </>
+          )}
+          <span className="code-muted">&lt;</span>
+          <span className="code-component">{component}</span>{' '}
+          <span className="code-attribute">{props}</span>
+          {children ? (
+            <>
+              <span className="code-muted">&gt;</span>
+              {'\n  '}
+              {children}
+              {'\n'}
+              <span className="code-muted">&lt;/</span>
+              <span className="code-component">{component}</span>
+              <span className="code-muted">&gt;</span>
+            </>
+          ) : (
+            <>
+              {' '}
+              <span className="code-muted">/&gt;</span>
+            </>
+          )}
+          {'\n'}
+        </code>
+      </pre>
+    </div>
+  );
+}
+
+type PlaygroundProps = {
+  label: string;
+  theme: ProductTheme;
+  preview: ReactNode;
+  note: ReactNode;
+  inspector: ReactNode;
+  code: CodeSampleProps;
+};
+
+export function Playground({
+  label,
+  theme,
+  preview,
+  note,
+  inspector,
+  code,
+}: PlaygroundProps) {
+  return (
+    <section className="playground" aria-label={label}>
+      <div className="playground-canvas">
+        <div className="section-kicker">Preview</div>
+        <div className="preview-stage">
+          <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
+          <span className="preview-note" aria-live="polite">
+            {note}
+          </span>
+        </div>
+      </div>
+
+      <div className="playground-inspector">
+        <div className="inspector-heading">
+          <div className="section-kicker">Playground</div>
+          <span className="inspector-live">
+            <span /> Live
+          </span>
+        </div>
+        {inspector}
+      </div>
+
+      <CodeSample {...code} />
+    </section>
+  );
+}

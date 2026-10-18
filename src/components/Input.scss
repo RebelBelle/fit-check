@@ -4,16 +4,16 @@
   --input-padding-inline: var(--product-control-md-padding-inline);
   --input-border: var(--product-control-border);
 
-  box-sizing: border-box;
-  inline-size: 100%;
-  min-block-size: var(--input-height);
-  padding-inline: var(--input-padding-inline);
-  font: inherit;
-  font-size: var(--input-font-size);
-  color: var(--product-control-foreground);
   background: var(--product-control-background);
   border: var(--product-control-border-width) solid var(--input-border);
   border-radius: var(--product-control-radius);
+  box-sizing: border-box;
+  color: var(--product-control-foreground);
+  font: inherit;
+  font-size: var(--input-font-size);
+  inline-size: 100%;
+  min-block-size: var(--input-height);
+  padding-inline: var(--input-padding-inline);
 
   &[data-size='sm'] {
     --input-height: var(--product-control-sm-height);
@@ -44,9 +44,9 @@
   }
 
   &:disabled {
+    background: var(--product-control-disabled-background);
     color: var(--product-control-disabled-foreground);
     cursor: not-allowed;
-    background: var(--product-control-disabled-background);
   }
 
   &[aria-invalid='true'] {
