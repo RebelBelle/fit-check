@@ -6,6 +6,7 @@ import {
   type ButtonVariant,
 } from '../components/Button';
 import { Playground } from './Playground';
+import { SegmentedControl } from './SegmentedControl';
 import { forcedClass, stateComments } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -14,6 +15,7 @@ type ButtonState = 'default' | 'hover' | 'focus' | 'disabled';
 
 const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
+const states: ButtonState[] = ['default', 'hover', 'focus', 'disabled'];
 
 function ButtonExample({ theme }: { theme: ProductTheme }) {
   const [variant, setVariant] = useState<ButtonVariant>('primary');
@@ -56,59 +58,12 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <fieldset className="control-group">
-            <legend>Variant</legend>
-            <div className="segmented-control">
-              {variants.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={variant === option}
-                  className={
-                    variant === option ? 'segment segment-active' : 'segment'
-                  }
-                  onClick={() => setVariant(option)}>
-                  {option}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="control-group">
-            <legend>Size</legend>
-            <div className="segmented-control segmented-size">
-              {sizes.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={size === option}
-                  className={
-                    size === option ? 'segment segment-active' : 'segment'
-                  }
-                  onClick={() => setSize(option)}>
-                  {option}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="control-group">
-            <legend>State</legend>
-            <div className="segmented-control segmented-state">
-              {(['default', 'hover', 'focus', 'disabled'] as const).map(
-                (option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    aria-pressed={state === option}
-                    className={
-                      state === option ? 'segment segment-active' : 'segment'
-                    }
-                    onClick={() => setState(option)}>
-                    {option}
-                  </button>
-                ),
-              )}
-            </div>
-          </fieldset>
+          <SegmentedControl legend="Variant" options={variants} value={variant}
+            onChange={setVariant} />
+          <SegmentedControl legend="Size" options={sizes} value={size}
+            onChange={setSize} />
+          <SegmentedControl legend="State" options={states} value={state}
+            onChange={setState} />
         </>
       }
       code={{

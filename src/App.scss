@@ -485,10 +485,10 @@ h1 {
     background-color 150ms ease,
     color 150ms ease,
     box-shadow 150ms ease;
-}
 
-.segment:hover {
-  color: var(--tool-color-ink);
+  &:hover {
+    color: var(--tool-color-ink);
+  }
 }
 
 .segment-active {
@@ -497,18 +497,10 @@ h1 {
   box-shadow: var(--tool-shadow-low);
   color: var(--tool-color-accent-ink);
   font-weight: 600;
-}
 
-.segment-active:hover {
-  color: var(--tool-color-accent-ink);
-}
-
-.segmented-size {
-  max-width: 13rem;
-}
-
-.segmented-state .segment {
-  font-size: 0.575rem;
+  &:hover {
+    color: var(--tool-color-accent-ink);
+  }
 }
 
 .code-panel {
@@ -519,6 +511,19 @@ h1 {
   grid-column: 1 / -1;
   margin-top: 0.625rem;
   overflow: hidden;
+
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    line-height: 1.8;
+    white-space: pre;
+  }
+
+  pre {
+    margin: 0;
+    overflow-x: auto;
+    padding: 0.9rem;
+  }
 }
 
 .code-heading {
@@ -541,23 +546,10 @@ h1 {
   color: oklch(68% 0.015 255deg);
   font-family: 'DM Mono', monospace;
   font-size: 0.75rem;
-}
 
-.code-language span {
-  margin-left: 0.25rem;
-}
-
-.code-panel pre {
-  margin: 0;
-  overflow-x: auto;
-  padding: 0.9rem;
-}
-
-.code-panel code {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
-  line-height: 1.8;
-  white-space: pre;
+  span {
+    margin-left: 0.25rem;
+  }
 }
 
 .code-muted {
@@ -591,21 +583,21 @@ h1 {
   justify-content: space-between;
   margin-top: 1.25rem;
   padding: 1.15rem 0;
-}
 
-.accessibility-note h2 {
-  font-size: 0.9rem;
-  font-weight: 620;
-  letter-spacing: -0.02em;
-  margin: 0.3rem 0 0;
-}
+  h2 {
+    font-size: 0.9rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    margin: 0.3rem 0 0;
+  }
 
-.accessibility-note p {
-  color: var(--tool-color-ink-muted);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  margin: 0;
-  max-width: 31rem;
+  p {
+    color: var(--tool-color-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 31rem;
+  }
 }
 
 @media (width <= 900px) {
@@ -714,10 +706,6 @@ h1 {
 
   .playground-inspector {
     padding: 1rem;
-  }
-
-  .segmented-state .segment {
-    padding-inline: 0.2rem;
   }
 
   .accessibility-note {

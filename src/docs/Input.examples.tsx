@@ -5,6 +5,7 @@ import {
   type InputSize
 } from '../components/Input';
 import { Playground } from './Playground';
+import { SegmentedControl } from './SegmentedControl';
 import { forcedClass, stateComments } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -50,40 +51,10 @@ function InputExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <fieldset className="control-group">
-            <legend>Size</legend>
-            <div className="segmented-control segmented-size">
-              {sizes.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={size === option}
-                  className={
-                    size === option ? 'segment segment-active' : 'segment'
-                  }
-                  onClick={() => setSize(option)}>
-                  {option}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="control-group">
-            <legend>State</legend>
-            <div className="segmented-control segmented-state">
-              {states.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={state === option}
-                  className={
-                    state === option ? 'segment segment-active' : 'segment'
-                  }
-                  onClick={() => setState(option)}>
-                  {option}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <SegmentedControl legend="Size" options={sizes} value={size}
+            onChange={setSize} />
+          <SegmentedControl legend="State" options={states} value={state}
+            onChange={setState} />
         </>
       }
       code={{ component: 'Input', props: propsText, comment: stateComment }}
