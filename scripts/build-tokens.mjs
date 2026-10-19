@@ -1,7 +1,7 @@
 // Builds one CSS file per theme from tokens/. Component tokens and the shared
-// control group are emitted; foundation and other semantic tokens resolve into them.them.
+// control group are emitted; foundation and other semantic tokens resolve into them.
 import StyleDictionary from 'style-dictionary';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const themes = readdirSync('tokens/themes')
   .filter((file) => file.endsWith('.json'))
@@ -21,6 +21,7 @@ StyleDictionary.registerTransformGroup({
     'color/oklch',
     'size/rem',
     'shadow/css/shorthand',
+    'border/css/shorthand'
   ],
 });
 
@@ -54,5 +55,11 @@ for (const theme of themes) {
     log: { verbosity: 'verbose' },
   });
   await sd.buildAllPlatforms();
+
+  const bad = readFileSync(`tokens/build/${theme}.css`, 'utf8').match(
+    /\[object Object\]|\bundefined\b|\bNaN\b|\{[\w.-]+\}/,
+  );
+
+  if (bad) throw new Error(`${theme}.css contains "${bad[0]}"`);
 }
 console.log(`Built themes: ${themes.join(', ')}`);

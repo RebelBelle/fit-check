@@ -57,7 +57,7 @@
   --product-card-shadow: 0px 1px 2px 0px oklch(29% 0.025 48 / 0.07), 0px 1px 1px 0px oklch(29% 0.025 48 / 0.04);
   --product-card-radius: 0.625rem;
   --product-card-padding: 1rem;
-  --product-card-footer-border: [object Object];
+  --product-card-footer-border: 1px solid oklch(0.8900 0.0220 148.00);
   --product-card-image-aspect-ratio: 1.78;
   --product-card-image-color-1: oklch(0.4500 0.1300 151.00);
   --product-card-image-color-2: oklch(0.3800 0.1100 151.00);

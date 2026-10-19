@@ -78,7 +78,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 
 const buttonExample: ExampleModule = {
   title: 'Button',
-  description: 'An interactive UI element that triggers a specific action when clicked. Because they drive interaction, they should always look clickable and should use clear action-oriented text.',
+  description: 'An interactive UI element that triggers a specific action when clicked.',
   accessibility: 'Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.',
   Example: ButtonExample,
 };
