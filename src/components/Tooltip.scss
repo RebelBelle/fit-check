@@ -1,0 +1,89 @@
+.tooltip-anchor {
+  display: inline-flex;
+}
+
+.tooltip {
+  animation: tooltip-enter var(--product-motion-duration-fast)
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: var(--product-control-foreground);
+  border-radius: var(--product-control-radius);
+  color: var(--product-control-background);
+  font-size: var(--product-control-sm-font-size);
+  max-width: calc(
+    100vw - var(--product-control-md-height) - var(--product-control-md-height)
+  );
+  padding: var(--product-control-gap) var(--product-control-sm-padding-inline);
+  pointer-events: none;
+  position: fixed;
+  white-space: nowrap;
+  z-index: 1100;
+
+  &::after {
+    background: var(--product-control-foreground);
+    border-radius: var(--product-control-border-width);
+    content: '';
+    height: var(--product-control-gap);
+    position: absolute;
+    width: var(--product-control-gap);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.tooltip-top::after {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.tooltip-bottom::after {
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tooltip-left::after {
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+.tooltip-right::after {
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tooltip-example-trigger {
+  align-items: center;
+  display: inline-flex;
+  height: var(--product-control-md-height);
+  justify-content: center;
+  padding: 0;
+  width: var(--product-control-md-height);
+
+  svg {
+    height: var(--product-control-md-font-size);
+    width: var(--product-control-md-font-size);
+  }
+}
+
+@keyframes tooltip-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    animation: none;
+  }
+}

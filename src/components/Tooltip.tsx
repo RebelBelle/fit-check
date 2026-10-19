@@ -1,0 +1,195 @@
+import {
+  cloneElement,
+  useId,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactElement,
+} from 'react';
+import { createPortal } from 'react-dom';
+import './Tooltip.scss';
+
+export type TooltipPlacement = 'auto' | 'top' | 'bottom' | 'left' | 'right';
+type TooltipPosition = {
+  top: number;
+  left: number;
+  side: Exclude<TooltipPlacement, 'auto'>;
+};
+
+type TooltipProps = {
+  content: string;
+  children: ReactElement<{ 'aria-describedby'?: string }>;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  placement?: TooltipPlacement;
+};
+
+export function Tooltip({
+  content,
+  children,
+  open: openProp,
+  onOpenChange,
+  placement = 'auto',
+}: TooltipProps) {
+  const id = useId();
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const tooltipRef = useRef<HTMLSpanElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [theme, setTheme] = useState<string>();
+  const [position, setPosition] = useState<TooltipPosition>({
+    top: 0,
+    left: 0,
+    side: 'top',
+  });
+  const open = openProp ?? (hovered || focused);
+
+  useEffect(() => {
+    if (!open || openProp === undefined) return;
+
+    const closeOnOutsidePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        onOpenChange?.(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointerDown);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointerDown);
+    };
+  }, [open, openProp, onOpenChange]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const placeTooltip = () => {
+      const triggerRect = rootRef.current?.getBoundingClientRect();
+      const tooltipRect = tooltipRef.current?.getBoundingClientRect();
+      if (!triggerRect || !tooltipRect) return;
+
+      const gap = 8;
+      const spaces = {
+        top: triggerRect.top - gap,
+        bottom: window.innerHeight - triggerRect.bottom - gap,
+        left: triggerRect.left - gap,
+        right: window.innerWidth - triggerRect.right - gap,
+      };
+      const side =
+        placement === 'auto'
+          ? spaces.top >= tooltipRect.height
+            ? 'top'
+            : spaces.bottom >= tooltipRect.height
+              ? 'bottom'
+              : spaces.right >= tooltipRect.width
+                ? 'right'
+                : spaces.left >= tooltipRect.width
+                  ? 'left'
+                  : spaces.top >= spaces.bottom
+                    ? 'top'
+                    : 'bottom'
+          : placement;
+      const maxTop = Math.max(
+        gap,
+        window.innerHeight - tooltipRect.height - gap,
+      );
+      const maxLeft = Math.max(
+        gap,
+        window.innerWidth - tooltipRect.width - gap,
+      );
+      const centerTop =
+        triggerRect.top + (triggerRect.height - tooltipRect.height) / 2;
+      const centerLeft =
+        triggerRect.left + (triggerRect.width - tooltipRect.width) / 2;
+      const top = Math.max(
+        gap,
+        Math.min(
+          side === 'top'
+            ? triggerRect.top - tooltipRect.height - gap
+            : side === 'bottom'
+              ? triggerRect.bottom + gap
+              : centerTop,
+          maxTop,
+        ),
+      );
+      const left = Math.max(
+        gap,
+        Math.min(
+          side === 'left'
+            ? triggerRect.left - tooltipRect.width - gap
+            : side === 'right'
+              ? triggerRect.right + gap
+              : centerLeft,
+          maxLeft,
+        ),
+      );
+      setPosition({ top, left, side });
+    };
+
+    const scopedTheme = rootRef.current?.closest<HTMLElement>(
+      '.product-theme-scope',
+    )?.dataset.productTheme;
+    if (scopedTheme && scopedTheme !== theme) {
+      setTheme(scopedTheme);
+      return;
+    }
+
+    placeTooltip();
+    window.addEventListener('resize', placeTooltip);
+    window.addEventListener('scroll', placeTooltip, true);
+    return () => {
+      window.removeEventListener('resize', placeTooltip);
+      window.removeEventListener('scroll', placeTooltip, true);
+    };
+  }, [open, content, placement, theme]);
+
+  const describedBy = [children.props['aria-describedby'], id]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <>
+      <span
+        className="tooltip-anchor"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFocused(false);
+            if (!hovered) onOpenChange?.(false);
+          }
+        }}
+        onFocus={() => {
+          setFocused(true);
+          onOpenChange?.(true);
+        }}
+        onClick={() => {
+          if (open && openProp !== undefined) onOpenChange?.(false);
+        }}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== 'touch') {
+            setHovered(true);
+            onOpenChange?.(true);
+          }
+        }}
+        onPointerLeave={() => {
+          setHovered(false);
+          if (!focused) onOpenChange?.(false);
+        }}
+        ref={rootRef}>
+        {cloneElement(children, { 'aria-describedby': describedBy })}
+      </span>
+      {createPortal(
+        <span
+          className={`tooltip tooltip-${position.side} product-theme-scope${open ? ' tooltip-open' : ''}`}
+          data-product-theme={theme}
+          hidden={!open}
+          id={id}
+          ref={tooltipRef}
+          role="tooltip"
+          style={position}>
+          {content}
+        </span>,
+        document.body,
+      )}
+    </>
+  );
+}

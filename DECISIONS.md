@@ -5,6 +5,7 @@
 - Vite bundles imported docs and component SCSS into stable `styles.css`; generated theme CSS stays in the module graph and is included in the production stylesheets.
 - `npm run build` rebuilds and validates generated theme CSS before TypeScript and Vite; `npm run check` runs formatting check, lint, tests, and build in sequence.
 - Prefer reusable semantic scales where practical; components should select scale steps instead of defining one-off values, with theme-specific values supplied at the foundation tier.
+- Expand the component scope to include Dropdown, Tooltip, Icon-Only Button, and Avatar.
 
 ## 2026-10-18
 
@@ -13,7 +14,7 @@
 ## 2026-10-17
 
 - Repo is private for now.
-- Scope: Button first, then Input, Card, Dialog. Layout primitives and AppShell components are deferred until a component needs them.
+- Scope: Button, Input, Card, and Dialog. Layout primitives and AppShell components are deferred until a component needs them.
 - Brands live in theme files only. Success test: swap themes with zero component edits.
 - Tokens: DTCG JSON in three tiers (foundation, semantic, component), built with Style Dictionary into `tokens/build` and compiled to CSS variables. Themes change foundation values only.
 - Themes: `theme-1` and `theme-2` are generic and share the same semantic names. Theme values live in `tokens/themes`; theme runtime code lives in `src/theming`. Swap test passed with zero component edits and nothing needed fixing.
