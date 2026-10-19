@@ -5,20 +5,22 @@
       "$type": "dimension",
       "$value": "{control.gap}"
     },
+    "sm": {
+      "label-font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" },
+      "message-font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" }
+    },
+    "md": {
+      "label-font-size": { "$type": "dimension", "$value": "{control.md.font-size}" },
+      "message-font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" }
+    },
+    "lg": {
+      "label-font-size": { "$type": "dimension", "$value": "{control.lg.font-size}" },
+      "message-font-size": { "$type": "dimension", "$value": "{control.md.font-size}" }
+    },
     "label": {
       "foreground": {
         "$type": "color",
         "$value": "{text.default}"
-      },
-      "font-size": {
-        "$type": "dimension",
-        "$value": "{control.sm.font-size}"
-      }
-    },
-    "message": {
-      "font-size": {
-        "$type": "dimension",
-        "$value": "{control.sm.font-size}"
       }
     },
     "hint": {

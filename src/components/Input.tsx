@@ -24,7 +24,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const message = error || hint
 
     return (
-      <div className={className ? `form-group ${className}` : 'form-group'}>
+      <div className={className ? `form-group ${className}` : 'form-group'} data-size={size}>
         <label className="form-label" htmlFor={inputId}>
           {label}
           {required && <span aria-hidden="true"> *</span>}

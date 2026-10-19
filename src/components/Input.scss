@@ -1,16 +1,29 @@
 .form-group {
+  --form-label-font-size: var(--product-form-md-label-font-size);
+  --form-message-font-size: var(--product-form-md-message-font-size);
+
   display: grid;
   gap: var(--product-form-gap);
+
+  &[data-size='sm'] {
+    --form-label-font-size: var(--product-form-sm-label-font-size);
+    --form-message-font-size: var(--product-form-sm-message-font-size);
+  }
+
+  &[data-size='lg'] {
+    --form-label-font-size: var(--product-form-lg-label-font-size);
+    --form-message-font-size: var(--product-form-lg-message-font-size);
+  }
 }
 
 .form-label {
   color: var(--product-form-label-foreground);
-  font-size: var(--product-form-label-font-size);
+  font-size: var(--form-label-font-size);
 }
 
 .form-message {
   color: var(--product-form-hint-foreground);
-  font-size: var(--product-form-message-font-size);
+  font-size: var(--form-message-font-size);
 
   &:empty {
     display: none;
