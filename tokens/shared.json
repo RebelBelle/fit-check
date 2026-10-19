@@ -9,6 +9,9 @@
     "md": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
     "lg": { "$type": "dimension", "$value": { "value": 1.125, "unit": "rem" } }
   },
+  "duration": {
+    "fast": { "$type": "duration", "$value": "180ms" }
+  },
   "size": {
     "control": {
       "sm": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
@@ -71,7 +74,7 @@
     }
   },
   "shadow": {
-    "low": {
+    "sm": {
       "$type": "shadow",
       "$value": [
         {
@@ -119,6 +122,60 @@
             "value": 0,
             "unit": "px"
           }
+        }
+      ]
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.29, 0.025, 48],
+            "alpha": 0.14
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 10, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.29, 0.025, 48],
+            "alpha": 0.08
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ]
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.29, 0.025, 48],
+            "alpha": 0.16
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.29, 0.025, 48],
+            "alpha": 0.1
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
         }
       ]
     }

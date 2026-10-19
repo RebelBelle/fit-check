@@ -79,6 +79,11 @@
     "md": { "$type": "dimension", "$value": "{border-radius.md}" },
     "lg": { "$type": "dimension", "$value": "{border-radius.lg}" }
   },
+  "motion": {
+    "duration": {
+      "fast": { "$type": "duration", "$value": "{duration.fast}" }
+    }
+  },
   "control": {
     "background": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
@@ -118,9 +123,17 @@
     }
   },
   "elevation": {
-    "low": {
+    "sm": {
       "$type": "shadow",
-      "$value": "{shadow.low}"
+      "$value": "{shadow.sm}"
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": "{shadow.md}"
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": "{shadow.lg}"
     },
     "edge": {
       "$type": "shadow",

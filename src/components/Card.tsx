@@ -8,6 +8,7 @@ export interface CardProps extends Omit<
 > {
   image?: ReactNode;
   title?: ReactNode;
+  titleActions?: ReactNode;
   onCancel?: () => void;
   onSave?: () => void;
 }
@@ -105,14 +106,31 @@ export const CardImage = ({ src, alt }: CardImageProps) =>
   );
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ image, title, onCancel, onSave, className, children, ...props }, ref) => (
+  (
+    {
+      image,
+      title,
+      titleActions,
+      onCancel,
+      onSave,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
     <div
       ref={ref}
       className={className ? `card ${className}` : 'card'}
       {...props}>
       {image}
       <div className="card-body">
-        {title && <h3 className="card-title">{title}</h3>}
+        {title && (
+          <div className="card-heading">
+            <h3 className="card-title">{title}</h3>
+            {titleActions}
+          </div>
+        )}
         {children}
       </div>
       {(onCancel || onSave) && (

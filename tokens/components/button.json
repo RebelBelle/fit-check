@@ -89,7 +89,7 @@
     },
     "shadow": {
       "$type": "shadow",
-      "$value": "{elevation.low}"
+      "$value": "{elevation.sm}"
     },
     "sm": {
       "font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" },

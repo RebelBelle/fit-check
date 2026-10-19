@@ -1,6 +1,6 @@
 {
   "card": {
-    "shadow": { "$type": "shadow", "$value": "{elevation.low}" },
+    "shadow": { "$type": "shadow", "$value": "{elevation.md}" },
     "radius": { "$type": "dimension", "$value": "{radius.lg}" },
     "padding": { "$type": "dimension", "$value": "{space.inline.md}" },
     "image-aspect-ratio": { "$type": "number", "$value": 1.78 },

@@ -1,0 +1,104 @@
+/* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
+import { useState } from 'react';
+import {
+  Archive,
+  Copy,
+  FilePenLine,
+  Folder,
+  FolderPlus,
+  Trash2,
+} from 'lucide-react';
+import { Dropdown, type DropdownItem } from '../components/Dropdown';
+import { Playground } from './Playground';
+import { SegmentedControl } from './SegmentedControl';
+import type { ProductTheme } from '../theming/types';
+import type { ExampleModule } from './types';
+
+const noop = () => {};
+const items: DropdownItem[] = [
+  {
+    label: 'Edit',
+    icon: <FilePenLine />,
+    onSelect: noop,
+  },
+  {
+    label: 'Duplicate',
+    icon: <Copy />,
+    onSelect: noop,
+  },
+  {
+    label: 'Archive',
+    icon: <Archive />,
+    onSelect: noop,
+  },
+  {
+    label: 'Move to Group',
+    icon: <Folder />,
+    submenu: [{ label: 'New Group…', icon: <FolderPlus />, onSelect: noop }],
+  },
+  {
+    label: 'Delete',
+    icon: <Trash2 />,
+    onSelect: noop,
+    variant: 'danger',
+  },
+];
+
+function DropdownExample({ theme }: { theme: ProductTheme }) {
+  const [trigger, setTrigger] = useState<'button' | 'icon'>('button');
+  const [submenu, setSubmenu] = useState<'no' | 'yes'>('yes');
+  const [icons, setIcons] = useState<'no' | 'yes'>('yes');
+  const visibleItems =
+    submenu === 'yes' ? items : items.filter((item) => !item.submenu);
+
+  return (
+    <Playground
+      label="Interactive Dropdown example"
+      theme={theme}
+      preview={
+        <Dropdown
+          items={visibleItems}
+          trigger={trigger}
+          showIcons={icons === 'yes'}
+        />
+      }
+      inspector={
+        <>
+          <SegmentedControl
+            legend="Trigger"
+            options={['button', 'icon'] as const}
+            value={trigger}
+            onChange={setTrigger}
+          />
+          <SegmentedControl
+            legend="Submenu"
+            options={['no', 'yes'] as const}
+            value={submenu}
+            onChange={setSubmenu}
+          />
+          <SegmentedControl
+            legend="Show icons"
+            options={['no', 'yes'] as const}
+            value={icons}
+            onChange={setIcons}
+          />
+        </>
+      }
+      code={{
+        component: 'Dropdown',
+        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${icons === 'no' ? ' showIcons={false}' : ''}`
+      }}
+    />
+  );
+}
+
+const dropdownExample: ExampleModule = {
+  title: 'Dropdown',
+  description:
+    'A compact menu for contextual actions, with an optional icon trigger.',
+  accessibility:
+    'Use arrow keys, Home, or End to move between actions. Press ArrowRight to open a submenu, ArrowLeft or Escape to return to its parent, and Escape again to close the menu.',
+  Example: DropdownExample,
+};
+
+export default dropdownExample;

@@ -1,0 +1,6 @@
+{
+  "$description": "Dropdown component tokens. References semantic tokens only.",
+  "dropdown": {
+    "shadow": { "$type": "shadow", "$value": "{elevation.lg}" }
+  }
+}

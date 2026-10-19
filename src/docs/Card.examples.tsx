@@ -1,6 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
+import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Card, CardImage } from '../components/Card';
+import { Dropdown } from '../components/Dropdown';
 import { Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
@@ -34,6 +36,31 @@ function CardExample({ theme }: { theme: ProductTheme }) {
         <Card
           image={image === 'yes' ? <CardImage /> : undefined}
           title={title === 'yes' ? titleText : undefined}
+          titleActions={
+            title === 'yes' ? (
+              <Dropdown
+                trigger="icon"
+                items={[
+                  {
+                    label: 'Edit',
+                    icon: <FilePenLine />,
+                    onSelect: noop,
+                  },
+                  {
+                    label: 'Duplicate',
+                    icon: <Copy />,
+                    onSelect: noop,
+                  },
+                  {
+                    label: 'Delete',
+                    icon: <Trash2 />,
+                    onSelect: noop,
+                    variant: 'danger',
+                  },
+                ]}
+              />
+            ) : undefined
+          }
           onCancel={actions === 'yes' ? noop : undefined}
           onSave={actions === 'yes' ? noop : undefined}>
           {body}

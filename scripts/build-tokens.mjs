@@ -13,6 +13,18 @@ StyleDictionary.registerTransform({
   transform: (token) => ['product', ...token.path].join('-'),
 });
 
+StyleDictionary.registerTransform({
+  name: 'duration/css',
+  type: 'value',
+  transitive: true,
+  filter: (token) => token.original.$type === 'duration',
+  transform: (token) => {
+    const value = token.value ?? token.original.$value;
+    if (typeof value === 'string') return value;
+    return `${value.value}${value.unit}`;
+  },
+});
+
 StyleDictionary.registerTransformGroup({
   name: 'fit-check/css',
   transforms: [
@@ -20,6 +32,7 @@ StyleDictionary.registerTransformGroup({
     'name/product',
     'color/oklch',
     'size/rem',
+    'duration/css',
     'shadow/css/shorthand',
     'border/css/shorthand',
   ],
@@ -44,6 +57,7 @@ for (const theme of themes) {
             format: 'css/variables',
             filter: (token) =>
               token.path[0] === 'control' ||
+              token.path[0] === 'motion' ||
               token.filePath.includes('/components/'),
             options: {
               outputReferences: false,

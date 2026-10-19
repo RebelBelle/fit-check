@@ -4,7 +4,7 @@ export const forcedClass: Partial<Record<string, string>> = {
 };
 
 export const stateComments: Partial<Record<string, string>> = {
-  hover: '{/* Pointer hover preview */}',
+  hover: '{/* Hover preview */}',
   focus: '{/* Keyboard focus preview */}',
   disabled: '{/* Disabled preview */}',
   error: '{/* Error preview */}',
