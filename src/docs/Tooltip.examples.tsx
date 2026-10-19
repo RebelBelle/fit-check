@@ -60,7 +60,7 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
 const tooltipExample: ExampleModule = {
   title: 'Tooltip',
   description:
-    'A concise label that appears beside a control on hover or focus.',
+    'A small text label that explains a control\'s purpose, especially for icon-only buttons, on hover or keyboard focus.',
   accessibility:
     'Tooltip content is associated with its trigger for screen readers and appears on keyboard focus as well as pointer hover. Reduced-motion preferences disable its entrance animation.',
   Example: TooltipExample,

@@ -1,6 +1,11 @@
+/* eslint-disable react-refresh/only-export-components -- The reset context is exported with the Playground that consumes it. */
+import { createContext, use } from 'react';
 import type { ReactNode } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { ProductTheme } from '../theming/types';
+
+export const PlaygroundResetContext = createContext(() => {});
 
 type CodeSampleProps = {
   component: string;
@@ -77,6 +82,8 @@ export function Playground({
   inspector,
   code,
 }: PlaygroundProps) {
+  const resetExample = use(PlaygroundResetContext);
+
   return (
     <section className="playground" aria-label={label}>
       <div className="playground-canvas">
@@ -94,9 +101,19 @@ export function Playground({
       <div className="playground-inspector">
         <div className="inspector-heading">
           <div className="section-kicker">Playground</div>
-          <span className="inspector-live">
-            <span /> Live
-          </span>
+          <div className="inspector-heading-actions">
+            <span className="inspector-live">
+              <span /> Live
+            </span>
+            <button
+              aria-label="Reset example"
+              className="inspector-reset"
+              data-tooltip="Reset example"
+              onClick={resetExample}
+              type="button">
+              <RotateCcw aria-hidden="true" />
+            </button>
+          </div>
         </div>
         {inspector}
       </div>

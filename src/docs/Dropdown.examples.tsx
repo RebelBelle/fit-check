@@ -95,7 +95,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
 const dropdownExample: ExampleModule = {
   title: 'Dropdown',
   description:
-    'A compact menu for contextual actions, with an optional icon trigger.',
+    'A menu of clickable actions or options that users can select to perform an action or make a choice.',
   accessibility:
     'Use arrow keys, Home, or End to move between actions. Press ArrowRight to open a submenu, ArrowLeft or Escape to return to its parent, and Escape again to close the menu.',
   Example: DropdownExample,

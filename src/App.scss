@@ -422,6 +422,71 @@ h1 {
   margin-bottom: 1.125rem;
 }
 
+.inspector-reset {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--tool-radius-sm);
+  color: var(--tool-color-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0.35rem;
+  position: relative;
+
+  &:hover {
+    background: var(--tool-color-surface-hover);
+    color: var(--tool-color-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--tool-color-focus);
+    outline-offset: 2px;
+  }
+
+  svg {
+    height: 0.875rem;
+    width: 0.875rem;
+  }
+
+  &::after {
+    background: var(--tool-color-ink);
+    border-radius: var(--tool-radius-sm);
+    color: var(--tool-color-surface-raised);
+    content: attr(data-tooltip);
+    font-size: 0.75rem;
+    font-weight: 500;
+    left: 50%;
+    opacity: 0;
+    padding: 0.4rem 0.55rem;
+    pointer-events: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    transform: translate(-50%, -0.2rem);
+    transition:
+      opacity 120ms ease,
+      transform 120ms ease,
+      visibility 120ms ease;
+    visibility: hidden;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+}
+
+.inspector-heading-actions {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
 .inspector-heading h2 {
   font-size: 1rem;
   font-weight: 650;

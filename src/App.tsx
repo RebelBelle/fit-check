@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ExampleModule } from './docs/types';
+import { PlaygroundResetContext } from './docs/Playground';
 import type { ProductTheme } from './theming/types';
 import './App.scss';
 
@@ -20,6 +21,7 @@ const readHash = () => window.location.hash.slice(1);
 function App() {
   const [theme, setTheme] = useState<ProductTheme>('theme-1');
   const [slug, setSlug] = useState(readHash);
+  const [exampleReset, setExampleReset] = useState(0);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -110,7 +112,13 @@ function App() {
                     <p className="page-description">{active.description}</p>
                   </div>
                 </section>
-                <active.Example key={active.slug} theme={theme} />
+                <PlaygroundResetContext
+                  value={() => setExampleReset((value) => value + 1)}>
+                  <active.Example
+                    key={`${active.slug}-${exampleReset}`}
+                    theme={theme}
+                  />
+                </PlaygroundResetContext>
                 <section
                   className="accessibility-note"
                   aria-labelledby={`${active.slug}-accessibility`}>
