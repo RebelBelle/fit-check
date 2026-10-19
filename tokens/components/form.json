@@ -1,0 +1,37 @@
+{
+  "$description": "Form group tokens (label, hint, error). References semantic tokens only. Output names match the --product-form-* variables.",
+  "form": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{control.gap}"
+    },
+    "label": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.sm.font-size}"
+      }
+    },
+    "message": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.sm.font-size}"
+      }
+    },
+    "hint": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.muted}"
+      }
+    },
+    "error": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{danger}"
+      }
+    }
+  }
+}

@@ -1,24 +1,54 @@
-import { forwardRef, type InputHTMLAttributes } from 'react'
+import {
+  forwardRef,
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+} from 'react'
 import './Input.scss'
 
 export type InputSize = 'sm' | 'md' | 'lg'
 
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  label: ReactNode
   size?: InputSize
-  invalid?: boolean
+  hint?: ReactNode
+  error?: ReactNode
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ size = 'md', invalid, className, ...props }, ref) => (
-    <input
-      ref={ref}
-      className={className ? `input ${className}` : 'input'}
-      data-size={size}
-      aria-invalid={invalid || undefined}
-      {...props}
-    />
-  ),
+  ({ label, size = 'md', hint, error, id, required, className, ...props }, ref) => {
+    const generatedId = useId()
+    const inputId = id ?? generatedId
+    const messageId = `${inputId}-message`
+    const message = error || hint
+
+    return (
+      <div className={className ? `form-group ${className}` : 'form-group'}>
+        <label className="form-label" htmlFor={inputId}>
+          {label}
+          {required && <span aria-hidden="true"> *</span>}
+        </label>
+        <input
+          {...props}
+          ref={ref}
+          id={inputId}
+          className="form-input"
+          data-size={size}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={message ? messageId : undefined}
+        />
+        <div
+          id={messageId}
+          className={error ? 'form-message is-error' : 'form-message'}
+          aria-live="polite"
+        >
+          {message}
+        </div>
+      </div>
+    )
+  },
 )
 
 Input.displayName = 'Input'

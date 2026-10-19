@@ -1,4 +1,27 @@
-.input {
+.form-group {
+  display: grid;
+  gap: var(--product-form-gap);
+}
+
+.form-label {
+  color: var(--product-form-label-foreground);
+  font-size: var(--product-form-label-font-size);
+}
+
+.form-message {
+  color: var(--product-form-hint-foreground);
+  font-size: var(--product-form-message-font-size);
+
+  &:empty {
+    display: none;
+  }
+
+  &.is-error {
+    color: var(--product-form-error-foreground);
+  }
+}
+
+.form-input {
   --input-height: var(--product-control-md-height);
   --input-font-size: var(--product-control-md-font-size);
   --input-padding-inline: var(--product-control-md-padding-inline);
@@ -32,12 +55,14 @@
   }
 
   &:hover,
-  &.is-hovered {
+  &.is-hovered,
+  .is-hovered > & {
     --input-border: var(--product-control-border-hover);
   }
 
   &:focus-visible,
-  &.is-focused {
+  &.is-focused,
+  .is-focused > & {
     --input-border: var(--product-control-focus);
 
     outline: var(--product-control-focus-width) solid var(--product-control-focus);

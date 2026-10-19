@@ -92,6 +92,7 @@
       "$type": "dimension",
       "$value": "{radius.control}"
     },
+    "gap": { "$type": "dimension", "$value": "{space.stack.xs}" },
     "sm": {
       "font-size": { "$type": "dimension", "$value": "{font-size.xs}" },
       "height": { "$type": "dimension", "$value": "{size.control.sm}" },
