@@ -21,7 +21,7 @@ StyleDictionary.registerTransformGroup({
     'color/oklch',
     'size/rem',
     'shadow/css/shorthand',
-    'border/css/shorthand'
+    'border/css/shorthand',
   ],
 });
 
@@ -43,7 +43,8 @@ for (const theme of themes) {
             destination: `${theme}.css`,
             format: 'css/variables',
             filter: (token) =>
-              token.path[0] === 'control' || token.filePath.includes('/components/'),
+              token.path[0] === 'control' ||
+              token.filePath.includes('/components/'),
             options: {
               outputReferences: false,
               selector: `.product-theme-scope[data-product-theme='${theme}']`,

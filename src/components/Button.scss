@@ -58,7 +58,6 @@
     &:hover,
     &.is-hovered {
       background: var(--product-button-primary-hover);
-      transform: translateY(-1px);
     }
   }
 
@@ -103,10 +102,5 @@
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
-  }
-
-  .button-primary:hover,
-  .button-primary.is-hovered {
-    transform: none;
   }
 }

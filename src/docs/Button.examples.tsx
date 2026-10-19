@@ -58,12 +58,24 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <SegmentedControl legend="Variant" options={variants} value={variant}
-            onChange={setVariant} />
-          <SegmentedControl legend="Size" options={sizes} value={size}
-            onChange={setSize} />
-          <SegmentedControl legend="State" options={states} value={state}
-            onChange={setState} />
+          <SegmentedControl
+            legend="Variant"
+            options={variants}
+            value={variant}
+            onChange={setVariant}
+          />
+          <SegmentedControl
+            legend="Size"
+            options={sizes}
+            value={size}
+            onChange={setSize}
+          />
+          <SegmentedControl
+            legend="State"
+            options={states}
+            value={state}
+            onChange={setState}
+          />
         </>
       }
       code={{
@@ -78,8 +90,10 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 
 const buttonExample: ExampleModule = {
   title: 'Button',
-  description: 'An interactive UI element that triggers a specific action when clicked.',
-  accessibility: 'Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.',
+  description:
+    'An interactive UI element that triggers a specific action when clicked.',
+  accessibility:
+    'Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.',
   Example: ButtonExample,
 };
 

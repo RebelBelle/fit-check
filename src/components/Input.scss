@@ -78,7 +78,8 @@
   .is-focused > & {
     --input-border: var(--product-control-focus);
 
-    outline: var(--product-control-focus-width) solid var(--product-control-focus);
+    outline: var(--product-control-focus-width) solid
+      var(--product-control-focus);
   }
 
   &:disabled {

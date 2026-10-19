@@ -34,7 +34,8 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const active = examples.find((example) => example.slug === slug) ?? examples[0];
+  const active =
+    examples.find((example) => example.slug === slug) ?? examples[0];
 
   return (
     <div className="app-shell" id="top">
@@ -82,11 +83,15 @@ function App() {
                 }
                 href={`#${example.slug}`}
                 aria-current={example === active ? 'page' : undefined}>
-                <span className={`nav-symbol nav-symbol-${example.slug}`} aria-hidden="true">
+                <span
+                  className={`nav-symbol nav-symbol-${example.slug}`}
+                  aria-hidden="true">
                   ●
                 </span>
                 {example.title}
-                <span className="nav-count">{String(index + 1).padStart(2, '0')}</span>
+                <span className="nav-count">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </a>
             ))}
           </nav>

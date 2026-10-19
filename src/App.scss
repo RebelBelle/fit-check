@@ -15,7 +15,9 @@
   --tool-color-accent-soft: oklch(94% 0.035 275deg);
   --tool-color-on-accent: oklch(99% 0.003 255deg);
   --tool-color-focus: oklch(59% 0.16 275deg);
-  --tool-radius-control: 0.5rem;
+  --tool-radius-sm: 0.5rem;
+  --tool-radius-md: 1rem;
+  --tool-radius-lg: 1.5rem;
   --tool-shadow-low:
     0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%);
 
@@ -33,7 +35,6 @@
     system-ui,
     sans-serif;
   font-optical-sizing: auto;
-  font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-synthesis: none;
@@ -51,6 +52,7 @@ html {
 }
 
 body {
+  font-size: 0.875rem;
   margin: 0;
   min-height: 100vh;
   min-width: 320px;
@@ -156,7 +158,7 @@ h1 {
   appearance: none;
   background: var(--tool-color-surface-raised);
   border: 1px solid var(--tool-color-border);
-  border-radius: var(--tool-radius-control);
+  border-radius: var(--tool-radius-sm);
   color: var(--tool-color-ink);
   cursor: pointer;
   font-size: 0.75rem;
@@ -239,7 +241,7 @@ h1 {
 
 .nav-link {
   align-items: center;
-  border-radius: var(--tool-radius-control);
+  border-radius: var(--tool-radius-sm);
   color: var(--tool-color-ink-muted);
   display: flex;
   font-size: 0.75rem;
@@ -370,7 +372,7 @@ h1 {
   align-items: center;
   background-color: var(--tool-color-surface-raised);
   border: 1px solid var(--tool-color-border);
-  border-radius: 0.625rem 0 0 0.625rem;
+  border-radius: var(--tool-radius-md) 0 0 var(--tool-radius-md);
   display: flex;
   justify-content: center;
   min-height: 18.75rem;
@@ -412,7 +414,7 @@ h1 {
   background: var(--tool-color-surface);
   border: 1px solid var(--tool-color-border);
   border-left: 0;
-  border-radius: 0 0.625rem 0.625rem 0;
+  border-radius: 0 var(--tool-radius-md) var(--tool-radius-md) 0;
 }
 
 .inspector-heading {
@@ -472,7 +474,7 @@ h1 {
 
 .segmented-control {
   background: oklch(96% 0.006 255deg);
-  border-radius: var(--tool-radius-control);
+  border-radius: var(--tool-radius-sm);
   clear: both;
   display: flex;
   gap: 0.15rem;
@@ -515,7 +517,7 @@ h1 {
 .code-panel {
   background: oklch(25% 0.022 260deg);
   border: 1px solid oklch(35% 0.02 260deg);
-  border-radius: 0.625rem;
+  border-radius: var(--tool-radius-md);
   color: oklch(92% 0.01 255deg);
   grid-column: 1 / -1;
   margin-top: 0.625rem;
@@ -623,13 +625,13 @@ h1 {
   }
 
   .playground-canvas {
-    border-radius: 0.625rem 0.625rem 0 0;
+    border-radius: var(--tool-radius-md) var(--tool-radius-md) 0 0;
     min-height: 16rem;
   }
 
   .playground-inspector {
     border-left: 1px solid var(--tool-color-border);
-    border-radius: 0 0 0.625rem 0.625rem;
+    border-radius: 0 0 var(--tool-radius-md) var(--tool-radius-md);
   }
 
   .code-panel {

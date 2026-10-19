@@ -2,15 +2,21 @@
   "$description": "Foundation values shared by every theme (not brand decisions). Disabled and shadow keep their current warm tint for parity; move them into each theme's neutral scale if they should follow the brand.",
   "font-size": {
     "xs": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" } },
-    "sm": { "$type": "dimension", "$value": { "value": 0.8125, "unit": "rem" } },
-    "md": { "$type": "dimension", "$value": { "value": 0.875, "unit": "rem" } },
+    "sm": {
+      "$type": "dimension",
+      "$value": { "value": 0.875, "unit": "rem" }
+    },
+    "md": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
     "lg": { "$type": "dimension", "$value": { "value": 1.125, "unit": "rem" } }
   },
   "size": {
     "control": {
       "sm": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
       "md": { "$type": "dimension", "$value": { "value": 2.5, "unit": "rem" } },
-      "lg": { "$type": "dimension", "$value": { "value": 2.875, "unit": "rem" } }
+      "lg": {
+        "$type": "dimension",
+        "$value": { "value": 2.875, "unit": "rem" }
+      }
     }
   },
   "space": {
@@ -23,7 +29,10 @@
       "lg": { "$type": "dimension", "$value": { "value": 1.25, "unit": "rem" } }
     },
     "stack": {
-      "xs": { "$type": "dimension", "$value": { "value": 0.375, "unit": "rem" } }
+      "xs": {
+        "$type": "dimension",
+        "$value": { "value": 0.375, "unit": "rem" }
+      }
     }
   },
   "color": {

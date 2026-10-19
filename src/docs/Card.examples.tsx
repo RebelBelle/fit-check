@@ -10,7 +10,8 @@ type Toggle = 'no' | 'yes';
 const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
 const titleText = 'Title';
-const body = 'A card description is a concise overview of the functionality or context referenced in the title.';
+const body =
+  'A card description is a concise overview of the functionality or context referenced in the title.';
 
 function CardExample({ theme }: { theme: ProductTheme }) {
   const [image, setImage] = useState<Toggle>('yes');
@@ -40,9 +41,24 @@ function CardExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <SegmentedControl legend="Image" options={toggleOptions} value={image} onChange={setImage} />
-          <SegmentedControl legend="Title" options={toggleOptions} value={title} onChange={setTitle} />
-          <SegmentedControl legend="Actions" options={toggleOptions} value={actions} onChange={setActions} />
+          <SegmentedControl
+            legend="Image"
+            options={toggleOptions}
+            value={image}
+            onChange={setImage}
+          />
+          <SegmentedControl
+            legend="Title"
+            options={toggleOptions}
+            value={title}
+            onChange={setTitle}
+          />
+          <SegmentedControl
+            legend="Actions"
+            options={toggleOptions}
+            value={actions}
+            onChange={setActions}
+          />
         </>
       }
       code={{
@@ -56,7 +72,8 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 
 const cardExample: ExampleModule = {
   title: 'Card',
-  description: 'A container for grouping related content and controls, with optional image and title slots.',
+  description:
+    'A container for grouping related content and controls, with optional image and title slots.',
   accessibility:
     'Cards should be clearly labeled and provide a logical structure for screen reader users. The default image is decorative and hidden from assistive tech; when you pass a src, alt is required.',
   Example: CardExample,

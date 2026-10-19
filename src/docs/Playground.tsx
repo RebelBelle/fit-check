@@ -31,12 +31,12 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
           )}
           <span className="code-muted">&lt;</span>
           <span className="code-component">{component}</span>
-            {props && (
-              <>
-                {' '}
-                <span className="code-attribute">{props}</span>
-              </>
-            )}
+          {props && (
+            <>
+              {' '}
+              <span className="code-attribute">{props}</span>
+            </>
+          )}
           {children ? (
             <>
               <span className="code-muted">&gt;</span>

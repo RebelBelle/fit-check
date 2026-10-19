@@ -3,28 +3,35 @@ import {
   useId,
   type InputHTMLAttributes,
   type ReactNode,
-} from 'react'
-import './Input.scss'
+} from 'react';
+import './Input.scss';
 
-export type InputSize = 'sm' | 'md' | 'lg'
+export type InputSize = 'sm' | 'md' | 'lg';
 
-export interface InputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  label: ReactNode
-  size?: InputSize
-  hint?: ReactNode
-  error?: ReactNode
+export interface InputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'size'
+> {
+  label: ReactNode;
+  size?: InputSize;
+  hint?: ReactNode;
+  error?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, size = 'md', hint, error, id, required, className, ...props }, ref) => {
-    const generatedId = useId()
-    const inputId = id ?? generatedId
-    const messageId = `${inputId}-message`
-    const message = error || hint
+  (
+    { label, size = 'md', hint, error, id, required, className, ...props },
+    ref,
+  ) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const messageId = `${inputId}-message`;
+    const message = error || hint;
 
     return (
-      <div className={className ? `form-group ${className}` : 'form-group'} data-size={size}>
+      <div
+        className={className ? `form-group ${className}` : 'form-group'}
+        data-size={size}>
         <label className="form-label" htmlFor={inputId}>
           {label}
           {required && <span aria-hidden="true"> *</span>}
@@ -42,13 +49,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <div
           id={messageId}
           className={error ? 'form-message is-error' : 'form-message'}
-          aria-live="polite"
-        >
+          aria-live="polite">
           {message}
         </div>
       </div>
-    )
+    );
   },
-)
+);
 
-Input.displayName = 'Input'
+Input.displayName = 'Input';

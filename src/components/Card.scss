@@ -11,7 +11,7 @@
     inline-size: 100%;
     object-fit: cover;
   }
-  
+
   &-image-art {
     background: var(--product-card-image-color-3);
   }
@@ -38,13 +38,11 @@
   &-body {
     flex: 1;
   }
-  
+
   &-footer {
-    border-block-start: var(--product-card-footer-border);
     display: flex;
     gap: calc(var(--product-card-padding) * 0.5);
     justify-content: flex-end;
-    padding-top:0;
+    padding-top: 0;
   }
 }
-  

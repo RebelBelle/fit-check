@@ -13,7 +13,7 @@ const sizes: InputSize[] = ['sm', 'md', 'lg'];
 const states: InputState[] = ['default', 'hover', 'focus', 'disabled', 'error'];
 
 const placeholder = 'name@example.com';
-const hint = 'We\'ll never share your email';
+const hint = "We'll never share your email";
 const errorMessage = 'Enter a valid email address';
 
 function InputExample({ theme }: { theme: ProductTheme }) {
@@ -49,8 +49,18 @@ function InputExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <SegmentedControl legend="Size" options={sizes} value={size} onChange={setSize} />
-          <SegmentedControl legend="State" options={states} value={state} onChange={setState} />
+          <SegmentedControl
+            legend="Size"
+            options={sizes}
+            value={size}
+            onChange={setSize}
+          />
+          <SegmentedControl
+            legend="State"
+            options={states}
+            value={state}
+            onChange={setState}
+          />
         </>
       }
       code={{ component: 'Input', props: propsText, comment: stateComment }}
@@ -60,8 +70,10 @@ function InputExample({ theme }: { theme: ProductTheme }) {
 
 const inputExample: ExampleModule = {
   title: 'Input',
-  description: 'A labeled text field with optional hint and error messages, for typing or editing a single line of information.',
-  accessibility: 'Every Input has a visible label linked to the field. Hint and error messages are linked with aria-describedby, and an error sets aria-invalid and is announced politely when it appears. Focus shows a visible ring, and native keyboard behavior and validation semantics are preserved.',
+  description:
+    'A labeled text field with optional hint and error messages, for typing or editing a single line of information.',
+  accessibility:
+    'Every Input has a visible label linked to the field. Hint and error messages are linked with aria-describedby, and an error sets aria-invalid and is announced politely when it appears. Focus shows a visible ring, and native keyboard behavior and validation semantics are preserved.',
   Example: InputExample,
 };
 

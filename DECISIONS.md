@@ -1,8 +1,14 @@
 # Decisions
 
+## 2026-10-19
+
+- Vite bundles imported docs and component SCSS into stable `styles.css`; generated theme CSS stays in the module graph and is included in the production stylesheets.
+- `npm run build` rebuilds and validates generated theme CSS before TypeScript and Vite; `npm run check` runs formatting check, lint, tests, and build in sequence.
+- Prefer reusable semantic scales where practical; components should select scale steps instead of defining one-off values, with theme-specific values supplied at the foundation tier.
+
 ## 2026-10-18
 
-- Shared `control` token group (semantic tier, emitted to CSS) drives sizing, borders, focus, and disabled state for all form controls. Button and Input reference it; future controls (Select, Textarea) will too. Components own only what is unique to them.
+- Shared `control` tokens drive sizing, borders, focus, and disabled state for form controls. Button and form tokens reference them. Components own only what is unique to them.
 
 ## 2026-10-17
 
@@ -16,7 +22,7 @@
 - Styles are SCSS; generated token CSS is the exception.
 - Design-tool agnostic: nothing depends on a specific design source. No design-tool audit; generic themes stand in for one.
 - Single running DECISIONS log. No separate `adr/` folder.
-- Tooling: Prettier with eslint-config-prettier; Stylelint with `strict-value` on component styles, so raw values in components fail lint. Button sizes and the primary edge shadow are tokenized.
-- Dropped for now: Button class prefix, primary hover lift, keyed example registry. Revisit when a component needs it.
-- Contracts (`*.contract.ts` plus a generated JSON snapshot) are planned but deferred. Decide the format after Input and Card exist, then generate SKILL.md and AGENTS.md from them.
+- Tooling: Prettier with eslint-config-prettier; Stylelint applies `strict-value` to selected properties in component styles.
+- No extra Button class namespace or keyed example registry; examples remain glob-registered.
+- Contracts (`*.contract.ts` plus a generated JSON snapshot) remain deferred; revisit the plan now that Input and Card exist before adding contract files.
 - Accepted risk: GHSA-vfj7-8cjw-p6xm (braces) via stylelint. Dev-only, no untrusted input, no patched version. Recheck around 2026-10-31.
