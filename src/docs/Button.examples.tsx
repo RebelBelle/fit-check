@@ -2,9 +2,11 @@
 import { useState } from 'react';
 import {
   Button,
+  IconButton,
   type ButtonSize,
   type ButtonVariant,
 } from '../components/Button';
+import { Pencil } from 'lucide-react';
 import { Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { forcedClass, stateComments } from './states';
@@ -12,27 +14,30 @@ import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
 type ButtonState = 'default' | 'hover' | 'focus' | 'disabled';
+type ButtonKind = 'button' | 'icon button';
 
 const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 const states: ButtonState[] = ['default', 'hover', 'focus', 'disabled'];
 
 function ButtonExample({ theme }: { theme: ProductTheme }) {
+  const [kind, setKind] = useState<ButtonKind>('button');
   const [variant, setVariant] = useState<ButtonVariant>('primary');
   const [size, setSize] = useState<ButtonSize>('md');
   const [state, setState] = useState<ButtonState>('default');
-  const [saved, setSaved] = useState(false);
-  const handleSave = () => setSaved(true);
 
-  const propsText = [
-    `variant="${variant}"`,
-    `size="${size}"`,
-    'onClick={handleSave}',
-    ...(state === 'disabled' ? ['disabled'] : []),
-  ].join(' ');
+  const propsText =
+    kind === 'icon button'
+      ? [`label="Edit"`, ...(state === 'disabled' ? ['disabled'] : [])].join(
+          ' ',
+        )
+      : [
+          `variant="${variant}"`,
+          `size="${size}"`,
+          ...(state === 'disabled' ? ['disabled'] : []),
+        ].join(' ');
 
-  const label =
-    state === 'disabled' ? 'Unavailable' : saved ? 'Saved' : 'Save changes';
+  const label = 'Edit';
   const stateComment = stateComments[state] ?? '';
 
   return (
@@ -40,36 +45,47 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       label="Interactive Button example"
       theme={theme}
       preview={
-        <Button
-          variant={variant}
-          size={size}
-          disabled={state === 'disabled'}
-          onClick={handleSave}
-          className={forcedClass[state]}>
-          {label}
-        </Button>
-      }
-      note={
-        state === 'disabled'
-          ? 'This button is disabled.'
-          : saved
-            ? 'Changes saved.'
-            : 'Select a button to preview its action.'
+        kind === 'icon button' ? (
+          <IconButton
+            label="Edit"
+            disabled={state === 'disabled'}
+            className={forcedClass[state]}>
+            <Pencil aria-hidden="true" />
+          </IconButton>
+        ) : (
+          <Button
+            variant={variant}
+            size={size}
+            disabled={state === 'disabled'}
+            className={forcedClass[state]}>
+            {label}
+          </Button>
+        )
       }
       inspector={
         <>
           <SegmentedControl
-            legend="Variant"
-            options={variants}
-            value={variant}
-            onChange={setVariant}
+            legend="Button type"
+            options={['button', 'icon button'] as const}
+            value={kind}
+            onChange={setKind}
           />
-          <SegmentedControl
-            legend="Size"
-            options={sizes}
-            value={size}
-            onChange={setSize}
-          />
+          {kind === 'button' && (
+            <>
+              <SegmentedControl
+                legend="Variant"
+                options={variants}
+                value={variant}
+                onChange={setVariant}
+              />
+              <SegmentedControl
+                legend="Size"
+                options={sizes}
+                value={size}
+                onChange={setSize}
+              />
+            </>
+          )}
           <SegmentedControl
             legend="State"
             options={states}
@@ -79,10 +95,11 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
         </>
       }
       code={{
-        component: 'Button',
+        component: kind === 'icon button' ? 'IconButton' : 'Button',
         props: propsText,
         comment: stateComment,
-        children: label,
+        children:
+          kind === 'icon button' ? '<Pencil aria-hidden="true" />' : label,
       }}
     />
   );

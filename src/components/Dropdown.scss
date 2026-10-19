@@ -3,45 +3,7 @@
   position: relative;
 
   &-trigger {
-    align-items: center;
-    background: var(--product-button-secondary-background);
-    border: 1px solid var(--product-button-secondary-border);
-    border-radius: var(--product-button-radius);
-    box-shadow: var(--product-button-shadow);
-    color: var(--product-button-secondary-foreground);
-    cursor: pointer;
-    display: inline-flex;
-    font: inherit;
-    font-weight: 600;
     gap: 0.6em;
-    justify-content: center;
-    min-height: var(--product-button-md-min-height);
-    padding: 0 var(--product-button-md-padding-inline);
-
-    &:focus-visible {
-      outline: 3px solid var(--product-button-focus);
-      outline-offset: 3px;
-    }
-
-    &:hover {
-      background: var(--product-button-secondary-hover);
-    }
-
-    &-icon {
-      border: 0;
-      box-shadow: none;
-      min-height: 2.5rem;
-      padding: 0;
-      width: 2.5rem;
-
-      svg {
-        fill: none;
-        height: 1.25rem;
-        stroke: currentcolor;
-        stroke-width: 2;
-        width: 1.25rem;
-      }
-    }
   }
 
   &-chevron {

@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { ChevronDown, ChevronRight, Ellipsis } from 'lucide-react';
 import { createPortal } from 'react-dom';
-import { Tooltip } from './Tooltip';
+import { Button, IconButton } from './Button';
 import './Dropdown.scss';
 
 export type DropdownItem = {
@@ -227,42 +227,43 @@ export function Dropdown({
     (item) => item.label === activeSubmenu,
   )?.submenu;
 
-  const triggerButton = (
-    <button
-      aria-expanded={open}
-      aria-haspopup="menu"
-      aria-label={trigger === 'icon' ? label : undefined}
-      className={`dropdown-trigger${trigger === 'icon' ? ' dropdown-trigger-icon' : ''}`}
-      onClick={() => {
-        setTheme(
-          triggerRef.current?.closest<HTMLElement>('.product-theme-scope')
-            ?.dataset.productTheme,
-        );
-        setOpen((value) => {
-          if (value) setActiveSubmenu(null);
-          return !value;
-        });
-      }}
-      ref={triggerRef}
-      type="button">
-      {trigger === 'icon' ? (
+  const handleTriggerClick = () => {
+    setTheme(
+      triggerRef.current?.closest<HTMLElement>('.product-theme-scope')?.dataset
+        .productTheme,
+    );
+    setOpen((value) => {
+      if (value) setActiveSubmenu(null);
+      return !value;
+    });
+  };
+
+  const triggerButton =
+    trigger === 'icon' ? (
+      <IconButton
+        aria-expanded={open}
+        aria-haspopup="menu"
+        label={label}
+        onClick={handleTriggerClick}
+        ref={triggerRef}>
         <Ellipsis aria-hidden="true" />
-      ) : (
-        <>
-          {label}
-          <ChevronDown aria-hidden="true" className="dropdown-chevron" />
-        </>
-      )}
-    </button>
-  );
+      </IconButton>
+    ) : (
+      <Button
+        aria-expanded={open}
+        aria-haspopup="menu"
+        className="dropdown-trigger"
+        onClick={handleTriggerClick}
+        ref={triggerRef}
+        variant="secondary">
+        {label}
+        <ChevronDown aria-hidden="true" className="dropdown-chevron" />
+      </Button>
+    );
 
   return (
     <div className="dropdown" ref={rootRef}>
-      {trigger === 'icon' ? (
-        <Tooltip content={label}>{triggerButton}</Tooltip>
-      ) : (
-        triggerButton
-      )}
+      {triggerButton}
       {open &&
         createPortal(
           <>

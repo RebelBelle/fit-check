@@ -97,6 +97,17 @@
       color: var(--product-button-foreground);
     }
   }
+
+  &.button-icon {
+    min-height: var(--product-button-md-min-height);
+    padding: 0;
+    width: var(--product-button-md-min-height);
+
+    svg {
+      height: 1.25em;
+      width: 1.25em;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -69,7 +69,6 @@ type PlaygroundProps = {
   label: string;
   theme: ProductTheme;
   preview: ReactNode;
-  note?: ReactNode;
   inspector: ReactNode;
   code: CodeSampleProps;
 };
@@ -78,7 +77,6 @@ export function Playground({
   label,
   theme,
   preview,
-  note,
   inspector,
   code,
 }: PlaygroundProps) {
@@ -90,11 +88,6 @@ export function Playground({
         <div className="section-kicker">Preview</div>
         <div className="preview-stage">
           <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
-          {note && (
-            <span className="preview-note" aria-live="polite">
-              {note}
-            </span>
-          )}
         </div>
       </div>
 

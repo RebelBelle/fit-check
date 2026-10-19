@@ -1,12 +1,22 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, ReactElement, Ref } from 'react';
+import { Tooltip } from './Tooltip';
 import './Button.scss';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  ref?: Ref<HTMLButtonElement>;
   variant?: ButtonVariant;
   size?: ButtonSize;
+};
+
+export type IconButtonProps = Omit<
+  ButtonProps,
+  'aria-label' | 'children' | 'size' | 'variant'
+> & {
+  label: string;
+  children: ReactElement;
 };
 
 export function Button({
@@ -14,13 +24,35 @@ export function Button({
   size = 'md',
   className = '',
   type = 'button',
+  ref,
   ...props
 }: ButtonProps) {
   return (
     <button
       className={`button button-${variant} button-${size} ${className}`.trim()}
+      ref={ref}
       type={type}
       {...props}
     />
+  );
+}
+
+export function IconButton({
+  label,
+  children,
+  className = '',
+  ...props
+}: IconButtonProps) {
+  return (
+    <Tooltip content={label}>
+      <Button
+        {...props}
+        aria-label={label}
+        className={`button-icon ${className}`.trim()}
+        size="md"
+        variant="ghost">
+        {children}
+      </Button>
+    </Tooltip>
   );
 }
