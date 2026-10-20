@@ -85,7 +85,7 @@ const avatarExample: ExampleModule = {
   description:
     'A compact representation of a person or entity using initials or a profile image.',
   accessibility:
-    'Each avatar exposes the person\'s name to assistive technology. Grouped avatars respect reduced-motion preferences.',
+    "Each avatar exposes the person's name to assistive technology. Grouped avatars respect reduced-motion preferences.",
   Example: AvatarExample,
 };
 

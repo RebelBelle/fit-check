@@ -85,9 +85,9 @@
     outline: var(--product-avatar-border-width) solid
       var(--product-avatar-border-color);
 
-      &:hover {
-        outline-width: calc(var(--product-avatar-border-width) * 4);
-      }
+    &:hover {
+      outline-width: calc(var(--product-avatar-border-width) * 4);
+    }
   }
 }
 
