@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
+import { Avatar } from '../components/Avatar';
 import { Card, CardImage } from '../components/Card';
 import { Dropdown, type DropdownItem } from '../components/Dropdown';
 import { Playground } from './Playground';
@@ -9,6 +10,8 @@ import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
 type Toggle = 'no' | 'yes';
+type CardLayout = 'vertical' | 'horizontal';
+type HorizontalMedia = 'avatar' | 'image';
 const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
 const titleText = 'Title';
@@ -19,19 +22,35 @@ const titleActionItems: DropdownItem[] = [
 ];
 const body =
   'A card description is a concise overview of the functionality or context referenced in the title.';
+const profileName = 'Darth Vader';
+const profileEmail = 'blackturtleneck.boss@sith.org';
+const profileEmailContent = `<p className="card-email">${profileEmail}</p>`;
 
 function CardExample({ theme }: { theme: ProductTheme }) {
+  const [layout, setLayout] = useState<CardLayout>('vertical');
+  const [horizontalMedia, setHorizontalMedia] =
+    useState<HorizontalMedia>('avatar');
   const [image, setImage] = useState<Toggle>('yes');
   const [title, setTitle] = useState<Toggle>('yes');
   const [titleActions, setTitleActions] = useState<Toggle>('yes');
   const [footerActions, setFooterActions] = useState<Toggle>('yes');
 
+  const isHorizontal = layout === 'horizontal';
   const propsText = [
-    image === 'yes' && 'image={<CardImage />}',
-    title === 'yes' && `title="${titleText}"`,
+    isHorizontal && 'layout="horizontal"',
+    isHorizontal
+      ? horizontalMedia === 'avatar'
+        ? `image={<Avatar name="${profileName}" size="md" />}`
+        : 'image={<CardImage />}'
+      : image === 'yes' && 'image={<CardImage />}',
+    isHorizontal
+      ? `title="${profileName}"`
+      : title === 'yes' && `title="${titleText}"`,
     titleActions === 'yes' &&
       'titleActions={<Dropdown items={titleActionItems} trigger="icon" />}',
-    footerActions === 'yes' && 'onCancel={handleCancel} onSave={handleSave}',
+    !isHorizontal &&
+      footerActions === 'yes' &&
+      'onCancel={handleCancel} onSave={handleSave}',
   ]
     .filter(Boolean)
     .join(' ');
@@ -42,50 +61,83 @@ function CardExample({ theme }: { theme: ProductTheme }) {
       theme={theme}
       preview={
         <Card
-          image={image === 'yes' ? <CardImage /> : undefined}
-          title={title === 'yes' ? titleText : undefined}
+          layout={layout}
+          image={
+            isHorizontal ? (
+              horizontalMedia === 'avatar' ? (
+                <Avatar name={profileName} size="lg" />
+              ) : (
+                <CardImage />
+              )
+            ) : image === 'yes' ? (
+              <CardImage />
+            ) : undefined
+          }
+          title={
+            isHorizontal ? profileName : title === 'yes' ? titleText : undefined
+          }
           titleActions={
             titleActions === 'yes' ? (
               <Dropdown trigger="icon" items={titleActionItems} />
             ) : undefined
           }
-          onCancel={footerActions === 'yes' ? noop : undefined}
-          onSave={footerActions === 'yes' ? noop : undefined}>
-          {body}
+          onCancel={!isHorizontal && footerActions === 'yes' ? noop : undefined}
+          onSave={!isHorizontal && footerActions === 'yes' ? noop : undefined}>
+          {isHorizontal ? <p className="card-email">{profileEmail}</p> : body}
         </Card>
       }
       inspector={
         <>
           <SegmentedControl
-            legend="Image"
-            options={toggleOptions}
-            value={image}
-            onChange={setImage}
+            legend="Layout"
+            options={['vertical', 'horizontal'] as const}
+            value={layout}
+            onChange={setLayout}
           />
-          <SegmentedControl
-            legend="Title"
-            options={toggleOptions}
-            value={title}
-            onChange={setTitle}
-          />
+          {!isHorizontal && (
+            <>
+              <SegmentedControl
+                legend="Image"
+                options={toggleOptions}
+                value={image}
+                onChange={setImage}
+              />
+              <SegmentedControl
+                legend="Title"
+                options={toggleOptions}
+                value={title}
+                onChange={setTitle}
+              />
+            </>
+          )}
+          {isHorizontal && (
+            <SegmentedControl
+              legend="Media"
+              options={['avatar', 'image'] as const}
+              value={horizontalMedia}
+              onChange={setHorizontalMedia}
+            />
+          )}
           <SegmentedControl
             legend="Title actions"
             options={toggleOptions}
             value={titleActions}
             onChange={setTitleActions}
           />
-          <SegmentedControl
-            legend="Footer actions"
-            options={toggleOptions}
-            value={footerActions}
-            onChange={setFooterActions}
-          />
+          {!isHorizontal && (
+            <SegmentedControl
+              legend="Footer actions"
+              options={toggleOptions}
+              value={footerActions}
+              onChange={setFooterActions}
+            />
+          )}
         </>
       }
       code={{
         component: 'Card',
         props: propsText,
-        children: body,
+        children: isHorizontal ? profileEmailContent : body,
       }}
     />
   );
@@ -94,7 +146,7 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 const cardExample: ExampleModule = {
   title: 'Card',
   description:
-    'A container for grouping related content and controls, with optional image and title slots.',
+    'A content container with vertical and horizontal layouts, optional media and title actions, and a footer for form actions.',
   accessibility:
     'Cards should be clearly labeled and provide a logical structure for screen reader users. The default image is decorative and hidden from assistive tech; when you pass a src, alt is required.',
   Example: CardExample,

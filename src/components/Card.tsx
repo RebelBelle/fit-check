@@ -6,6 +6,7 @@ export interface CardProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'title'
 > {
+  layout?: 'vertical' | 'horizontal';
   image?: ReactNode;
   title?: ReactNode;
   titleActions?: ReactNode;
@@ -109,6 +110,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
   (
     {
       image,
+      layout = 'vertical',
       title,
       titleActions,
       onCancel,
@@ -121,15 +123,21 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
   ) => (
     <div
       ref={ref}
-      className={className ? `card ${className}` : 'card'}
+      className={
+        className
+          ? `card card-${layout}${titleActions ? ' card-has-title-actions' : ''} ${className}`
+          : `card card-${layout}${titleActions ? ' card-has-title-actions' : ''}`
+      }
       {...props}>
       {image}
       <div className="card-body">
         {(title || titleActions) && (
           <div
-            className={`card-heading${title ? '' : ' card-heading-actions-only'}`}>
+            className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}`}>
             {title && <h3 className="card-title">{title}</h3>}
-            {titleActions}
+            {titleActions && (
+              <div className="card-heading-actions">{titleActions}</div>
+            )}
           </div>
         )}
         {children}

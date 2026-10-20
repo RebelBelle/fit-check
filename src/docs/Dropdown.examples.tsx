@@ -69,10 +69,11 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
             ) : undefined
           }
           label={trigger === 'avatar' ? 'Darth Vader profile' : 'Actions'}
+          closeOnBlur={false}
         />
       }
       inspector={
-        <>
+        <div onPointerDown={(event) => event.stopPropagation()}>
           <SegmentedControl
             legend="Trigger"
             options={['button', 'icon', 'avatar'] as const}
@@ -91,11 +92,11 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
             value={icons}
             onChange={setIcons}
           />
-        </>
+        </div>
       }
       code={{
         component: 'Dropdown',
-        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''}`,
+        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
       }}
     />
   );

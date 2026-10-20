@@ -74,6 +74,13 @@
           "components": [0.8, 0.031, 149]
         }
       },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.55, 0.033, 151]
+        }
+      },
       "600": {
         "$type": "color",
         "$value": {

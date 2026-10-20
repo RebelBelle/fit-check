@@ -7,7 +7,7 @@
   --product-motion-duration-slow: 500ms;
   --product-control-background: oklch(0.9990 0.0030 145.00);
   --product-control-foreground: oklch(0.2500 0.0270 151.00);
-  --product-control-placeholder: oklch(0.4800 0.0330 151.00);
+  --product-control-placeholder: oklch(0.5500 0.0330 151.00);
   --product-control-border: oklch(0.8000 0.0310 149.00);
   --product-control-border-hover: oklch(0.4800 0.0330 151.00);
   --product-control-border-invalid: oklch(0.5800 0.2200 27.00);
@@ -52,7 +52,7 @@
   --product-button-outline-foreground: oklch(0.2500 0.0270 151.00);
   --product-button-outline-border: oklch(0.8000 0.0310 149.00);
   --product-button-outline-hover: oklch(0.9300 0.0500 150.00);
-  --product-button-ghost-foreground: oklch(0.4800 0.0330 151.00);
+  --product-button-ghost-foreground: oklch(0.5500 0.0330 151.00);
   --product-button-ghost-hover: oklch(0.9500 0.0210 145.00);
   --product-button-foreground: oklch(0.2500 0.0270 151.00);
   --product-button-accent-ink: oklch(0.3800 0.1100 151.00);
@@ -72,7 +72,7 @@
   --product-button-lg-padding-inline: 1.25rem;
   --product-card-shadow: 0px 4px 10px 0px oklch(29% 0.025 48 / 0.14), 0px 2px 4px 0px oklch(29% 0.025 48 / 0.08);
   --product-card-radius: 1.5rem;
-  --product-card-padding: 1rem;
+  --product-card-padding: 1.25rem;
   --product-card-image-aspect-ratio: 1.78;
   --product-card-image-color-1: oklch(0.4500 0.1300 151.00);
   --product-card-image-color-2: oklch(0.3800 0.1100 151.00);
@@ -88,6 +88,6 @@
   --product-form-lg-label-font-size: 1rem;
   --product-form-lg-message-font-size: 0.875rem;
   --product-form-label-foreground: oklch(0.2500 0.0270 151.00);
-  --product-form-hint-foreground: oklch(0.4800 0.0330 151.00);
+  --product-form-hint-foreground: oklch(0.5500 0.0330 151.00);
   --product-form-error-foreground: oklch(0.5800 0.2200 27.00);
 }

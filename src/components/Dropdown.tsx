@@ -27,6 +27,7 @@ export type DropdownProps = {
   label?: string;
   showIcons?: boolean;
   triggerContent?: ReactNode;
+  closeOnBlur?: boolean;
 };
 
 export function Dropdown({
@@ -35,6 +36,7 @@ export function Dropdown({
   label = 'Actions',
   showIcons = true,
   triggerContent,
+  closeOnBlur = true,
 }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -289,8 +291,10 @@ export function Dropdown({
                   !menuRef.current?.contains(target) &&
                   !submenuRef.current?.contains(target)
                 ) {
-                  setOpen(false);
-                  setActiveSubmenu(null);
+                  if (closeOnBlur) {
+                    setOpen(false);
+                    setActiveSubmenu(null);
+                  }
                 }
               }}
               onKeyDown={handleMenuKeyDown}

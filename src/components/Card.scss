@@ -55,4 +55,78 @@
     justify-content: flex-end;
     padding-top: 0;
   }
+
+  &-horizontal {
+    align-items: center;
+    flex-direction: row;
+    gap: calc(var(--product-card-padding) * 0.5);
+    padding: var(--product-card-padding);
+
+    > .card-image {
+      align-self: stretch;
+      flex: 0 0 max(var(--product-avatar-size-md), 20%);
+      inline-size: max(var(--product-avatar-size-md), 20%);
+    }
+
+    .card-body {
+      min-width: 0;
+      padding: 0;
+    }
+
+    &:has(> .card-image) {
+      gap: 0;
+      padding: 0;
+
+      .card-body {
+        padding: var(--product-card-padding);
+      }
+
+      &.card-has-title-actions .card-body {
+        padding-inline-end: calc(
+          var(--product-button-md-min-height) + var(--product-card-padding)
+        );
+      }
+
+      .card-heading-actions {
+        inset-inline-end: var(--product-card-padding);
+      }
+    }
+
+    &.card-has-title-actions .card-body {
+      padding-inline-end: var(--product-button-md-min-height);
+      position: relative;
+    }
+
+    .card-heading {
+      &-actions {
+        inset-block-start: 50%;
+        inset-inline-end: 0;
+        position: absolute;
+        transform: translateY(-50%);
+      }
+    }
+
+    .card-title {
+      margin-block-end: 0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-heading {
+      min-width: 0;
+    }
+
+    .card-email {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &-email {
+    color: var(--product-form-hint-foreground);
+    margin: 0;
+  }
 }

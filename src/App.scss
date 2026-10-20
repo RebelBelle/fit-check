@@ -401,6 +401,12 @@ h1 {
   &:has(.card) {
     max-width: 65%;
   }
+
+  &:has(.card-horizontal) {
+    align-items: stretch;
+    max-width: 65%;
+    width: 65%;
+  }
 }
 
 .playground-inspector {

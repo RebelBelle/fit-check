@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactElement, Ref } from 'react';
-import { Tooltip } from './Tooltip';
+import { Tooltip, type TooltipPlacement } from './Tooltip';
 import './Button.scss';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -17,6 +17,11 @@ export type IconButtonProps = Omit<
 > & {
   label: string;
   children: ReactElement;
+  tooltip?: {
+    placement?: TooltipPlacement;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+  };
 };
 
 export function Button({
@@ -41,10 +46,11 @@ export function IconButton({
   label,
   children,
   className = '',
+  tooltip,
   ...props
 }: IconButtonProps) {
   return (
-    <Tooltip content={label}>
+    <Tooltip content={label} {...tooltip}>
       <Button
         {...props}
         aria-label={label}

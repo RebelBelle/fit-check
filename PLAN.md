@@ -26,8 +26,8 @@
 
 - [x] Button — primary, secondary, outline, and ghost variants; tokenized sm/md/lg sizes.
 - [x] Input — form group with required label, hint/error messaging, accessibility wiring, and email example.
-- [x] Card — image, title, title actions, and footer actions slots.
-- [ ] Input follow-up: required-state example and live-validation demo.
+- [x] Card — vertical and horizontal layouts, image or Avatar media, title actions, and footer actions.
+- [x] Input follow-up: required-state control and live email validation in the Playground.
 - [x] Dropdown — button, icon, and avatar triggers; optional item icons, and submenu support.
 - [x] Tooltip - placement options.
 - [x] Icon-Only Button — quiet icon button with an accessible label and tooltip.
@@ -41,10 +41,10 @@ Build components incrementally, reusing shared tokens and established patterns r
 1. **Finish Input** — add the required-state example and live-validation demo.
 2. **Complete documentation templates** — finish reusable left navigation and playground; perform the lean-down pass.
 3. **Build remaining components in order:**
-   - [ ] Dropdown
-   - [ ] Tooltip
-   - [ ] Icon-Only Button
-   - [ ] Avatar
+   - [x] Dropdown
+   - [x] Tooltip
+   - [x] Icon-Only Button
+   - [x] Avatar
    - [ ] Dialog (Radix; first to cut)
 4. **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
 5. **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.

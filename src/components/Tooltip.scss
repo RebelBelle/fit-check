@@ -56,20 +56,6 @@
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.tooltip-example-trigger {
-  align-items: center;
-  display: inline-flex;
-  height: var(--product-control-md-height);
-  justify-content: center;
-  padding: 0;
-  width: var(--product-control-md-height);
-
-  svg {
-    height: var(--product-control-md-font-size);
-    width: var(--product-control-md-font-size);
-  }
-}
-
 @keyframes tooltip-enter {
   from {
     opacity: 0;

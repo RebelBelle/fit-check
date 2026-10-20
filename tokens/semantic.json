@@ -41,7 +41,7 @@
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.neutral.600}"
+      "$value": "{color.neutral.500}"
     }
   },
   "border": {
@@ -88,7 +88,7 @@
   "control": {
     "background": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
-    "placeholder": { "$type": "color", "$value": "{text.muted}" },
+    "placeholder": { "$type": "color", "$value": "{color.neutral.500}" },
     "border": { "$type": "color", "$value": "{border.strong}" },
     "border-hover": { "$type": "color", "$value": "{color.neutral.600}" },
     "border-invalid": { "$type": "color", "$value": "{color.danger}" },
