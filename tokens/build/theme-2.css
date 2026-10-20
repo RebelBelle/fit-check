@@ -4,6 +4,7 @@
 
 .product-theme-scope[data-product-theme='theme-2'] {
   --product-motion-duration-fast: 180ms;
+  --product-motion-duration-slow: 500ms;
   --product-control-background: oklch(0.9990 0.0030 145.00);
   --product-control-foreground: oklch(0.2500 0.0270 151.00);
   --product-control-placeholder: oklch(0.4800 0.0330 151.00);
@@ -26,6 +27,20 @@
   --product-control-lg-font-size: 1rem;
   --product-control-lg-height: 2.875rem;
   --product-control-lg-padding-inline: 1.25rem;
+  --product-avatar-size-sm: 2rem;
+  --product-avatar-size-md: 2.5rem;
+  --product-avatar-size-lg: 2.875rem;
+  --product-avatar-font-size-sm: 0.75rem;
+  --product-avatar-font-size-md: 0.875rem;
+  --product-avatar-font-size-lg: 1rem;
+  --product-avatar-radius: 9999px;
+  --product-avatar-foreground: oklch(0.9900 0.0040 78.00);
+  --product-avatar-background-primary: oklch(0.4500 0.1300 151.00);
+  --product-avatar-background-primary-hover: oklch(0.4000 0.1300 151.00);
+  --product-avatar-background-accent: oklch(0.3800 0.1100 151.00);
+  --product-avatar-background-danger: oklch(0.5800 0.2200 27.00);
+  --product-avatar-border-width: 1px;
+  --product-avatar-border-color: oklch(0.8900 0.0220 148.00);
   --product-button-primary-background: oklch(0.4500 0.1300 151.00);
   --product-button-primary-hover: oklch(0.4000 0.1300 151.00);
   --product-button-primary-foreground: oklch(0.9900 0.0040 78.00);

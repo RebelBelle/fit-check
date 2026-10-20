@@ -26,12 +26,12 @@
 
 - [x] Button — primary, secondary, outline, and ghost variants; tokenized sm/md/lg sizes.
 - [x] Input — form group with required label, hint/error messaging, accessibility wiring, and email example.
-- [x] Card — image and title slots.
+- [x] Card — image, title, title actions, and footer actions slots.
 - [ ] Input follow-up: required-state example and live-validation demo.
-- [ ] Dropdown
-- [ ] Tooltip
-- [ ] Icon-Only Button
-- [ ] Avatar
+- [x] Dropdown — button, icon, and avatar triggers; optional item icons, and submenu support.
+- [x] Tooltip - placement options.
+- [x] Icon-Only Button — quiet icon button with an accessible label and tooltip.
+- [x] Avatar - initials and image variants; tokenized sm/md/lg sizes.
 - [ ] Dialog — use Radix, with a TypeScript contract and accessibility requirements. **First component to cut if scope grows.**
 
 Build components incrementally, reusing shared tokens and established patterns rather than introducing unnecessary abstractions.

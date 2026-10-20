@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
+import { Avatar } from '../components/Avatar';
 import {
   Archive,
   Copy,
@@ -45,7 +46,9 @@ const items: DropdownItem[] = [
 ];
 
 function DropdownExample({ theme }: { theme: ProductTheme }) {
-  const [trigger, setTrigger] = useState<'button' | 'icon'>('button');
+  const [trigger, setTrigger] = useState<'button' | 'icon' | 'avatar'>(
+    'button',
+  );
   const [submenu, setSubmenu] = useState<'no' | 'yes'>('yes');
   const [icons, setIcons] = useState<'no' | 'yes'>('yes');
   const visibleItems =
@@ -58,15 +61,21 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
       preview={
         <Dropdown
           items={visibleItems}
-          trigger={trigger}
+          trigger={trigger === 'avatar' ? 'button' : trigger}
           showIcons={icons === 'yes'}
+          triggerContent={
+            trigger === 'avatar' ? (
+              <Avatar name="Darth Vader" size="md" />
+            ) : undefined
+          }
+          label={trigger === 'avatar' ? 'Darth Vader profile' : 'Actions'}
         />
       }
       inspector={
         <>
           <SegmentedControl
             legend="Trigger"
-            options={['button', 'icon'] as const}
+            options={['button', 'icon', 'avatar'] as const}
             value={trigger}
             onChange={setTrigger}
           />
@@ -86,7 +95,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
       }
       code={{
         component: 'Dropdown',
-        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${icons === 'no' ? ' showIcons={false}' : ''}`
+        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''}`,
       }}
     />
   );

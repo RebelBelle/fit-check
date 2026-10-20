@@ -26,6 +26,7 @@ export type DropdownProps = {
   trigger?: 'button' | 'icon';
   label?: string;
   showIcons?: boolean;
+  triggerContent?: ReactNode;
 };
 
 export function Dropdown({
@@ -33,6 +34,7 @@ export function Dropdown({
   trigger = 'button',
   label = 'Actions',
   showIcons = true,
+  triggerContent,
 }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -238,28 +240,38 @@ export function Dropdown({
     });
   };
 
-  const triggerButton =
-    trigger === 'icon' ? (
-      <IconButton
-        aria-expanded={open}
-        aria-haspopup="menu"
-        label={label}
-        onClick={handleTriggerClick}
-        ref={triggerRef}>
-        <Ellipsis aria-hidden="true" />
-      </IconButton>
-    ) : (
-      <Button
-        aria-expanded={open}
-        aria-haspopup="menu"
-        className="dropdown-trigger"
-        onClick={handleTriggerClick}
-        ref={triggerRef}
-        variant="secondary">
-        {label}
-        <ChevronDown aria-hidden="true" className="dropdown-chevron" />
-      </Button>
-    );
+  const triggerButton = triggerContent ? (
+    <button
+      aria-expanded={open}
+      aria-haspopup="menu"
+      aria-label={label}
+      className="dropdown-custom-trigger"
+      onClick={handleTriggerClick}
+      ref={triggerRef}
+      type="button">
+      {triggerContent}
+    </button>
+  ) : trigger === 'icon' ? (
+    <IconButton
+      aria-expanded={open}
+      aria-haspopup="menu"
+      label={label}
+      onClick={handleTriggerClick}
+      ref={triggerRef}>
+      <Ellipsis aria-hidden="true" />
+    </IconButton>
+  ) : (
+    <Button
+      aria-expanded={open}
+      aria-haspopup="menu"
+      className="dropdown-trigger"
+      onClick={handleTriggerClick}
+      ref={triggerRef}
+      variant="secondary">
+      {label}
+      <ChevronDown aria-hidden="true" className="dropdown-chevron" />
+    </Button>
+  );
 
   return (
     <div className="dropdown" ref={rootRef}>

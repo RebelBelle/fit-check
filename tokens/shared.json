@@ -10,7 +10,8 @@
     "lg": { "$type": "dimension", "$value": { "value": 1.125, "unit": "rem" } }
   },
   "duration": {
-    "fast": { "$type": "duration", "$value": "180ms" }
+    "fast": { "$type": "duration", "$value": "180ms" },
+    "slow": { "$type": "duration", "$value": "500ms" }
   },
   "size": {
     "control": {

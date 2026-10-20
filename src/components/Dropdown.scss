@@ -2,6 +2,21 @@
   display: inline-block;
   position: relative;
 
+  &-custom-trigger {
+    background: transparent;
+    border: 0;
+    border-radius: var(--product-avatar-radius);
+    cursor: pointer;
+    display: inline-flex;
+    padding: 0;
+
+    &:focus-visible {
+      outline: var(--product-control-border-width) solid
+        var(--product-button-primary-background);
+      outline-offset: var(--product-form-gap);
+    }
+  }
+
   &-trigger {
     gap: 0.6em;
   }

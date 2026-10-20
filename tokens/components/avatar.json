@@ -1,0 +1,39 @@
+{
+  "$description": "Avatar component tokens. Sizes reuse the semantic control scale.",
+  "avatar": {
+    "size": {
+      "sm": { "$type": "dimension", "$value": "{control.sm.height}" },
+      "md": { "$type": "dimension", "$value": "{control.md.height}" },
+      "lg": { "$type": "dimension", "$value": "{control.lg.height}" }
+    },
+    "font-size": {
+      "sm": { "$type": "dimension", "$value": "{control.sm.font-size}" },
+      "md": { "$type": "dimension", "$value": "{control.md.font-size}" },
+      "lg": { "$type": "dimension", "$value": "{control.lg.font-size}" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": { "value": 9999, "unit": "px" }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{action.primary.foreground}"
+    },
+    "background": {
+      "primary": {
+        "$type": "color",
+        "$value": "{action.primary.background}"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{action.primary.hover}"
+      },
+      "accent": { "$type": "color", "$value": "{action.accent-ink}" },
+      "danger": { "$type": "color", "$value": "{danger}" }
+    },
+    "border": {
+      "width": { "$type": "dimension", "$value": "{control.border-width}" },
+      "color": { "$type": "color", "$value": "{border.default}" }
+    }
+  }
+}

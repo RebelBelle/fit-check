@@ -81,7 +81,8 @@
   },
   "motion": {
     "duration": {
-      "fast": { "$type": "duration", "$value": "{duration.fast}" }
+      "fast": { "$type": "duration", "$value": "{duration.fast}" },
+      "slow": { "$type": "duration", "$value": "{duration.slow}" }
     }
   },
   "control": {
