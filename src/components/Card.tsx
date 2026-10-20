@@ -125,9 +125,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       {...props}>
       {image}
       <div className="card-body">
-        {title && (
-          <div className="card-heading">
-            <h3 className="card-title">{title}</h3>
+        {(title || titleActions) && (
+          <div
+            className={`card-heading${title ? '' : ' card-heading-actions-only'}`}>
+            {title && <h3 className="card-title">{title}</h3>}
             {titleActions}
           </div>
         )}

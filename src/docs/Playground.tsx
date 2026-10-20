@@ -99,9 +99,9 @@ export function Playground({
               <span /> Live
             </span>
             <button
-              aria-label="Reset example"
+              aria-label="Reset Preview"
               className="inspector-reset"
-              data-tooltip="Reset example"
+              data-tooltip="Reset Preview"
               onClick={resetExample}
               type="button">
               <RotateCcw aria-hidden="true" />

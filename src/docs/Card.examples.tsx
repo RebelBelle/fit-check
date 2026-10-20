@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Card, CardImage } from '../components/Card';
-import { Dropdown } from '../components/Dropdown';
+import { Dropdown, type DropdownItem } from '../components/Dropdown';
 import { Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
@@ -12,18 +12,26 @@ type Toggle = 'no' | 'yes';
 const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
 const titleText = 'Title';
+const titleActionItems: DropdownItem[] = [
+  { label: 'Edit', icon: <FilePenLine />, onSelect: noop },
+  { label: 'Duplicate', icon: <Copy />, onSelect: noop },
+  { label: 'Delete', icon: <Trash2 />, onSelect: noop, variant: 'danger' },
+];
 const body =
   'A card description is a concise overview of the functionality or context referenced in the title.';
 
 function CardExample({ theme }: { theme: ProductTheme }) {
   const [image, setImage] = useState<Toggle>('yes');
   const [title, setTitle] = useState<Toggle>('yes');
-  const [actions, setActions] = useState<Toggle>('no');
+  const [titleActions, setTitleActions] = useState<Toggle>('yes');
+  const [footerActions, setFooterActions] = useState<Toggle>('yes');
 
   const propsText = [
     image === 'yes' && 'image={<CardImage />}',
     title === 'yes' && `title="${titleText}"`,
-    actions === 'yes' && 'onCancel={handleCancel} onSave={handleSave}',
+    titleActions === 'yes' &&
+      'titleActions={<Dropdown items={titleActionItems} trigger="icon" />}',
+    footerActions === 'yes' && 'onCancel={handleCancel} onSave={handleSave}',
   ]
     .filter(Boolean)
     .join(' ');
@@ -37,32 +45,12 @@ function CardExample({ theme }: { theme: ProductTheme }) {
           image={image === 'yes' ? <CardImage /> : undefined}
           title={title === 'yes' ? titleText : undefined}
           titleActions={
-            title === 'yes' ? (
-              <Dropdown
-                trigger="icon"
-                items={[
-                  {
-                    label: 'Edit',
-                    icon: <FilePenLine />,
-                    onSelect: noop,
-                  },
-                  {
-                    label: 'Duplicate',
-                    icon: <Copy />,
-                    onSelect: noop,
-                  },
-                  {
-                    label: 'Delete',
-                    icon: <Trash2 />,
-                    onSelect: noop,
-                    variant: 'danger',
-                  },
-                ]}
-              />
+            titleActions === 'yes' ? (
+              <Dropdown trigger="icon" items={titleActionItems} />
             ) : undefined
           }
-          onCancel={actions === 'yes' ? noop : undefined}
-          onSave={actions === 'yes' ? noop : undefined}>
+          onCancel={footerActions === 'yes' ? noop : undefined}
+          onSave={footerActions === 'yes' ? noop : undefined}>
           {body}
         </Card>
       }
@@ -81,10 +69,16 @@ function CardExample({ theme }: { theme: ProductTheme }) {
             onChange={setTitle}
           />
           <SegmentedControl
-            legend="Actions"
+            legend="Title actions"
             options={toggleOptions}
-            value={actions}
-            onChange={setActions}
+            value={titleActions}
+            onChange={setTitleActions}
+          />
+          <SegmentedControl
+            legend="Footer actions"
+            options={toggleOptions}
+            value={footerActions}
+            onChange={setFooterActions}
           />
         </>
       }
