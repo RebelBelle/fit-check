@@ -1,0 +1,30 @@
+.form-select-wrap {
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.form-select {
+  appearance: none;
+  cursor: pointer;
+  grid-area: 1 / 1;
+  padding-inline-end: calc(var(--input-padding-inline) * 3);
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.form-select-caret {
+  block-size: calc(var(--input-font-size) * 0.75);
+  color: var(--product-control-foreground);
+  grid-area: 1 / 1;
+  inline-size: calc(var(--input-font-size) * 0.75);
+  margin-inline-end: var(--input-padding-inline);
+  place-self: center end;
+  pointer-events: none;
+}
+
+.form-select:disabled + .form-select-caret {
+  color: var(--product-control-disabled-foreground);
+}

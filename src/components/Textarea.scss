@@ -1,0 +1,5 @@
+.form-textarea {
+  min-block-size: calc(var(--input-height) * 3);
+  padding-block: var(--input-padding-inline);
+  resize: vertical;
+}
