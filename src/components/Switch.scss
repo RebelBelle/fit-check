@@ -1,0 +1,131 @@
+.switch {
+  align-items: center;
+  color: var(--product-form-label-foreground);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: var(--product-control-gap);
+
+  &-sm {
+    --switch-track-height: calc(var(--product-control-sm-height) * 0.6875);
+    --switch-track-width: calc(var(--product-control-sm-height) * 1.25);
+    --switch-inset: calc(var(--product-control-sm-height) * 0.0625);
+
+    font-size: var(--product-control-sm-font-size);
+  }
+
+  &-md {
+    --switch-track-height: calc(var(--product-control-md-height) * 0.6875);
+    --switch-track-width: calc(var(--product-control-md-height) * 1.25);
+    --switch-inset: calc(var(--product-control-md-height) * 0.0625);
+
+    font-size: var(--product-control-md-font-size);
+  }
+
+  &-lg {
+    --switch-track-height: calc(var(--product-control-lg-height) * 0.6875);
+    --switch-track-width: calc(var(--product-control-lg-height) * 1.25);
+    --switch-inset: calc(var(--product-control-lg-height) * 0.0625);
+
+    font-size: var(--product-control-lg-font-size);
+  }
+
+  &-label-left {
+    flex-direction: row-reverse;
+  }
+
+  &-control {
+    block-size: var(--switch-track-height);
+    flex: 0 0 auto;
+    inline-size: var(--switch-track-width);
+    position: relative;
+  }
+
+  &-input {
+    block-size: 100%;
+    cursor: inherit;
+    inline-size: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+    z-index: 1;
+  }
+
+  &-track {
+    align-items: center;
+    background: var(--product-control-background);
+    border: var(--product-control-border-width) solid
+      var(--product-control-border);
+    border-radius: var(--product-control-lg-height);
+    display: flex;
+    inset: 0;
+    padding: var(--switch-inset);
+    position: absolute;
+    transition:
+      background-color var(--product-motion-duration-fast) ease,
+      border-color var(--product-motion-duration-fast) ease;
+  }
+
+  &-thumb {
+    background: var(--product-control-background);
+    block-size: calc(var(--switch-track-height) - var(--switch-inset) * 2);
+    border: var(--product-control-border-width) solid
+      var(--product-control-border);
+    border-radius: var(--product-control-lg-height);
+    inline-size: calc(var(--switch-track-height) - var(--switch-inset) * 2);
+    transition: transform var(--product-motion-duration-fast) ease;
+  }
+
+  &-input:checked + &-track {
+    background: var(--product-button-primary-background);
+    border-color: var(--product-button-primary-background);
+  }
+
+  &-input:checked + &-track &-thumb {
+    border-color: var(--product-control-background);
+    transform: translateX(
+      calc(var(--switch-track-width) - var(--switch-track-height))
+    );
+  }
+
+  &-input:focus-visible + &-track,
+  &.is-focused &-track {
+    outline: var(--product-control-focus-width) solid
+      var(--product-control-focus);
+    outline-offset: var(--product-control-focus-width);
+  }
+
+  &:hover &-track,
+  &.is-hovered &-track {
+    border-color: var(--product-control-border-hover);
+  }
+
+  &-input:checked:hover + &-track,
+  &.is-hovered &-input:checked + &-track {
+    border-color: var(--product-button-primary-hover);
+  }
+
+  &-input:disabled + &-track {
+    background: var(--product-control-disabled-background);
+    border-color: var(--product-control-border);
+    cursor: not-allowed;
+  }
+
+  &-input:checked:disabled + &-track {
+    background: var(--product-control-disabled-foreground);
+    border-color: var(--product-control-disabled-foreground);
+  }
+
+  &:has(&-input:disabled) {
+    color: var(--product-control-disabled-foreground);
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-thumb {
+    transition: none;
+  }
+}
