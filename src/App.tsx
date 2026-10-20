@@ -16,6 +16,39 @@ const examples = Object.entries(
   }))
   .sort((a, b) => a.title.localeCompare(b.title));
 
+const navigationEntries = examples
+  .reduce<{ label: string; grouped: boolean; examples: typeof examples }[]>(
+    (entries, example) => {
+      const grouped = Boolean(example.group);
+      const label = example.group ?? example.title;
+      const existing = entries.find(
+        (entry) => entry.label === label && entry.grouped === grouped,
+      );
+
+      if (existing) {
+        existing.examples.push(example);
+      } else {
+        entries.push({ label, grouped, examples: [example] });
+      }
+      return entries;
+    },
+    [],
+  )
+  .map((entry) => ({
+    ...entry,
+    examples: entry.examples.toSorted((a, b) => a.title.localeCompare(b.title)),
+  }))
+  .toSorted((a, b) => a.label.localeCompare(b.label));
+
+let navigationCount = 0;
+const navigation = navigationEntries.map((entry) => ({
+  ...entry,
+  examples: entry.examples.map((example) => ({
+    example,
+    number: ++navigationCount,
+  })),
+}));
+
 const readHash = () => window.location.hash.slice(1);
 
 function App() {
@@ -38,6 +71,22 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
+  const renderNavLink = ({
+    example,
+    number,
+  }: (typeof navigation)[number]['examples'][number]) => (
+    <a
+      key={example.slug}
+      className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
+      href={`#${example.slug}`}
+      aria-current={example === active ? 'page' : undefined}>
+      <span
+        className={`nav-symbol nav-symbol-${example.slug}`}
+        aria-hidden="true"></span>
+      {example.title}
+      <span className="nav-count">{String(number).padStart(2, '0')}</span>
+    </a>
+  );
 
   return (
     <div className="app-shell" id="top">
@@ -77,25 +126,29 @@ function App() {
             <span className="sidebar-eyebrow">Components</span>
           </div>
           <nav className="side-nav" aria-label="Components">
-            {examples.map((example, index) => (
-              <a
-                key={example.slug}
-                className={
-                  example === active ? 'nav-link nav-link-active' : 'nav-link'
-                }
-                href={`#${example.slug}`}
-                aria-current={example === active ? 'page' : undefined}>
-                <span
-                  className={`nav-symbol nav-symbol-${example.slug}`}
-                  aria-hidden="true">
-                  ●
-                </span>
-                {example.title}
-                <span className="nav-count">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </a>
-            ))}
+            <ul className="side-nav-list">
+              {navigation.map((entry) => (
+                <li
+                  key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}
+                  className={entry.grouped ? 'chevron-here' : undefined}>
+                  {entry.grouped ? (
+                    <>
+                      <span className="nav-item">
+                        <span className="nav-symbol" aria-hidden="true"></span>
+                        {entry.label}
+                      </span>
+                      <ul className="nav-sublist">
+                        {entry.examples.map((item) => (
+                          <li key={item.example.slug}>{renderNavLink(item)}</li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    renderNavLink(entry.examples[0])
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
         </aside>
 

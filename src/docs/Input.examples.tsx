@@ -1,25 +1,26 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState, type ChangeEvent } from 'react';
-import { Input, type InputSize } from '../components/Input';
+import { Input } from '../components/Input';
 import { Playground } from './Playground';
-import { SegmentedControl } from './SegmentedControl';
-import { forcedClass, stateComments } from './states';
+import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
-
-type InputState = 'default' | 'hover' | 'focus' | 'disabled';
-
-const sizes: InputSize[] = ['sm', 'md', 'lg'];
-const states: InputState[] = ['default', 'hover', 'focus', 'disabled'];
 
 const placeholder = 'name@example.com';
 const hint = "We'll never share your email";
 const errorMessage = 'Enter a valid email address';
 
 function InputExample({ theme }: { theme: ProductTheme }) {
-  const [size, setSize] = useState<InputSize>('md');
-  const [state, setState] = useState<InputState>('default');
-  const [required, setRequired] = useState(true);
+  const {
+    size,
+    state,
+    required,
+    sizeControl,
+    stateControl,
+    requiredControl,
+    stateClass,
+    stateComment,
+  } = useFormFieldControls();
   const [email, setEmail] = useState('');
   const [hasEdited, setHasEdited] = useState(false);
   const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -46,9 +47,6 @@ function InputExample({ theme }: { theme: ProductTheme }) {
     'onChange={handleEmailChange}',
     'error={emailError}',
   ].join(' ');
-  const stateComment =
-    stateComments[state] ?? '{/* Validation updates as the value changes */}';
-
   return (
     <Playground
       label="Interactive Input example"
@@ -65,38 +63,29 @@ function InputExample({ theme }: { theme: ProductTheme }) {
           value={email}
           onChange={handleEmailChange}
           error={emailError}
-          className={forcedClass[state]}
+          className={stateClass}
         />
       }
       inspector={
         <>
-          <SegmentedControl
-            legend="Size"
-            options={sizes}
-            value={size}
-            onChange={setSize}
-          />
-          <SegmentedControl
-            legend="State"
-            options={states}
-            value={state}
-            onChange={setState}
-          />
-          <SegmentedControl
-            legend="Required"
-            options={['no', 'yes'] as const}
-            value={required ? 'yes' : 'no'}
-            onChange={(value) => setRequired(value === 'yes')}
-          />
+          {sizeControl}
+          {stateControl}
+          {requiredControl}
         </>
       }
-      code={{ component: 'Input', props: propsText, comment: stateComment }}
+      code={{
+        component: 'Input',
+        props: propsText,
+        comment:
+          stateComment ?? '{/* Validation updates as the value changes */}',
+      }}
     />
   );
 }
 
 const inputExample: ExampleModule = {
   title: 'Input',
+  group: 'Form Fields',
   description:
     'A labeled text field with optional hint and error messages, for typing or editing a single line of information.',
   accessibility:

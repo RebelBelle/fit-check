@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-10-20
+
+- Docs navigation groups components by purpose, with related form fields under a subgroup within Components rather than purely alphabetically; group membership is explicit example metadata.
+
 ## 2026-10-19
 
 - Vite bundles imported docs and component SCSS into stable `styles.css`; generated theme CSS stays in the module graph and is included in the production stylesheets.
