@@ -25,7 +25,7 @@ function InputExample({ theme }: { theme: ProductTheme }) {
   const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const emailError = hasEdited
     ? required && !email.trim()
-      ? 'Email is required.'
+      ? 'Email is required'
       : email && !emailIsValid
         ? errorMessage
         : undefined

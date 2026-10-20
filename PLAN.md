@@ -19,6 +19,7 @@
 - [x] Theme files, three-tier token architecture, token build pipeline, and successful theme-swap test.
 - [x] Custom documentation shell, theme switcher, and glob-registered examples.
 - [x] `[KL]` Adopted SCSS rather than CSS.
+- [x] `[KL]` Git hooks: pre-commit auto-fixes staged files with lint-staged, pre-push runs the full check; CI stays the enforcement layer and now runs the format check.
 
 ## 2. Component Library — IN PROGRESS
 
@@ -99,7 +100,6 @@ Build components incrementally, reusing shared tokens and established patterns r
 - `[KL]` Component scaffold script — build components by hand first, then automate.
 - `[KL]` Reusable base GitHub template repository with guidance files.
 - `[KL]` Segmented-control width refinements.
-- `[KL]` Git hooks for pre-commit and pre-push checks.
 - `[KL]` Select and Textarea, reusing shared control tokens and the Input wrapper.
 - `[KL]` Token naming convention audit.
 - Token-root `$description` collision warnings.
