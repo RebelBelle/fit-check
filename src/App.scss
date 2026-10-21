@@ -15,6 +15,7 @@
   --tool-color-accent-soft: oklch(94% 0.035 275deg);
   --tool-color-on-accent: oklch(99% 0.003 255deg);
   --tool-color-focus: oklch(59% 0.16 275deg);
+  --tool-opacity-disabled: 50%;
   --tool-radius-sm: 0.5rem;
   --tool-radius-md: 1rem;
   --tool-radius-lg: 1.5rem;
@@ -459,9 +460,14 @@ h1 {
   padding: 0.35rem;
   position: relative;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--tool-color-surface-hover);
     color: var(--tool-color-ink);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--tool-opacity-disabled);
   }
 
   &:focus-visible {
@@ -497,7 +503,7 @@ h1 {
     z-index: 10;
   }
 
-  &:hover::after,
+  &:hover:not(:disabled)::after,
   &:focus-visible::after {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -527,14 +533,14 @@ h1 {
   font-size: 0.5625rem;
   gap: 0.35rem;
   padding: 0.3rem 0.5rem;
-}
 
-.inspector-live span {
-  background: var(--tool-color-accent);
-  border-radius: 50%;
-  display: inline-block;
-  height: 0.3rem;
-  width: 0.3rem;
+  span {
+    background: var(--tool-color-accent);
+    border-radius: 50%;
+    display: inline-block;
+    height: 0.3rem;
+    width: 0.3rem;
+  }
 }
 
 .control-group {

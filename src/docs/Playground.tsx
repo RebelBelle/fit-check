@@ -1,11 +1,14 @@
 /* eslint-disable react-refresh/only-export-components -- The reset context is exported with the Playground that consumes it. */
-import { createContext, use } from 'react';
+import { createContext, use, useState } from 'react';
 import type { ReactNode } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { ProductTheme } from '../theming/types';
 
 export const PlaygroundResetContext = createContext(() => {});
+export const PlaygroundControlContext = createContext<
+  ((legend: string, changed: boolean) => void) | null
+>(null);
 
 type CodeSampleProps = {
   component: string;
@@ -81,6 +84,13 @@ export function Playground({
   code,
 }: PlaygroundProps) {
   const resetExample = use(PlaygroundResetContext);
+  const [changedControls, setChangedControls] = useState<
+    Record<string, boolean>
+  >({});
+  const hasChangedControls = Object.values(changedControls).some(Boolean);
+  const reportControlChange = (legend: string, changed: boolean) => {
+    setChangedControls((current) => ({ ...current, [legend]: changed }));
+  };
 
   return (
     <section className="playground" aria-label={label}>
@@ -102,13 +112,16 @@ export function Playground({
               aria-label="Reset Preview"
               className="inspector-reset"
               data-tooltip="Reset Preview"
+              disabled={!hasChangedControls}
               onClick={resetExample}
               type="button">
               <RotateCcw aria-hidden="true" />
             </button>
           </div>
         </div>
-        {inspector}
+        <PlaygroundControlContext value={reportControlChange}>
+          {inspector}
+        </PlaygroundControlContext>
       </div>
 
       <CodeSample {...code} />
