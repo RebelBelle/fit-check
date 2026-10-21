@@ -16,9 +16,7 @@ const examples = Object.entries(
   }))
   .sort((a, b) => a.title.localeCompare(b.title));
 
-const pages = examples.filter((example) => !example.parent);
-
-const navigationEntries = pages
+const navigationEntries = examples
   .reduce<{ label: string; grouped: boolean; examples: typeof examples }[]>(
     (entries, example) => {
       const grouped = Boolean(example.group);
@@ -61,7 +59,7 @@ function App() {
   useEffect(() => {
     const onHashChange = () => {
       const next = readHash();
-      if (pages.some((example) => example.slug === next)) {
+      if (examples.some((example) => example.slug === next)) {
         setSlug(next);
         window.scrollTo(0, 0);
       }
@@ -71,7 +69,8 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const active = pages.find((example) => example.slug === slug) ?? pages[0];
+  const active =
+    examples.find((example) => example.slug === slug) ?? examples[0];
   const renderNavLink = ({
     example,
     number,
@@ -168,26 +167,15 @@ function App() {
                 </section>
                 <PlaygroundResetContext
                   value={() => setExampleReset((value) => value + 1)}>
-                  {[
-                    active,
-                    ...examples.filter(
-                      (example) => example.parent === active.title,
-                    ),
-                  ].map((section, index) => {
-                    const sectionId = `${active.slug}-section-${index + 1}`;
-                    return (
-                      <section
-                        className="component-section"
-                        key={section.title}
-                        aria-labelledby={sectionId}>
-                        <h2 id={sectionId}>{section.title}</h2>
-                        <section.Example
-                          key={`${active.slug}-${section.title}-${exampleReset}`}
-                          theme={theme}
-                        />
-                      </section>
-                    );
-                  })}
+                  <section
+                    className="component-section"
+                    aria-labelledby={`${active.slug}-section`}>
+                    <h2 id={`${active.slug}-section`}>{active.title}</h2>
+                    <active.Example
+                      key={`${active.slug}-${exampleReset}`}
+                      theme={theme}
+                    />
+                  </section>
                 </PlaygroundResetContext>
                 <section
                   className="accessibility-note"

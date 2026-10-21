@@ -8,26 +8,37 @@ import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
-const legend = 'Account type';
-const name = 'account-type';
-const selected = 'personal';
-const hint = 'Choose the account type that fits you';
-const error = 'Select an account type';
-const secondValue = 'business';
-const secondLabel = 'Business';
+const choices = [
+  { value: 'personal', label: 'Personal' },
+  { value: 'business', label: 'Business' },
+];
+const childrenCode = choices
+  .map(({ value, label }) => `<Radio value="${value}" label="${label}" />`)
+  .join('\n  ');
 
 function RadioExample({ theme }: { theme: ProductTheme }) {
-  const { size, state, sizeControl, stateControl, stateClass, stateComment } =
-    useFormFieldControls();
-  const [label, setLabel] = useState('Personal');
-  const [showHint, setShowHint] = useState(true);
-  const [disabled, setDisabled] = useState(false);
-  const itemDisabled = disabled || state === 'disabled';
-  const itemError = state === 'focus' ? error : undefined;
-  const childrenCode = [
-    `<Radio label={label} value="${selected}"${showHint ? ' hint={hint}' : ''}${itemError ? ' error={error}' : ''}${itemDisabled ? ' disabled' : ''} />`,
-    `<Radio label="${secondLabel}" value="${secondValue}"${itemDisabled ? ' disabled' : ''} />`,
-  ].join('\n  ');
+  const {
+    size,
+    state,
+    required,
+    sizeControl,
+    stateControl,
+    requiredControl,
+    stateClass,
+    stateComment,
+  } = useFormFieldControls();
+  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
+    'horizontal',
+  );
+  const propsText = [
+    'legend="Account Type"',
+    'name="account-type"',
+    'defaultValue="personal"',
+    `size="${size}"`,
+    `orientation="${orientation}"`,
+    ...(required ? ['required'] : []),
+    ...(state === 'disabled' ? ['disabled'] : []),
+  ].join(' ');
 
   return (
     <Playground
@@ -35,53 +46,35 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
       theme={theme}
       preview={
         <RadioGroup
-          name={name}
-          legend={legend}
-          defaultValue={selected}
-          size={size}>
-          <Radio
-            label={label}
-            value={selected}
-            hint={showHint ? hint : undefined}
-            error={itemError}
-            disabled={itemDisabled}
-            className={stateClass}
-          />
-          <Radio
-            label={secondLabel}
-            value={secondValue}
-            disabled={itemDisabled}
-            className={stateClass}
-          />
+          legend="Account Type"
+          name="account-type"
+          defaultValue="personal"
+          size={size}
+          orientation={orientation}
+          required={required}
+          disabled={state === 'disabled'}
+          className={stateClass}>
+          {choices.map((choice) => (
+            <Radio key={choice.value} {...choice} />
+          ))}
         </RadioGroup>
       }
       inspector={
         <>
           {sizeControl}
           {stateControl}
+          {requiredControl}
           <SegmentedControl
-            legend="Label"
-            options={['Personal', 'Individual'] as const}
-            value={label}
-            onChange={setLabel}
-          />
-          <SegmentedControl
-            legend="Hint"
-            options={['show', 'hide'] as const}
-            value={showHint ? 'show' : 'hide'}
-            onChange={(value) => setShowHint(value === 'show')}
-          />
-          <SegmentedControl
-            legend="Disabled"
-            options={['no', 'yes'] as const}
-            value={disabled ? 'yes' : 'no'}
-            onChange={(value) => setDisabled(value === 'yes')}
+            legend="Orientation"
+            options={['vertical', 'horizontal'] as const}
+            value={orientation}
+            onChange={setOrientation}
           />
         </>
       }
       code={{
         component: 'RadioGroup',
-        props: `name={name} legend={legend} defaultValue="${selected}" size="${size}"`,
+        props: propsText,
         children: childrenCode,
         comment: stateComment,
       }}
@@ -92,9 +85,9 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
 const radioExample: ExampleModule = {
   title: 'Radio',
   group: 'Form Fields',
-  description: 'A native single-choice option used inside a Radio Group.',
+  description: 'A labeled set of mutually exclusive radio options.',
   accessibility:
-    'Radio is only available within a Radio Group. Shared native name preserves arrow-key navigation and one tab stop for the set.',
+    'Radio Group uses a fieldset and legend. Native radios share a name for standard arrow-key navigation and one tab stop, with required state and linked group messages.',
   Example: RadioExample,
 };
 

@@ -67,6 +67,9 @@ export function Checkbox({
           checked={group ? group.value.includes(value!) : checked}
           defaultChecked={group ? undefined : defaultChecked}
           disabled={disabled || group?.disabled}
+          required={
+            group ? group.required && group.value.length === 0 : props.required
+          }
           onChange={handleChange}
           data-size={effectiveSize}
           aria-invalid={error ? true : undefined}

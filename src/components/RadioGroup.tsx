@@ -8,6 +8,7 @@ type RadioGroupContextValue = {
   value: string | undefined;
   size: CheckboxSize;
   disabled: boolean;
+  required: boolean;
   onChange: (value: string) => void;
 };
 
@@ -25,6 +26,7 @@ export interface RadioGroupProps {
   defaultValue?: string;
   onChange?: (value: string) => void;
   disabled?: boolean;
+  required?: boolean;
   size?: CheckboxSize;
   orientation?: 'vertical' | 'horizontal';
   hint?: ReactNode;
@@ -41,6 +43,7 @@ export function RadioGroup({
   defaultValue,
   onChange,
   disabled = false,
+  required = false,
   size = 'md',
   orientation = 'vertical',
   hint,
@@ -59,6 +62,7 @@ export function RadioGroup({
     value: selectedValue,
     size,
     disabled,
+    required,
     onChange: (nextValue) => {
       if (value === undefined) setInternalValue(nextValue);
       onChange?.(nextValue);
@@ -77,7 +81,10 @@ export function RadioGroup({
       disabled={disabled}
       aria-invalid={error ? true : undefined}
       aria-describedby={message ? messageId : undefined}>
-      <legend className="form-label">{legend}</legend>
+      <legend className="form-label">
+        {legend}
+        {required && <span aria-hidden="true"> *</span>}
+      </legend>
       <RadioGroupContext value={groupContext}>
         <div className="form-radio-options" data-orientation={orientation}>
           {children}

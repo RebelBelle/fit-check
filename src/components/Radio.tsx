@@ -5,19 +5,22 @@ import './Radio.scss';
 
 export interface RadioProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  'type' | 'size' | 'name' | 'checked' | 'defaultChecked' | 'onChange' | 'value'
+  | 'type'
+  | 'size'
+  | 'name'
+  | 'checked'
+  | 'defaultChecked'
+  | 'onChange'
+  | 'required'
+  | 'value'
 > {
   label: ReactNode;
   value: string;
-  hint?: ReactNode;
-  error?: ReactNode;
 }
 
 export function Radio({
   label,
   value,
-  hint,
-  error,
   id,
   disabled,
   className,
@@ -28,8 +31,6 @@ export function Radio({
   if (!group) throw new Error('Radio must be used inside a RadioGroup.');
   const radioId = id ?? generatedId;
   const effectiveSize = group.size;
-  const messageId = `${radioId}-message`;
-  const message = error || hint;
 
   return (
     <div
@@ -49,19 +50,12 @@ export function Radio({
           value={value}
           checked={group.value === value}
           disabled={disabled || group.disabled}
+          required={group.required}
           onChange={() => group.onChange(value)}
           data-size={effectiveSize}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
         />
         <span>{label}</span>
       </label>
-      <div
-        id={messageId}
-        className={error ? 'form-message is-error' : 'form-message'}
-        aria-live="polite">
-        {message}
-      </div>
     </div>
   );
 }

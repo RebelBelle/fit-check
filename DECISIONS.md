@@ -5,6 +5,8 @@
 - Docs navigation groups components by purpose, with related form fields under a subgroup within Components rather than purely alphabetically; group membership is explicit example metadata.
 - Checkbox and Radio groups are separate fieldset-based components that compose options as children and own selection state and shared form messaging.
 - Radio options require a Radio Group so native shared-name keyboard behavior stays consistent.
+- Required state for radio options belongs to the group.
+- CheckboxGroup required means at least one option is checked and uses native validation by toggling the required attribute on its checkboxes while none are selected.
 - Components that require a group context fail loudly in every environment when used outside that group.
 - Native checkbox and radio inputs are preferred over third-party control primitives.
 

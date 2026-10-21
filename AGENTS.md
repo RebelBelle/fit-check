@@ -37,11 +37,14 @@
 
 - Native elements first (`button`, `input`). Accessible by default: visible focus, native disabled state, labels on icon-only controls.
 - Variants and sizes are only the ones listed in the task. Sizes use `sm`/`md`/`lg`.
+- All form controls MUST use the shared `.form-group` wrapper pattern, including its label, hint/error message, and shared control-token styling.
 
 ## Docs
 
 - One `*.examples.tsx` per component, registered by glob and keyed by component name.
 - Do not build a shared playground template until a second component example exists.
+- Form-field labels use Title Case (for example, `Project Summary`). Error messages are concise and have no terminal period (for example, `Field is required`).
+- In component examples, define prop values once and reuse them in both the live preview and the Code sample; do not hardcode the same value in multiple places.
 
 ## Non-goals (do not build unless asked)
 

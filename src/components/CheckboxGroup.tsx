@@ -8,6 +8,7 @@ type CheckboxGroupContextValue = {
   value: string[];
   size: CheckboxSize;
   disabled: boolean;
+  required: boolean;
   toggle: (option: string, checked: boolean) => void;
 };
 
@@ -24,6 +25,7 @@ export interface CheckboxGroupProps {
   defaultValue?: string[];
   onChange?: (value: string[]) => void;
   disabled?: boolean;
+  required?: boolean;
   size?: CheckboxSize;
   orientation?: 'vertical' | 'horizontal';
   hint?: ReactNode;
@@ -40,6 +42,7 @@ export function CheckboxGroup({
   defaultValue = [],
   onChange,
   disabled = false,
+  required = false,
   size = 'md',
   orientation = 'vertical',
   hint,
@@ -68,6 +71,7 @@ export function CheckboxGroup({
     value: selectedValue,
     size,
     disabled,
+    required,
     toggle,
   };
 
@@ -83,7 +87,10 @@ export function CheckboxGroup({
       disabled={disabled}
       aria-invalid={error ? true : undefined}
       aria-describedby={message ? messageId : undefined}>
-      <legend className="form-label">{legend}</legend>
+      <legend className="form-label">
+        {legend}
+        {required && <span aria-hidden="true"> *</span>}
+      </legend>
       <CheckboxGroupContext value={groupContext}>
         <div className="form-check-options" data-orientation={orientation}>
           {children}

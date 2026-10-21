@@ -23,16 +23,21 @@
 
 ## 2. Component Library — IN PROGRESS
 
-**Target scope:** Button, Input, Card, Dropdown, Tooltip, Icon-Only Button, Avatar, and Dialog.
-
-- [x] Button — primary, secondary, outline, and ghost variants; tokenized sm/md/lg sizes.
-- [x] Input — form group with required label, hint/error messaging, accessibility wiring, and email example.
-- [x] Card — vertical and horizontal layouts, image or Avatar media, title actions, and footer actions.
-- [x] Input follow-up: required-state control and live email validation in the Playground.
-- [x] Dropdown — button, icon, and avatar triggers; optional item icons, and submenu support.
-- [x] Tooltip - placement options.
-- [x] Icon-Only Button — quiet icon button with an accessible label and tooltip.
 - [x] Avatar - initials and image variants; tokenized sm/md/lg sizes.
+- [x] Button — primary, secondary, outline, and ghost variants; tokenized sm/md/lg sizes.
+- [x] Icon-Only Button — quiet icon button with an accessible label and tooltip.
+- [x] Card — vertical and horizontal layouts, image or Avatar media, title actions, and footer actions.
+- [x] Checkbox — composed Checkbox Group example with native checkbox children, tokenized sm/md/lg sizes, state, required, and orientation controls.
+- [x] Checkbox Group — fieldset-based multi-select with shared messages and native required validation until at least one checkbox is selected.
+- [x] Dropdown — button, icon, and avatar triggers; optional item icons, and submenu support.
+- [x] Input — form group with required label, hint/error messaging, accessibility wiring, required-state control, and live email validation in the Playground.
+- [x] Radio — composed Radio Group example with native radio children, shared selection, keyboard behavior, and size, state, required, and orientation controls.
+- [x] Radio Group — fieldset-based single-select with native arrow-key navigation, group-level required state, and shared messages.
+- [x] Select - reusing shared control tokens and the Input wrapper.
+- [x] Switch — rounded native toggle with right/left label placement and tokenized sm/md/lg sizes.
+- [x] Tabs — accessible tab navigation with selectable content panels and keyboard interaction.
+- [x] Textarea - reusing shared control tokens and the Input wrapper.
+- [x] Tooltip - placement options.
 - [ ] Dialog — use Radix, with a TypeScript contract and accessibility requirements. **First component to cut if scope grows.**
 
 Build components incrementally, reusing shared tokens and established patterns rather than introducing unnecessary abstractions.
@@ -42,10 +47,6 @@ Build components incrementally, reusing shared tokens and established patterns r
 1. **Finish Input** — add the required-state example and live-validation demo.
 2. **Complete documentation templates** — finish reusable left navigation and playground; perform the lean-down pass.
 3. **Build remaining components in order:**
-   - [x] Dropdown
-   - [x] Tooltip
-   - [x] Icon-Only Button
-   - [x] Avatar
    - [ ] Dialog (Radix; first to cut)
 4. **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
 5. **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.
@@ -100,7 +101,6 @@ Build components incrementally, reusing shared tokens and established patterns r
 - `[KL]` Component scaffold script — build components by hand first, then automate.
 - `[KL]` Reusable base GitHub template repository with guidance files.
 - `[KL]` Segmented-control width refinements.
-- `[KL]` Select and Textarea, reusing shared control tokens and the Input wrapper.
 - `[KL]` Token naming convention audit.
 - Token-root `$description` collision warnings.
 
