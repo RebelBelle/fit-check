@@ -1,0 +1,98 @@
+.form-radio-label {
+  align-items: center;
+  display: flex;
+  gap: var(--product-control-gap);
+}
+
+.form-radio-input {
+  --choice-size: var(--product-form-choice-md-indicator-size);
+
+  appearance: none;
+  background: var(--product-control-background);
+  block-size: var(--choice-size);
+  border-color: var(--product-control-border);
+  border-radius: var(--product-form-choice-radius);
+  border-style: solid;
+  border-width: var(--product-control-border-width);
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  inline-size: var(--choice-size);
+  margin: 0;
+  position: relative;
+
+  &[data-size='sm'] {
+    --choice-size: var(--product-form-choice-sm-indicator-size);
+  }
+
+  &[data-size='lg'] {
+    --choice-size: var(--product-form-choice-lg-indicator-size);
+  }
+
+  &:checked {
+    border-color: var(--product-action-primary-background);
+  }
+
+  &:checked::after {
+    background-color: var(--product-action-primary-background);
+    border-radius: var(--product-form-choice-radius);
+    content: '';
+    inset: 25%;
+    position: absolute;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--product-control-border-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--product-control-focus-width) solid
+      var(--product-control-focus);
+  }
+
+  &:disabled {
+    background: var(--product-control-disabled-background);
+    border-color: var(--product-control-border);
+    cursor: not-allowed;
+  }
+
+  &:disabled:checked::after {
+    background: var(--product-control-disabled-foreground);
+  }
+}
+
+.form-radio-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-form-gap);
+
+  &[data-orientation='horizontal'] {
+    flex-flow: row wrap;
+  }
+}
+
+.form-radio:has(.form-radio-input:disabled) .form-radio-label {
+  color: var(--product-control-disabled-foreground);
+  cursor: not-allowed;
+}
+
+.form-radio.is-hovered .form-radio-input,
+.form-radio-group.is-hovered .form-radio-input {
+  border-color: var(--product-control-border-hover);
+}
+
+.form-radio.is-focused .form-radio-input,
+.form-radio-group.is-focused .form-radio-input {
+  outline: var(--product-control-focus-width) solid var(--product-control-focus);
+}
+
+.form-radio-group {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+
+  > legend {
+    margin-block-end: var(--product-form-gap);
+  }
+}
