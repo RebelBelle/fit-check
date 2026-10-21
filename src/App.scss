@@ -673,6 +673,15 @@ h1 {
   text-align: center;
 }
 
+.component-section {
+  margin-top: var(--tool-space-lg);
+
+  > h2 {
+    font-size: 1.1rem;
+    margin: 0 0 var(--tool-space-md);
+  }
+}
+
 .accessibility-note {
   align-items: center;
   border-bottom: 1px solid var(--tool-color-border);
