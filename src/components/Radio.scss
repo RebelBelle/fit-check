@@ -2,6 +2,13 @@
   align-items: center;
   display: flex;
   gap: var(--product-control-gap);
+  min-block-size: var(--form-control-height);
+}
+
+.form-radio::before {
+  block-size: 1lh;
+  content: '';
+  font-size: var(--form-label-font-size);
 }
 
 .form-radio-input {
@@ -71,6 +78,10 @@
   }
 }
 
+.form-radio-options[data-orientation='horizontal'] {
+  min-block-size: var(--form-control-height);
+}
+
 .form-radio:has(.form-radio-input:disabled) .form-radio-label {
   color: var(--product-control-disabled-foreground);
   cursor: not-allowed;
@@ -95,4 +106,12 @@
   > legend {
     margin-block-end: var(--product-form-gap);
   }
+}
+
+.form-radio-group .form-radio::before {
+  display: none;
+}
+
+.form-radio-group .form-radio-label {
+  min-block-size: 0;
 }

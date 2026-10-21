@@ -3,6 +3,13 @@
   display: flex;
   gap: var(--product-control-gap);
   line-height: 1.4;
+  min-block-size: var(--form-control-height);
+}
+
+.form-check::before {
+  block-size: 1lh;
+  content: '';
+  font-size: var(--form-label-font-size);
 }
 
 .form-check-input {
@@ -94,9 +101,21 @@
   }
 }
 
+.form-check-options[data-orientation='horizontal'] {
+  min-block-size: var(--form-control-height);
+}
+
 .form-check-group {
   border: 0;
   margin: 0;
   min-inline-size: 0;
   padding: 0;
+}
+
+.form-check-group .form-check::before {
+  display: none;
+}
+
+.form-check-group .form-check-label {
+  min-block-size: 0;
 }
