@@ -87,7 +87,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
             onChange={setSubmenu}
           />
           <SegmentedControl
-            legend="Show icons"
+            legend="Show Icons"
             options={['no', 'yes'] as const}
             value={icons}
             onChange={setIcons}

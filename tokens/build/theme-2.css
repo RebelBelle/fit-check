@@ -37,6 +37,7 @@
   --product-avatar-foreground: oklch(0.9900 0.0040 78.00);
   --product-avatar-background-primary: oklch(0.4500 0.1300 151.00);
   --product-avatar-background-primary-hover: oklch(0.4000 0.1300 151.00);
+  --product-avatar-background-placeholder: oklch(0.8000 0.0310 149.00);
   --product-avatar-background-accent: oklch(0.3800 0.1100 151.00);
   --product-avatar-background-danger: oklch(0.5800 0.2200 27.00);
   --product-avatar-border-width: 1px;

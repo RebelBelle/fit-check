@@ -65,7 +65,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       inspector={
         <>
           <SegmentedControl
-            legend="Button type"
+            legend="Button Type"
             options={['button', 'icon button'] as const}
             value={kind}
             onChange={setKind}

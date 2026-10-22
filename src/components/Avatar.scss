@@ -36,11 +36,22 @@
     background: var(--product-avatar-background-danger);
   }
 
+  &[data-placeholder] {
+    background: var(--product-avatar-background-placeholder);
+    color: var(--product-avatar-foreground);
+  }
+
   img {
     block-size: 100%;
     display: block;
     inline-size: 100%;
     object-fit: cover;
+  }
+
+  svg {
+    height: 62%;
+    stroke-width: 1.8;
+    width: 62%;
   }
 
   &-sm {

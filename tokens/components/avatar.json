@@ -28,6 +28,10 @@
         "$type": "color",
         "$value": "{action.primary.hover}"
       },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{border.strong}"
+      },
       "accent": { "$type": "color", "$value": "{action.accent-ink}" },
       "danger": { "$type": "color", "$value": "{danger}" }
     },

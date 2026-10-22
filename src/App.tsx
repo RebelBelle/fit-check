@@ -170,7 +170,6 @@ function App() {
                   <section
                     className="component-section"
                     aria-labelledby={`${active.slug}-section`}>
-                    <h2 id={`${active.slug}-section`}>{active.title}</h2>
                     <active.Example
                       key={`${active.slug}-${exampleReset}`}
                       theme={theme}

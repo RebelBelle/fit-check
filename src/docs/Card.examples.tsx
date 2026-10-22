@@ -119,14 +119,14 @@ function CardExample({ theme }: { theme: ProductTheme }) {
             />
           )}
           <SegmentedControl
-            legend="Title actions"
+            legend="Title Actions"
             options={toggleOptions}
             value={titleActions}
             onChange={setTitleActions}
           />
           {!isHorizontal && (
             <SegmentedControl
-              legend="Footer actions"
+              legend="Footer Actions"
               options={toggleOptions}
               value={footerActions}
               onChange={setFooterActions}

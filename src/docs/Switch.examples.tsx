@@ -38,7 +38,7 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
       inspector={
         <>
           <SegmentedControl
-            legend="Label position"
+            legend="Label Position"
             options={['right', 'left'] as const}
             value={labelPosition}
             onChange={setLabelPosition}

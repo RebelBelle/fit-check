@@ -1,10 +1,11 @@
 import { useState, type CSSProperties } from 'react';
+import { UserRound } from 'lucide-react';
 import './Avatar.scss';
 
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
 export type AvatarProps = {
-  name: string;
+  name?: string;
   src?: string;
   initials?: string;
   size?: AvatarSize;
@@ -39,12 +40,15 @@ function getInitials(name: string) {
 export function Avatar({ name, size = 'md', initials, src }: AvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const showImage = Boolean(src && failedSrc !== src);
+  const displayName = name?.trim();
+  const label = displayName || 'Unknown person';
 
   return (
     <span
-      aria-label={name}
+      aria-label={label}
       className={`avatar avatar-${size}`}
-      data-tone={getTone(name)}
+      data-placeholder={!showImage && !displayName ? '' : undefined}
+      data-tone={getTone(label)}
       role="img">
       {showImage ? (
         <img
@@ -54,8 +58,10 @@ export function Avatar({ name, size = 'md', initials, src }: AvatarProps) {
           src={src}
           onError={() => setFailedSrc(src)}
         />
+      ) : displayName ? (
+        (initials ?? getInitials(displayName))
       ) : (
-        (initials ?? getInitials(name))
+        <UserRound aria-hidden="true" />
       )}
     </span>
   );
