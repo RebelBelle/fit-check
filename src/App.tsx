@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { ExampleModule } from './docs/types';
 import { PlaygroundResetContext } from './docs/Playground';
-import type { ProductTheme } from './theming/types';
+import {
+  getProductThemeLabel,
+  productThemes,
+  type ProductTheme,
+} from './theming/types';
 import './App.scss';
 
 const examples = Object.entries(
@@ -52,7 +56,7 @@ const navigation = navigationEntries.map((entry) => ({
 const readHash = () => window.location.hash.slice(1);
 
 function App() {
-  const [theme, setTheme] = useState<ProductTheme>('theme-1');
+  const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
   const [exampleReset, setExampleReset] = useState(0);
 
@@ -109,8 +113,11 @@ function App() {
               onChange={(event) =>
                 setTheme(event.currentTarget.value as ProductTheme)
               }>
-              <option value="theme-1">Theme 1</option>
-              <option value="theme-2">Theme 2</option>
+              {productThemes.map((productTheme) => (
+                <option key={productTheme} value={productTheme}>
+                  {getProductThemeLabel(productTheme)}
+                </option>
+              ))}
             </select>
           </label>
         </div>
@@ -120,7 +127,7 @@ function App() {
         <aside className="sidebar" aria-label="Documentation navigation">
           <div className="sidebar-theme-indicator" aria-live="polite">
             <span className="sidebar-eyebrow">Theme</span>
-            <strong>{theme === 'theme-1' ? 'Theme 1' : 'Theme 2'}</strong>
+            <strong>{getProductThemeLabel(theme)}</strong>
           </div>
           <div className="sidebar-topline">
             <span className="sidebar-eyebrow">Components</span>

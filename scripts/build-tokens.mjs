@@ -1,11 +1,13 @@
 // Builds one CSS file per theme from tokens/. Component tokens and the shared
 // control group are emitted; foundation and other semantic tokens resolve into them.
 import StyleDictionary from 'style-dictionary';
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync, rmSync } from 'node:fs';
 
-const themes = readdirSync('tokens/themes')
-  .filter((file) => file.endsWith('.json'))
-  .map((file) => file.replace('.json', ''));
+const themes = globSync('tokens/themes/*.json')
+  .map((file) => file.slice(file.lastIndexOf('/') + 1, -'.json'.length))
+  .sort();
+
+for (const file of globSync('tokens/build/*.css')) rmSync(file);
 
 StyleDictionary.registerTransform({
   name: 'name/product',

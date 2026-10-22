@@ -1,12 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { loadProductThemes } from './theming/types';
 
 async function startApp() {
-  await Promise.all([
-    import('../tokens/build/theme-1.css'),
-    import('../tokens/build/theme-2.css'),
-  ]);
+  await loadProductThemes();
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

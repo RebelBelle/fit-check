@@ -11,7 +11,7 @@ export default defineConfig({
         assetFileNames: (assetInfo) => {
           if (assetInfo.name?.endsWith('.css')) {
             const themeFile = assetInfo.originalFileNames?.find((fileName) =>
-              fileName.includes('tokens/build/theme-'),
+              fileName.includes('tokens/build/'),
             );
 
             if (themeFile) {

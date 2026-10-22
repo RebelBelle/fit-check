@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-10-22
+
+- Themes are discovered by filename: the stem is the theme ID, and theme names are never hard-coded.
+
 ## 2026-10-20
 
 - Docs navigation groups components by purpose, with related form fields under a subgroup within Components rather than purely alphabetically; group membership is explicit example metadata.
