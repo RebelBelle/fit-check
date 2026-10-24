@@ -84,9 +84,7 @@ function App() {
       className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
       href={`#${example.slug}`}
       aria-current={example === active ? 'page' : undefined}>
-      <span
-        className={`nav-symbol nav-symbol-${example.slug}`}
-        aria-hidden="true"></span>
+      <span className="nav-symbol" aria-hidden="true"></span>
       {example.title}
       <span className="nav-count">{String(number).padStart(2, '0')}</span>
     </a>
@@ -136,8 +134,7 @@ function App() {
             <ul className="side-nav-list">
               {navigation.map((entry) => (
                 <li
-                  key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}
-                  className={entry.grouped ? 'chevron-here' : undefined}>
+                  key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
                   {entry.grouped ? (
                     <>
                       <span className="nav-item">

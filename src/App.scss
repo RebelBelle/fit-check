@@ -457,13 +457,6 @@ h1 {
   display: flex;
   justify-content: space-between;
   margin-bottom: 1.125rem;
-
-  h2 {
-    font-size: 1rem;
-    font-weight: 650;
-    letter-spacing: -0.025em;
-    margin: 0.25rem 0 0;
-  }
 }
 
 .inspector-reset {
@@ -662,10 +655,6 @@ h1 {
   color: oklch(68% 0.015 255deg);
   font-family: 'DM Mono', monospace;
   font-size: 0.75rem;
-
-  span {
-    margin-left: 0.25rem;
-  }
 }
 
 .code-muted {
@@ -693,11 +682,6 @@ h1 {
 
 .component-section {
   margin-top: var(--tool-space-lg);
-
-  > h2 {
-    font-size: 1.1rem;
-    margin: 0 0 var(--tool-space-md);
-  }
 }
 
 .accessibility-note {
