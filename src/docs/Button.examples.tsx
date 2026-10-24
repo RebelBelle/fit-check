@@ -7,7 +7,7 @@ import {
   type ButtonVariant,
 } from '../components/Button';
 import { Pencil } from 'lucide-react';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { forcedClass, stateComments } from './states';
 import type { ProductTheme } from '../theming/types';
@@ -94,13 +94,12 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
           />
         </>
       }
-      code={{
-        component: kind === 'icon button' ? 'IconButton' : 'Button',
-        props: propsText,
-        comment: stateComment,
-        children:
-          kind === 'icon button' ? '<Pencil aria-hidden="true" />' : label,
-      }}
+      code={createCodeSample(
+        kind === 'icon button' ? 'IconButton' : 'Button',
+        propsText,
+        stateComment,
+        kind === 'icon button' ? '<Pencil aria-hidden="true" />' : label,
+      )}
     />
   );
 }

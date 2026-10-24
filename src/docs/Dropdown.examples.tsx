@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Dropdown, type DropdownItem } from '../components/Dropdown';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -94,10 +94,10 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
           />
         </div>
       }
-      code={{
-        component: 'Dropdown',
-        props: `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
-      }}
+      code={createCodeSample(
+        'Dropdown',
+        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
+      )}
     />
   );
 }

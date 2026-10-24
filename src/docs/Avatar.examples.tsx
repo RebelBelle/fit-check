@@ -6,7 +6,7 @@ import {
   type AvatarGroupItem,
   type AvatarSize,
 } from '../components/Avatar';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -82,24 +82,18 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
       }
       code={
         isGroup
-          ? {
-              component: 'AvatarGroup',
-              props: `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : 'initialsAvatars'}} size="${size}"`,
-            }
+          ? createCodeSample(
+              'AvatarGroup',
+              `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : 'initialsAvatars'}} size="${size}"`,
+            )
           : isImage
-            ? {
-                component: 'Avatar',
-                props: `name="Jordan Lee" src={portrait} size="${size}"`,
-              }
+            ? createCodeSample(
+                'Avatar',
+                `name="Jordan Lee" src={portrait} size="${size}"`,
+              )
             : isPlaceholder
-              ? {
-                  component: 'Avatar',
-                  props: `size="${size}"`,
-                }
-              : {
-                  component: 'Avatar',
-                  props: `name="Darth Vader" size="${size}"`,
-                }
+              ? createCodeSample('Avatar', `size="${size}"`)
+              : createCodeSample('Avatar', `name="Darth Vader" size="${size}"`)
       }
     />
   );

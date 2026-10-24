@@ -4,7 +4,7 @@ import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Avatar } from '../components/Avatar';
 import { Card, CardImage } from '../components/Card';
 import { Dropdown, type DropdownItem } from '../components/Dropdown';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -134,11 +134,12 @@ function CardExample({ theme }: { theme: ProductTheme }) {
           )}
         </>
       }
-      code={{
-        component: 'Card',
-        props: propsText,
-        children: isHorizontal ? profileEmailContent : body,
-      }}
+      code={createCodeSample(
+        'Card',
+        propsText,
+        undefined,
+        isHorizontal ? profileEmailContent : body,
+      )}
     />
   );
 }

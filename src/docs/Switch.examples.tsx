@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Switch, type SwitchLabelPosition } from '../components/Switch';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
@@ -47,11 +47,7 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
           {stateControl}
         </>
       }
-      code={{
-        component: 'Switch',
-        props: propsText,
-        comment: stateComment,
-      }}
+      code={createCodeSample('Switch', propsText, stateComment)}
     />
   );
 }

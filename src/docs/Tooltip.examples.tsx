@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { IconButton } from '../components/Button';
 import type { TooltipPlacement } from '../components/Tooltip';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -41,11 +41,12 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
           }}
         />
       }
-      code={{
-        component: 'IconButton',
-        props: propsText,
-        children: `<Pencil aria-hidden="true" />`,
-      }}
+      code={createCodeSample(
+        'IconButton',
+        propsText,
+        undefined,
+        `<Pencil aria-hidden="true" />`,
+      )}
     />
   );
 }

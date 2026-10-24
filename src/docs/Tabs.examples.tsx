@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Tabs, type TabsItem } from '../components/Tabs';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
@@ -34,10 +34,10 @@ function TabsExample({ theme }: { theme: ProductTheme }) {
       inspector={
         <p>Use the tab keys or select a section to change the content.</p>
       }
-      code={{
-        component: 'Tabs',
-        props: 'label={label} items={items} defaultValue={items[0].value}',
-      }}
+      code={createCodeSample(
+        'Tabs',
+        'label={label} items={items} defaultValue={items[0].value}',
+      )}
     />
   );
 }
