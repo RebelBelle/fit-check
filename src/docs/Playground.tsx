@@ -17,6 +17,15 @@ type CodeSampleProps = {
   children?: ReactNode; // omit for self-closing components like Input
 };
 
+export function createCodeSample(
+  component: string,
+  props: string,
+  comment?: string,
+  children?: ReactNode,
+): CodeSampleProps {
+  return { component, props, comment, children };
+}
+
 function CodeSample({ component, props, comment, children }: CodeSampleProps) {
   return (
     <div className="code-panel">
@@ -69,7 +78,7 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
 }
 
 type PlaygroundProps = {
-  label: string;
+  label?: string;
   theme: ProductTheme;
   preview: ReactNode;
   inspector: ReactNode;
@@ -84,6 +93,8 @@ export function Playground({
   code,
 }: PlaygroundProps) {
   const resetExample = use(PlaygroundResetContext);
+  const playgroundLabel =
+    label ?? `Interactive ${code.component.replace(/Group$/, '')} Example`;
   const [changedControls, setChangedControls] = useState<
     Record<string, boolean>
   >({});
@@ -93,7 +104,7 @@ export function Playground({
   };
 
   return (
-    <section className="playground" aria-label={label}>
+    <section className="playground" aria-label={playgroundLabel}>
       <div className="playground-canvas">
         <div className="section-kicker">Preview</div>
         <div className="preview-stage">

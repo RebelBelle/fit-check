@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Textarea } from '../components/Textarea';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -33,7 +33,6 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Textarea Example"
       theme={theme}
       preview={
         <Textarea
@@ -54,11 +53,7 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
           {requiredControl}
         </>
       }
-      code={{
-        component: 'Textarea',
-        props: propsText,
-        comment: stateComment,
-      }}
+      code={createCodeSample('Textarea', propsText, stateComment)}
     />
   );
 }

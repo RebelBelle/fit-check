@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Checkbox } from '../components/Checkbox';
 import { CheckboxGroup } from '../components/CheckboxGroup';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
@@ -42,7 +42,6 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Checkbox Example"
       theme={theme}
       preview={
         <CheckboxGroup
@@ -72,12 +71,12 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
           />
         </>
       }
-      code={{
-        component: 'CheckboxGroup',
-        props: propsText,
-        children: childrenCode,
-        comment: stateComment,
-      }}
+      code={createCodeSample(
+        'CheckboxGroup',
+        propsText,
+        stateComment,
+        childrenCode,
+      )}
     />
   );
 }

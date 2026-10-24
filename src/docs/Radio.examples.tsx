@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Radio } from '../components/Radio';
 import { RadioGroup } from '../components/RadioGroup';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
@@ -42,7 +42,6 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Radio Example"
       theme={theme}
       preview={
         <RadioGroup
@@ -72,12 +71,12 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
           />
         </>
       }
-      code={{
-        component: 'RadioGroup',
-        props: propsText,
-        children: childrenCode,
-        comment: stateComment,
-      }}
+      code={createCodeSample(
+        'RadioGroup',
+        propsText,
+        stateComment,
+        childrenCode,
+      )}
     />
   );
 }

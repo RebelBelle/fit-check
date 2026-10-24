@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Select } from '../components/Select';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -42,7 +42,6 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Select Example"
       theme={theme}
       preview={
         <Select
@@ -67,12 +66,7 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
           {requiredControl}
         </>
       }
-      code={{
-        component: 'Select',
-        props: propsText,
-        children: optionCode,
-        comment: stateComment,
-      }}
+      code={createCodeSample('Select', propsText, stateComment, optionCode)}
     />
   );
 }

@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState, type ChangeEvent } from 'react';
 import { Input } from '../components/Input';
-import { Playground } from './Playground';
+import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
@@ -49,7 +49,6 @@ function InputExample({ theme }: { theme: ProductTheme }) {
   ].join(' ');
   return (
     <Playground
-      label="Interactive Input example"
       theme={theme}
       preview={
         <Input
@@ -73,12 +72,11 @@ function InputExample({ theme }: { theme: ProductTheme }) {
           {requiredControl}
         </>
       }
-      code={{
-        component: 'Input',
-        props: propsText,
-        comment:
-          stateComment ?? '{/* Validation updates as the value changes */}',
-      }}
+      code={createCodeSample(
+        'Input',
+        propsText,
+        stateComment ?? '{/* Validation updates as the value changes */}',
+      )}
     />
   );
 }
