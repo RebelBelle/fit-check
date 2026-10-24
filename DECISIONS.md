@@ -35,9 +35,9 @@
 - Docs: custom lightweight page with glob-registered `*.examples.tsx`, not Storybook. Sidebar, page text, and the shared playground template are generated from the example modules, so a new component needs only its example file.
 - Docs UI owns `--tool-*` tokens; product themes provide `--product-*` tokens only inside `ProductThemeScope`. Switching themes never restyles the docs shell.
 - Styles are SCSS; generated token CSS is the exception.
-- Design-tool agnostic: nothing depends on a specific design source. No design-tool audit; generic themes stand in for one.
+- Design-tool agnostic: nothing depends on a specific design source.
+- Design-tool audit is optional and post-core; generic themes stand in for now.
 - Single running DECISIONS log. No separate `adr/` folder.
 - Tooling: Prettier with eslint-config-prettier; Stylelint applies `strict-value` to selected properties in component styles.
 - No extra Button class namespace or keyed example registry; examples remain glob-registered.
-- Contracts (`*.contract.ts` plus a generated JSON snapshot) remain deferred; revisit the plan now that Input and Card exist before adding contract files.
 - Accepted risk: GHSA-vfj7-8cjw-p6xm (braces) via stylelint. Dev-only, no untrusted input, no patched version. Recheck around 2026-10-31.

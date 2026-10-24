@@ -16,6 +16,22 @@
   --tool-color-on-accent: oklch(99% 0.003 255deg);
   --tool-color-focus: oklch(59% 0.16 275deg);
   --tool-opacity-disabled: 50%;
+  --tool-glass-background:
+    radial-gradient(
+      ellipse at 12% 12%,
+      oklch(89% 0.035 294deg / 30%),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 92% 88%,
+      oklch(89% 0.03 225deg / 30%),
+      transparent 62%
+    ),
+    linear-gradient(
+      145deg,
+      oklch(98% 0.004 275deg / 70%),
+      oklch(95% 0.014 278deg / 62%)
+    );
   --tool-radius-sm: 0.5rem;
   --tool-radius-md: 1rem;
   --tool-radius-lg: 1.5rem;
@@ -25,6 +41,9 @@
   --tool-space-lg: 1rem;
   --tool-shadow-low:
     0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%);
+  --tool-shadow-panel:
+    0 14px 36px oklch(35% 0.025 275deg / 6%),
+    0 3px 10px oklch(35% 0.025 275deg / 3%);
 
   background: var(--tool-color-page);
   color: var(--tool-color-ink);
@@ -89,8 +108,8 @@ p {
 
 h1 {
   color: var(--tool-color-ink);
-  font-size: 2rem;
-  font-weight: 650;
+  font-size: 3rem;
+  font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.15;
   margin: 0 0 0.5rem;
@@ -385,16 +404,13 @@ h1 {
 
 .playground {
   display: grid;
-  gap: 0;
+  gap: 0.875rem;
   grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.85fr);
   padding-top: 0.5rem;
 }
 
 .playground-canvas {
   align-items: center;
-  background-color: var(--tool-color-surface-raised);
-  border: 1px solid var(--tool-color-border);
-  border-radius: var(--tool-radius-md) 0 0 var(--tool-radius-md);
   display: flex;
   justify-content: center;
   min-height: 18.75rem;
@@ -410,6 +426,9 @@ h1 {
 
 .playground-canvas,
 .playground-inspector {
+  background: var(--tool-color-surface-raised);
+  border-radius: var(--tool-radius-md);
+  box-shadow: var(--tool-shadow-panel);
   padding: 1rem;
 }
 
@@ -433,18 +452,18 @@ h1 {
   }
 }
 
-.playground-inspector {
-  background: var(--tool-color-surface);
-  border: 1px solid var(--tool-color-border);
-  border-left: 0;
-  border-radius: 0 var(--tool-radius-md) var(--tool-radius-md) 0;
-}
-
 .inspector-heading {
   align-items: center;
   display: flex;
   justify-content: space-between;
   margin-bottom: 1.125rem;
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin: 0.25rem 0 0;
+  }
 }
 
 .inspector-reset {
@@ -515,13 +534,6 @@ h1 {
   align-items: center;
   display: flex;
   gap: 0.5rem;
-}
-
-.inspector-heading h2 {
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  margin: 0.25rem 0 0;
 }
 
 .inspector-live {
@@ -727,13 +739,12 @@ h1 {
   }
 
   .playground-canvas {
-    border-radius: var(--tool-radius-md) var(--tool-radius-md) 0 0;
+    border-radius: var(--tool-radius-md);
     min-height: 16rem;
   }
 
   .playground-inspector {
-    border-left: 1px solid var(--tool-color-border);
-    border-radius: 0 0 var(--tool-radius-md) var(--tool-radius-md);
+    border-radius: var(--tool-radius-md);
   }
 
   .code-panel {

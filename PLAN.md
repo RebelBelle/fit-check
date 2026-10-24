@@ -17,6 +17,7 @@
 - [x] `[KL]` Reused tooling and conventions from existing projects, including Prettier, additional ESLint rules, and strict-value enforcement.
 - [x] `[KL]` Replaced the separate ADR folder with a single running `DECISIONS.md`.
 - [x] Theme files, three-tier token architecture, token build pipeline, and successful theme-swap test.
+- [x] `[KL]` Dynamic theme discovery: themes are discovered by filename from `tokens/themes/*.json` (build) and `tokens/build/*.css` (runtime). The picker, scope, and types contain no hard-coded theme names. Adding or removing a theme is one file plus a token build.
 - [x] Custom documentation shell, theme switcher, and glob-registered examples.
 - [x] `[KL]` Adopted SCSS rather than CSS.
 - [x] `[KL]` Git hooks: pre-commit auto-fixes staged files with lint-staged, pre-push runs the full check; CI stays the enforcement layer and now runs the format check.
@@ -44,16 +45,15 @@ Build components incrementally, reusing shared tokens and established patterns r
 
 ## 3. Concrete Core-Slice Order
 
-1. **Finish Input** — add the required-state example and live-validation demo.
-2. **Complete documentation templates** — finish reusable left navigation and playground; perform the lean-down pass.
-3. **Build remaining components in order:**
+1. **Complete documentation templates** — finish reusable left navigation and playground; perform the lean-down pass.
+2. **Build remaining components in order:**
    - [ ] Dialog (Radix; first to cut)
-4. **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
-5. **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.
-6. **Add requirements and enforcement** — document accessibility and behavior rules, implement automated checks, and verify CI catches stale generated artifacts.
-7. **Generate agent guidance** — generate `SKILL.md` and `AGENTS.md` from contracts and direct agents to the authored requirements.
-8. **Run validation** — complete token-change and hardcoded-hex smoke tests, verify theme isolation, and run the with/without-skill evaluation.
-9. **Finish contributor documentation** — document versioning rules in `CONTRIBUTING.md` and ensure key architectural decisions are recorded in `DECISIONS.md`.
+3. **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
+4. **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.
+5. **Add requirements and enforcement** — document accessibility and behavior rules, implement automated checks, and verify CI catches stale generated artifacts.
+6. **Generate agent guidance** — generate `SKILL.md` and `AGENTS.md` from contracts and direct agents to the authored requirements.
+7. **Run validation** — complete token-change and hardcoded-hex smoke tests, verify theme isolation, and run the with/without-skill evaluation.
+8. **Finish contributor documentation** — document versioning rules in `CONTRIBUTING.md` and ensure key architectural decisions are recorded in `DECISIONS.md`.
 
 ## 4. Documentation and Reference Page
 
@@ -81,6 +81,7 @@ Build components incrementally, reusing shared tokens and established patterns r
 - [ ] Add Dialog accessibility requirements only if Dialog ships.
 - [ ] Document breaking, minor, and patch changes in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 - [ ] Record token-tier, theme-isolation, and contract-format decisions in `DECISIONS.md`.
+- [ ] `[KL]` Theme completeness check: fail the token build when a theme JSON is missing a required token, since discovery now accepts any file in `tokens/themes/`.
 
 ## 7. Validation
 
