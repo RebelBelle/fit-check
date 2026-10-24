@@ -761,13 +761,12 @@ h1 {
   }
 
   .sidebar {
-    align-items: center;
+    align-items: stretch;
     background: var(--tool-color-page);
     border-bottom: 1px solid var(--tool-color-border);
     border-right: 0;
-    flex-direction: row;
+    flex-direction: column;
     min-height: auto;
-    overflow-x: auto;
     padding: 1rem;
     position: relative;
     top: auto;
@@ -778,14 +777,14 @@ h1 {
   }
 
   .side-nav {
-    white-space: nowrap;
+    min-width: 0;
   }
 
   .side-nav-list,
   .nav-sublist {
-    align-items: center;
+    align-items: stretch;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
   }
 
   .side-nav-list {
@@ -794,19 +793,17 @@ h1 {
 
   .nav-sublist {
     gap: var(--tool-space-xs);
-    padding-inline-start: 0;
   }
 
   .nav-link {
     min-height: 2rem;
+    min-width: 0;
   }
 
   .sidebar-theme-indicator {
-    flex: none;
     flex-direction: column;
     gap: 0.15rem;
-    margin: 0 0.75rem 0 0;
-    white-space: nowrap;
+    margin: 0 0.5rem 1rem;
   }
 
   .page-container {
