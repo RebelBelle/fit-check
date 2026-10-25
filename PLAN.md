@@ -39,25 +39,22 @@
 - [x] Tabs — accessible tab navigation with selectable content panels and keyboard interaction.
 - [x] Textarea - reusing shared control tokens and the Input wrapper.
 - [x] Tooltip - placement options.
-- [ ] Dialog — use Radix, with a TypeScript contract and accessibility requirements. **First component to cut if scope grows.**
+- [ ] Dialog — native <dialog>, with a confirm variant, a TypeScript contract, and accessibility requirements. **First component to cut if scope grows.**
 
 Build components incrementally, reusing shared tokens and established patterns rather than introducing unnecessary abstractions.
 
 ## 3. Concrete Core-Slice Order
 
-1. **Complete documentation templates** — finish reusable left navigation and playground; perform the lean-down pass.
-2. **Build remaining components in order:**
-   - [ ] Dialog (Radix; first to cut)
-3. **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
-4. **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.
-5. **Add requirements and enforcement** — document accessibility and behavior rules, implement automated checks, and verify CI catches stale generated artifacts.
-6. **Generate agent guidance** — generate `SKILL.md` and `AGENTS.md` from contracts and direct agents to the authored requirements.
-7. **Run validation** — complete token-change and hardcoded-hex smoke tests, verify theme isolation, and run the with/without-skill evaluation.
-8. **Finish contributor documentation** — document versioning rules in `CONTRIBUTING.md` and ensure key architectural decisions are recorded in `DECISIONS.md`.
+- [x] **Documentation templates** — reusable left navigation and playground; perform the lean-down pass.
+- [ ] **Define and implement contracts** — establish the typed contract format, create contracts for shipped components, and generate the committed JSON snapshot.
+- [ ] **Complete documentation** — finish component examples and assemble the reference page, adding layout primitives only when needed.
+- [ ] **Add requirements and enforcement** — document accessibility and behavior rules, implement automated checks, and verify CI catches stale generated artifacts.
+- [ ] **Generate agent guidance** — generate `SKILL.md` and `AGENTS.md` from contracts and direct agents to the authored requirements.
+- [ ] **Run validation** — complete token-change and hardcoded-hex smoke tests, verify theme isolation, and run the with/without-skill evaluation.
+- [ ] **Finish contributor documentation** — document versioning rules in `CONTRIBUTING.md` and ensure key architectural decisions are recorded in `DECISIONS.md`.
 
 ## 4. Documentation and Reference Page
 
-- [ ] `[KL]` Complete reusable documentation templates, including left navigation and a playground; finish the lean-down pass.
 - [ ] Finish examples for the component set, covering declared variants and meaningful states.
 - [ ] Assemble a useful reference page with a page header, component grid, form, and confirm dialog if Dialog ships.
 - [ ] Add Stack, Grid, Container, Text, and AppShell only where a component or reference-page requirement justifies them. Reuse existing shell work rather than rebuilding it.

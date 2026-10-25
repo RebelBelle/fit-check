@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-10-24
+
+- Dialog uses the native `<dialog>` element rather than a third-party primitive, consistent with the preference for native controls.
+
 ## 2026-10-22
 
 - Themes are discovered by filename: the stem is the theme ID, and theme names are never hard-coded.
