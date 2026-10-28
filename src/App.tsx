@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
 import { PlaygroundResetContext } from './docs/Playground';
 import {
@@ -54,6 +55,7 @@ const navigation = navigationEntries.map((entry) => ({
 }));
 
 const readHash = () => window.location.hash.slice(1);
+const brandName = 'Fit Check';
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
@@ -61,6 +63,8 @@ function App() {
   const [exampleReset, setExampleReset] = useState(0);
 
   useEffect(() => {
+    document.title = `${brandName} · Component Workbench`;
+
     const onHashChange = () => {
       const next = readHash();
       if (examples.some((example) => example.slug === next)) {
@@ -96,11 +100,8 @@ function App() {
         Skip to content
       </a>
       <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Fit-Check home">
-          <span className="wordmark-mark" aria-hidden="true">
-            f
-          </span>
-          <span>Fit Check</span>
+        <a className="brand-logo" href="#top" aria-label={`${brandName} home`}>
+          <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
           <label className="theme-control">

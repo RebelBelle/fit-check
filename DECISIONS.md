@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-10-27
+
+- App shell tokens use `--app-*` to distinguish system UI from themeable `--product-*` values.
+
+## 2026-10-26
+
+- Documentation accent shades are generated deterministically from one OKLCH seed in Sass; semantic shell colors reference scale steps, and chroma tapers toward neutral at both ends with sRGB gamut mapping.
+
 ## 2026-10-24
 
 - Dialog uses the native `<dialog>` element rather than a third-party primitive, consistent with the preference for native controls.
@@ -37,7 +45,7 @@
 - Tokens: DTCG JSON in three tiers (foundation, semantic, component), built with Style Dictionary into `tokens/build` and compiled to CSS variables. Themes change foundation values only.
 - Themes: `theme-1` and `theme-2` are generic and share the same semantic names. Theme values live in `tokens/themes`; theme runtime code lives in `src/theming`. Swap test passed with zero component edits and nothing needed fixing.
 - Docs: custom lightweight page with glob-registered `*.examples.tsx`, not Storybook. Sidebar, page text, and the shared playground template are generated from the example modules, so a new component needs only its example file.
-- Docs UI owns `--tool-*` tokens; product themes provide `--product-*` tokens only inside `ProductThemeScope`. Switching themes never restyles the docs shell.
+- Docs UI owns `--app-*` tokens; product themes provide `--product-*` tokens only inside `ProductThemeScope`. Switching themes never restyles the docs shell.
 - Styles are SCSS; generated token CSS is the exception.
 - Design-tool agnostic: nothing depends on a specific design source.
 - Design-tool audit is optional and post-core; generic themes stand in for now.
