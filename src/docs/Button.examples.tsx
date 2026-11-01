@@ -6,6 +6,7 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '../components/Button';
+import { buttonContract } from '../components/Button.contract';
 import { Pencil } from 'lucide-react';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
@@ -105,11 +106,8 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 }
 
 const buttonExample: ExampleModule = {
-  title: 'Button',
-  description:
-    'An interactive UI element that triggers a specific action when clicked.',
-  accessibility:
-    'Button uses native keyboard behavior, a visible focus ring, and the native disabled state. Its transitions stop when reduced motion is preferred.',
+  title: buttonContract.name,
+  description: buttonContract.purpose,
   Example: ButtonExample,
 };
 

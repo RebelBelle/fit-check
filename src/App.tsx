@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Logo } from './core/Logo';
+import { buttonContract } from './components/Button.contract';
 import type { ExampleModule } from './docs/types';
 import { PlaygroundResetContext } from './docs/Playground';
 import {
@@ -79,6 +80,12 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
+  const accessibilityNotes =
+    active.slug === 'button'
+      ? buttonContract.a11y
+      : active.accessibility
+        ? [active.accessibility]
+        : [];
   const renderNavLink = ({
     example,
     number,
@@ -167,7 +174,7 @@ function App() {
                 <section id={active.slug} className="page-heading">
                   <div>
                     <h1>{active.title}</h1>
-                    <p className="page-description">{active.description}</p>
+                    <p className="component-purpose">{active.description}</p>
                   </div>
                 </section>
                 <PlaygroundResetContext
@@ -187,7 +194,7 @@ function App() {
                   <div>
                     <h2 id={`${active.slug}-accessibility`}>Accessibility</h2>
                   </div>
-                  <p>{active.accessibility}</p>
+                  <p>{accessibilityNotes.join(' ')}</p>
                 </section>
               </>
             ) : (
