@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import buttonContractData from './components/Button.contract.json';
+import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
-import { buttonContract } from './components/Button.contract';
 import type { ExampleModule } from './docs/types';
 import { PlaygroundResetContext } from './docs/Playground';
 import {
@@ -9,6 +10,57 @@ import {
   type ProductTheme,
 } from './theming/types';
 import './App.scss';
+
+const buttonContract = validateComponentContract(buttonContractData);
+const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
+
+function highlightJsonLine(line: string) {
+  const parts = line.split(
+    /("(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}[\],:])/g,
+  );
+
+  return parts.map((part, index) => {
+    if (!part) return null;
+
+    if (part.startsWith('"')) {
+      const isKey = parts.slice(index + 1).find((nextPart) => nextPart.trim());
+
+      return (
+        <span
+          className={isKey === ':' ? 'code-attribute' : 'code-string'}
+          key={index}>
+          {part}
+        </span>
+      );
+    }
+
+    if (/^-?\d/.test(part)) {
+      return (
+        <span className="code-number" key={index}>
+          {part}
+        </span>
+      );
+    }
+
+    if (/^(true|false|null)$/.test(part)) {
+      return (
+        <span className="code-component" key={index}>
+          {part}
+        </span>
+      );
+    }
+
+    if (/^[{}[\],:]$/.test(part)) {
+      return (
+        <span className="code-muted" key={index}>
+          {part}
+        </span>
+      );
+    }
+
+    return part;
+  });
+}
 
 const examples = Object.entries(
   import.meta.glob<ExampleModule>('./docs/*.examples.tsx', {
@@ -62,6 +114,8 @@ function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
   const [exampleReset, setExampleReset] = useState(0);
+  const [contractPanelOpen, setContractPanelOpen] = useState(false);
+  const [contractPanelMounted, setContractPanelMounted] = useState(false);
 
   useEffect(() => {
     document.title = `${brandName} · Component Workbench`;
@@ -80,12 +134,18 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
-  const accessibilityNotes =
-    active.slug === 'button'
-      ? buttonContract.a11y
-      : active.accessibility
-        ? [active.accessibility]
-        : [];
+  const isButton = active.slug === 'button';
+  const workbenchClassName =
+    isButton && contractPanelMounted
+      ? contractPanelOpen
+        ? 'workbench workbench-contract-open'
+        : 'workbench workbench-contract-closing'
+      : 'workbench';
+  const accessibilityNotes = isButton
+    ? buttonContract.a11y
+    : active.accessibility
+      ? [active.accessibility]
+      : [];
   const renderNavLink = ({
     example,
     number,
@@ -129,7 +189,7 @@ function App() {
         </div>
       </header>
 
-      <div className="workbench">
+      <div className={workbenchClassName}>
         <aside className="sidebar" aria-label="Documentation navigation">
           <div className="sidebar-theme-indicator" aria-live="polite">
             <span className="sidebar-eyebrow">Theme</span>
@@ -176,6 +236,23 @@ function App() {
                     <h1>{active.title}</h1>
                     <p className="component-purpose">{active.description}</p>
                   </div>
+                  {isButton && (
+                    <button
+                      aria-controls="button-contract-panel"
+                      aria-expanded={contractPanelOpen}
+                      className="contract-toggle"
+                      onClick={() => {
+                        if (contractPanelOpen) {
+                          setContractPanelOpen(false);
+                        } else {
+                          setContractPanelMounted(true);
+                          setContractPanelOpen(true);
+                        }
+                      }}
+                      type="button">
+                      {contractPanelOpen ? 'Hide JSON' : 'Show JSON'}
+                    </button>
+                  )}
                 </section>
                 <PlaygroundResetContext
                   value={() => setExampleReset((value) => value + 1)}>
@@ -204,6 +281,47 @@ function App() {
             )}
           </div>
         </main>
+        {isButton && contractPanelMounted && (
+          <aside
+            aria-labelledby="button-contract-heading"
+            aria-hidden={!contractPanelOpen}
+            className={`code-panel contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
+            id="button-contract-panel"
+            inert={!contractPanelOpen}
+            onAnimationEnd={(event) => {
+              if (
+                !contractPanelOpen &&
+                event.animationName === 'soft-expand' &&
+                event.currentTarget.classList.contains('animate-expand-reverse')
+              ) {
+                setContractPanelMounted(false);
+              }
+            }}>
+            <div
+              aria-level={2}
+              className="code-heading"
+              id="button-contract-heading"
+              role="heading">
+              <span>
+                <span className="code-mark" aria-hidden="true">
+                  ⌘
+                </span>{' '}
+                Button Contract
+              </span>
+              <span className="code-language">JSON</span>
+            </div>
+            <pre>
+              <code>
+                {buttonContractJson.split('\n').map((line, index, lines) => (
+                  <span key={index}>
+                    {highlightJsonLine(line)}
+                    {index < lines.length - 1 ? '\n' : ''}
+                  </span>
+                ))}
+              </code>
+            </pre>
+          </aside>
+        )}
       </div>
     </div>
   );

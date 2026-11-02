@@ -6,7 +6,8 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '../components/Button';
-import { buttonContract } from '../components/Button.contract';
+import buttonContractData from '../components/Button.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { Pencil } from 'lucide-react';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
@@ -14,12 +15,22 @@ import { forcedClass, stateComments } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
-type ButtonState = 'default' | 'hover' | 'focus' | 'disabled';
+const buttonContract = validateComponentContract(buttonContractData);
+
+type ButtonState =
+  'default' | 'hover' | 'focus' | 'active' | 'disabled' | 'loading';
 type ButtonKind = 'button' | 'icon button';
 
 const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
-const states: ButtonState[] = ['default', 'hover', 'focus', 'disabled'];
+const states: ButtonState[] = [
+  'default',
+  'hover',
+  'focus',
+  'active',
+  'disabled',
+  'loading',
+];
 
 function ButtonExample({ theme }: { theme: ProductTheme }) {
   const [kind, setKind] = useState<ButtonKind>('button');
@@ -29,17 +40,22 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 
   const propsText =
     kind === 'icon button'
-      ? [`label="Edit"`, ...(state === 'disabled' ? ['disabled'] : [])].join(
-          ' ',
-        )
+      ? [
+          `label="Edit"`,
+          ...(state === 'disabled' ? ['disabled'] : []),
+          ...(state === 'loading' ? ['loading'] : []),
+        ].join(' ')
       : [
           `variant="${variant}"`,
           `size="${size}"`,
           ...(state === 'disabled' ? ['disabled'] : []),
+          ...(state === 'loading' ? ['loading'] : []),
         ].join(' ');
 
   const label = 'Edit';
-  const stateComment = stateComments[state] ?? '';
+  const stateComment =
+    stateComments[state] ??
+    (state === 'active' ? '{/* Active preview */}' : '');
 
   return (
     <Playground
@@ -50,7 +66,8 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
           <IconButton
             label="Edit"
             disabled={state === 'disabled'}
-            className={forcedClass[state]}>
+            loading={state === 'loading'}
+            className={state === 'active' ? 'is-active' : forcedClass[state]}>
             <Pencil aria-hidden="true" />
           </IconButton>
         ) : (
@@ -58,7 +75,8 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             variant={variant}
             size={size}
             disabled={state === 'disabled'}
-            className={forcedClass[state]}>
+            loading={state === 'loading'}
+            className={state === 'active' ? 'is-active' : forcedClass[state]}>
             {label}
           </Button>
         )
@@ -89,6 +107,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
           )}
           <SegmentedControl
             legend="State"
+            className="button-state-control"
             options={states}
             value={state}
             onChange={setState}

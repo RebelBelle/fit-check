@@ -9,6 +9,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   ref?: Ref<HTMLButtonElement>;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  loading?: boolean;
 };
 
 export type IconButtonProps = Omit<
@@ -29,6 +30,8 @@ export function Button({
   size = 'md',
   className = '',
   type = 'button',
+  disabled = false,
+  loading = false,
   ref,
   ...props
 }: ButtonProps) {
@@ -38,6 +41,8 @@ export function Button({
       ref={ref}
       type={type}
       {...props}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
     />
   );
 }

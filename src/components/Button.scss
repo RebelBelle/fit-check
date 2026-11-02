@@ -22,6 +22,11 @@
     outline-offset: 3px;
   }
 
+  &:active:not(:disabled),
+  &.is-active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   &.button-sm {
     font-size: var(--product-button-sm-font-size);
     min-height: var(--product-button-sm-min-height);
