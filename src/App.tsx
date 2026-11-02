@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import avatarContractData from './components/Avatar.contract.json';
 import buttonContractData from './components/Button.contract.json';
+import checkboxContractData from './components/Checkbox.contract.json';
 import cardContractData from './components/Card.contract.json';
 import checkboxGroupContractData from './components/CheckboxGroup.contract.json';
 import dropdownContractData from './components/Dropdown.contract.json';
@@ -24,6 +25,7 @@ import {
 import './App.scss';
 
 const buttonContract = validateComponentContract(buttonContractData);
+const checkboxContract = validateComponentContract(checkboxContractData);
 const avatarContract = validateComponentContract(avatarContractData);
 const cardContract = validateComponentContract(cardContractData);
 const checkboxGroupContract = validateComponentContract(
@@ -39,6 +41,7 @@ const tabsContract = validateComponentContract(tabsContractData);
 const textareaContract = validateComponentContract(textareaContractData);
 const tooltipContract = validateComponentContract(tooltipContractData);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
+const checkboxContractJson = JSON.stringify(checkboxContractData, null, 2);
 const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 const cardContractJson = JSON.stringify(cardContractData, null, 2);
 const checkboxGroupContractJson = JSON.stringify(
@@ -179,7 +182,8 @@ function App() {
   const isButton = active.slug === 'button';
   const isAvatar = active.slug === 'avatar';
   const isCard = active.slug === 'card';
-  const isCheckboxGroup = active.slug === 'checkbox';
+  const isCheckbox = active.slug === 'checkbox';
+  const isCheckboxGroup = active.slug === 'checkboxgroup';
   const isDropdown = active.slug === 'dropdown';
   const isInput = active.slug === 'input';
   const isButtonIcon = active.slug === 'buttonicon';
@@ -193,6 +197,7 @@ function App() {
     isButton ||
     isAvatar ||
     isCard ||
+    isCheckbox ||
     isCheckboxGroup ||
     isDropdown ||
     isInput ||
@@ -209,52 +214,56 @@ function App() {
       ? avatarContract
       : isCard
         ? cardContract
-        : isCheckboxGroup
-          ? checkboxGroupContract
-          : isDropdown
-            ? dropdownContract
-            : isInput
-              ? inputContract
-              : isRadioGroup
-                ? radioGroupContract
-                : isSelect
-                  ? selectContract
-                  : isSwitch
-                    ? switchContract
-                    : isTabs
-                      ? tabsContract
-                      : isTextarea
-                        ? textareaContract
-                        : isTooltip
-                          ? tooltipContract
-                          : isButtonIcon
-                            ? buttonIconContract
-                            : null;
+        : isCheckbox
+          ? checkboxContract
+          : isCheckboxGroup
+            ? checkboxGroupContract
+            : isDropdown
+              ? dropdownContract
+              : isInput
+                ? inputContract
+                : isRadioGroup
+                  ? radioGroupContract
+                  : isSelect
+                    ? selectContract
+                    : isSwitch
+                      ? switchContract
+                      : isTabs
+                        ? tabsContract
+                        : isTextarea
+                          ? textareaContract
+                          : isTooltip
+                            ? tooltipContract
+                            : isButtonIcon
+                              ? buttonIconContract
+                              : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
       ? avatarContractJson
       : isCard
         ? cardContractJson
-        : isCheckboxGroup
-          ? checkboxGroupContractJson
-          : isDropdown
-            ? dropdownContractJson
-            : isInput
-              ? inputContractJson
-              : isRadioGroup
-                ? radioGroupContractJson
-                : isSelect
-                  ? selectContractJson
-                  : isSwitch
-                    ? switchContractJson
-                    : isTabs
-                      ? tabsContractJson
-                      : isTextarea
-                        ? textareaContractJson
-                        : isTooltip
-                          ? tooltipContractJson
-                          : buttonIconContractJson;
+        : isCheckbox
+          ? checkboxContractJson
+          : isCheckboxGroup
+            ? checkboxGroupContractJson
+            : isDropdown
+              ? dropdownContractJson
+              : isInput
+                ? inputContractJson
+                : isRadioGroup
+                  ? radioGroupContractJson
+                  : isSelect
+                    ? selectContractJson
+                    : isSwitch
+                      ? switchContractJson
+                      : isTabs
+                        ? tabsContractJson
+                        : isTextarea
+                          ? textareaContractJson
+                          : isTooltip
+                            ? tooltipContractJson
+                            : buttonIconContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen
@@ -274,6 +283,10 @@ function App() {
       key={example.slug}
       className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
       href={`#${example.slug}`}
+      onClick={() => {
+        setSlug(example.slug);
+        window.scrollTo(0, 0);
+      }}
       aria-current={example === active ? 'page' : undefined}>
       <span className="nav-symbol" aria-hidden="true"></span>
       {example.title}

@@ -1,26 +1,15 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export metadata for the Vite glob registry. */
-import { useState } from 'react';
 import { Checkbox } from '../components/Checkbox';
-import checkboxGroupContractData from '../components/CheckboxGroup.contract.json';
-import { CheckboxGroup } from '../components/CheckboxGroup';
+import checkboxContractData from '../components/Checkbox.contract.json';
 import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
-import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
-const checkboxGroupContract = validateComponentContract(
-  checkboxGroupContractData,
-);
-
-const choices = [
-  { value: 'summary', label: 'Project Summary' },
-  { value: 'activity', label: 'Weekly Activity' },
-];
-const childrenCode = choices
-  .map(({ value, label }) => `<Checkbox value="${value}" label="${label}" />`)
-  .join('\n  ');
+const checkboxContract = validateComponentContract(checkboxContractData);
+const label = 'Email me weekly updates';
+const hint = 'A short summary of product news and improvements';
 
 function CheckboxExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -33,15 +22,10 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     stateClass,
     stateComment,
   } = useFormFieldControls();
-  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
-    'horizontal',
-  );
   const propsText = [
-    'legend="Project Updates"',
-    'name="project-updates"',
-    'defaultValue={[]}',
+    `label="${label}"`,
     `size="${size}"`,
-    `orientation="${orientation}"`,
+    `hint="${hint}"`,
     ...(required ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
   ].join(' ');
@@ -50,47 +34,32 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     <Playground
       theme={theme}
       preview={
-        <CheckboxGroup
-          legend="Project Updates"
-          name="project-updates"
-          defaultValue={[]}
+        <Checkbox
+          label={label}
           size={size}
-          orientation={orientation}
+          hint={hint}
           required={required}
           disabled={state === 'disabled'}
-          className={stateClass}>
-          {choices.map((choice) => (
-            <Checkbox key={choice.value} {...choice} />
-          ))}
-        </CheckboxGroup>
+          className={stateClass}
+        />
       }
       inspector={
         <>
           {sizeControl}
           {stateControl}
           {requiredControl}
-          <SegmentedControl
-            legend="Orientation"
-            options={['vertical', 'horizontal'] as const}
-            value={orientation}
-            onChange={setOrientation}
-          />
         </>
       }
-      code={createCodeSample(
-        'CheckboxGroup',
-        propsText,
-        stateComment,
-        childrenCode,
-      )}
+      code={createCodeSample('Checkbox', propsText, stateComment)}
     />
   );
 }
 
 const checkboxExample: ExampleModule = {
-  title: checkboxGroupContract.name,
+  title: checkboxContract.name,
   group: 'Form Fields',
-  description: checkboxGroupContract.purpose,
+  description: checkboxContract.purpose,
+  accessibility: checkboxContract.a11y.join(' '),
   Example: CheckboxExample,
 };
 

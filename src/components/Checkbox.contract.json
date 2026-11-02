@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "name": "Checkbox",
+  "purpose": "Provides a native checkbox with a visible label and optional hint or error content.",
+  "useInstead": [
+    "Use Checkbox Group to collect independent checkbox choices under one shared group label."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Required visible label content associated with the checkbox."
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown when there is no truthy error."
+    },
+    {
+      "name": "error",
+      "description": "Optional error content; a truthy value takes precedence over hint."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "size",
+      "description": "Sets the checkbox indicator, label, and message size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "id",
+      "description": "Sets the checkbox id; a stable id is generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "description": "Sets the native checkbox value; required when used inside Checkbox Group.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "checked",
+      "description": "Controls the checked state when provided.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "defaultChecked",
+      "description": "Sets the initial checked state for native uncontrolled usage.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the native checkbox.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "required",
+      "description": "Applies native checkbox validation when used outside a Checkbox Group.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the form-group wrapper.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "unchecked",
+    "checked",
+    "hover",
+    "focusVisible",
+    "disabled",
+    "required",
+    "invalid"
+  ],
+  "behaviour": [
+    "Uses checked for controlled selection and defaultChecked for native uncontrolled selection; standard input change handling is forwarded.",
+    "Uses the supplied id or generates a stable id, then associates the visible label with the checkbox.",
+    "Displays a truthy error instead of hint; a truthy message is linked with aria-describedby, and the message container uses aria-live=polite.",
+    "A truthy error sets aria-invalid=true on the native checkbox.",
+    "When used inside Checkbox Group, the group controls name, checked state, size, and required behavior; group disabled combines with the checkbox disabled prop.",
+    "A Checkbox inside Checkbox Group must have a value; omitting it throws an error."
+  ],
+  "layout": [
+    "Places the native checkbox and visible label together in a form-group row, with an optional message below.",
+    "The selected size changes the indicator size and the shared form label and message sizing."
+  ],
+  "a11y": [
+    "Renders a native checkbox and associates its visible label through the supplied or generated id.",
+    "Uses native checkbox keyboard, required, disabled, and form behavior.",
+    "Shows a visible focus ring for keyboard focus-visible.",
+    "A truthy hint or error is connected through aria-describedby and announced by a polite live region; a truthy error also exposes aria-invalid=true."
+  ],
+  "tokens": [
+    "form.choice.sm.indicator-size",
+    "form.choice.md.indicator-size",
+    "form.choice.lg.indicator-size",
+    "form.gap",
+    "form.sm.label-font-size",
+    "form.md.label-font-size",
+    "form.lg.label-font-size",
+    "form.sm.message-font-size",
+    "form.md.message-font-size",
+    "form.lg.message-font-size",
+    "form.label.foreground",
+    "form.hint.foreground",
+    "form.error.foreground"
+  ],
+  "composition": [
+    "Can be used on its own or rendered as an option inside Checkbox Group."
+  ],
+  "rules": [
+    "The props list is selected, not exhaustive; label is required, while hint and error accept content.",
+    "Standard native input attributes are generally forwarded. Checkbox controls type, id, size, value, checked, defaultChecked, disabled, required, onChange, ARIA message attributes, and className; className applies to the wrapper.",
+    "Inside Checkbox Group, value is required and the group overrides name, checked state, size, and required behavior."
+  ]
+}
