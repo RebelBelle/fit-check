@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "name": "Card",
+  "purpose": "Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.",
+  "useInstead": [
+    "Use a dedicated link or button when the entire card represents one interactive action."
+  ],
+  "variants": [
+    {
+      "prop": "layout",
+      "values": ["vertical", "horizontal"],
+      "default": "vertical"
+    }
+  ],
+  "slots": [
+    {
+      "name": "image",
+      "description": "Optional media or other leading content."
+    },
+    { "name": "title", "description": "Optional heading content." },
+    {
+      "name": "titleActions",
+      "description": "Optional actions aligned with the title."
+    },
+    { "name": "children", "description": "Main card body content." }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "layout",
+      "description": "Selects the card arrangement.",
+      "required": false,
+      "type": { "enum": ["vertical", "horizontal"] },
+      "default": "vertical"
+    }
+  ],
+  "states": ["withMedia", "withTitle", "titleActionsOnly", "withFooterActions"],
+  "behaviour": [
+    "Renders optional media before the body and optional footer actions after it.",
+    "Shows a heading row when title or titleActions is provided; titleActions can appear without a title.",
+    "When either optional callback is provided, renders both Cancel and Save buttons; each button calls its matching callback when provided.",
+    "CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.",
+    "CardImage renders generated decorative artwork when src is omitted or empty."
+  ],
+  "layout": [
+    "Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.",
+    "Provided images fill and crop to the media area."
+  ],
+  "a11y": [
+    "Card is a non-interactive container and does not add an interactive role or landmark.",
+    "A provided title is rendered as a level-three heading.",
+    "CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology."
+  ],
+  "tokens": [
+    "card.shadow",
+    "card.radius",
+    "card.padding",
+    "card.image-aspect-ratio",
+    "card.image-color-1",
+    "card.image-color-2",
+    "card.image-color-3",
+    "card.title-font-size",
+    "card.title-color"
+  ],
+  "composition": [
+    "Card can compose with Avatar or CardImage in its image slot.",
+    "Card uses Button for its optional Cancel and Save footer actions."
+  ],
+  "rules": [
+    "This contract covers Card and its CardImage helper.",
+    "The props list is selected; content slots, callbacks, className, and standard div attributes are documented separately or forwarded by the implementation.",
+    "States describe supported content configurations; layout choices are documented as variants.",
+    "Card has no size prop or size variants."
+  ]
+}

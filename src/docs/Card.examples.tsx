@@ -2,12 +2,16 @@
 import { useState } from 'react';
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Avatar } from '../components/Avatar';
+import cardContractData from '../components/Card.contract.json';
 import { Card, CardImage } from '../components/Card';
 import { Dropdown, type DropdownItem } from '../components/Dropdown';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const cardContract = validateComponentContract(cardContractData);
 
 type Toggle = 'no' | 'yes';
 type CardLayout = 'vertical' | 'horizontal';
@@ -145,11 +149,8 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 }
 
 const cardExample: ExampleModule = {
-  title: 'Card',
-  description:
-    'A content container with vertical and horizontal layouts, optional media and title actions, and a footer for form actions.',
-  accessibility:
-    'Cards should be clearly labeled and provide a logical structure for screen reader users. The default image is decorative and hidden from assistive tech; when you pass a src, alt is required.',
+  title: cardContract.name,
+  description: cardContract.purpose,
   Example: CardExample,
 };
 

@@ -45,44 +45,11 @@ Continue refining components as needed, following established token, accessibili
 
 ## 3. Contracts and Generated Artifacts — IN PROGRESS
 
-- Establish a typed, data-only component contract format authored directly in JSON.
-- Define and maintain a TypeScript type for validating the contract structure.
-- Use the approved `ComponentContract` schema and Button contract as the baseline.
-- Contracts should document, as applicable:
-  - `schemaVersion`, `name`, and `purpose`
-  - `useInstead`
-  - `variants`
-  - `slots`
-  - `propsCoverage` and `props`
-  - `states`
-  - `behaviour`
-  - `layout`
-  - `a11y`
-  - `tokens`
-  - `composition`
-  - `rules`
-- Keep contracts deliberately simple and readable:
-  - Prefer flat lists and concise descriptions.
-  - Represent states as simple identifiers.
-  - Represent behavior and accessibility requirements as readable strings.
-  - Represent permitted component tokens as a flat list of token paths.
-  - Avoid nested anatomy trees, complex state structures, token-binding matrices, and unnecessary IDs or metadata.
-  - Do not duplicate semantic token relationships already defined by the token system.
-  - Extend the schema only when a concrete use case requires it.
-- Validate the contract format against representative shipped components before expanding contract coverage.
-- Use JSON contracts directly as the source for component documentation in Fit-Check.
-- Button contract milestone — COMPLETED:
-  - [x] Author the Button contract as JSON and validate it with the shared TypeScript `ComponentContract` type.
-  - [x] Source Button's name, purpose and accessibility guidance from the authored JSON contract.
-  - [x] Show the same authored JSON in a read-only panel that opens, closes and reflows the workbench.
-  - [x] Verify contract props, variants, sizes and states against Button and its Playground example.
-  - [x] Pass lint, typecheck and production build acceptance checks.
-- Avatar contract milestone — COMPLETED:
-  - [x] Author the Avatar contract directly in JSON and validate it with the shared TypeScript `ComponentContract` type.
-  - [x] Source Avatar's name, purpose and accessibility guidance from the authored JSON contract.
-  - [x] Show the authored JSON in the same read-only, collapsible panel used on the Button page.
-  - [x] Verify Avatar props, sizes, supported content states and behavior against its implementation and examples.
-  - [x] Pass lint, typecheck and production build acceptance checks.
+- Establish a simple, data-only component contract format authored directly in JSON.
+- Define and maintain a shared TypeScript type for contract validation.
+- Validate the format against representative shipped components before expanding coverage.
+- Establish JSON contracts as the source of truth for component documentation in Fit-Check.
+- Expand contract coverage across the component library.
 - Generate `SKILL.md` and `AGENTS.md` from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools to support potential future visual editing, Figma integration, and code-to-contract comparison.
