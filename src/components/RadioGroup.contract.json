@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "name": "Radio Group",
+  "purpose": "Collects one selection from a labeled set of radio options.",
+  "useInstead": ["Use Checkbox Group when users may select multiple options."],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    },
+    {
+      "prop": "orientation",
+      "values": ["vertical", "horizontal"],
+      "default": "vertical"
+    }
+  ],
+  "slots": [
+    {
+      "name": "legend",
+      "description": "Required group label rendered as the fieldset legend."
+    },
+    {
+      "name": "children",
+      "description": "Radio options; each Radio requires a visible label and string value."
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown when there is no truthy error."
+    },
+    {
+      "name": "error",
+      "description": "Optional group error content; a truthy value takes precedence over hint."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "name",
+      "description": "Required shared native radio name.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "description": "Selected option value for controlled selection.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "defaultValue",
+      "description": "Initial selected value for uncontrolled selection.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the fieldset and all radio options.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "required",
+      "description": "Applies native required validation to the radio options and displays a marker by the legend.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "size",
+      "description": "Sets the group label, messages, and radio indicators to a shared size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "orientation",
+      "description": "Arranges options vertically or horizontally.",
+      "required": false,
+      "type": { "enum": ["vertical", "horizontal"] },
+      "default": "vertical"
+    },
+    {
+      "name": "id",
+      "description": "Sets the fieldset id; a stable id is generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the fieldset wrapper.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "unchecked",
+    "checked",
+    "hover",
+    "focusVisible",
+    "disabled",
+    "required",
+    "invalid"
+  ],
+  "behaviour": [
+    "Uses controlled selection when value is provided; otherwise initializes from defaultValue and manages selection internally.",
+    "When an option changes, updates internal selection when uncontrolled and calls the optional onChange callback with the selected string value.",
+    "Shares name, required, and size across child Radio options; group disabled state combines with each option's disabled prop.",
+    "The group size sets indicator size for every child Radio; Radio does not accept its own size prop.",
+    "Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.",
+    "Uses native radio form behavior and validation."
+  ],
+  "layout": [
+    "Uses a fieldset and legend to group the options.",
+    "Vertical orientation stacks options; horizontal orientation places them in a wrapping row."
+  ],
+  "a11y": [
+    "Uses a fieldset with a legend to name the group; each Radio label is associated with its native input.",
+    "Child radios share the required group name, preserving native radio selection and keyboard behavior.",
+    "Applies native disabled and required states to the radio controls; the required marker beside the legend is hidden from assistive technology.",
+    "Associates a truthy hint or error with the fieldset through aria-describedby; the message container uses aria-live=polite.",
+    "A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling."
+  ],
+  "tokens": [
+    "form.gap",
+    "form.sm.label-font-size",
+    "form.sm.message-font-size",
+    "form.md.label-font-size",
+    "form.md.message-font-size",
+    "form.lg.label-font-size",
+    "form.lg.message-font-size",
+    "form.label.foreground",
+    "form.hint.foreground",
+    "form.error.foreground",
+    "form.choice.radius",
+    "form.choice.sm.indicator-size",
+    "form.choice.md.indicator-size",
+    "form.choice.lg.indicator-size"
+  ],
+  "composition": [
+    "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."
+  ],
+  "rules": [
+    "The props list is selected. legend and children are required; each Radio requires label and value. onChange is a callback and is described in behavior.",
+    "Radio throws an error when rendered outside RadioGroup. Radio fixes the native input type to radio. The group controls each option's name, checked value, required state, size, and change handler; an option may add its own disabled state."
+  ]
+}

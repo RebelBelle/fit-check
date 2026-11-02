@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { Radio } from '../components/Radio';
 import { RadioGroup } from '../components/RadioGroup';
+import radioGroupContractData from '../components/RadioGroup.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
@@ -12,6 +14,7 @@ const choices = [
   { value: 'personal', label: 'Personal' },
   { value: 'business', label: 'Business' },
 ];
+const radioGroupContract = validateComponentContract(radioGroupContractData);
 const childrenCode = choices
   .map(({ value, label }) => `<Radio value="${value}" label="${label}" />`)
   .join('\n  ');
@@ -82,11 +85,10 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
 }
 
 const radioExample: ExampleModule = {
-  title: 'Radio',
+  title: radioGroupContract.name,
   group: 'Form Fields',
-  description: 'A labeled set of mutually exclusive radio options.',
-  accessibility:
-    'Radio Group uses a fieldset and legend. Native radios share a name for standard arrow-key navigation and one tab stop, with required state and linked group messages.',
+  description: radioGroupContract.purpose,
+  accessibility: radioGroupContract.a11y.join(' '),
   Example: RadioExample,
 };
 
