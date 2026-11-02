@@ -1,9 +1,13 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Select } from '../components/Select';
+import selectContractData from '../components/Select.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const selectContract = validateComponentContract(selectContractData);
 
 const label = 'Country';
 const defaultValue = 'ca';
@@ -72,12 +76,10 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
 }
 
 const selectExample: ExampleModule = {
-  title: 'Select',
+  title: selectContract.name,
   group: 'Form Fields',
-  description:
-    'A labeled native choice field with optional hint and error messages.',
-  accessibility:
-    'Every Select has a visible label linked to the field. Hint and error messages are linked with aria-describedby, and an error sets aria-invalid. Native keyboard navigation, disabled state, and form semantics are preserved.',
+  description: selectContract.purpose,
+  accessibility: selectContract.a11y.join(' '),
   Example: SelectExample,
 };
 
