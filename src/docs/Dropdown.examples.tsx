@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Avatar } from '../components/Avatar';
+import dropdownContractData from '../components/Dropdown.contract.json';
 import {
   Archive,
   Copy,
@@ -10,12 +11,14 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Dropdown, type DropdownItem } from '../components/Dropdown';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
 const noop = () => {};
+const dropdownContract = validateComponentContract(dropdownContractData);
 const items: DropdownItem[] = [
   {
     label: 'Edit',
@@ -103,11 +106,9 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
 }
 
 const dropdownExample: ExampleModule = {
-  title: 'Dropdown',
-  description:
-    'A menu of clickable actions or options that users can select to perform an action or make a choice.',
-  accessibility:
-    'Use arrow keys, Home, or End to move between actions. Press ArrowRight to open a submenu, ArrowLeft or Escape to return to its parent, and Escape again to close the menu.',
+  title: dropdownContract.name,
+  description: dropdownContract.purpose,
+  accessibility: dropdownContract.a11y.join(' '),
   Example: DropdownExample,
 };
 

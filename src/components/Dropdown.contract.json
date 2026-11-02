@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "name": "Dropdown",
+  "purpose": "Presents a menu of actions or options from a compact trigger.",
+  "useInstead": [],
+  "variants": [
+    {
+      "prop": "trigger",
+      "values": ["button", "icon"],
+      "default": "button"
+    }
+  ],
+  "slots": [
+    {
+      "name": "triggerContent",
+      "description": "Optional custom content displayed inside the trigger button."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "trigger",
+      "description": "Selects a text button or icon button trigger; ignored when triggerContent is provided.",
+      "required": false,
+      "type": { "enum": ["button", "icon"] },
+      "default": "button"
+    },
+    {
+      "name": "label",
+      "description": "Accessible label for the trigger and menu.",
+      "required": false,
+      "type": "string",
+      "default": "Actions"
+    },
+    {
+      "name": "showIcons",
+      "description": "Shows item icons when true.",
+      "required": false,
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "closeOnBlur",
+      "description": "Controls whether focus leaving the main menu closes it; an open submenu closes on blur regardless.",
+      "required": false,
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "states": ["closed", "open", "submenuOpen"],
+  "behaviour": [
+    "Opens a menu from a button, icon button, or custom-content trigger.",
+    "Menu items have a label and icon, and may have an onSelect callback, disabled state, default or danger appearance, or a submenu.",
+    "Selecting an enabled item without a non-empty submenu calls its optional onSelect callback and closes the menu; selecting an item with a submenu opens it.",
+    "Supports one submenu level; selecting a submenu item calls its optional onSelect callback and closes the menu.",
+    "Closes on outside pointer interaction. closeOnBlur controls focus leaving the main menu, while leaving an open submenu closes the dropdown regardless of this prop.",
+    "Positions menus within the viewport, opening above or to the left when needed, and repositions them on scroll and resize.",
+    "Adds a separator before each top-level item labelled exactly Delete when any top-level item has that label.",
+    "Disables menu animation when reduced motion is preferred."
+  ],
+  "layout": [
+    "Renders the menu in a document-level portal with fixed positioning.",
+    "Submenus open beside the main menu and move to the opposite side when viewport space requires it."
+  ],
+  "a11y": [
+    "Uses a native button trigger with aria-haspopup=menu, aria-expanded, and an accessible label.",
+    "Labels the menu with the trigger label and exposes menu items as native buttons with role=menuitem; disabled items use the native disabled attribute.",
+    "Supports ArrowUp and ArrowDown to move among enabled items, Home and End to move to the first and last enabled items, and ArrowRight to open a submenu.",
+    "In a submenu, ArrowLeft or Escape returns focus to its parent item; Escape from the main menu closes it and returns focus to the trigger."
+  ],
+  "tokens": ["dropdown.shadow"],
+  "composition": [
+    "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar."
+  ],
+  "rules": [
+    "The props list is selected. Required items is an array of menu item definitions; each item requires label and icon in the TypeScript API, even when showIcons is false and icons are hidden. Items may define onSelect, disabled, variant, and submenu. Submenu items use the same fields except they cannot define another submenu.",
+    "Dropdown supports only one submenu level.",
+    "Opening the main menu attempts to focus its first item. Opening a submenu with ArrowRight or by activating its parent also attempts to focus its first item; opening it by hover does not move focus. In either menu, if the first item is disabled, focus is not moved to the next enabled item. Arrow navigation skips disabled items."
+  ]
+}

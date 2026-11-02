@@ -12,13 +12,18 @@ import { createPortal } from 'react-dom';
 import { Button, IconButton } from './Button';
 import './Dropdown.scss';
 
-export type DropdownItem = {
+type DropdownItemOptions = {
   label: string;
   icon: ReactNode;
   onSelect?: () => void;
-  submenu?: DropdownItem[];
   variant?: 'default' | 'danger';
   disabled?: boolean;
+};
+
+export type DropdownSubmenuItem = DropdownItemOptions;
+
+export type DropdownItem = DropdownItemOptions & {
+  submenu?: DropdownSubmenuItem[];
 };
 
 export type DropdownProps = {
@@ -217,8 +222,8 @@ export function Dropdown({
     }
   }
 
-  function selectItem(item: DropdownItem) {
-    if (item.submenu?.length) {
+  function selectItem(item: DropdownItem | DropdownSubmenuItem) {
+    if ('submenu' in item && item.submenu?.length) {
       openSubmenu(item.label, true);
       return;
     }
