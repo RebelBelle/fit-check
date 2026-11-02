@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "name": "Tabs",
+  "purpose": "Organizes related content into selectable sections with one panel visible at a time.",
+  "useInstead": [
+    "Use navigation links when users need to move between separate pages or destinations."
+  ],
+  "variants": [],
+  "slots": [
+    {
+      "name": "items",
+      "description": "Tab definitions provide a value, visible label, panel content, and optional disabled state."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "label",
+      "description": "Names the tab list for assistive technology.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "description": "Controls the selected tab when provided.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "defaultValue",
+      "description": "Sets the initial selected tab for uncontrolled use.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": ["selected", "unselected", "disabled", "focusVisible"],
+  "behaviour": [
+    "Uses value for controlled selection; otherwise initializes from defaultValue or the first enabled item and updates selection internally.",
+    "Calls the optional onValueChange(value: string) callback when an enabled tab is activated by click or keyboard.",
+    "Left and Right Arrow keys move focus and activate the previous or next enabled tab, wrapping at either end; Home and End focus and activate the first and last enabled tabs.",
+    "Disabled items cannot be activated and are skipped during keyboard navigation.",
+    "If the requested selected value is missing or disabled, displays the first enabled item."
+  ],
+  "layout": [
+    "Displays a horizontally scrollable tab list above its associated content panels.",
+    "Only the selected panel is displayed; each panel can receive keyboard focus."
+  ],
+  "a11y": [
+    "Uses a tablist named by the required label prop, with native buttons carrying tab roles.",
+    "Associates every tab and panel with generated IDs through aria-controls and aria-labelledby.",
+    "Exposes selection with aria-selected, places only the selected tab in the tab sequence, and marks disabled tabs with the native disabled attribute.",
+    "Supports Left and Right Arrow, Home, and End navigation; arrow navigation wraps and skips disabled tabs.",
+    "Uses native button keyboard activation and gives each panel tabIndex=0."
+  ],
+  "tokens": ["form.gap"],
+  "composition": [
+    "Renders native buttons as tabs and div elements as tab panels; it does not compose another React component."
+  ],
+  "rules": [
+    "The props list is selected. items is required and contains definitions with a unique value, a label, content, and optional disabled boolean; label is required.",
+    "The label prop is a string. Item labels and panel content accept ReactNode values.",
+    "The contract does not define a tab orientation option; the implementation provides a horizontal tab list."
+  ]
+}

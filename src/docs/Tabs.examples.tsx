@@ -1,8 +1,12 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Tabs, type TabsItem } from '../components/Tabs';
+import tabsContractData from '../components/Tabs.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const tabsContract = validateComponentContract(tabsContractData);
 
 const label = 'Project sections';
 const items: TabsItem[] = [
@@ -43,11 +47,9 @@ function TabsExample({ theme }: { theme: ProductTheme }) {
 }
 
 const tabsExample: ExampleModule = {
-  title: 'Tabs',
-  description:
-    'Organize related content into selectable sections with one panel visible at a time.',
-  accessibility:
-    'Use Left and Right Arrow keys to move between tabs. Home and End move to the first and last tab. Disabled tabs are skipped.',
+  title: tabsContract.name,
+  description: tabsContract.purpose,
+  accessibility: tabsContract.a11y.join(' '),
   Example: TabsExample,
 };
 
