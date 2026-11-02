@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "name": "Dialog",
+  "purpose": "Presents focused modal content, decisions, and actions above the current page.",
+  "useInstead": [
+    "Use a non-modal surface when people should continue interacting with the page behind the content."
+  ],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["default", "confirm"],
+      "default": "default"
+    },
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "Dialog heading; required for the default variant and optional for confirm."
+    },
+    {
+      "name": "children",
+      "description": "Optional main dialog content."
+    },
+    {
+      "name": "footer",
+      "description": "Optional footer content, commonly actions."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "open",
+      "description": "Controls whether the modal dialog is open.",
+      "required": true,
+      "type": "boolean"
+    },
+    {
+      "name": "variant",
+      "description": "Selects the standard dialog or alert-style confirmation dialog.",
+      "required": false,
+      "type": { "enum": ["default", "confirm"] },
+      "default": "default"
+    },
+    {
+      "name": "size",
+      "description": "Selects the maximum width for a default dialog; confirm dialogs are fixed to small.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    }
+  ],
+  "states": ["closed", "open"],
+  "behaviour": [
+    "Uses the native modal dialog state controlled by open; opening calls showModal and closing calls the native close method.",
+    "Calls onClose when the native dialog closes, including Escape and the built-in close or cancel buttons; the parent controls open state in response.",
+    "The default variant requires a title, provides a Close dialog button, and closes when a pointer click lands outside the dialog bounds.",
+    "The confirm variant uses the fallback title Are you sure? when title is omitted, has fixed small size, and does not close from a backdrop click.",
+    "The confirm variant provides a Cancel button that closes the dialog; optional footer content can provide the decision action.",
+    "Moves initial focus to Cancel when a confirm dialog opens."
+  ],
+  "layout": [
+    "Centers the dialog within viewport margins and constrains its maximum width by size.",
+    "Uses a header, scrollable content area, and optional footer; the document behind an open dialog cannot scroll."
+  ],
+  "a11y": [
+    "Uses the native modal dialog element and labels it with its visible heading.",
+    "Confirm dialogs use alertdialog semantics and describe the dialog with its body content.",
+    "Confirm dialogs move initial focus to Cancel; native modal behavior contains focus and returns it to the invoking element when closed.",
+    "The default close control has the accessible name Close dialog; Escape closes either variant and triggers onClose."
+  ],
+  "tokens": [
+    "dialog.sm-max-width",
+    "dialog.md-max-width",
+    "dialog.lg-max-width",
+    "dialog.viewport-margin",
+    "dialog.padding",
+    "dialog.gap",
+    "dialog.radius",
+    "dialog.border-width",
+    "dialog.border-color",
+    "dialog.surface",
+    "dialog.foreground",
+    "dialog.backdrop-color",
+    "dialog.backdrop-blur",
+    "dialog.backdrop-opacity",
+    "dialog.shadow",
+    "dialog.title-font-size"
+  ],
+  "composition": [
+    "Provides its own close or cancel control and accepts caller-supplied footer content for additional actions."
+  ],
+  "rules": [
+    "The props list is selected. open and onClose are required; onClose is a callback notified when the native dialog closes.",
+    "The default variant requires a title. Confirm allows an omitted title, which displays Are you sure?, and accepts only small size.",
+    "children and footer are optional content slots."
+  ]
+}

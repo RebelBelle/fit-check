@@ -6,6 +6,8 @@ import {
   type DialogProps,
   type DialogSize,
 } from '../components/Dialog';
+import dialogContractData from '../components/Dialog.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
@@ -15,6 +17,7 @@ type DialogVariant = Extract<DialogProps['variant'], 'default' | 'confirm'>;
 
 const sizes: DialogSize[] = ['sm', 'md', 'lg'];
 const variants: DialogVariant[] = ['default', 'confirm'];
+const dialogContract = validateComponentContract(dialogContractData);
 
 function DialogExample({ theme }: { theme: ProductTheme }) {
   const [size, setSize] = useState<DialogSize>('md');
@@ -98,11 +101,9 @@ function DialogExample({ theme }: { theme: ProductTheme }) {
 }
 
 const dialogExample: ExampleModule = {
-  title: 'Dialog',
-  description:
-    'A native modal surface for focused content, decisions, and actions.',
-  accessibility:
-    'The native modal dialog contains focus, closes on Escape, and returns focus to its trigger. Confirm dialogs announce their title and description and focus Cancel first.',
+  title: dialogContract.name,
+  description: dialogContract.purpose,
+  accessibility: dialogContract.a11y.join(' '),
   Example: DialogExample,
 };
 
