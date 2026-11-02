@@ -49,7 +49,7 @@ Continue refining components as needed, following established token, accessibili
 - Define and maintain a shared TypeScript type for contract validation.
 - Validate the format against representative shipped components before expanding coverage.
 - Establish JSON contracts as the source of truth for component documentation in Fit-Check.
-- Continue expanding and verifying authored JSON contract coverage across the component library, with guidance and read-only JSON panels sourced from each contract.
+- Authored JSON contracts, contract-driven guidance, and read-only JSON panels now cover all independently documented components. Components used only through a parent API are covered by the parent contract.
 - Generate `SKILL.md` and `AGENTS.md` from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools to support potential future visual editing, Figma integration, and code-to-contract comparison.

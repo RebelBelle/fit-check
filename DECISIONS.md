@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-01 — Contract coverage boundaries
+
+- Components used only through a parent component are documented by the parent contract; avoid duplicating contracts for them.
+
 ## 2026-10-27 — Token namespaces
 
 - App-shell tokens use `--app-*` to distinguish documentation UI from themeable `--product-*` values.

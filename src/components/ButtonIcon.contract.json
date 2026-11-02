@@ -54,8 +54,7 @@
     "focusVisible",
     "active",
     "disabled",
-    "loading",
-    "tooltipOpen"
+    "loading"
   ],
   "behaviour": [
     "Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.",

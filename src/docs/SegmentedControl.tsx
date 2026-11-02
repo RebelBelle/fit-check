@@ -1,5 +1,6 @@
 import { use, useRef } from 'react';
 import { PlaygroundControlContext } from './Playground';
+import { buttonPlaygroundStates, type ButtonPlaygroundState } from './states';
 
 type SegmentedControlProps<T extends string> = {
   legend: string;
@@ -41,5 +42,23 @@ export function SegmentedControl<T extends string>({
         ))}
       </div>
     </fieldset>
+  );
+}
+
+export function ButtonStateControl({
+  value,
+  onChange,
+}: {
+  value: ButtonPlaygroundState;
+  onChange: (value: ButtonPlaygroundState) => void;
+}) {
+  return (
+    <SegmentedControl
+      legend="State"
+      className="button-state-control"
+      options={buttonPlaygroundStates}
+      value={value}
+      onChange={onChange}
+    />
   );
 }

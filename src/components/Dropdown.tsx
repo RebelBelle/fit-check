@@ -56,8 +56,6 @@ export function Dropdown({
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const shouldFocusSubmenu = useRef(false);
   const [theme, setTheme] = useState<string>();
-  const hasDelete = items.some((item) => item.label === 'Delete');
-
   useLayoutEffect(() => {
     if (!open) return;
 
@@ -309,7 +307,7 @@ export function Dropdown({
               style={menuPosition}>
               {items.map((item, index) => (
                 <Fragment key={item.label}>
-                  {hasDelete && item.label === 'Delete' && (
+                  {item.variant === 'danger' && (
                     <div className="dropdown-separator" role="separator" />
                   )}
                   <button

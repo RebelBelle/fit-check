@@ -8,41 +8,32 @@ import {
 import buttonContractData from '../components/Button.contract.json';
 import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
-import { SegmentedControl } from './SegmentedControl';
-import { forcedClass, stateComments } from './states';
+import { ButtonStateControl, SegmentedControl } from './SegmentedControl';
+import { getButtonStatePreview, type ButtonPlaygroundState } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
-type ButtonState =
-  'default' | 'hover' | 'focus' | 'active' | 'disabled' | 'loading';
 const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
-const states: ButtonState[] = [
-  'default',
-  'hover',
-  'focus',
-  'active',
-  'disabled',
-  'loading',
-];
 
 function ButtonExample({ theme }: { theme: ProductTheme }) {
   const [variant, setVariant] = useState<ButtonVariant>('primary');
   const [size, setSize] = useState<ButtonSize>('md');
-  const [state, setState] = useState<ButtonState>('default');
+  const [state, setState] = useState<ButtonPlaygroundState>('default');
 
   const label = 'Edit';
+  const statePreview = getButtonStatePreview(state);
   const propsText = [
     `variant="${variant}"`,
     `size="${size}"`,
-    ...(state === 'disabled' ? ['disabled'] : []),
-    ...(state === 'loading' ? ['loading'] : []),
+    ...(statePreview.className
+      ? [`className="${statePreview.className}"`]
+      : []),
+    ...(statePreview.disabled ? ['disabled'] : []),
+    ...(statePreview.loading ? ['loading'] : []),
   ].join(' ');
-  const stateComment =
-    stateComments[state] ??
-    (state === 'active' ? '{/* Active preview */}' : '');
 
   return (
     <Playground
@@ -52,9 +43,9 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
         <Button
           variant={variant}
           size={size}
-          disabled={state === 'disabled'}
-          loading={state === 'loading'}
-          className={state === 'active' ? 'is-active' : forcedClass[state]}>
+          disabled={statePreview.disabled}
+          loading={statePreview.loading}
+          className={statePreview.className}>
           {label}
         </Button>
       }
@@ -72,16 +63,10 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             value={size}
             onChange={setSize}
           />
-          <SegmentedControl
-            legend="State"
-            className="button-state-control"
-            options={states}
-            value={state}
-            onChange={setState}
-          />
+          <ButtonStateControl value={state} onChange={setState} />
         </>
       }
-      code={createCodeSample('Button', propsText, stateComment, label)}
+      code={createCodeSample('Button', propsText, statePreview.comment, label)}
     />
   );
 }

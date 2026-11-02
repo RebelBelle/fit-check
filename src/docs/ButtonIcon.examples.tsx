@@ -6,24 +6,26 @@ import buttonIconContractData from '../components/ButtonIcon.contract.json';
 import type { TooltipPlacement } from '../components/Tooltip';
 import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
-import { SegmentedControl } from './SegmentedControl';
+import { ButtonStateControl, SegmentedControl } from './SegmentedControl';
+import { getButtonStatePreview, type ButtonPlaygroundState } from './states';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
 const buttonIconContract = validateComponentContract(buttonIconContractData);
 const label = 'Edit';
-const states = ['default', 'disabled', 'loading'] as const;
 
 function IconButtonExample({ theme }: { theme: ProductTheme }) {
-  const [state, setState] = useState<(typeof states)[number]>('default');
+  const [state, setState] = useState<ButtonPlaygroundState>('default');
   const [placement, setPlacement] = useState<TooltipPlacement>('auto');
   const [open, setOpen] = useState(false);
-  const disabled = state === 'disabled';
-  const loading = state === 'loading';
+  const statePreview = getButtonStatePreview(state);
   const propsText = [
     `label="${label}"`,
-    ...(disabled ? ['disabled'] : []),
-    ...(loading ? ['loading'] : []),
+    ...(statePreview.className
+      ? [`className="${statePreview.className}"`]
+      : []),
+    ...(statePreview.disabled ? ['disabled'] : []),
+    ...(statePreview.loading ? ['loading'] : []),
     `tooltip={{ placement: "${placement}", open, onOpenChange: setOpen }}`,
   ].join(' ');
 
@@ -34,20 +36,16 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
       preview={
         <IconButton
           label={label}
-          disabled={disabled}
-          loading={loading}
+          disabled={statePreview.disabled}
+          loading={statePreview.loading}
+          className={statePreview.className}
           tooltip={{ placement, open, onOpenChange: setOpen }}>
           <Pencil aria-hidden="true" />
         </IconButton>
       }
       inspector={
         <>
-          <SegmentedControl
-            legend="State"
-            options={states}
-            value={state}
-            onChange={setState}
-          />
+          <ButtonStateControl value={state} onChange={setState} />
           <SegmentedControl
             legend="Tooltip Placement"
             options={['auto', 'top', 'bottom', 'left', 'right'] as const}
@@ -62,7 +60,7 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
       code={createCodeSample(
         'IconButton',
         propsText,
-        undefined,
+        statePreview.comment,
         '<Pencil aria-hidden="true" />',
       )}
     />

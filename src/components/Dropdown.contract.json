@@ -55,7 +55,7 @@
     "Supports one submenu level; selecting a submenu item calls its optional onSelect callback and closes the menu.",
     "Closes on outside pointer interaction. closeOnBlur controls focus leaving the main menu, while leaving an open submenu closes the dropdown regardless of this prop.",
     "Positions menus within the viewport, opening above or to the left when needed, and repositions them on scroll and resize.",
-    "Adds a separator before each top-level item labelled exactly Delete when any top-level item has that label.",
+    "Adds a separator before each top-level item with the danger variant.",
     "Disables menu animation when reduced motion is preferred."
   ],
   "layout": [

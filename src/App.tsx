@@ -172,7 +172,6 @@ function App() {
       const next = readHash();
       if (examples.some((example) => example.slug === next)) {
         setSlug(next);
-        window.scrollTo(0, 0);
       }
     };
 
@@ -294,7 +293,6 @@ function App() {
       href={`#${example.slug}`}
       onClick={() => {
         setSlug(example.slug);
-        window.scrollTo(0, 0);
       }}
       aria-current={example === active ? 'page' : undefined}>
       <span className="nav-symbol" aria-hidden="true"></span>
@@ -370,32 +368,34 @@ function App() {
           <div className="page-container">
             {active ? (
               <>
-                <div className="breadcrumbs">
-                  Components <span aria-hidden="true">/</span> {active.title}
-                </div>
-                <section id={active.slug} className="page-heading">
-                  <div>
-                    <h1>{active.title}</h1>
-                    <p className="component-purpose">{active.description}</p>
+                <div className="page-intro" id={active.slug}>
+                  <div className="breadcrumbs">
+                    Components <span aria-hidden="true">/</span> {active.title}
                   </div>
-                  {isContractPage && (
-                    <button
-                      aria-controls="component-contract-panel"
-                      aria-expanded={contractPanelOpen}
-                      className="contract-toggle"
-                      onClick={() => {
-                        if (contractPanelOpen) {
-                          setContractPanelOpen(false);
-                        } else {
-                          setContractPanelMounted(true);
-                          setContractPanelOpen(true);
-                        }
-                      }}
-                      type="button">
-                      {contractPanelOpen ? 'Hide JSON' : 'Show JSON'}
-                    </button>
-                  )}
-                </section>
+                  <section className="page-heading">
+                    <div>
+                      <h1>{active.title}</h1>
+                      <p className="component-purpose">{active.description}</p>
+                    </div>
+                    {isContractPage && (
+                      <button
+                        aria-controls="component-contract-panel"
+                        aria-expanded={contractPanelOpen}
+                        className="contract-toggle"
+                        onClick={() => {
+                          if (contractPanelOpen) {
+                            setContractPanelOpen(false);
+                          } else {
+                            setContractPanelMounted(true);
+                            setContractPanelOpen(true);
+                          }
+                        }}
+                        type="button">
+                        {contractPanelOpen ? 'Hide JSON' : 'Show JSON'}
+                      </button>
+                    )}
+                  </section>
+                </div>
                 <PlaygroundResetContext
                   value={() => setExampleReset((value) => value + 1)}>
                   <section
