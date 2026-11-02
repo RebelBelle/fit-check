@@ -1,9 +1,13 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Textarea } from '../components/Textarea';
+import textareaContractData from '../components/Textarea.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const textareaContract = validateComponentContract(textareaContractData);
 
 const label = 'Project Summary';
 const placeholder = 'Describe the project';
@@ -59,12 +63,10 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
 }
 
 const textareaExample: ExampleModule = {
-  title: 'Textarea',
+  title: textareaContract.name,
   group: 'Form Fields',
-  description:
-    'A labeled multiline text field with optional hint and error messages.',
-  accessibility:
-    'Every Textarea has a visible label linked to the field. Hint and error messages are linked with aria-describedby, and an error sets aria-invalid. Native keyboard behavior and form semantics are preserved.',
+  description: textareaContract.purpose,
+  accessibility: textareaContract.a11y.join(' '),
   Example: TextareaExample,
 };
 

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "name": "Textarea",
+  "purpose": "Provides a labeled native multiline text field with optional hint and error content.",
+  "useInstead": [
+    "Use Input for a single-line value.",
+    "Use Select for choosing from a set of options."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Required content rendered in the visible label associated with the textarea."
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown when there is no truthy error."
+    },
+    {
+      "name": "error",
+      "description": "Optional error content; a truthy value takes precedence over hint."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "size",
+      "description": "Sets the textarea, label, and message size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "rows",
+      "description": "Sets the native textarea row count when provided.",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "name": "id",
+      "description": "Sets the textarea id; a stable id is generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "required",
+      "description": "Applies native required validation and displays a required marker.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the native textarea.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the form-group wrapper.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focusVisible",
+    "disabled",
+    "required",
+    "invalid"
+  ],
+  "behaviour": [
+    "Uses the supplied id or generates one with useId, then links the visible label to the textarea.",
+    "Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.",
+    "Applies standard native textarea attributes such as name, value, defaultValue, onChange, placeholder, rows, and cols to the textarea.",
+    "Forwards required to the native textarea and shows an aria-hidden asterisk beside the label when required.",
+    "Uses native textarea behavior, including browser validation and text editing."
+  ],
+  "layout": [
+    "Places the label, full-width textarea, and optional message in a vertical form-group grid.",
+    "The selected size sets label and message font sizes and the textarea text size and padding.",
+    "Has a minimum height of three times the size-specific form control height and allows vertical resizing."
+  ],
+  "a11y": [
+    "Renders the required label prop in a label element associated with the textarea id.",
+    "Links a truthy hint or error message to the textarea with aria-describedby; the message container uses aria-live=polite.",
+    "A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.",
+    "Shows a visible focus ring for keyboard focus-visible and preserves native textarea keyboard and form behavior."
+  ],
+  "tokens": [
+    "form.gap",
+    "form.sm.label-font-size",
+    "form.sm.message-font-size",
+    "form.md.label-font-size",
+    "form.md.message-font-size",
+    "form.lg.label-font-size",
+    "form.lg.message-font-size",
+    "form.label.foreground",
+    "form.hint.foreground",
+    "form.error.foreground"
+  ],
+  "composition": [
+    "Wraps a native textarea in the shared form-group pattern; it does not compose another React component."
+  ],
+  "rules": [
+    "The props list is selected. label is required; hint and error accept ReactNode content.",
+    "Most standard native textarea attributes are forwarded. Textarea controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values."
+  ]
+}
