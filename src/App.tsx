@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import avatarContractData from './components/Avatar.contract.json';
 import buttonContractData from './components/Button.contract.json';
 import cardContractData from './components/Card.contract.json';
+import checkboxGroupContractData from './components/CheckboxGroup.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
@@ -16,9 +17,17 @@ import './App.scss';
 const buttonContract = validateComponentContract(buttonContractData);
 const avatarContract = validateComponentContract(avatarContractData);
 const cardContract = validateComponentContract(cardContractData);
+const checkboxGroupContract = validateComponentContract(
+  checkboxGroupContractData,
+);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
 const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 const cardContractJson = JSON.stringify(cardContractData, null, 2);
+const checkboxGroupContractJson = JSON.stringify(
+  checkboxGroupContractData,
+  null,
+  2,
+);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -143,19 +152,24 @@ function App() {
   const isButton = active.slug === 'button';
   const isAvatar = active.slug === 'avatar';
   const isCard = active.slug === 'card';
-  const isContractPage = isButton || isAvatar || isCard;
+  const isCheckboxGroup = active.slug === 'checkbox';
+  const isContractPage = isButton || isAvatar || isCard || isCheckboxGroup;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
       ? avatarContract
       : isCard
         ? cardContract
-        : null;
+        : isCheckboxGroup
+          ? checkboxGroupContract
+          : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
       ? avatarContractJson
-      : cardContractJson;
+      : isCard
+        ? cardContractJson
+        : checkboxGroupContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen

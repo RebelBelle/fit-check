@@ -1,12 +1,18 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Checkbox } from '../components/Checkbox';
+import checkboxGroupContractData from '../components/CheckboxGroup.contract.json';
 import { CheckboxGroup } from '../components/CheckboxGroup';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const checkboxGroupContract = validateComponentContract(
+  checkboxGroupContractData,
+);
 
 const choices = [
   { value: 'summary', label: 'Project Summary' },
@@ -82,12 +88,9 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
 }
 
 const checkboxExample: ExampleModule = {
-  title: 'Checkbox',
+  title: checkboxGroupContract.name,
   group: 'Form Fields',
-  description:
-    'A labeled set of related checkboxes that manages a collection of selected values.',
-  accessibility:
-    'Checkbox Group uses a fieldset and legend. Its native checkboxes share a name and support independent selection, linked group messages, and disabled state.',
+  description: checkboxGroupContract.purpose,
   Example: CheckboxExample,
 };
 

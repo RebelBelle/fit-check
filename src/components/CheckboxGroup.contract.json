@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "name": "Checkbox Group",
+  "purpose": "Collects independent checkbox choices under one accessible group label.",
+  "useInstead": [
+    "Use a radio group when the user must choose only one option."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    },
+    {
+      "prop": "orientation",
+      "values": ["vertical", "horizontal"],
+      "default": "vertical"
+    }
+  ],
+  "slots": [
+    {
+      "name": "legend",
+      "description": "Required visible label for the group."
+    },
+    {
+      "name": "children",
+      "description": "Checkbox choices; each grouped Checkbox needs a value."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "name",
+      "description": "Shared form name for the checkbox choices.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the group and its checkbox choices.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "required",
+      "description": "Requires at least one checkbox choice to be selected.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "size",
+      "description": "Sets the size for the group and its checkbox choices.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "orientation",
+      "description": "Arranges checkbox choices vertically or horizontally.",
+      "required": false,
+      "type": { "enum": ["vertical", "horizontal"] },
+      "default": "vertical"
+    }
+  ],
+  "states": [
+    "unchecked",
+    "checked",
+    "hover",
+    "focusVisible",
+    "disabled",
+    "error"
+  ],
+  "behaviour": [
+    "Supports controlled selection with value and uncontrolled selection with defaultValue, which defaults to an empty array.",
+    "Toggles each option independently and calls onChange with the next array of selected values.",
+    "When required, applies native required to each child while the group's current selected value is empty, then removes it from every child once that value is non-empty; this implements an at-least-one requirement.",
+    "The group size overrides the size on its child Checkbox items.",
+    "Displays error instead of hint when both are provided; associates the message with the fieldset and announces it politely.",
+    "Uses native checkbox inputs and form behavior."
+  ],
+  "layout": [
+    "Uses a fieldset and legend to group the choices.",
+    "Vertical orientation stacks choices; horizontal orientation wraps them in a row."
+  ],
+  "a11y": [
+    "The required legend prop supplies the fieldset label; provide meaningful visible text.",
+    "Child Checkbox items require labels associated with their native checkbox inputs.",
+    "Uses native checkbox inputs for required, disabled, and checked states; exposes group errors with aria-invalid.",
+    "Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region."
+  ],
+  "tokens": [
+    "form.choice.sm.indicator-size",
+    "form.choice.md.indicator-size",
+    "form.choice.lg.indicator-size",
+    "form.gap",
+    "form.sm.label-font-size",
+    "form.md.label-font-size",
+    "form.lg.label-font-size",
+    "form.sm.message-font-size",
+    "form.md.message-font-size",
+    "form.lg.message-font-size",
+    "form.label.foreground",
+    "form.hint.foreground",
+    "form.error.foreground"
+  ],
+  "composition": [
+    "Compose CheckboxGroup with Checkbox items for independently selectable options."
+  ],
+  "rules": [
+    "This contract covers CheckboxGroup; Checkbox can also be used independently.",
+    "The props list is selected; legend and children are content slots, while array-valued value/defaultValue and the onChange callback are documented in behavior.",
+    "Every Checkbox inside the group requires a value; omitting it throws an error."
+  ]
+}
