@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "name": "Input",
+  "purpose": "Provides a labeled native input with optional hint and error content.",
+  "useInstead": ["Use Textarea when the value should span multiple lines."],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Required content rendered in the visible label associated with the input."
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown when there is no truthy error."
+    },
+    {
+      "name": "error",
+      "description": "Optional error content; a truthy value takes precedence over hint."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "size",
+      "description": "Sets the input, label, and message size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "type",
+      "description": "Sets the native input type when provided; otherwise leaves it to native input behavior.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "id",
+      "description": "Sets the input id; a stable id is generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "required",
+      "description": "Applies native required validation and displays a required marker.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the native input.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the form-group wrapper.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focusVisible",
+    "disabled",
+    "required",
+    "invalid"
+  ],
+  "behaviour": [
+    "Uses the supplied id or generates one with useId, then links the visible label to the input.",
+    "Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.",
+    "Applies native input attributes such as name, value, defaultValue, onChange, placeholder, and type to the input.",
+    "Forwards required to the native input and shows an aria-hidden asterisk beside the label when required.",
+    "Uses standard native input behavior, including browser validation."
+  ],
+  "layout": [
+    "Places the label, full-width input, and optional message in a vertical form-group grid.",
+    "The selected size sets the label and message font sizes and the input text size, padding, and minimum height."
+  ],
+  "a11y": [
+    "Renders the required label prop in a label element associated with the input id.",
+    "Links a truthy hint or error message to the input with aria-describedby; the message container uses aria-live=polite.",
+    "A truthy error sets aria-invalid=true; required uses the native required attribute and its visible asterisk is hidden from assistive technology.",
+    "Shows a visible focus ring for keyboard focus-visible and preserves native input keyboard and form behavior."
+  ],
+  "tokens": [
+    "form.gap",
+    "form.sm.label-font-size",
+    "form.sm.message-font-size",
+    "form.md.label-font-size",
+    "form.md.message-font-size",
+    "form.lg.label-font-size",
+    "form.lg.message-font-size",
+    "form.label.foreground",
+    "form.hint.foreground",
+    "form.error.foreground"
+  ],
+  "composition": [
+    "Wraps a native input in the shared form-group pattern; it does not compose another React component."
+  ],
+  "rules": [
+    "The props list is selected. label is required; hint and error accept ReactNode content.",
+    "Most standard native input attributes are forwarded. Input controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values."
+  ]
+}

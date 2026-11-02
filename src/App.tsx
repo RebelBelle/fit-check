@@ -4,6 +4,7 @@ import buttonContractData from './components/Button.contract.json';
 import cardContractData from './components/Card.contract.json';
 import checkboxGroupContractData from './components/CheckboxGroup.contract.json';
 import dropdownContractData from './components/Dropdown.contract.json';
+import inputContractData from './components/Input.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
@@ -22,6 +23,7 @@ const checkboxGroupContract = validateComponentContract(
   checkboxGroupContractData,
 );
 const dropdownContract = validateComponentContract(dropdownContractData);
+const inputContract = validateComponentContract(inputContractData);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
 const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 const cardContractJson = JSON.stringify(cardContractData, null, 2);
@@ -31,6 +33,7 @@ const checkboxGroupContractJson = JSON.stringify(
   2,
 );
 const dropdownContractJson = JSON.stringify(dropdownContractData, null, 2);
+const inputContractJson = JSON.stringify(inputContractData, null, 2);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -157,8 +160,9 @@ function App() {
   const isCard = active.slug === 'card';
   const isCheckboxGroup = active.slug === 'checkbox';
   const isDropdown = active.slug === 'dropdown';
+  const isInput = active.slug === 'input';
   const isContractPage =
-    isButton || isAvatar || isCard || isCheckboxGroup || isDropdown;
+    isButton || isAvatar || isCard || isCheckboxGroup || isDropdown || isInput;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
@@ -169,7 +173,9 @@ function App() {
           ? checkboxGroupContract
           : isDropdown
             ? dropdownContract
-            : null;
+            : isInput
+              ? inputContract
+              : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
@@ -178,7 +184,9 @@ function App() {
         ? cardContractJson
         : isCheckboxGroup
           ? checkboxGroupContractJson
-          : dropdownContractJson;
+          : isDropdown
+            ? dropdownContractJson
+            : inputContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen

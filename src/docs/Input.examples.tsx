@@ -1,6 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState, type ChangeEvent } from 'react';
 import { Input } from '../components/Input';
+import inputContractData from '../components/Input.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
@@ -9,6 +11,7 @@ import type { ExampleModule } from './types';
 const placeholder = 'name@example.com';
 const hint = "We'll never share your email";
 const errorMessage = 'Enter a valid email address';
+const inputContract = validateComponentContract(inputContractData);
 
 function InputExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -82,12 +85,10 @@ function InputExample({ theme }: { theme: ProductTheme }) {
 }
 
 const inputExample: ExampleModule = {
-  title: 'Input',
+  title: inputContract.name,
   group: 'Form Fields',
-  description:
-    'A labeled text field with optional hint and error messages, for typing or editing a single line of information.',
-  accessibility:
-    'Every Input has a visible label linked to the field. Hint and error messages are linked with aria-describedby, and an error sets aria-invalid and is announced politely when it appears. Focus shows a visible ring, and native keyboard behavior and validation semantics are preserved.',
+  description: inputContract.purpose,
+  accessibility: inputContract.a11y.join(' '),
   Example: InputExample,
 };
 
