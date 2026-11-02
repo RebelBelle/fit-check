@@ -5,6 +5,7 @@ import cardContractData from './components/Card.contract.json';
 import checkboxGroupContractData from './components/CheckboxGroup.contract.json';
 import dropdownContractData from './components/Dropdown.contract.json';
 import inputContractData from './components/Input.contract.json';
+import buttonIconContractData from './components/ButtonIcon.contract.json';
 import radioGroupContractData from './components/RadioGroup.contract.json';
 import selectContractData from './components/Select.contract.json';
 import switchContractData from './components/Switch.contract.json';
@@ -30,6 +31,7 @@ const checkboxGroupContract = validateComponentContract(
 );
 const dropdownContract = validateComponentContract(dropdownContractData);
 const inputContract = validateComponentContract(inputContractData);
+const buttonIconContract = validateComponentContract(buttonIconContractData);
 const radioGroupContract = validateComponentContract(radioGroupContractData);
 const selectContract = validateComponentContract(selectContractData);
 const switchContract = validateComponentContract(switchContractData);
@@ -46,6 +48,7 @@ const checkboxGroupContractJson = JSON.stringify(
 );
 const dropdownContractJson = JSON.stringify(dropdownContractData, null, 2);
 const inputContractJson = JSON.stringify(inputContractData, null, 2);
+const buttonIconContractJson = JSON.stringify(buttonIconContractData, null, 2);
 const radioGroupContractJson = JSON.stringify(radioGroupContractData, null, 2);
 const selectContractJson = JSON.stringify(selectContractData, null, 2);
 const switchContractJson = JSON.stringify(switchContractData, null, 2);
@@ -179,6 +182,7 @@ function App() {
   const isCheckboxGroup = active.slug === 'checkbox';
   const isDropdown = active.slug === 'dropdown';
   const isInput = active.slug === 'input';
+  const isButtonIcon = active.slug === 'buttonicon';
   const isRadioGroup = active.slug === 'radio';
   const isSelect = active.slug === 'select';
   const isSwitch = active.slug === 'switch';
@@ -197,7 +201,8 @@ function App() {
     isSwitch ||
     isTabs ||
     isTextarea ||
-    isTooltip;
+    isTooltip ||
+    isButtonIcon;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
@@ -222,7 +227,9 @@ function App() {
                         ? textareaContract
                         : isTooltip
                           ? tooltipContract
-                          : null;
+                          : isButtonIcon
+                            ? buttonIconContract
+                            : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
@@ -245,7 +252,9 @@ function App() {
                       ? tabsContractJson
                       : isTextarea
                         ? textareaContractJson
-                        : tooltipContractJson;
+                        : isTooltip
+                          ? tooltipContractJson
+                          : buttonIconContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen

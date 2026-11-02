@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "Button Icon",
+  "purpose": "Triggers an action through an icon-only native button with a required accessible label.",
+  "useInstead": [
+    "Use Button when the action should have a visible text label or needs a selectable size or variant."
+  ],
+  "variants": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "A single React element rendered as the button's icon."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "label",
+      "description": "Required accessible name for the button and text used by its tooltip.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents the button from being activated.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "loading",
+      "description": "Marks the button busy and prevents activation while loading.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "type",
+      "description": "Controls native form behavior.",
+      "required": false,
+      "type": { "enum": ["button", "submit", "reset"] },
+      "default": "button"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the button alongside its icon-button class.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focusVisible",
+    "active",
+    "disabled",
+    "loading",
+    "tooltipOpen"
+  ],
+  "behaviour": [
+    "Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.",
+    "Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.",
+    "The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.",
+    "Loading sets aria-busy and disables the button. Disabled and loading buttons cannot be activated.",
+    "Forwards supported native button attributes such as name, value, form, and onClick."
+  ],
+  "layout": [
+    "Renders a square medium button with centered icon content.",
+    "Uses the ghost button visual treatment and a compact icon sized relative to the button font size.",
+    "The Tooltip wrapper positions its content relative to the button and viewport."
+  ],
+  "a11y": [
+    "Uses a native button with aria-label set from the required label prop.",
+    "Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.",
+    "Loading exposes aria-busy=true and uses the native disabled state to prevent activation.",
+    "Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.",
+    "Icon content is not automatically hidden from assistive technology; mark decorative icons aria-hidden."
+  ],
+  "tokens": [
+    "button.radius",
+    "button.focus",
+    "button.disabled.background",
+    "button.disabled.foreground",
+    "button.ghost.foreground",
+    "button.ghost.hover",
+    "button.foreground",
+    "button.md.font-size",
+    "button.md.min-height"
+  ],
+  "composition": [
+    "Composes Button with a single icon element and Tooltip with the label as its content."
+  ],
+  "rules": [
+    "The props list is selected. label and children are required; children must be a single ReactElement and is intended to be an icon.",
+    "The component sets aria-label, size=md, and variant=ghost. Native button attributes and ref are forwarded to the underlying button; tooltip is a configuration object for placement, open, and onOpenChange."
+  ]
+}
