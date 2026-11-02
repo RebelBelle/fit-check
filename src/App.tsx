@@ -7,6 +7,7 @@ import dropdownContractData from './components/Dropdown.contract.json';
 import inputContractData from './components/Input.contract.json';
 import radioGroupContractData from './components/RadioGroup.contract.json';
 import selectContractData from './components/Select.contract.json';
+import switchContractData from './components/Switch.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
@@ -28,6 +29,7 @@ const dropdownContract = validateComponentContract(dropdownContractData);
 const inputContract = validateComponentContract(inputContractData);
 const radioGroupContract = validateComponentContract(radioGroupContractData);
 const selectContract = validateComponentContract(selectContractData);
+const switchContract = validateComponentContract(switchContractData);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
 const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 const cardContractJson = JSON.stringify(cardContractData, null, 2);
@@ -40,6 +42,7 @@ const dropdownContractJson = JSON.stringify(dropdownContractData, null, 2);
 const inputContractJson = JSON.stringify(inputContractData, null, 2);
 const radioGroupContractJson = JSON.stringify(radioGroupContractData, null, 2);
 const selectContractJson = JSON.stringify(selectContractData, null, 2);
+const switchContractJson = JSON.stringify(switchContractData, null, 2);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -169,6 +172,7 @@ function App() {
   const isInput = active.slug === 'input';
   const isRadioGroup = active.slug === 'radio';
   const isSelect = active.slug === 'select';
+  const isSwitch = active.slug === 'switch';
   const isContractPage =
     isButton ||
     isAvatar ||
@@ -177,7 +181,8 @@ function App() {
     isDropdown ||
     isInput ||
     isRadioGroup ||
-    isSelect;
+    isSelect ||
+    isSwitch;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
@@ -194,7 +199,9 @@ function App() {
                 ? radioGroupContract
                 : isSelect
                   ? selectContract
-                  : null;
+                  : isSwitch
+                    ? switchContract
+                    : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
@@ -209,7 +216,9 @@ function App() {
               ? inputContractJson
               : isRadioGroup
                 ? radioGroupContractJson
-                : selectContractJson;
+                : isSelect
+                  ? selectContractJson
+                  : switchContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "Switch",
+  "purpose": "Toggles a setting on or off using a labeled native checkbox with switch semantics.",
+  "useInstead": [
+    "Use Checkbox when selecting an item or option rather than toggling a setting."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    },
+    {
+      "prop": "labelPosition",
+      "values": ["left", "right"],
+      "default": "right"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Required visible content that labels the switch."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "size",
+      "description": "Sets the switch and label size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "labelPosition",
+      "description": "Places the visible label to the left or right of the switch.",
+      "required": false,
+      "type": { "enum": ["left", "right"] },
+      "default": "right"
+    },
+    {
+      "name": "checked",
+      "description": "Controls whether the switch is on when used as a controlled input.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the native checkbox input.",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the wrapping label element.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": ["unchecked", "checked", "disabled", "hover", "focusVisible"],
+  "behaviour": [
+    "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.",
+    "The switch thumb and track reflect the native checked state.",
+    "Disables track and thumb transitions when reduced motion is preferred."
+  ],
+  "layout": [
+    "Places the switch control and visible label side by side in an inline-flex label.",
+    "The labelPosition variant reverses their visual order when set to left.",
+    "The size variant scales the label text and switch track and thumb dimensions."
+  ],
+  "a11y": [
+    "Uses a visible label wrapping and labeling the native checkbox input.",
+    "Exposes switch semantics and checked state through role=switch on the native checkbox.",
+    "Supports native checkbox keyboard interaction, including toggling with Space.",
+    "Keeps the native checkbox focusable and shows a visible focus indicator on the track for focus-visible.",
+    "The decorative track and thumb are hidden from assistive technology."
+  ],
+  "tokens": [
+    "form.label.foreground",
+    "button.primary.background",
+    "button.primary.hover"
+  ],
+  "composition": [
+    "Composes a native checkbox input, decorative track and thumb, and visible label; it does not compose another React component."
+  ],
+  "rules": [
+    "The props list is selected. label is required and accepts ReactNode content.",
+    "The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping label."
+  ]
+}

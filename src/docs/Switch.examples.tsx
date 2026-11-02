@@ -1,11 +1,15 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Switch, type SwitchLabelPosition } from '../components/Switch';
+import switchContractData from '../components/Switch.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import { useFormFieldControls } from './useFormFieldControls';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const switchContract = validateComponentContract(switchContractData);
 
 const switchLabel = 'Email notifications';
 
@@ -53,12 +57,10 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
 }
 
 const switchExample: ExampleModule = {
-  title: 'Switch',
+  title: switchContract.name,
   group: 'Form Fields',
-  description:
-    'A compact control for turning a setting on or off, with its label positioned beside the switch.',
-  accessibility:
-    'The switch uses a native checkbox with switch semantics and a visible label. It can be toggled with Space, and disabled switches remain unavailable to interaction.',
+  description: switchContract.purpose,
+  accessibility: switchContract.a11y.join(' '),
   Example: SwitchExample,
 };
 
