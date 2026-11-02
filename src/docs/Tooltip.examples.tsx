@@ -3,10 +3,14 @@ import { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { IconButton } from '../components/Button';
 import type { TooltipPlacement } from '../components/Tooltip';
+import tooltipContractData from '../components/Tooltip.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const tooltipContract = validateComponentContract(tooltipContractData);
 
 function TooltipExample({ theme }: { theme: ProductTheme }) {
   const label = 'Edit';
@@ -52,11 +56,9 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
 }
 
 const tooltipExample: ExampleModule = {
-  title: 'Tooltip',
-  description:
-    "A small text label that explains a control's purpose, especially for icon-only buttons, on hover or keyboard focus.",
-  accessibility:
-    'Tooltip content is associated with its trigger for screen readers and appears on keyboard focus as well as pointer hover. Reduced-motion preferences disable its entrance animation.',
+  title: tooltipContract.name,
+  description: tooltipContract.purpose,
+  accessibility: tooltipContract.a11y.join(' '),
   Example: TooltipExample,
 };
 

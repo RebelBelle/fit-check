@@ -10,6 +10,7 @@ import selectContractData from './components/Select.contract.json';
 import switchContractData from './components/Switch.contract.json';
 import tabsContractData from './components/Tabs.contract.json';
 import textareaContractData from './components/Textarea.contract.json';
+import tooltipContractData from './components/Tooltip.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
@@ -34,6 +35,7 @@ const selectContract = validateComponentContract(selectContractData);
 const switchContract = validateComponentContract(switchContractData);
 const tabsContract = validateComponentContract(tabsContractData);
 const textareaContract = validateComponentContract(textareaContractData);
+const tooltipContract = validateComponentContract(tooltipContractData);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
 const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 const cardContractJson = JSON.stringify(cardContractData, null, 2);
@@ -49,6 +51,7 @@ const selectContractJson = JSON.stringify(selectContractData, null, 2);
 const switchContractJson = JSON.stringify(switchContractData, null, 2);
 const tabsContractJson = JSON.stringify(tabsContractData, null, 2);
 const textareaContractJson = JSON.stringify(textareaContractData, null, 2);
+const tooltipContractJson = JSON.stringify(tooltipContractData, null, 2);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -181,6 +184,7 @@ function App() {
   const isSwitch = active.slug === 'switch';
   const isTabs = active.slug === 'tabs';
   const isTextarea = active.slug === 'textarea';
+  const isTooltip = active.slug === 'tooltip';
   const isContractPage =
     isButton ||
     isAvatar ||
@@ -192,7 +196,8 @@ function App() {
     isSelect ||
     isSwitch ||
     isTabs ||
-    isTextarea;
+    isTextarea ||
+    isTooltip;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
@@ -215,7 +220,9 @@ function App() {
                       ? tabsContract
                       : isTextarea
                         ? textareaContract
-                        : null;
+                        : isTooltip
+                          ? tooltipContract
+                          : null;
   const activeContractJson = isButton
     ? buttonContractJson
     : isAvatar
@@ -236,7 +243,9 @@ function App() {
                     ? switchContractJson
                     : isTabs
                       ? tabsContractJson
-                      : textareaContractJson;
+                      : isTextarea
+                        ? textareaContractJson
+                        : tooltipContractJson;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "name": "Tooltip",
+  "purpose": "Shows supplementary text for a trigger on pointer hover or keyboard focus.",
+  "useInstead": [
+    "Use persistent helper text when the information must remain visible."
+  ],
+  "variants": [
+    {
+      "prop": "placement",
+      "values": ["auto", "top", "bottom", "left", "right"],
+      "default": "auto"
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "A single React element that receives the tooltip description relationship."
+    },
+    {
+      "name": "content",
+      "description": "Required plain text shown in the tooltip."
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "content",
+      "description": "Text displayed in the tooltip and used by IconButton as its label content.",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "name": "placement",
+      "description": "Selects a preferred side, or automatically chooses a side with available viewport space.",
+      "required": false,
+      "type": { "enum": ["auto", "top", "bottom", "left", "right"] },
+      "default": "auto"
+    },
+    {
+      "name": "open",
+      "description": "Controls visibility when provided; otherwise visibility follows trigger hover and focus.",
+      "required": false,
+      "type": "boolean"
+    }
+  ],
+  "states": ["closed", "open"],
+  "behaviour": [
+    "Without open, shows on non-touch pointer hover or trigger focus and hides after both hover and focus have ended.",
+    "Supports controlled visibility with open and the optional onOpenChange(open: boolean) callback.",
+    "When visibility is controlled and open, trigger click or pointerdown outside requests closing through onOpenChange(false).",
+    "Merges the generated tooltip id into the trigger's existing aria-describedby value.",
+    "Renders tooltip content in a portal attached to document.body.",
+    "Auto placement prefers top, then bottom, right, or left when there is enough room; otherwise it chooses the roomier vertical side and clamps the tooltip within viewport gaps.",
+    "Recalculates placement on window resize and scroll, including scroll events from nested containers."
+  ],
+  "layout": [
+    "Positions the tooltip with fixed viewport coordinates and places a decorative arrow on the selected side.",
+    "Disables the entrance animation when reduced motion is preferred."
+  ],
+  "a11y": [
+    "Gives the tooltip role=tooltip and associates its generated id with the trigger through aria-describedby, preserving any existing described-by ids.",
+    "Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.",
+    "The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently."
+  ],
+  "tokens": [],
+  "composition": [
+    "Wraps and clones its trigger element, then renders tooltip content through a body portal.",
+    "IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."
+  ],
+  "rules": [
+    "The props list is selected. content is required plain text and children must be a single React element; onOpenChange is an optional callback prop.",
+    "The contract has no Tooltip-specific component-tier token paths; the stylesheet consumes shared semantic control and motion tokens."
+  ]
+}
