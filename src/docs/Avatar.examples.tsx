@@ -6,10 +6,14 @@ import {
   type AvatarGroupItem,
   type AvatarSize,
 } from '../components/Avatar';
+import avatarContractData from '../components/Avatar.contract.json';
+import { validateComponentContract } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl } from './SegmentedControl';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
+
+const avatarContract = validateComponentContract(avatarContractData);
 
 type AvatarContent = 'initials' | 'image' | 'placeholder';
 
@@ -100,11 +104,8 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
 }
 
 const avatarExample: ExampleModule = {
-  title: 'Avatar',
-  description:
-    'A compact representation of a person or entity using initials or a profile image.',
-  accessibility:
-    "Each avatar exposes the person's name to assistive technology. Grouped avatars respect reduced-motion preferences.",
+  title: avatarContract.name,
+  description: avatarContract.purpose,
   Example: AvatarExample,
 };
 

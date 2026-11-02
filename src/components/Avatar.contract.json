@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "Avatar",
+  "purpose": "Represents a person or entity with a profile image, initials, or a placeholder.",
+  "useInstead": [
+    "Use AvatarGroup to present a labeled, overlapping collection of avatars."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "name",
+      "description": "Provides the accessible name and source text for generated initials.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "src",
+      "description": "Provides the profile image URL.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "initials",
+      "description": "When a nonblank name is provided and no image is shown, replaces generated initials as-is; an empty string also overrides them.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "size",
+      "description": "Selects the avatar size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    }
+  ],
+  "states": ["image", "initials", "placeholder", "imageErrorFallback", "hover"],
+  "behaviour": [
+    "Uses the image when src is provided and has not failed to load.",
+    "When a display name is available and no image is shown, uses provided initials as-is (including an empty string) or generates initials from the first characters of up to two name parts.",
+    "Falls back from a failed image to name-based content or a generic person icon.",
+    "Uses a neutral accessible name when name is missing or blank.",
+    "Selects one of four background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.",
+    "On hover, adds an outline and scales the avatar to 1.08 times its size.",
+    "Loads images lazily and decodes them asynchronously.",
+    "Disables hover motion when reduced motion is preferred."
+  ],
+  "layout": [
+    "Presents content in a compact circular shape.",
+    "Crops profile images to fill the avatar bounds."
+  ],
+  "a11y": [
+    "Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank.",
+    "Marks the root as an image and treats the nested profile image as decorative to avoid duplicate announcements."
+  ],
+  "tokens": [
+    "avatar.size.sm",
+    "avatar.size.md",
+    "avatar.size.lg",
+    "avatar.font-size.sm",
+    "avatar.font-size.md",
+    "avatar.font-size.lg",
+    "avatar.radius",
+    "avatar.foreground",
+    "avatar.background.primary",
+    "avatar.background.primary-hover",
+    "avatar.background.placeholder",
+    "avatar.background.accent",
+    "avatar.background.danger",
+    "avatar.border.width",
+    "avatar.border.color"
+  ],
+  "composition": [
+    "AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling."
+  ],
+  "rules": [
+    "This contract covers Avatar; AvatarGroup has a separate component API.",
+    "The props list is selected and covers the Avatar props rather than the AvatarGroup API.",
+    "Avatar is a non-interactive image representation."
+  ]
+}

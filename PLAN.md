@@ -69,13 +69,19 @@ Continue refining components as needed, following established token, accessibili
   - Avoid nested anatomy trees, complex state structures, token-binding matrices, and unnecessary IDs or metadata.
   - Do not duplicate semantic token relationships already defined by the token system.
   - Extend the schema only when a concrete use case requires it.
-- Validate the contract format using Button as the proof of concept before expanding to other shipped components.
+- Validate the contract format against representative shipped components before expanding contract coverage.
 - Use JSON contracts directly as the source for component documentation in Fit-Check.
 - Button contract milestone — COMPLETED:
   - [x] Author the Button contract as JSON and validate it with the shared TypeScript `ComponentContract` type.
   - [x] Source Button's name, purpose and accessibility guidance from the authored JSON contract.
   - [x] Show the same authored JSON in a read-only panel that opens, closes and reflows the workbench.
   - [x] Verify contract props, variants, sizes and states against Button and its Playground example.
+  - [x] Pass lint, typecheck and production build acceptance checks.
+- Avatar contract milestone — COMPLETED:
+  - [x] Author the Avatar contract directly in JSON and validate it with the shared TypeScript `ComponentContract` type.
+  - [x] Source Avatar's name, purpose and accessibility guidance from the authored JSON contract.
+  - [x] Show the authored JSON in the same read-only, collapsible panel used on the Button page.
+  - [x] Verify Avatar props, sizes, supported content states and behavior against its implementation and examples.
   - [x] Pass lint, typecheck and production build acceptance checks.
 - Generate `SKILL.md` and `AGENTS.md` from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
@@ -115,6 +121,7 @@ Continue refining components as needed, following established token, accessibili
 
 ## 7. Deferred
 
+- Reorganize /components into component-specific folders, colocating implementations, styles, examples, and contracts where applicable. Complete after all contracts are authored; update imports, example discovery, and tooling accordingly.
 - Component scaffold automation.
 - Reusable base GitHub template repository.
 - Segmented-control refinements.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import avatarContractData from './components/Avatar.contract.json';
 import buttonContractData from './components/Button.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
@@ -12,7 +13,9 @@ import {
 import './App.scss';
 
 const buttonContract = validateComponentContract(buttonContractData);
+const avatarContract = validateComponentContract(avatarContractData);
 const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
+const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -135,14 +138,22 @@ function App() {
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
   const isButton = active.slug === 'button';
+  const isAvatar = active.slug === 'avatar';
+  const isContractPage = isButton || isAvatar;
+  const activeContract = isButton
+    ? buttonContract
+    : isAvatar
+      ? avatarContract
+      : null;
+  const activeContractJson = isButton ? buttonContractJson : avatarContractJson;
   const workbenchClassName =
-    isButton && contractPanelMounted
+    isContractPage && contractPanelMounted
       ? contractPanelOpen
         ? 'workbench workbench-contract-open'
         : 'workbench workbench-contract-closing'
       : 'workbench';
-  const accessibilityNotes = isButton
-    ? buttonContract.a11y
+  const accessibilityNotes = activeContract
+    ? activeContract.a11y
     : active.accessibility
       ? [active.accessibility]
       : [];
@@ -236,9 +247,9 @@ function App() {
                     <h1>{active.title}</h1>
                     <p className="component-purpose">{active.description}</p>
                   </div>
-                  {isButton && (
+                  {isContractPage && (
                     <button
-                      aria-controls="button-contract-panel"
+                      aria-controls="component-contract-panel"
                       aria-expanded={contractPanelOpen}
                       className="contract-toggle"
                       onClick={() => {
@@ -281,12 +292,12 @@ function App() {
             )}
           </div>
         </main>
-        {isButton && contractPanelMounted && (
+        {activeContract && contractPanelMounted && (
           <aside
-            aria-labelledby="button-contract-heading"
+            aria-labelledby="component-contract-heading"
             aria-hidden={!contractPanelOpen}
             className={`code-panel contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
-            id="button-contract-panel"
+            id="component-contract-panel"
             inert={!contractPanelOpen}
             onAnimationEnd={(event) => {
               if (
@@ -300,19 +311,19 @@ function App() {
             <div
               aria-level={2}
               className="code-heading"
-              id="button-contract-heading"
+              id="component-contract-heading"
               role="heading">
               <span>
                 <span className="code-mark" aria-hidden="true">
                   ⌘
-                </span>{' '}
-                Button Contract
+                </span>
+                <span>{activeContract.name} Contract</span>
               </span>
               <span className="code-language">JSON</span>
             </div>
             <pre>
               <code>
-                {buttonContractJson.split('\n').map((line, index, lines) => (
+                {activeContractJson.split('\n').map((line, index, lines) => (
                   <span key={index}>
                     {highlightJsonLine(line)}
                     {index < lines.length - 1 ? '\n' : ''}
