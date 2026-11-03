@@ -1,5 +1,11 @@
 export type ContractPropType =
-  'string' | 'number' | 'boolean' | { enum: readonly string[] };
+  | 'string'
+  | 'number'
+  | 'boolean'
+  | { enum: readonly string[] }
+  | { array: ContractPropType }
+  | { object: readonly ContractProp[] }
+  | { component: true };
 
 export type ContractProp = {
   name: string;
@@ -14,6 +20,15 @@ export type ContractSlot = {
   description?: string;
   required?: boolean;
   contentType?: 'text' | 'component' | 'mixed';
+  multiple?: boolean;
+  components?: readonly ContractChildDefinition[];
+};
+
+export type ContractChildDefinition = {
+  key: string;
+  name: string;
+  props: readonly ContractProp[];
+  slots: readonly ContractSlot[];
 };
 
 export type ComponentContract = {
@@ -40,7 +55,8 @@ export type ComponentContract = {
 
 const isEnumPropType = (
   type: ContractPropType,
-): type is { enum: readonly string[] } => typeof type === 'object';
+): type is { enum: readonly string[] } =>
+  typeof type === 'object' && 'enum' in type;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -53,17 +69,21 @@ const isPropType = (value: unknown): value is ContractPropType => {
     return true;
   }
 
-  return (
-    isRecord(value) &&
-    Object.keys(value).length === 1 &&
-    isStringArray(value.enum)
-  );
+  if (!isRecord(value) || Object.keys(value).length !== 1) return false;
+  if ('enum' in value) return isStringArray(value.enum);
+  if ('array' in value) return isPropType(value.array);
+  if ('component' in value) return value.component === true;
+  if ('object' in value)
+    return Array.isArray(value.object) && value.object.every(isContractProp);
+  return false;
 };
 
 const matchesPropType = (type: ContractPropType, value: unknown): boolean =>
   typeof type === 'string'
     ? typeof value === type
-    : typeof value === 'string' && type.enum.includes(value);
+    : isEnumPropType(type) &&
+      typeof value === 'string' &&
+      type.enum.includes(value);
 
 const isContractProp = (value: unknown): value is ContractProp => {
   if (
@@ -109,7 +129,11 @@ export function validateComponentContract(value: unknown): ComponentContract {
         (!('contentType' in slot) ||
           slot.contentType === 'text' ||
           slot.contentType === 'component' ||
-          slot.contentType === 'mixed'),
+          slot.contentType === 'mixed') &&
+        (!('multiple' in slot) || typeof slot.multiple === 'boolean') &&
+        (!('components' in slot) ||
+          (Array.isArray(slot.components) &&
+            slot.components.every(isChildDefinition))),
     ) ||
     (value.propsCoverage !== 'selected' &&
       value.propsCoverage !== 'complete') ||
@@ -168,4 +192,16 @@ export function validateComponentContract(value: unknown): ComponentContract {
   }
 
   return contract;
+}
+
+function isChildDefinition(value: unknown): value is ContractChildDefinition {
+  return (
+    isRecord(value) &&
+    typeof value.key === 'string' &&
+    typeof value.name === 'string' &&
+    Array.isArray(value.props) &&
+    value.props.every(isContractProp) &&
+    Array.isArray(value.slots) &&
+    value.slots.every((slot) => isRecord(slot) && typeof slot.name === 'string')
+  );
 }

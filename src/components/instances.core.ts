@@ -1,4 +1,8 @@
-import type { ComponentContract } from './contracts.types';
+import type {
+  ComponentContract,
+  ContractChildDefinition,
+  ContractPropType,
+} from './contracts.types';
 
 export type InstanceContracts = Readonly<Record<string, ComponentContract>>;
 export type InstancePathSegment = string | number;
@@ -11,7 +15,10 @@ export type ComponentInstance =
   | SwitchInstance
   | CheckboxGroupInstance
   | TextareaInstance
-  | IconButtonInstance;
+  | IconButtonInstance
+  | TooltipInstance
+  | DropdownInstance
+  | RadioGroupInstance;
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
 export type ComponentContent = ComponentInstance | ComponentContent[];
 
@@ -129,6 +136,68 @@ export type IconButtonInstance = {
   slots: { children: ComponentContent };
 };
 
+export type TooltipInstance = {
+  component: 'tooltip';
+  props: {
+    content: string;
+    placement?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
+    open?: boolean;
+  };
+  slots: { trigger: ComponentInstance };
+};
+
+export type DropdownItemInstance = {
+  label: string;
+  icon: ComponentInstance;
+  variant?: 'default' | 'danger';
+  disabled?: boolean;
+  submenu?: {
+    label: string;
+    icon: ComponentInstance;
+    variant?: 'default' | 'danger';
+    disabled?: boolean;
+  }[];
+};
+
+export type DropdownInstance = {
+  component: 'dropdown';
+  props: {
+    items: DropdownItemInstance[];
+    trigger?: 'button' | 'icon';
+    label?: string;
+    showIcons?: boolean;
+    closeOnBlur?: boolean;
+  };
+  slots: { triggerContent?: InstanceContent };
+};
+
+export type RadioInstance = {
+  component: 'radio';
+  props: { value: string; id?: string; disabled?: boolean; className?: string };
+  slots: { label: string };
+};
+
+export type RadioGroupInstance = {
+  component: 'radioGroup';
+  props: {
+    name: string;
+    value?: string;
+    defaultValue?: string;
+    disabled?: boolean;
+    required?: boolean;
+    size?: 'sm' | 'md' | 'lg';
+    orientation?: 'vertical' | 'horizontal';
+    id?: string;
+    className?: string;
+  };
+  slots: {
+    legend: string;
+    children: RadioInstance | RadioInstance[];
+    hint?: string;
+    error?: string;
+  };
+};
+
 export type InstanceErrorCode =
   | 'INVALID_INSTANCE'
   | 'NON_JSON_VALUE'
@@ -158,6 +227,17 @@ export class InstanceValidationError extends Error {
   }
 }
 
+export interface NormalizedObject {
+  readonly [key: string]: NormalizedValue;
+}
+
+export type NormalizedValue =
+  | string
+  | number
+  | boolean
+  | NormalizedComponentInstance
+  | readonly NormalizedValue[]
+  | NormalizedObject;
 export type NormalizedContent =
   string | NormalizedComponentInstance | readonly NormalizedContent[];
 
@@ -166,7 +246,7 @@ declare const normalizedInstanceBrand: unique symbol;
 export type NormalizedComponentInstance = {
   readonly [normalizedInstanceBrand]: true;
   readonly component: string;
-  readonly props: Readonly<Record<string, string | number | boolean>>;
+  readonly props: Readonly<Record<string, NormalizedValue>>;
   readonly slots: Readonly<Record<string, NormalizedContent>>;
 };
 
@@ -256,6 +336,7 @@ function normalizeNode(
   contracts: InstanceContracts,
   path: readonly InstancePathSegment[],
   ancestors: WeakSet<object>,
+  childDefinitions: readonly ContractChildDefinition[] = [],
 ): NormalizedComponentInstance {
   if (!isPlainRecord(input)) {
     fail('INVALID_INSTANCE', path, 'Expected a component instance object.');
@@ -289,14 +370,21 @@ function normalizeNode(
         'Component key must be a string.',
       );
     }
-    if (!Object.hasOwn(contracts, input.component)) {
+    const childDefinition = childDefinitions.find(
+      (item) => item.key === input.component,
+    );
+    if (
+      (childDefinitions.length > 0 && !childDefinition) ||
+      (childDefinitions.length === 0 &&
+        !Object.hasOwn(contracts, input.component))
+    ) {
       fail(
         'UNKNOWN_COMPONENT',
         [...path, 'component'],
         `Unknown component key "${input.component}".`,
       );
     }
-    const contract = contracts[input.component];
+    const contract = childDefinition ?? contracts[input.component];
     if (!isPlainRecord(input.props)) {
       fail(
         'INVALID_INSTANCE',
@@ -317,7 +405,7 @@ function normalizeNode(
     const propDefinitions = new Map(
       contract.props.map((prop) => [prop.name, prop]),
     );
-    const normalizedProps: Record<string, string | number | boolean> = {};
+    const normalizedProps: Record<string, NormalizedValue> = {};
 
     for (const name of Object.keys(input.props)) {
       const prop = propDefinitions.get(name);
@@ -345,18 +433,13 @@ function normalizeNode(
         );
       }
 
-      const valid =
-        typeof prop.type === 'string'
-          ? typeof value === prop.type
-          : typeof value === 'string' && prop.type.enum.includes(value);
-      if (!valid) {
-        fail(
-          'INVALID_PROP_VALUE',
-          propPath,
-          `Invalid value for prop "${name}".`,
-        );
-      }
-      normalizedProps[name] = value as string | number | boolean;
+      normalizedProps[name] = normalizePropValue(
+        value,
+        prop.type,
+        contracts,
+        propPath,
+        ancestors,
+      );
     }
 
     for (const prop of contract.props) {
@@ -369,9 +452,9 @@ function normalizeNode(
           `Required prop "${prop.name}" is missing.`,
         );
       }
-      const variantDefault = contract.variants.find(
-        (variant) => variant.prop === prop.name,
-      )?.default;
+      const variantDefault = (
+        'variants' in contract ? contract.variants : []
+      ).find((variant) => variant.prop === prop.name)?.default;
       const defaultValue = prop.default ?? variantDefault;
       if (defaultValue !== undefined) {
         normalizedProps[prop.name] = defaultValue;
@@ -399,6 +482,8 @@ function normalizeNode(
         contracts,
         slotPath,
         ancestors,
+        slot.multiple !== false,
+        slot.components,
       );
     }
 
@@ -443,10 +528,14 @@ function normalizeContent(
   contracts: InstanceContracts,
   path: readonly InstancePathSegment[],
   ancestors: WeakSet<object>,
+  multiple = true,
+  childDefinitions: readonly ContractChildDefinition[] = [],
 ): NormalizedContent {
   if (typeof value === 'string' && contentType !== 'component') return value;
 
   if (Array.isArray(value)) {
+    if (!multiple)
+      fail('INVALID_SLOT_CONTENT', path, 'Slot accepts only one content item.');
     if (ancestors.has(value)) {
       fail(
         'NON_JSON_VALUE',
@@ -464,6 +553,8 @@ function normalizeContent(
           contracts,
           [...path, index],
           ancestors,
+          true,
+          childDefinitions,
         ),
       );
     } finally {
@@ -472,7 +563,7 @@ function normalizeContent(
   }
 
   if (contentType !== 'text' && isPlainRecord(value)) {
-    return normalizeNode(value, contracts, path, ancestors);
+    return normalizeNode(value, contracts, path, ancestors, childDefinitions);
   }
 
   if (
@@ -489,6 +580,109 @@ function normalizeContent(
     path,
     'Slot content does not match its declared type.',
   );
+}
+
+function normalizePropValue(
+  value: unknown,
+  type: ContractPropType,
+  contracts: InstanceContracts,
+  path: readonly InstancePathSegment[],
+  ancestors: WeakSet<object>,
+): NormalizedValue {
+  if (typeof type === 'string') {
+    if (typeof value !== type)
+      fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
+    return value as string | number | boolean;
+  }
+  if ('enum' in type) {
+    if (typeof value !== 'string' || !type.enum.includes(value))
+      fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
+    return value;
+  }
+  if ('component' in type) {
+    if (!isPlainRecord(value))
+      fail('INVALID_PROP_VALUE', path, 'Expected a component instance.');
+    return normalizeNode(value, contracts, path, ancestors);
+  }
+  if ('array' in type) {
+    if (!Array.isArray(value))
+      fail('INVALID_PROP_VALUE', path, 'Expected an array.');
+    if (ancestors.has(value))
+      fail(
+        'NON_JSON_VALUE',
+        path,
+        'Instance data cannot contain circular references.',
+      );
+    assertJsonArray(value, path);
+    ancestors.add(value);
+    try {
+      return value.map((item, index) =>
+        normalizePropValue(
+          item,
+          type.array,
+          contracts,
+          [...path, index],
+          ancestors,
+        ),
+      );
+    } finally {
+      ancestors.delete(value);
+    }
+  }
+  if (!isPlainRecord(value))
+    fail('INVALID_PROP_VALUE', path, 'Expected an object.');
+  if (ancestors.has(value))
+    fail(
+      'NON_JSON_VALUE',
+      path,
+      'Instance data cannot contain circular references.',
+    );
+  assertJsonObject(value, path);
+  ancestors.add(value);
+  try {
+    const fields = new Map(type.object.map((prop) => [prop.name, prop]));
+    const normalized: Record<string, NormalizedValue> = {};
+    for (const name of Object.keys(value)) {
+      const field = fields.get(name);
+      const fieldPath = [...path, name];
+      if (!field)
+        fail(
+          'UNSUPPORTED_PROP',
+          fieldPath,
+          `Unsupported object field "${name}".`,
+        );
+      const item = value[name];
+      if (
+        typeof item === 'function' ||
+        typeof item === 'symbol' ||
+        typeof item === 'bigint' ||
+        item === undefined ||
+        (typeof item === 'number' && !Number.isFinite(item))
+      )
+        fail('NON_JSON_VALUE', fieldPath, 'Value is not JSON-compatible.');
+      normalized[name] = normalizePropValue(
+        item,
+        field.type,
+        contracts,
+        fieldPath,
+        ancestors,
+      );
+    }
+    for (const field of type.object) {
+      if (Object.hasOwn(value, field.name)) continue;
+      const fieldPath = [...path, field.name];
+      if (field.required)
+        fail(
+          'MISSING_REQUIRED_PROP',
+          fieldPath,
+          `Required field "${field.name}" is missing.`,
+        );
+      if (field.default !== undefined) normalized[field.name] = field.default;
+    }
+    return normalized;
+  } finally {
+    ancestors.delete(value);
+  }
 }
 
 function hasNonBlankText(content: NormalizedContent): boolean {

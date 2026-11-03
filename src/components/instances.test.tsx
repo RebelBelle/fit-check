@@ -24,6 +24,8 @@ import {
 } from './instances.core';
 import { renderComponentInstance } from './instances';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { Tooltip } from './tooltip';
+import { Dropdown } from './dropdown';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
@@ -110,6 +112,222 @@ const invalidIconButtonProps: IconButtonInstance['props'] = {
 void invalidIconButtonProps;
 
 describe('framework-independent instance core', () => {
+  it('validates and renders Tooltip with one required component trigger', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'tooltip',
+        props: { content: 'More information' },
+        slots: {
+          trigger: {
+            component: 'button',
+            props: {},
+            slots: { children: 'Help' },
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const rendered = renderComponentInstance(normalized);
+    expect(isValidElement(rendered)).toBe(true);
+    if (isValidElement(rendered)) {
+      expect(rendered.type).toBe(Tooltip);
+      const tooltipElement = rendered as ReactElement<{
+        children: ReactElement<{ children: string }>;
+      }>;
+      expect(isValidElement(tooltipElement.props.children)).toBe(true);
+      expect(tooltipElement.props.children.props.children).toBe('Help');
+    }
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'tooltip',
+            props: { content: 'Help' },
+            slots: {
+              trigger: [
+                { component: 'button', props: {}, slots: { children: 'A' } },
+              ],
+            },
+          },
+          instanceContracts,
+        ),
+      'INVALID_SLOT_CONTENT',
+      ['slots', 'trigger'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'tooltip',
+            props: { content: 'Help' },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'trigger'],
+    );
+  });
+
+  it('restricts Radio Group children to contract-defined Radio instances', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'radioGroup',
+        props: { name: 'plan' },
+        slots: {
+          legend: 'Plan',
+          children: [
+            {
+              component: 'radio',
+              props: { value: 'basic' },
+              slots: { label: 'Basic' },
+            },
+            {
+              component: 'radio',
+              props: { value: 'pro', disabled: true },
+              slots: { label: 'Pro' },
+            },
+          ],
+          hint: 'Choose one',
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+    expect(markup).toContain('<legend class="form-label">Plan');
+    expect(markup).toContain('name="plan"');
+    expect(markup).toContain('>Basic</span>');
+    expect(markup).toContain('>Pro</span>');
+    expect(markup).toContain('Choose one');
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'radioGroup',
+            props: { name: 'plan' },
+            slots: {
+              legend: 'Plan',
+              children: {
+                component: 'checkbox',
+                props: {},
+                slots: { label: 'Wrong child' },
+              },
+            },
+          },
+          instanceContracts,
+        ),
+      'UNKNOWN_COMPONENT',
+      ['slots', 'children', 'component'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'radio', props: { value: 'x' }, slots: { label: 'X' } },
+          instanceContracts,
+        ),
+      'UNKNOWN_COMPONENT',
+      ['component'],
+    );
+  });
+
+  it('normalizes Dropdown arrays, item objects, nested icons, and one submenu level', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'dropdown',
+        props: {
+          items: [
+            {
+              label: 'Profile',
+              icon: {
+                component: 'avatar',
+                props: { name: 'Jordan' },
+                slots: {},
+              },
+            },
+            {
+              label: 'Danger zone',
+              icon: {
+                component: 'avatar',
+                props: { initials: 'DZ' },
+                slots: {},
+              },
+              variant: 'danger',
+              submenu: [
+                {
+                  label: 'Delete',
+                  icon: {
+                    component: 'avatar',
+                    props: { initials: 'D' },
+                    slots: {},
+                  },
+                  disabled: true,
+                },
+              ],
+            },
+          ],
+        },
+        slots: {
+          triggerContent: {
+            component: 'avatar',
+            props: { name: 'Menu' },
+            slots: {},
+          },
+        },
+      },
+      instanceContracts,
+    );
+    expect(normalized.props.label).toBe('Actions');
+    const rendered = renderComponentInstance(normalized);
+    expect(isValidElement(rendered)).toBe(true);
+    if (isValidElement(rendered)) {
+      expect(rendered.type).toBe(Dropdown);
+      const dropdownElement = rendered as ReactElement<{
+        items: { icon: ReactElement; submenu?: { icon: ReactElement }[] }[];
+        triggerContent: ReactElement;
+      }>;
+      const items = dropdownElement.props.items;
+      expect(items[0].icon.type).toBe(Avatar);
+      expect(items[1].submenu?.[0].icon.type).toBe(Avatar);
+      expect(isValidElement(dropdownElement.props.triggerContent)).toBe(true);
+    }
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dropdown',
+            props: {
+              items: [{ icon: { component: 'avatar', props: {}, slots: {} } }],
+            },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_PROP',
+      ['props', 'items', 0, 'label'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dropdown',
+            props: {
+              items: [
+                {
+                  label: 'Save',
+                  icon: { component: 'avatar', props: {}, slots: {} },
+                  onSelect: true,
+                },
+              ],
+            },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'UNSUPPORTED_PROP',
+      ['props', 'items', 0, 'onSelect'],
+    );
+  });
+
   it('normalizes defaults into a fresh tree without mutating input', () => {
     const input = {
       component: 'button',

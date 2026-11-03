@@ -13,16 +13,97 @@
   "slots": [
     {
       "name": "triggerContent",
-      "description": "Optional custom content displayed inside the trigger button."
+      "description": "Optional custom content displayed inside the trigger button.",
+      "contentType": "mixed"
     }
   ],
   "propsCoverage": "selected",
   "props": [
     {
+      "name": "items",
+      "description": "Ordered menu item definitions. JSON instances omit callback fields.",
+      "required": true,
+      "type": {
+        "array": {
+          "object": [
+            {
+              "name": "label",
+              "description": "Visible menu item label.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "description": "Icon component instance.",
+              "required": true,
+              "type": {
+                "component": true
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Menu item appearance.",
+              "required": false,
+              "type": {
+                "enum": ["default", "danger"]
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables selection.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "submenu",
+              "description": "One level of submenu entries.",
+              "required": false,
+              "type": {
+                "array": {
+                  "object": [
+                    {
+                      "name": "label",
+                      "description": "Visible menu item label.",
+                      "required": true,
+                      "type": "string"
+                    },
+                    {
+                      "name": "icon",
+                      "description": "Icon component instance.",
+                      "required": true,
+                      "type": {
+                        "component": true
+                      }
+                    },
+                    {
+                      "name": "variant",
+                      "description": "Menu item appearance.",
+                      "required": false,
+                      "type": {
+                        "enum": ["default", "danger"]
+                      }
+                    },
+                    {
+                      "name": "disabled",
+                      "description": "Disables selection.",
+                      "required": false,
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "trigger",
       "description": "Selects a text button or icon button trigger; ignored when triggerContent is provided.",
       "required": false,
-      "type": { "enum": ["button", "icon"] },
+      "type": {
+        "enum": ["button", "icon"]
+      },
       "default": "button"
     },
     {
@@ -73,7 +154,7 @@
     "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar."
   ],
   "rules": [
-    "The props list is selected. Required items is an array of menu item definitions; each item requires label and icon in the TypeScript API, even when showIcons is false and icons are hidden. Items may define onSelect, disabled, variant, and submenu. Submenu items use the same fields except they cannot define another submenu.",
+    "The props list is selected. items is required and contains ordered objects with required label and icon component instance fields. Entries may define variant, disabled, and one submenu level. Callback fields such as onSelect are not representable in JSON instances.",
     "Dropdown supports only one submenu level.",
     "Opening the main menu attempts to focus its first item. Opening a submenu with ArrowRight or by activating its parent also attempts to focus its first item; opening it by hover does not move focus. In either menu, if the first item is disabled, focus is not moved to the next enabled item. Arrow navigation skips disabled items."
   ]

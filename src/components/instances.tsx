@@ -1,4 +1,9 @@
-import { createElement, Fragment, type ReactNode } from 'react';
+import {
+  createElement,
+  Fragment,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { Button, type ButtonProps } from './button';
 import { Card, type CardProps } from './card';
 import { Checkbox, type CheckboxProps } from './checkbox';
@@ -8,6 +13,10 @@ import { Switch, type SwitchProps } from './switch';
 import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group';
 import { Textarea, type TextareaProps } from './textarea';
 import { IconButton, type IconButtonProps } from './button';
+import { Tooltip } from './tooltip';
+import { RadioGroup, type RadioGroupProps } from './radio-group';
+import { Radio, type RadioProps } from './radio';
+import { Dropdown, type DropdownProps } from './dropdown';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -30,6 +39,18 @@ export const reactRendererRegistry = {
     createElement(Textarea, props as unknown as TextareaProps),
   iconButton: (props) =>
     createElement(IconButton, props as unknown as IconButtonProps),
+  tooltip: (props) => {
+    const { trigger, ...tooltipProps } = props;
+    return createElement(Tooltip, {
+      ...tooltipProps,
+      children: trigger as ReactElement<{ 'aria-describedby'?: string }>,
+    } as Parameters<typeof Tooltip>[0]);
+  },
+  radioGroup: (props) =>
+    createElement(RadioGroup, props as unknown as RadioGroupProps),
+  radio: (props) => createElement(Radio, props as unknown as RadioProps),
+  dropdown: (props) =>
+    createElement(Dropdown, props as unknown as DropdownProps),
 } satisfies ReactRendererRegistry;
 
 function isContentArray(
@@ -66,13 +87,42 @@ function renderNormalizedInstance(
     );
   }
 
+  const props = Object.fromEntries(
+    Object.entries(instance.props).map(([name, value]) => [
+      name,
+      renderPropValue(value, renderers),
+    ]),
+  );
   const slots = Object.fromEntries(
     Object.entries(instance.slots).map(([name, content]) => [
       name,
       renderContent(content, renderers),
     ]),
   );
-  return render({ ...instance.props, ...slots });
+  return render({ ...props, ...slots });
+}
+
+function renderPropValue(
+  value: unknown,
+  renderers: ReactRendererRegistry,
+): unknown {
+  if (Array.isArray(value))
+    return value.map((item) => renderPropValue(item, renderers));
+  if (typeof value === 'object' && value !== null) {
+    if ('component' in value && 'props' in value && 'slots' in value) {
+      return renderNormalizedInstance(
+        value as NormalizedComponentInstance,
+        renderers,
+      );
+    }
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        renderPropValue(item, renderers),
+      ]),
+    );
+  }
+  return value;
 }
 
 export function renderComponentInstance(

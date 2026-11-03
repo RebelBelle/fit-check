@@ -18,19 +18,65 @@
   "slots": [
     {
       "name": "legend",
-      "description": "Required group label rendered as the fieldset legend."
+      "description": "Required group label rendered as the fieldset legend.",
+      "required": true,
+      "contentType": "text"
     },
     {
       "name": "children",
-      "description": "Radio options; each Radio requires a visible label and string value."
+      "description": "Radio options; each Radio requires a visible label and string value.",
+      "required": true,
+      "contentType": "component",
+      "components": [
+        {
+          "key": "radio",
+          "name": "Radio",
+          "props": [
+            {
+              "name": "value",
+              "description": "Value selected by this option.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "id",
+              "description": "Optional input id.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "description": "Disables this option.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "className",
+              "description": "Optional wrapper class.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Visible option label.",
+              "required": true,
+              "contentType": "text"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "hint",
-      "description": "Optional supporting content shown when there is no truthy error."
+      "description": "Optional supporting content shown when there is no truthy error.",
+      "contentType": "text"
     },
     {
       "name": "error",
-      "description": "Optional group error content; a truthy value takes precedence over hint."
+      "description": "Optional group error content; a truthy value takes precedence over hint.",
+      "contentType": "text"
     }
   ],
   "propsCoverage": "selected",
@@ -71,14 +117,18 @@
       "name": "size",
       "description": "Sets the group label, messages, and radio indicators to a shared size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "orientation",
       "description": "Arranges options vertically or horizontally.",
       "required": false,
-      "type": { "enum": ["vertical", "horizontal"] },
+      "type": {
+        "enum": ["vertical", "horizontal"]
+      },
       "default": "vertical"
     },
     {
@@ -142,7 +192,7 @@
     "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."
   ],
   "rules": [
-    "The props list is selected. legend and children are required; each Radio requires label and value. onChange is a callback and is described in behavior.",
+    "The props list is selected. legend and children are required; children contains one or more Radio instances, each with a required text label and string value. Callback props are not representable in JSON instances.",
     "Radio throws an error when rendered outside RadioGroup. Radio fixes the native input type to radio. The group controls each option's name, checked value, required state, size, and change handler; an option may add its own disabled state."
   ]
 }

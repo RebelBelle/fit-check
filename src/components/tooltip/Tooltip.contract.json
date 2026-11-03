@@ -15,11 +15,10 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "A single React element that receives the tooltip description relationship."
-    },
-    {
-      "name": "content",
-      "description": "Required plain text shown in the tooltip."
+      "description": "The single component rendered as the tooltip trigger.",
+      "required": true,
+      "contentType": "component",
+      "multiple": false
     }
   ],
   "propsCoverage": "selected",
@@ -34,7 +33,9 @@
       "name": "placement",
       "description": "Selects a preferred side, or automatically chooses a side with available viewport space.",
       "required": false,
-      "type": { "enum": ["auto", "top", "bottom", "left", "right"] },
+      "type": {
+        "enum": ["auto", "top", "bottom", "left", "right"]
+      },
       "default": "auto"
     },
     {
@@ -69,7 +70,7 @@
     "IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."
   ],
   "rules": [
-    "The props list is selected. content is required plain text and children must be a single React element; onOpenChange is an optional callback prop.",
+    "The props list is selected. content is required plain text and trigger must contain one component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.",
     "The contract has no Tooltip-specific component-tier token paths; the stylesheet consumes shared semantic control and motion tokens."
   ]
 }
