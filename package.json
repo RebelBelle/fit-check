@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
     "tokens:build": "node scripts/build-tokens.mjs",
-    "generate": "echo \"generate: not implemented yet\"",
+    "generate": "node scripts/generate-guidance.mjs",
     "check": "npm run format:check && npm run lint && npm test && npm run build",
     "prepare": "husky",
     "preview": "vite preview",
