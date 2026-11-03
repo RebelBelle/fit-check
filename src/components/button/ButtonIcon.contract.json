@@ -11,7 +11,8 @@
       "name": "children",
       "description": "Required component content rendered as the button's icon.",
       "required": true,
-      "contentType": "component"
+      "contentType": "component",
+      "multiple": false
     }
   ],
   "propsCoverage": "selected",
@@ -40,7 +41,9 @@
       "name": "type",
       "description": "Controls native form behavior.",
       "required": false,
-      "type": { "enum": ["button", "submit", "reset"] },
+      "type": {
+        "enum": ["button", "submit", "reset"]
+      },
       "default": "button"
     },
     {

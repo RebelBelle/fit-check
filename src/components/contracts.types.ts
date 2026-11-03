@@ -13,7 +13,15 @@ export type ContractProp = {
   required: boolean;
   type: ContractPropType;
   default?: string | number | boolean;
+  when?: {
+    prop: string;
+    equals: string;
+    values?: readonly string[];
+    default?: string | number | boolean;
+  };
 };
+
+export type ContractCondition = { prop: string; equals: string };
 
 export type ContractSlot = {
   name: string;
@@ -22,6 +30,7 @@ export type ContractSlot = {
   contentType?: 'text' | 'component' | 'mixed';
   multiple?: boolean;
   components?: readonly ContractChildDefinition[];
+  requiredWhen?: ContractCondition;
 };
 
 export type ContractChildDefinition = {
@@ -64,6 +73,27 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');
 
+const isCondition = (value: unknown): value is ContractCondition =>
+  isRecord(value) &&
+  typeof value.prop === 'string' &&
+  typeof value.equals === 'string' &&
+  Object.keys(value).every((key) => key === 'prop' || key === 'equals');
+
+const isPropCondition = (
+  value: unknown,
+): value is NonNullable<ContractProp['when']> =>
+  isRecord(value) &&
+  typeof value.prop === 'string' &&
+  typeof value.equals === 'string' &&
+  (!('values' in value) || isStringArray(value.values)) &&
+  (!('default' in value) ||
+    typeof value.default === 'string' ||
+    typeof value.default === 'number' ||
+    typeof value.default === 'boolean') &&
+  Object.keys(value).every((key) =>
+    ['prop', 'equals', 'values', 'default'].includes(key),
+  );
+
 const isPropType = (value: unknown): value is ContractPropType => {
   if (value === 'string' || value === 'number' || value === 'boolean') {
     return true;
@@ -91,7 +121,8 @@ const isContractProp = (value: unknown): value is ContractProp => {
     typeof value.name !== 'string' ||
     typeof value.description !== 'string' ||
     typeof value.required !== 'boolean' ||
-    !isPropType(value.type)
+    !isPropType(value.type) ||
+    ('when' in value && !isPropCondition(value.when))
   ) {
     return false;
   }
@@ -133,7 +164,8 @@ export function validateComponentContract(value: unknown): ComponentContract {
         (!('multiple' in slot) || typeof slot.multiple === 'boolean') &&
         (!('components' in slot) ||
           (Array.isArray(slot.components) &&
-            slot.components.every(isChildDefinition))),
+            slot.components.every(isChildDefinition))) &&
+        (!('requiredWhen' in slot) || isCondition(slot.requiredWhen)),
     ) ||
     (value.propsCoverage !== 'selected' &&
       value.propsCoverage !== 'complete') ||
@@ -155,6 +187,47 @@ export function validateComponentContract(value: unknown): ComponentContract {
   for (const prop of contract.props) {
     if ('default' in prop && !matchesPropType(prop.type, prop.default)) {
       throw new TypeError(`Invalid default for contract prop "${prop.name}".`);
+    }
+  }
+
+  for (const prop of contract.props) {
+    if (!prop.when) continue;
+    const conditionProp = contract.props.find(
+      (item) => item.name === prop.when?.prop,
+    );
+    if (
+      !conditionProp ||
+      !matchesPropType(conditionProp.type, prop.when.equals)
+    ) {
+      throw new TypeError(
+        `Invalid condition for contract prop "${prop.name}".`,
+      );
+    }
+    if (
+      prop.when.values?.some((item) => !matchesPropType(prop.type, item)) ||
+      (prop.when.default !== undefined &&
+        (!matchesPropType(prop.type, prop.when.default) ||
+          (prop.when.values &&
+            !prop.when.values.includes(String(prop.when.default)))))
+    ) {
+      throw new TypeError(
+        `Invalid conditional values for contract prop "${prop.name}".`,
+      );
+    }
+  }
+
+  for (const slot of contract.slots) {
+    if (!slot.requiredWhen) continue;
+    const conditionProp = contract.props.find(
+      (item) => item.name === slot.requiredWhen?.prop,
+    );
+    if (
+      !conditionProp ||
+      !matchesPropType(conditionProp.type, slot.requiredWhen.equals)
+    ) {
+      throw new TypeError(
+        `Invalid condition for contract slot "${slot.name}".`,
+      );
     }
   }
 

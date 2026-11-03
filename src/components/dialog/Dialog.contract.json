@@ -21,7 +21,11 @@
     {
       "name": "title",
       "description": "Dialog heading; required for the default variant and optional for confirm.",
-      "contentType": "text"
+      "contentType": "text",
+      "requiredWhen": {
+        "prop": "variant",
+        "equals": "default"
+      }
     },
     {
       "name": "children",
@@ -58,7 +62,13 @@
       "type": {
         "enum": ["sm", "md", "lg"]
       },
-      "default": "md"
+      "default": "md",
+      "when": {
+        "prop": "variant",
+        "equals": "confirm",
+        "values": ["sm"],
+        "default": "sm"
+      }
     }
   ],
   "states": ["closed", "open"],
@@ -103,7 +113,7 @@
   ],
   "rules": [
     "The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.",
-    "The default variant requires a title. Confirm allows an omitted title, which displays Are you sure?, and accepts only small size.",
+    "The default variant requires a title. Confirm allows an omitted title, which displays Are you sure?, and normalizes its size to sm; other confirm sizes are rejected.",
     "children and footer are optional mixed-content slots. title is text; the default variant requires it, while confirm allows it to be omitted and displays Are you sure?. The JSON schema does not encode this variant-dependent requirement."
   ]
 }

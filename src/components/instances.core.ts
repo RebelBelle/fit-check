@@ -22,6 +22,11 @@ export type ComponentInstance =
   | DialogInstance
   | SelectInstance
   | TabsInstance;
+export type CheckboxGroupChildInstance = {
+  component: 'checkbox';
+  props: Omit<CheckboxInstance['props'], 'value'> & { value: string };
+  slots: CheckboxInstance['slots'];
+};
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
 export type ComponentContent = ComponentInstance | ComponentContent[];
 
@@ -110,7 +115,7 @@ export type CheckboxGroupInstance = {
   };
   slots: {
     legend: string;
-    children: ComponentContent;
+    children: CheckboxGroupChildInstance | CheckboxGroupChildInstance[];
   };
 };
 
@@ -136,7 +141,7 @@ export type IconButtonInstance = {
     type?: 'button' | 'submit' | 'reset';
     className?: string;
   };
-  slots: { children: ComponentContent };
+  slots: { children: ComponentInstance };
 };
 
 export type TooltipInstance = {
@@ -516,9 +521,41 @@ function normalizeNode(
       const variantDefault = (
         'variants' in contract ? contract.variants : []
       ).find((variant) => variant.prop === prop.name)?.default;
-      const defaultValue = prop.default ?? variantDefault;
+      const conditionValue = prop.when
+        ? getConditionValue(
+            prop.when.prop,
+            normalizedProps,
+            input.props,
+            contract,
+          )
+        : undefined;
+      const conditionalDefault =
+        prop.when && conditionValue === prop.when.equals
+          ? prop.when.default
+          : undefined;
+      const defaultValue = conditionalDefault ?? prop.default ?? variantDefault;
       if (defaultValue !== undefined) {
         normalizedProps[prop.name] = defaultValue;
+      }
+    }
+
+    for (const prop of contract.props) {
+      if (!prop.when || !prop.when.values) continue;
+      const conditionValue = getConditionValue(
+        prop.when.prop,
+        normalizedProps,
+        input.props,
+        contract,
+      );
+      if (
+        conditionValue === prop.when.equals &&
+        !prop.when.values.includes(String(normalizedProps[prop.name]))
+      ) {
+        fail(
+          'INVALID_PROP_VALUE',
+          [...path, 'props', prop.name],
+          `Prop "${prop.name}" is not allowed for this component variant.`,
+        );
       }
     }
 
@@ -550,8 +587,12 @@ function normalizeNode(
 
     for (const slot of contract.slots) {
       const slotPath = [...path, 'slots', slot.name];
+      const required =
+        slot.required === true ||
+        (slot.requiredWhen !== undefined &&
+          normalizedProps[slot.requiredWhen.prop] === slot.requiredWhen.equals);
       if (!Object.hasOwn(input.slots, slot.name)) {
-        if (slot.required) {
+        if (required) {
           fail(
             'MISSING_REQUIRED_SLOT',
             slotPath,
@@ -561,7 +602,7 @@ function normalizeNode(
         continue;
       }
       if (
-        slot.required &&
+        required &&
         slot.contentType === 'text' &&
         !hasNonBlankText(normalizedSlots[slot.name])
       ) {
@@ -581,6 +622,22 @@ function normalizeNode(
   } finally {
     ancestors.delete(input);
   }
+}
+
+function getConditionValue(
+  name: string,
+  normalizedProps: Readonly<Record<string, NormalizedValue>>,
+  inputProps: Record<string, unknown>,
+  contract: ComponentContract | ContractChildDefinition,
+): unknown {
+  if (Object.hasOwn(normalizedProps, name)) return normalizedProps[name];
+  if (Object.hasOwn(inputProps, name)) return inputProps[name];
+  const prop = contract.props.find((item) => item.name === name);
+  const variantDefault =
+    'variants' in contract
+      ? contract.variants.find((variant) => variant.prop === name)?.default
+      : undefined;
+  return prop?.default ?? variantDefault;
 }
 
 function normalizeContent(

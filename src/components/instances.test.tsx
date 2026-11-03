@@ -1,32 +1,32 @@
 import { createElement, isValidElement, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { Avatar } from './avatar';
 import buttonContractData from './button/Button.contract.json';
 import { IconButton } from './button';
-import { Avatar } from './avatar';
 import cardInstanceData from './card/Card.instance.json';
 import checkboxInstanceData from './checkbox/Checkbox.instance.json';
 import { validateComponentContract } from './contracts.types';
+import { Dialog } from './dialog';
+import { Dropdown } from './dropdown';
 import { instanceContracts } from './instance-contracts';
+import { renderComponentInstance } from './instances';
 import {
   InstanceValidationError,
   normalizeInstance,
   serializeInstance,
+  type AvatarInstance,
   type ButtonInstance,
   type CardInstance,
-  type CheckboxInstance,
-  type AvatarInstance,
-  type InputInstance,
-  type SwitchInstance,
   type CheckboxGroupInstance,
-  type TextareaInstance,
+  type CheckboxInstance,
   type IconButtonInstance,
   type InstanceContracts,
+  type InputInstance,
+  type SwitchInstance,
+  type TextareaInstance,
 } from './instances.core';
-import { renderComponentInstance } from './instances';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { Tooltip } from './tooltip';
-import { Dropdown } from './dropdown';
-import { Dialog } from './dialog';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
@@ -46,6 +46,18 @@ const expectValidationError = (
   throw new Error('Expected instance validation to fail.');
 };
 
+const invalidAvatarProps: AvatarInstance['props'] = {
+  // @ts-expect-error Avatar instances reject props absent from the contract.
+  alt: 'Portrait',
+};
+void invalidAvatarProps;
+
+const invalidButtonProps: ButtonInstance['props'] = {
+  // @ts-expect-error Button instances reject props absent from the contract.
+  className: 'extra',
+};
+void invalidButtonProps;
+
 const validCardSlots: CardInstance['slots'] = {
   titleActions: {
     component: 'button',
@@ -61,23 +73,42 @@ const invalidCardSlots: CardInstance['slots'] = {
 };
 void invalidCardSlots;
 
-const invalidButtonProps: ButtonInstance['props'] = {
-  // @ts-expect-error Button instances reject props absent from the contract.
-  className: 'extra',
-};
-void invalidButtonProps;
-
 const invalidCheckboxProps: CheckboxInstance['props'] = {
   // @ts-expect-error Checkbox instances reject callback props.
   onChange: () => undefined,
 };
 void invalidCheckboxProps;
 
-const invalidAvatarProps: AvatarInstance['props'] = {
-  // @ts-expect-error Avatar instances reject props absent from the contract.
-  alt: 'Portrait',
+const invalidCheckboxGroupSlots: CheckboxGroupInstance['slots'] = {
+  legend: 'Preferences',
+  // @ts-expect-error Checkbox Group children must be component instances.
+  children: 'Email updates',
 };
-void invalidAvatarProps;
+void invalidCheckboxGroupSlots;
+
+const invalidCheckboxGroupChild: CheckboxGroupInstance['slots']['children'] = {
+  // @ts-expect-error Checkbox Group children must be Checkbox instances.
+  component: 'avatar',
+  props: { value: 'avatar' },
+  slots: { label: 'Avatar child' },
+};
+void invalidCheckboxGroupChild;
+
+const invalidIconButtonProps: IconButtonInstance['props'] = {
+  label: 'Profile',
+  // @ts-expect-error IconButton instances reject props absent from the contract.
+  size: 'lg',
+};
+void invalidIconButtonProps;
+
+const invalidIconButtonSlots: IconButtonInstance['slots'] = {
+  // @ts-expect-error IconButton accepts one component as its icon.
+  children: [
+    { component: 'avatar', props: {}, slots: {} },
+    { component: 'avatar', props: {}, slots: {} },
+  ],
+};
+void invalidIconButtonSlots;
 
 const invalidInputSlots: InputInstance['slots'] = {
   label: 'Email',
@@ -92,126 +123,201 @@ const invalidSwitchProps: SwitchInstance['props'] = {
 };
 void invalidSwitchProps;
 
-const invalidCheckboxGroupSlots: CheckboxGroupInstance['slots'] = {
-  legend: 'Preferences',
-  // @ts-expect-error Checkbox Group children must be component instances.
-  children: 'Email updates',
-};
-void invalidCheckboxGroupSlots;
-
 const invalidTextareaProps: TextareaInstance['props'] = {
   // @ts-expect-error Textarea instances reject props absent from the contract.
   onChange: () => undefined,
 };
 void invalidTextareaProps;
 
-const invalidIconButtonProps: IconButtonInstance['props'] = {
-  label: 'Profile',
-  // @ts-expect-error IconButton instances reject props absent from the contract.
-  size: 'lg',
-};
-void invalidIconButtonProps;
-
 describe('framework-independent instance core', () => {
-  it('validates and renders Tooltip with one required component trigger', () => {
+  it('normalizes and renders Avatar instances', () => {
     const normalized = normalizeInstance(
       {
-        component: 'tooltip',
-        props: { content: 'More information' },
+        component: 'avatar',
+        props: { name: 'Jordan Lee' },
+        slots: {},
+      },
+      instanceContracts,
+    );
+    expect(normalized.props).toEqual({ size: 'md', name: 'Jordan Lee' });
+    expect(renderToStaticMarkup(renderComponentInstance(normalized))).toContain(
+      'aria-label="Jordan Lee"',
+    );
+  });
+
+  it('normalizes defaults into a fresh tree without mutating input', () => {
+    const input = {
+      component: 'button',
+      props: { disabled: false },
+      slots: { children: 'Save' },
+    };
+    const normalized = normalizeInstance(input, instanceContracts);
+
+    expect(normalized).toEqual({
+      component: 'button',
+      props: {
+        disabled: false,
+        variant: 'primary',
+        size: 'md',
+        type: 'button',
+        loading: false,
+      },
+      slots: { children: 'Save' },
+    });
+    expect(normalized).not.toBe(input);
+    expect(normalized.props).not.toBe(input.props);
+    expect(input.props).toEqual({ disabled: false });
+  });
+
+  it('builds IconButton with a nested Avatar React element as icon content', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'iconButton',
+        props: { label: 'Open profile' },
         slots: {
-          trigger: {
-            component: 'button',
-            props: {},
-            slots: { children: 'Help' },
+          children: {
+            component: 'avatar',
+            props: { name: 'Jordan Lee' },
+            slots: {},
           },
         },
       },
       instanceContracts,
     );
     const rendered = renderComponentInstance(normalized);
+
+    expect(normalized.props).toMatchObject({
+      label: 'Open profile',
+      disabled: false,
+      loading: false,
+      type: 'button',
+    });
     expect(isValidElement(rendered)).toBe(true);
-    if (isValidElement(rendered)) {
-      expect(rendered.type).toBe(Tooltip);
-      const tooltipElement = rendered as ReactElement<{
-        children: ReactElement<{ children: string }>;
-      }>;
-      expect(isValidElement(tooltipElement.props.children)).toBe(true);
-      expect(tooltipElement.props.children.props.children).toBe('Help');
+    if (!isValidElement(rendered)) {
+      throw new Error('Expected IconButton to render a React element.');
     }
+    const iconButtonElement = rendered as ReactElement<{
+      label: string;
+      children: ReactElement;
+    }>;
+    expect(iconButtonElement.type).toBe(IconButton);
+    expect(iconButtonElement.props.label).toBe('Open profile');
+    expect(iconButtonElement.props.children.type).toBe(Avatar);
     expectValidationError(
       () =>
         normalizeInstance(
           {
-            component: 'tooltip',
-            props: { content: 'Help' },
+            component: 'iconButton',
+            props: { label: 'Open profile' },
             slots: {
-              trigger: [
-                { component: 'button', props: {}, slots: { children: 'A' } },
+              children: [
+                { component: 'avatar', props: {}, slots: {} },
+                { component: 'avatar', props: {}, slots: {} },
               ],
             },
           },
           instanceContracts,
         ),
       'INVALID_SLOT_CONTENT',
-      ['slots', 'trigger'],
-    );
-    expectValidationError(
-      () =>
-        normalizeInstance(
-          {
-            component: 'tooltip',
-            props: { content: 'Help' },
-            slots: {},
-          },
-          instanceContracts,
-        ),
-      'MISSING_REQUIRED_SLOT',
-      ['slots', 'trigger'],
+      ['slots', 'children'],
     );
   });
 
-  it('restricts Radio Group children to contract-defined Radio instances', () => {
+  it('normalizes and renders the Card JSON with mixed ordered slot content', () => {
+    const normalized = normalizeInstance(cardInstanceData, instanceContracts);
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(markup).toContain('<h3 class="card-title">Release notes</h3>');
+    expect(markup).toContain('>View</button>');
+    expect(markup.indexOf('Read the ')).toBeLessThan(
+      markup.indexOf('>release notes</button>'),
+    );
+    expect(markup.indexOf('>release notes</button>')).toBeLessThan(
+      markup.indexOf(' before deployment.'),
+    );
+  });
+
+  it('renders Avatar as nested content in a Card image slot', () => {
     const normalized = normalizeInstance(
       {
-        component: 'radioGroup',
-        props: { name: 'plan' },
+        component: 'card',
+        props: {},
         slots: {
-          legend: 'Plan',
-          children: [
-            {
-              component: 'radio',
-              props: { value: 'basic' },
-              slots: { label: 'Basic' },
-            },
-            {
-              component: 'radio',
-              props: { value: 'pro', disabled: true },
-              slots: { label: 'Pro' },
-            },
-          ],
-          hint: 'Choose one',
+          image: {
+            component: 'avatar',
+            props: { name: 'Jordan Lee' },
+            slots: {},
+          },
         },
       },
       instanceContracts,
     );
     const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-    expect(markup).toContain('<legend class="form-label">Plan');
-    expect(markup).toContain('name="plan"');
-    expect(markup).toContain('>Basic</span>');
-    expect(markup).toContain('>Pro</span>');
-    expect(markup).toContain('Choose one');
+
+    expect(markup).toContain('class="card card-vertical"');
+    expect(markup).toContain('aria-label="Jordan Lee"');
+  });
+
+  it('normalizes Checkbox defaults and declared text slots', () => {
+    const normalized = normalizeInstance(
+      checkboxInstanceData,
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props.size).toBe('md');
+    expect(markup).toContain('Email me product updates');
+    expect(markup).toContain('You can unsubscribe at any time');
+  });
+
+  it('normalizes and renders Checkbox Group with nested Checkbox instances', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'checkboxGroup',
+        props: { name: 'notifications' },
+        slots: {
+          legend: 'Notifications',
+          children: [
+            {
+              component: 'checkbox',
+              props: { value: 'email' },
+              slots: { label: 'Email' },
+            },
+            {
+              component: 'checkbox',
+              props: { value: 'sms', disabled: true },
+              slots: { label: 'Text message' },
+            },
+          ],
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props).toEqual({
+      name: 'notifications',
+      disabled: false,
+      required: false,
+      size: 'md',
+      orientation: 'vertical',
+    });
+    expect(markup).toContain('<legend class="form-label">Notifications');
+    expect(markup).toContain('name="notifications"');
+    expect(markup).toContain('>Email</span>');
+    expect(markup).toContain('disabled=""');
     expectValidationError(
       () =>
         normalizeInstance(
           {
-            component: 'radioGroup',
-            props: { name: 'plan' },
+            component: 'checkboxGroup',
+            props: { name: 'notifications' },
             slots: {
-              legend: 'Plan',
+              legend: 'Notifications',
               children: {
-                component: 'checkbox',
+                component: 'avatar',
                 props: {},
-                slots: { label: 'Wrong child' },
+                slots: {},
               },
             },
           },
@@ -223,12 +329,119 @@ describe('framework-independent instance core', () => {
     expectValidationError(
       () =>
         normalizeInstance(
-          { component: 'radio', props: { value: 'x' }, slots: { label: 'X' } },
+          {
+            component: 'checkboxGroup',
+            props: { name: 'notifications' },
+            slots: {
+              legend: 'Notifications',
+              children: {
+                component: 'checkbox',
+                props: {},
+                slots: { label: 'Missing value' },
+              },
+            },
+          },
           instanceContracts,
         ),
-      'UNKNOWN_COMPONENT',
-      ['component'],
+      'MISSING_REQUIRED_PROP',
+      ['slots', 'children', 'props', 'value'],
     );
+  });
+
+  it('normalizes and renders Dialog slots with nested footer actions', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'dialog',
+        props: { open: false, variant: 'confirm' },
+        slots: {
+          children: [
+            'This action is permanent. ',
+            {
+              component: 'button',
+              props: {},
+              slots: { children: 'Review details' },
+            },
+          ],
+          footer: {
+            component: 'button',
+            props: { variant: 'primary' },
+            slots: { children: 'Delete' },
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const rendered = renderComponentInstance(normalized);
+    const markup = renderToStaticMarkup(rendered);
+
+    expect(isValidElement(rendered)).toBe(true);
+    if (isValidElement(rendered)) {
+      expect(rendered.type).toBe(Dialog);
+      const dialogElement = rendered as ReactElement<{
+        onClose: () => void;
+        variant: string;
+        title?: string;
+      }>;
+      expect(dialogElement.props.onClose).toBeTypeOf('function');
+      expect(dialogElement.props.variant).toBe('confirm');
+      expect(dialogElement.props.title).toBeUndefined();
+    }
+    expect(normalized.props.size).toBe('sm');
+    expect(markup).toContain('This action is permanent.');
+    expect(markup).toContain('>Review details</button>');
+    expect(markup).toContain('>Delete</button>');
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dialog',
+            props: { open: false },
+            slots: { title: { component: 'avatar', props: {}, slots: {} } },
+          },
+          instanceContracts,
+        ),
+      'INVALID_SLOT_CONTENT',
+      ['slots', 'title'],
+    );
+  });
+
+  it('enforces Dialog variant-dependent title and confirm-size constraints', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dialog',
+            props: { open: false, variant: 'default' },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'title'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dialog',
+            props: { open: false, variant: 'confirm', size: 'lg' },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'INVALID_PROP_VALUE',
+      ['props', 'size'],
+    );
+    expect(
+      normalizeInstance(
+        {
+          component: 'dialog',
+          props: { open: false, variant: 'confirm' },
+          slots: {},
+        },
+        instanceContracts,
+      ).props.size,
+    ).toBe('sm');
   });
 
   it('normalizes Dropdown arrays, item objects, nested icons, and one submenu level', () => {
@@ -329,59 +542,97 @@ describe('framework-independent instance core', () => {
     );
   });
 
-  it('normalizes and renders Dialog slots with nested footer actions', () => {
+  it('normalizes Input instances and declared text slots', () => {
     const normalized = normalizeInstance(
       {
-        component: 'dialog',
-        props: { open: false, variant: 'confirm' },
+        component: 'input',
+        props: { type: 'email', required: false },
+        slots: { label: 'Email Address', hint: 'Used for updates' },
+      },
+      instanceContracts,
+    );
+
+    expect(normalized.props).toEqual({
+      type: 'email',
+      required: false,
+      size: 'md',
+      disabled: false,
+    });
+    expect(renderToStaticMarkup(renderComponentInstance(normalized))).toContain(
+      'Used for updates',
+    );
+  });
+
+  it('validates the required Input label slot', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'input', props: {}, slots: {} },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'label'],
+    );
+  });
+
+  it('restricts Radio Group children to contract-defined Radio instances', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'radioGroup',
+        props: { name: 'plan' },
         slots: {
+          legend: 'Plan',
           children: [
-            'This action is permanent. ',
             {
-              component: 'button',
-              props: {},
-              slots: { children: 'Review details' },
+              component: 'radio',
+              props: { value: 'basic' },
+              slots: { label: 'Basic' },
+            },
+            {
+              component: 'radio',
+              props: { value: 'pro', disabled: true },
+              slots: { label: 'Pro' },
             },
           ],
-          footer: {
-            component: 'button',
-            props: { variant: 'primary' },
-            slots: { children: 'Delete' },
-          },
+          hint: 'Choose one',
         },
       },
       instanceContracts,
     );
-    const rendered = renderComponentInstance(normalized);
-    const markup = renderToStaticMarkup(rendered);
-
-    expect(isValidElement(rendered)).toBe(true);
-    if (isValidElement(rendered)) {
-      expect(rendered.type).toBe(Dialog);
-      const dialogElement = rendered as ReactElement<{
-        onClose: () => void;
-        variant: string;
-        title?: string;
-      }>;
-      expect(dialogElement.props.onClose).toBeTypeOf('function');
-      expect(dialogElement.props.variant).toBe('confirm');
-      expect(dialogElement.props.title).toBeUndefined();
-    }
-    expect(markup).toContain('This action is permanent.');
-    expect(markup).toContain('>Review details</button>');
-    expect(markup).toContain('>Delete</button>');
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+    expect(markup).toContain('<legend class="form-label">Plan');
+    expect(markup).toContain('name="plan"');
+    expect(markup).toContain('>Basic</span>');
+    expect(markup).toContain('>Pro</span>');
+    expect(markup).toContain('Choose one');
     expectValidationError(
       () =>
         normalizeInstance(
           {
-            component: 'dialog',
-            props: { open: false },
-            slots: { title: { component: 'avatar', props: {}, slots: {} } },
+            component: 'radioGroup',
+            props: { name: 'plan' },
+            slots: {
+              legend: 'Plan',
+              children: {
+                component: 'checkbox',
+                props: {},
+                slots: { label: 'Wrong child' },
+              },
+            },
           },
           instanceContracts,
         ),
-      'INVALID_SLOT_CONTENT',
-      ['slots', 'title'],
+      'UNKNOWN_COMPONENT',
+      ['slots', 'children', 'component'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'radio', props: { value: 'x' }, slots: { label: 'X' } },
+          instanceContracts,
+        ),
+      'UNKNOWN_COMPONENT',
+      ['component'],
     );
   });
 
@@ -447,6 +698,50 @@ describe('framework-independent instance core', () => {
     );
   });
 
+  it('normalizes and renders Switch instances', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'switch',
+        props: { checked: false },
+        slots: { label: 'Email notifications' },
+      },
+      instanceContracts,
+    );
+    expect(normalized.props).toEqual({
+      checked: false,
+      size: 'md',
+      labelPosition: 'right',
+    });
+    expect(renderToStaticMarkup(renderComponentInstance(normalized))).toContain(
+      'role="switch"',
+    );
+  });
+
+  it('validates an invalid Switch prop and blank required label', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'switch',
+            props: { labelPosition: 'top' },
+            slots: { label: 'Email notifications' },
+          },
+          instanceContracts,
+        ),
+      'INVALID_PROP_VALUE',
+      ['props', 'labelPosition'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'switch', props: {}, slots: { label: '  ' } },
+          instanceContracts,
+        ),
+      'BLANK_REQUIRED_SLOT',
+      ['slots', 'label'],
+    );
+  });
+
   it('normalizes and renders Tabs with mixed nested panel content', () => {
     const normalized = normalizeInstance(
       {
@@ -509,28 +804,81 @@ describe('framework-independent instance core', () => {
     );
   });
 
-  it('normalizes defaults into a fresh tree without mutating input', () => {
-    const input = {
-      component: 'button',
-      props: { disabled: false },
-      slots: { children: 'Save' },
-    };
-    const normalized = normalizeInstance(input, instanceContracts);
-
-    expect(normalized).toEqual({
-      component: 'button',
-      props: {
-        disabled: false,
-        variant: 'primary',
-        size: 'md',
-        type: 'button',
-        loading: false,
+  it('normalizes and renders Textarea defaults and text slots', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'textarea',
+        props: { rows: 4, required: false },
+        slots: { label: 'Project Summary', hint: 'Keep it brief' },
       },
-      slots: { children: 'Save' },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props).toEqual({
+      rows: 4,
+      required: false,
+      size: 'md',
     });
-    expect(normalized).not.toBe(input);
-    expect(normalized.props).not.toBe(input.props);
-    expect(input.props).toEqual({ disabled: false });
+    expect(markup).toContain('rows="4"');
+    expect(markup).toContain('>Project Summary</label>');
+    expect(markup).toContain('Keep it brief');
+  });
+  it('validates and renders Tooltip with one required component trigger', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'tooltip',
+        props: { content: 'More information' },
+        slots: {
+          trigger: {
+            component: 'button',
+            props: {},
+            slots: { children: 'Help' },
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const rendered = renderComponentInstance(normalized);
+    expect(isValidElement(rendered)).toBe(true);
+    if (isValidElement(rendered)) {
+      expect(rendered.type).toBe(Tooltip);
+      const tooltipElement = rendered as ReactElement<{
+        children: ReactElement<{ children: string }>;
+      }>;
+      expect(isValidElement(tooltipElement.props.children)).toBe(true);
+      expect(tooltipElement.props.children.props.children).toBe('Help');
+    }
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'tooltip',
+            props: { content: 'Help' },
+            slots: {
+              trigger: [
+                { component: 'button', props: {}, slots: { children: 'A' } },
+              ],
+            },
+          },
+          instanceContracts,
+        ),
+      'INVALID_SLOT_CONTENT',
+      ['slots', 'trigger'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'tooltip',
+            props: { content: 'Help' },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'trigger'],
+    );
   });
 
   it('rejects inconsistent variant and prop defaults', () => {
@@ -598,231 +946,6 @@ describe('framework-independent instance core', () => {
     expect(
       (normalized.slots.children as { props: Record<string, unknown> }).props,
     ).toEqual({ layout: 'vertical' });
-  });
-
-  it('normalizes and renders the Card JSON with mixed ordered slot content', () => {
-    const normalized = normalizeInstance(cardInstanceData, instanceContracts);
-    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-
-    expect(markup).toContain('<h3 class="card-title">Release notes</h3>');
-    expect(markup).toContain('>View</button>');
-    expect(markup.indexOf('Read the ')).toBeLessThan(
-      markup.indexOf('>release notes</button>'),
-    );
-    expect(markup.indexOf('>release notes</button>')).toBeLessThan(
-      markup.indexOf(' before deployment.'),
-    );
-  });
-
-  it('normalizes Checkbox defaults and declared text slots', () => {
-    const normalized = normalizeInstance(
-      checkboxInstanceData,
-      instanceContracts,
-    );
-    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-
-    expect(normalized.props.size).toBe('md');
-    expect(markup).toContain('Email me product updates');
-    expect(markup).toContain('You can unsubscribe at any time');
-  });
-
-  it('normalizes and renders Avatar, Input, and Switch instances', () => {
-    const avatar = normalizeInstance(
-      {
-        component: 'avatar',
-        props: { name: 'Jordan Lee' },
-        slots: {},
-      },
-      instanceContracts,
-    );
-    const input = normalizeInstance(
-      {
-        component: 'input',
-        props: { type: 'email', required: false },
-        slots: { label: 'Email Address', hint: 'Used for updates' },
-      },
-      instanceContracts,
-    );
-    const toggle = normalizeInstance(
-      {
-        component: 'switch',
-        props: { checked: false },
-        slots: { label: 'Email notifications' },
-      },
-      instanceContracts,
-    );
-
-    expect(avatar.props).toEqual({ size: 'md', name: 'Jordan Lee' });
-    expect(input.props).toEqual({
-      type: 'email',
-      required: false,
-      size: 'md',
-      disabled: false,
-    });
-    expect(toggle.props).toEqual({
-      checked: false,
-      size: 'md',
-      labelPosition: 'right',
-    });
-    expect(renderToStaticMarkup(renderComponentInstance(avatar))).toContain(
-      'aria-label="Jordan Lee"',
-    );
-    expect(renderToStaticMarkup(renderComponentInstance(input))).toContain(
-      'Used for updates',
-    );
-    expect(renderToStaticMarkup(renderComponentInstance(toggle))).toContain(
-      'role="switch"',
-    );
-  });
-
-  it('validates required Input and Switch label slots', () => {
-    expectValidationError(
-      () =>
-        normalizeInstance(
-          { component: 'input', props: {}, slots: {} },
-          instanceContracts,
-        ),
-      'MISSING_REQUIRED_SLOT',
-      ['slots', 'label'],
-    );
-    expectValidationError(
-      () =>
-        normalizeInstance(
-          {
-            component: 'switch',
-            props: { labelPosition: 'top' },
-            slots: { label: 'Email notifications' },
-          },
-          instanceContracts,
-        ),
-      'INVALID_PROP_VALUE',
-      ['props', 'labelPosition'],
-    );
-    expectValidationError(
-      () =>
-        normalizeInstance(
-          { component: 'switch', props: {}, slots: { label: '  ' } },
-          instanceContracts,
-        ),
-      'BLANK_REQUIRED_SLOT',
-      ['slots', 'label'],
-    );
-  });
-
-  it('renders Avatar as nested content in a Card image slot', () => {
-    const normalized = normalizeInstance(
-      {
-        component: 'card',
-        props: {},
-        slots: {
-          image: {
-            component: 'avatar',
-            props: { name: 'Jordan Lee' },
-            slots: {},
-          },
-        },
-      },
-      instanceContracts,
-    );
-    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-
-    expect(markup).toContain('class="card card-vertical"');
-    expect(markup).toContain('aria-label="Jordan Lee"');
-  });
-
-  it('normalizes and renders Checkbox Group with nested Checkbox instances', () => {
-    const normalized = normalizeInstance(
-      {
-        component: 'checkboxGroup',
-        props: { name: 'notifications' },
-        slots: {
-          legend: 'Notifications',
-          children: [
-            {
-              component: 'checkbox',
-              props: { value: 'email' },
-              slots: { label: 'Email' },
-            },
-            {
-              component: 'checkbox',
-              props: { value: 'sms', disabled: true },
-              slots: { label: 'Text message' },
-            },
-          ],
-        },
-      },
-      instanceContracts,
-    );
-    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-
-    expect(normalized.props).toEqual({
-      name: 'notifications',
-      disabled: false,
-      required: false,
-      size: 'md',
-      orientation: 'vertical',
-    });
-    expect(markup).toContain('<legend class="form-label">Notifications');
-    expect(markup).toContain('name="notifications"');
-    expect(markup).toContain('>Email</span>');
-    expect(markup).toContain('disabled=""');
-  });
-
-  it('normalizes and renders Textarea defaults and text slots', () => {
-    const normalized = normalizeInstance(
-      {
-        component: 'textarea',
-        props: { rows: 4, required: false },
-        slots: { label: 'Project Summary', hint: 'Keep it brief' },
-      },
-      instanceContracts,
-    );
-    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
-
-    expect(normalized.props).toEqual({
-      rows: 4,
-      required: false,
-      size: 'md',
-    });
-    expect(markup).toContain('rows="4"');
-    expect(markup).toContain('>Project Summary</label>');
-    expect(markup).toContain('Keep it brief');
-  });
-
-  it('builds IconButton with a nested Avatar React element as icon content', () => {
-    const normalized = normalizeInstance(
-      {
-        component: 'iconButton',
-        props: { label: 'Open profile' },
-        slots: {
-          children: {
-            component: 'avatar',
-            props: { name: 'Jordan Lee' },
-            slots: {},
-          },
-        },
-      },
-      instanceContracts,
-    );
-    const rendered = renderComponentInstance(normalized);
-
-    expect(normalized.props).toMatchObject({
-      label: 'Open profile',
-      disabled: false,
-      loading: false,
-      type: 'button',
-    });
-    expect(isValidElement(rendered)).toBe(true);
-    if (!isValidElement(rendered)) {
-      throw new Error('Expected IconButton to render a React element.');
-    }
-    const iconButtonElement = rendered as ReactElement<{
-      label: string;
-      children: ReactElement;
-    }>;
-    expect(iconButtonElement.type).toBe(IconButton);
-    expect(iconButtonElement.props.label).toBe('Open profile');
-    expect(iconButtonElement.props.children.type).toBe(Avatar);
   });
 
   it('enforces required component and text slots for new instances', () => {

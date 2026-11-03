@@ -28,7 +28,83 @@
       "name": "children",
       "description": "Checkbox choices; each grouped Checkbox needs a value.",
       "required": true,
-      "contentType": "component"
+      "contentType": "component",
+      "components": [
+        {
+          "key": "checkbox",
+          "name": "Checkbox",
+          "props": [
+            {
+              "name": "id",
+              "description": "Sets the checkbox id.",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "description": "Value associated with this group option.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "checked",
+              "description": "Controlled checked state outside the group.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "defaultChecked",
+              "description": "Initial checked state outside the group.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "disabled",
+              "description": "Disables this option.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "required",
+              "description": "Native required state outside the group.",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "description": "Size outside the group; the group supplies the effective size.",
+              "required": false,
+              "type": {
+                "enum": ["sm", "md", "lg"]
+              }
+            },
+            {
+              "name": "className",
+              "description": "Adds a class to the option wrapper.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Visible option label.",
+              "required": true,
+              "contentType": "text"
+            },
+            {
+              "name": "hint",
+              "description": "Optional supporting content.",
+              "contentType": "text"
+            },
+            {
+              "name": "error",
+              "description": "Optional error content.",
+              "contentType": "text"
+            }
+          ]
+        }
+      ]
     }
   ],
   "propsCoverage": "selected",
@@ -57,14 +133,18 @@
       "name": "size",
       "description": "Sets the size for the group and its checkbox choices.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "orientation",
       "description": "Arranges checkbox choices vertically or horizontally.",
       "required": false,
-      "type": { "enum": ["vertical", "horizontal"] },
+      "type": {
+        "enum": ["vertical", "horizontal"]
+      },
       "default": "vertical"
     }
   ],
