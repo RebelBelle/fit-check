@@ -15,14 +15,24 @@
   "slots": [
     {
       "name": "image",
-      "description": "Optional media or other leading content."
+      "description": "Optional media or other leading content.",
+      "contentType": "mixed"
     },
-    { "name": "title", "description": "Optional heading content." },
+    {
+      "name": "title",
+      "description": "Optional heading content.",
+      "contentType": "mixed"
+    },
     {
       "name": "titleActions",
-      "description": "Optional actions aligned with the title."
+      "description": "Optional actions aligned with the title.",
+      "contentType": "component"
     },
-    { "name": "children", "description": "Main card body content." }
+    {
+      "name": "children",
+      "description": "Main card body content.",
+      "contentType": "mixed"
+    }
   ],
   "propsCoverage": "selected",
   "props": [

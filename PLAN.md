@@ -45,14 +45,16 @@ Continue refining components as needed, following established token, accessibili
 
 ## 3. Contracts and Generated Artifacts — IN PROGRESS
 
-- Establish a simple, data-only component contract format authored directly in JSON.
+- Establish a platform-agnostic, machine-readable JSON component contract format.
 - Define and maintain a shared TypeScript type for contract validation.
 - Validate the format against representative shipped components before expanding coverage.
-- Establish JSON contracts as the source of truth for component documentation in Fit-Check.
+- Establish JSON contracts as the source of truth for component specifications and documentation in Fit-Check.
+- Define a JSON format for component instance configuration.
+- Ensure contracts and instance configurations can be consumed deterministically without AI.
 - Authored JSON contracts, contract-driven guidance, and read-only JSON panels now cover all independently documented components. Components used only through a parent API are covered by the parent contract.
-- Generate `SKILL.md` and `AGENTS.md` from contracts and authored requirements.
+- Generate SKILL.md and AGENTS.md from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
-- Keep contracts independent of React and design tools to support potential future visual editing, Figma integration, and code-to-contract comparison.
+- Keep contracts independent of React and design tools. Platform-specific implementations and adapters may consume them.
 
 ## 4. Documentation and Requirements
 
@@ -72,11 +74,12 @@ Continue refining components as needed, following established token, accessibili
 - Verify theme switching works without component changes.
 - Verify representative components conform to their contracts and requirements.
 - Verify generated artifacts are reproducible and CI catches stale output.
+- Verify component implementations conform to their contracts through deterministic validation.
 - Evaluate AI coding-agent performance with and without generated guidance; record results in `evals/results.md`.
 
 ## 6. Future Roadmap — Not Current Scope
 
-- Contract-to-code conformance reporting: compare implementations against contracts and identify drift in props, variants, states, token usage and accessibility.
+- Advanced contract-to-code conformance reporting beyond initial deterministic validation: identify drift in props, variants, states, token usage and accessibility.
 - Contract-to-design-source validation: compare design-tool components, properties, anatomy and variable bindings against platform-independent contracts.
 - Visual component contract editor with structured authoring and editing.
 - Figma integration for generating and updating component sets, variants, properties and variable bindings from contracts.

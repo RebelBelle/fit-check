@@ -6,7 +6,11 @@ import {
   type ButtonVariant,
 } from '../components/Button';
 import buttonContractData from '../components/Button.contract.json';
+import buttonInstanceData from '../components/Button.instance.json';
+import { instanceContracts } from '../components/instance-contracts';
+import { normalizeInstance } from '../components/instances.core';
 import { validateComponentContract } from '../components/contracts.types';
+import { renderComponentInstance } from '../components/instances';
 import { createCodeSample, Playground } from './Playground';
 import { ButtonStateControl, SegmentedControl } from './SegmentedControl';
 import { getButtonStatePreview, type ButtonPlaygroundState } from './states';
@@ -40,14 +44,19 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       label="Interactive Button example"
       theme={theme}
       preview={
-        <Button
-          variant={variant}
-          size={size}
-          disabled={statePreview.disabled}
-          loading={statePreview.loading}
-          className={statePreview.className}>
-          {label}
-        </Button>
+        <>
+          <Button
+            variant={variant}
+            size={size}
+            disabled={statePreview.disabled}
+            loading={statePreview.loading}
+            className={statePreview.className}>
+            {label}
+          </Button>
+          {renderComponentInstance(
+            normalizeInstance(buttonInstanceData, instanceContracts),
+          )}
+        </>
       }
       inspector={
         <>

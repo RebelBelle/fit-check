@@ -20,7 +20,9 @@
   "slots": [
     {
       "name": "children",
-      "description": "Button content. Requires a visible text label; icons may accompany it."
+      "description": "Button content. Requires a visible text label; icons may accompany it.",
+      "required": true,
+      "contentType": "text"
     }
   ],
   "propsCoverage": "selected",

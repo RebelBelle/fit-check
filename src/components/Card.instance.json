@@ -1,0 +1,31 @@
+{
+  "component": "card",
+  "props": {
+    "layout": "vertical"
+  },
+  "slots": {
+    "title": "Release notes",
+    "titleActions": {
+      "component": "button",
+      "props": {
+        "variant": "ghost"
+      },
+      "slots": {
+        "children": "View"
+      }
+    },
+    "children": [
+      "Read the ",
+      {
+        "component": "button",
+        "props": {
+          "variant": "outline"
+        },
+        "slots": {
+          "children": "release notes"
+        }
+      },
+      " before deployment."
+    ]
+  }
+}

@@ -9,6 +9,13 @@ export type ContractProp = {
   default?: string | number | boolean;
 };
 
+export type ContractSlot = {
+  name: string;
+  description?: string;
+  required?: boolean;
+  contentType?: 'text' | 'component' | 'mixed';
+};
+
 export type ComponentContract = {
   schemaVersion: 1;
   name: string;
@@ -19,10 +26,7 @@ export type ComponentContract = {
     values: readonly string[];
     default: string;
   }[];
-  slots: readonly {
-    name: string;
-    description?: string;
-  }[];
+  slots: readonly ContractSlot[];
   propsCoverage: 'selected' | 'complete';
   props: readonly ContractProp[];
   states: readonly string[];
@@ -33,6 +37,10 @@ export type ComponentContract = {
   composition: readonly string[];
   rules: readonly string[];
 };
+
+const isEnumPropType = (
+  type: ContractPropType,
+): type is { enum: readonly string[] } => typeof type === 'object';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -51,6 +59,11 @@ const isPropType = (value: unknown): value is ContractPropType => {
     isStringArray(value.enum)
   );
 };
+
+const matchesPropType = (type: ContractPropType, value: unknown): boolean =>
+  typeof type === 'string'
+    ? typeof value === type
+    : typeof value === 'string' && type.enum.includes(value);
 
 const isContractProp = (value: unknown): value is ContractProp => {
   if (
@@ -91,7 +104,12 @@ export function validateComponentContract(value: unknown): ComponentContract {
       (slot) =>
         isRecord(slot) &&
         typeof slot.name === 'string' &&
-        (!('description' in slot) || typeof slot.description === 'string'),
+        (!('description' in slot) || typeof slot.description === 'string') &&
+        (!('required' in slot) || typeof slot.required === 'boolean') &&
+        (!('contentType' in slot) ||
+          slot.contentType === 'text' ||
+          slot.contentType === 'component' ||
+          slot.contentType === 'mixed'),
     ) ||
     (value.propsCoverage !== 'selected' &&
       value.propsCoverage !== 'complete') ||
@@ -108,5 +126,46 @@ export function validateComponentContract(value: unknown): ComponentContract {
     throw new TypeError('Invalid component contract.');
   }
 
-  return value as unknown as ComponentContract;
+  const contract = value as unknown as ComponentContract;
+
+  for (const prop of contract.props) {
+    if ('default' in prop && !matchesPropType(prop.type, prop.default)) {
+      throw new TypeError(`Invalid default for contract prop "${prop.name}".`);
+    }
+  }
+
+  for (const variant of contract.variants) {
+    if (!variant.values.includes(variant.default)) {
+      throw new TypeError(
+        `Invalid default for contract variant "${variant.prop}".`,
+      );
+    }
+
+    const prop = contract.props.find((item) => item.name === variant.prop);
+    if (!prop) {
+      throw new TypeError(
+        `Variant references undeclared prop "${variant.prop}".`,
+      );
+    }
+    if (isEnumPropType(prop.type)) {
+      const allowedValues = prop.type.enum;
+      if (variant.values.some((item) => !allowedValues.includes(item))) {
+        throw new TypeError(
+          `Variant values exceed the enum for prop "${variant.prop}".`,
+        );
+      }
+    }
+    if (!matchesPropType(prop.type, variant.default)) {
+      throw new TypeError(
+        `Variant default does not match prop "${variant.prop}".`,
+      );
+    }
+    if (prop?.default !== undefined && prop.default !== variant.default) {
+      throw new TypeError(
+        `Variant and prop defaults disagree for "${variant.prop}".`,
+      );
+    }
+  }
+
+  return contract;
 }

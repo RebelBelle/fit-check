@@ -1,0 +1,12 @@
+{
+  "component": "checkbox",
+  "props": {
+    "id": "newsletter",
+    "value": "newsletter",
+    "size": "md"
+  },
+  "slots": {
+    "label": "Email me product updates",
+    "hint": "You can unsubscribe at any time"
+  }
+}

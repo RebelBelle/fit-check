@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-02 — JSON component instances
+
+- Component instances use stable registry keys, JSON-safe props, and named slots; the first renderer slice supports Button text content and selected scalar props.
+
 ## 2026-11-01 — Contract coverage boundaries
 
 - Components used only through a parent component are documented by the parent contract; avoid duplicating contracts for them.

@@ -1,0 +1,11 @@
+{
+  "component": "button",
+  "props": {
+    "variant": "primary",
+    "size": "md",
+    "type": "button"
+  },
+  "slots": {
+    "children": "Save changes"
+  }
+}
