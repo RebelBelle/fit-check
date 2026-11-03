@@ -6,6 +6,7 @@ import cardContractData from './Card.contract.json';
 import { Card, CardImage } from './index';
 import { Dropdown, type DropdownItem } from '../dropdown';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import type { ProductTheme } from '../../theming/types';
@@ -16,6 +17,10 @@ const cardContract = validateComponentContract(cardContractData);
 type Toggle = 'no' | 'yes';
 type CardLayout = 'vertical' | 'horizontal';
 type HorizontalMedia = 'avatar' | 'image';
+const cardLayouts = getContractVariantOptions<CardLayout>(
+  cardContract,
+  'layout',
+);
 const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
 const titleText = 'Title';
@@ -94,7 +99,7 @@ function CardExample({ theme }: { theme: ProductTheme }) {
         <>
           <SegmentedControl
             legend="Layout"
-            options={['vertical', 'horizontal'] as const}
+            options={cardLayouts}
             value={layout}
             onChange={setLayout}
           />

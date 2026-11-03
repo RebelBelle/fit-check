@@ -24,6 +24,7 @@ const items: TabsItem[] = [
     value: 'activity',
     label: 'Activity',
     content: <p>See updates from everyone working on this project.</p>,
+    disabled: true,
   },
 ];
 

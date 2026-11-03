@@ -3,8 +3,10 @@ import { useState } from 'react';
 import { Pencil } from 'lucide-react';
 import { IconButton } from './index';
 import buttonIconContractData from './ButtonIcon.contract.json';
+import tooltipContractData from '../tooltip/Tooltip.contract.json';
 import type { TooltipPlacement } from '../tooltip';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import {
   ButtonStateControl,
@@ -18,6 +20,11 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const buttonIconContract = validateComponentContract(buttonIconContractData);
+const tooltipContract = validateComponentContract(tooltipContractData);
+const tooltipPlacements = getContractVariantOptions<TooltipPlacement>(
+  tooltipContract,
+  'placement',
+);
 const label = 'Edit';
 
 function IconButtonExample({ theme }: { theme: ProductTheme }) {
@@ -51,10 +58,14 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
       }
       inspector={
         <>
-          <ButtonStateControl value={state} onChange={setState} />
+          <ButtonStateControl
+            contract={buttonIconContract}
+            value={state}
+            onChange={setState}
+          />
           <SegmentedControl
             legend="Tooltip Placement"
-            options={['auto', 'top', 'bottom', 'left', 'right'] as const}
+            options={tooltipPlacements}
             value={placement}
             onChange={(nextPlacement) => {
               setPlacement(nextPlacement);

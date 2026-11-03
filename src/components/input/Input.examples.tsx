@@ -12,9 +12,6 @@ const placeholder = 'name@example.com';
 const hint = "We'll never share your email";
 const errorMessage = 'Enter a valid email address';
 const inputContract = validateComponentContract(inputContractData);
-const invalidState = inputContract.states.find((state) => state === 'invalid');
-if (!invalidState)
-  throw new Error('Input contract must declare invalid state.');
 
 function InputExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -26,20 +23,20 @@ function InputExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls();
-  const [showInvalid, setShowInvalid] = useState(false);
+  } = useFormFieldControls(inputContract);
   const [email, setEmail] = useState('');
   const [hasEdited, setHasEdited] = useState(false);
   const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const emailError = showInvalid
-    ? errorMessage
-    : hasEdited
-      ? required && !email.trim()
-        ? 'Email is required'
-        : email && !emailIsValid
-          ? errorMessage
-          : undefined
-      : undefined;
+  const emailError =
+    state === 'invalid'
+      ? errorMessage
+      : hasEdited
+        ? required && !email.trim()
+          ? 'Email is required'
+          : email && !emailIsValid
+            ? errorMessage
+            : undefined
+        : undefined;
   const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value);
     setHasEdited(true);
@@ -79,19 +76,6 @@ function InputExample({ theme }: { theme: ProductTheme }) {
           {sizeControl}
           {stateControl}
           {requiredControl}
-          <fieldset className="control-group">
-            <legend>Contract State</legend>
-            <label>
-              <input
-                checked={showInvalid}
-                onChange={(event) =>
-                  setShowInvalid(event.currentTarget.checked)
-                }
-                type="checkbox"
-              />{' '}
-              {invalidState}
-            </label>
-          </fieldset>
         </>
       }
       code={createCodeSample(

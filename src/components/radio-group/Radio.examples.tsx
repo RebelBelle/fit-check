@@ -4,6 +4,7 @@ import { Radio } from '../radio';
 import { RadioGroup } from './index';
 import radioGroupContractData from './RadioGroup.contract.json';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import { useFormFieldControls } from '../../docs/useFormFieldControls';
@@ -15,15 +16,14 @@ const choices = [
   { value: 'business', label: 'Business' },
 ];
 const radioGroupContract = validateComponentContract(radioGroupContractData);
-const invalidState = radioGroupContract.states.find(
-  (state) => state === 'invalid',
-);
-if (!invalidState)
-  throw new Error('Radio Group contract must declare invalid state.');
 const childrenCode = choices
   .map(({ value, label }) => `<Radio value="${value}" label="${label}" />`)
   .join('\n  ');
 const errorMessage = 'Choose an account type';
+const orientations = getContractVariantOptions<'vertical' | 'horizontal'>(
+  radioGroupContract,
+  'orientation',
+);
 
 function RadioExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -35,9 +35,9 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls();
-  const [showInvalid, setShowInvalid] = useState(false);
+  } = useFormFieldControls(radioGroupContract);
   const [selectedValue, setSelectedValue] = useState('personal');
+  const showInvalid = state === 'invalid';
   const error = showInvalid ? errorMessage : undefined;
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
     'horizontal',
@@ -81,23 +81,10 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
           {requiredControl}
           <SegmentedControl
             legend="Orientation"
-            options={['vertical', 'horizontal'] as const}
+            options={orientations}
             value={orientation}
             onChange={setOrientation}
           />
-          <fieldset className="control-group">
-            <legend>Contract State</legend>
-            <label>
-              <input
-                checked={showInvalid}
-                onChange={(event) =>
-                  setShowInvalid(event.currentTarget.checked)
-                }
-                type="checkbox"
-              />{' '}
-              {invalidState}
-            </label>
-          </fieldset>
         </>
       }
       code={createCodeSample(

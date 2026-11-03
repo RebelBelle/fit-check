@@ -7,6 +7,7 @@ import { instanceContracts } from '../instance-contracts';
 import { normalizeInstance } from '../instances.core';
 import { validateComponentContract } from '../contracts.types';
 import { renderComponentInstance } from '../instances';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import {
   ButtonStateControl,
@@ -21,8 +22,11 @@ import type { ExampleModule } from '../../docs/types';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
-const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'ghost'];
-const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
+const variants = getContractVariantOptions<ButtonVariant>(
+  buttonContract,
+  'variant',
+);
+const sizes = getContractVariantOptions<ButtonSize>(buttonContract, 'size');
 
 function ButtonExample({ theme }: { theme: ProductTheme }) {
   const [variant, setVariant] = useState<ButtonVariant>('primary');
@@ -74,7 +78,11 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
             value={size}
             onChange={setSize}
           />
-          <ButtonStateControl value={state} onChange={setState} />
+          <ButtonStateControl
+            contract={buttonContract}
+            value={state}
+            onChange={setState}
+          />
         </>
       }
       code={createCodeSample('Button', propsText, statePreview.comment, label)}

@@ -1,4 +1,6 @@
 import { use, useRef } from 'react';
+import type { ComponentContract } from '../components/contracts.types';
+import { getContractStateOptions } from './contractOptions';
 import { PlaygroundControlContext } from './Playground';
 import { buttonPlaygroundStates, type ButtonPlaygroundState } from './states';
 
@@ -46,17 +48,20 @@ export function SegmentedControl<T extends string>({
 }
 
 export function ButtonStateControl({
+  contract,
   value,
   onChange,
 }: {
+  contract: ComponentContract;
   value: ButtonPlaygroundState;
   onChange: (value: ButtonPlaygroundState) => void;
 }) {
+  const options = getContractStateOptions(contract, buttonPlaygroundStates);
   return (
     <SegmentedControl
       legend="State"
       className="button-state-control"
-      options={buttonPlaygroundStates}
+      options={options as readonly ButtonPlaygroundState[]}
       value={value}
       onChange={onChange}
     />

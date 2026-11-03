@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Switch, type SwitchLabelPosition } from './index';
 import switchContractData from './Switch.contract.json';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import { useFormFieldControls } from '../../docs/useFormFieldControls';
@@ -12,10 +13,14 @@ import type { ExampleModule } from '../../docs/types';
 const switchContract = validateComponentContract(switchContractData);
 
 const switchLabel = 'Email notifications';
+const labelPositions = getContractVariantOptions<SwitchLabelPosition>(
+  switchContract,
+  'labelPosition',
+);
 
 function SwitchExample({ theme }: { theme: ProductTheme }) {
   const { size, state, sizeControl, stateControl, stateClass, stateComment } =
-    useFormFieldControls();
+    useFormFieldControls(switchContract);
   const [labelPosition, setLabelPosition] =
     useState<SwitchLabelPosition>('right');
   const disabled = state === 'disabled';
@@ -43,7 +48,7 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
         <>
           <SegmentedControl
             legend="Label Position"
-            options={['right', 'left'] as const}
+            options={labelPositions}
             value={labelPosition}
             onChange={setLabelPosition}
           />

@@ -4,6 +4,7 @@ import { Button } from '../button';
 import { Dialog, type DialogProps, type DialogSize } from './index';
 import dialogContractData from './Dialog.contract.json';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import type { ProductTheme } from '../../theming/types';
@@ -11,9 +12,12 @@ import type { ExampleModule } from '../../docs/types';
 
 type DialogVariant = Extract<DialogProps['variant'], 'default' | 'confirm'>;
 
-const sizes: DialogSize[] = ['sm', 'md', 'lg'];
-const variants: DialogVariant[] = ['default', 'confirm'];
 const dialogContract = validateComponentContract(dialogContractData);
+const sizes = getContractVariantOptions<DialogSize>(dialogContract, 'size');
+const variants = getContractVariantOptions<DialogVariant>(
+  dialogContract,
+  'variant',
+);
 
 function DialogExample({ theme }: { theme: ProductTheme }) {
   const [size, setSize] = useState<DialogSize>('md');

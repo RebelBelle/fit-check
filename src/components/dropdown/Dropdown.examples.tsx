@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Dropdown, type DropdownItem } from './index';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import type { ProductTheme } from '../../theming/types';
@@ -19,6 +20,10 @@ import type { ExampleModule } from '../../docs/types';
 
 const noop = () => {};
 const dropdownContract = validateComponentContract(dropdownContractData);
+const triggers = getContractVariantOptions<'button' | 'icon'>(
+  dropdownContract,
+  'trigger',
+);
 const items: DropdownItem[] = [
   {
     label: 'Edit',
@@ -49,9 +54,8 @@ const items: DropdownItem[] = [
 ];
 
 function DropdownExample({ theme }: { theme: ProductTheme }) {
-  const [trigger, setTrigger] = useState<'button' | 'icon' | 'avatar'>(
-    'button',
-  );
+  const [trigger, setTrigger] = useState<'button' | 'icon'>('button');
+  const [avatarTrigger, setAvatarTrigger] = useState(false);
   const [submenu, setSubmenu] = useState<'no' | 'yes'>('yes');
   const [icons, setIcons] = useState<'no' | 'yes'>('yes');
   const visibleItems =
@@ -64,14 +68,12 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
       preview={
         <Dropdown
           items={visibleItems}
-          trigger={trigger === 'avatar' ? 'button' : trigger}
+          trigger={trigger}
           showIcons={icons === 'yes'}
           triggerContent={
-            trigger === 'avatar' ? (
-              <Avatar name="Darth Vader" size="md" />
-            ) : undefined
+            avatarTrigger ? <Avatar name="Darth Vader" size="md" /> : undefined
           }
-          label={trigger === 'avatar' ? 'Darth Vader profile' : 'Actions'}
+          label={avatarTrigger ? 'Darth Vader profile' : 'Actions'}
           closeOnBlur={false}
         />
       }
@@ -79,9 +81,15 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
         <div onPointerDown={(event) => event.stopPropagation()}>
           <SegmentedControl
             legend="Trigger"
-            options={['button', 'icon', 'avatar'] as const}
+            options={triggers}
             value={trigger}
             onChange={setTrigger}
+          />
+          <SegmentedControl
+            legend="Avatar Trigger"
+            options={['no', 'yes'] as const}
+            value={avatarTrigger ? 'yes' : 'no'}
+            onChange={(value) => setAvatarTrigger(value === 'yes')}
           />
           <SegmentedControl
             legend="Submenu"
@@ -99,7 +107,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
       }
       code={createCodeSample(
         'Dropdown',
-        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${trigger === 'avatar' ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
+        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${avatarTrigger ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
       )}
     />
   );

@@ -5,12 +5,17 @@ import { IconButton } from '../button';
 import type { TooltipPlacement } from './index';
 import tooltipContractData from './Tooltip.contract.json';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const tooltipContract = validateComponentContract(tooltipContractData);
+const tooltipPlacements = getContractVariantOptions<TooltipPlacement>(
+  tooltipContract,
+  'placement',
+);
 
 function TooltipExample({ theme }: { theme: ProductTheme }) {
   const label = 'Edit';
@@ -37,7 +42,7 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
       inspector={
         <SegmentedControl
           legend="Placement"
-          options={['auto', 'top', 'bottom', 'left', 'right'] as const}
+          options={tooltipPlacements}
           value={placement}
           onChange={(nextPlacement) => {
             setPlacement(nextPlacement);

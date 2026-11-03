@@ -4,6 +4,7 @@ import { Checkbox } from '../checkbox';
 import checkboxGroupContractData from './CheckboxGroup.contract.json';
 import { CheckboxGroup } from './index';
 import { validateComponentContract } from '../contracts.types';
+import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import { SegmentedControl } from '../../docs/SegmentedControl';
 import { useFormFieldControls } from '../../docs/useFormFieldControls';
@@ -13,12 +14,6 @@ import type { ExampleModule } from '../../docs/types';
 const checkboxGroupContract = validateComponentContract(
   checkboxGroupContractData,
 );
-const invalidState = checkboxGroupContract.states.find(
-  (state) => state === 'invalid',
-);
-if (!invalidState)
-  throw new Error('Checkbox Group contract must declare invalid state.');
-
 const choices = [
   { value: 'summary', label: 'Project Summary' },
   { value: 'activity', label: 'Weekly Activity' },
@@ -27,6 +22,10 @@ const childrenCode = choices
   .map(({ value, label }) => `<Checkbox value="${value}" label="${label}" />`)
   .join('\n  ');
 const errorMessage = 'Select at least one update';
+const orientations = getContractVariantOptions<'vertical' | 'horizontal'>(
+  checkboxGroupContract,
+  'orientation',
+);
 
 function CheckboxExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -38,9 +37,8 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls();
-  const [showInvalid, setShowInvalid] = useState(false);
-  const error = showInvalid ? errorMessage : undefined;
+  } = useFormFieldControls(checkboxGroupContract);
+  const error = state === 'error' ? errorMessage : undefined;
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
     'horizontal',
   );
@@ -52,7 +50,7 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     `orientation="${orientation}"`,
     ...(required ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
-    ...(showInvalid ? [`error="${errorMessage}"`] : []),
+    ...(state === 'error' ? [`error="${errorMessage}"`] : []),
   ].join(' ');
 
   return (
@@ -81,23 +79,10 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
           {requiredControl}
           <SegmentedControl
             legend="Orientation"
-            options={['vertical', 'horizontal'] as const}
+            options={orientations}
             value={orientation}
             onChange={setOrientation}
           />
-          <fieldset className="control-group">
-            <legend>Contract State</legend>
-            <label>
-              <input
-                checked={showInvalid}
-                onChange={(event) =>
-                  setShowInvalid(event.currentTarget.checked)
-                }
-                type="checkbox"
-              />{' '}
-              {invalidState}
-            </label>
-          </fieldset>
         </>
       }
       code={createCodeSample(
