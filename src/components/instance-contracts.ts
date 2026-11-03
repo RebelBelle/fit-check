@@ -1,6 +1,6 @@
-import buttonContractData from './Button.contract.json';
-import cardContractData from './Card.contract.json';
-import checkboxContractData from './Checkbox.contract.json';
+import buttonContractData from './button/Button.contract.json';
+import cardContractData from './card/Card.contract.json';
+import checkboxContractData from './checkbox/Checkbox.contract.json';
 import {
   validateComponentContract,
   type ComponentContract,

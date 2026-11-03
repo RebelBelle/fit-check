@@ -51,7 +51,7 @@ Continue refining components as needed, following established token, accessibili
 - Establish JSON contracts as the source of truth for component specifications and documentation in Fit-Check.
 - Define a JSON format for component instance configuration.
 - Ensure contracts and instance configurations can be consumed deterministically without AI.
-- Authored JSON contracts, contract-driven guidance, and read-only JSON panels now cover all independently documented components. Components used only through a parent API are covered by the parent contract.
+- Authored JSON contracts, contract-driven guidance, and read-only JSON panels cover all independently documented components. Components used only through a parent API are covered by the parent contract. Component folders are now established before expanding remaining contract coverage.
 - Generate SKILL.md and AGENTS.md from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools. Platform-specific implementations and adapters may consume them.
@@ -91,7 +91,6 @@ Continue refining components as needed, following established token, accessibili
 
 ## 7. Deferred
 
-- Reorganize /components into component-specific folders, colocating implementations, styles, examples, and contracts where applicable. Complete after all contracts are authored; update imports, example discovery, and tooling accordingly.
 - Component scaffold automation.
 - Reusable base GitHub template repository.
 - Segmented-control refinements.

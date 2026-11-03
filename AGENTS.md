@@ -13,7 +13,8 @@
 - `tokens/` holds design tokens. `tokens/themes/` holds one file per theme and contains values only.
 - `src/components/` holds design-system components, one folder per component.
 - `src/theming/` holds theme runtime code only (scope wrapper, theme types).
-- `src/docs/` holds docs examples (`*.examples.tsx`) and their styles.
+- `src/components/<component>/` holds each component implementation, styles, examples, contract, tests, and public `index.ts` where applicable.
+- `src/docs/` holds shared documentation UI and example helpers.
 - `App.scss` holds docs-shell styles under the `--app-*` namespace.
 - Do not create new top-level or `src/` folders.
 
@@ -41,7 +42,7 @@
 
 ## Docs
 
-- One `*.examples.tsx` per component, registered by glob and keyed by component name.
+- One `*.examples.tsx` per component, colocated in its component folder and registered by glob using the filename stem.
 - Do not build a shared playground template until a second component example exists.
 - Form-field labels use Title Case (for example, `Project Summary`). Error messages are concise and have no terminal period (for example, `Field is required`).
 - In component examples, define prop values once and reuse them in both the live preview and the Code sample; do not hardcode the same value in multiple places.

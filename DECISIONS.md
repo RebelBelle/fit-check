@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-03 — Component folder structure
+
+- Component implementations, styles, examples, contracts and related tests are colocated in lowercase component folders with a public `index.ts`; shared documentation and instance infrastructure remain shared.
+
 ## 2026-11-02 — JSON component instances
 
 - Component instances use stable registry keys, JSON-safe props, and named slots; the first renderer slice supports Button text content and selected scalar props.

@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import avatarContractData from './components/Avatar.contract.json';
-import buttonContractData from './components/Button.contract.json';
-import checkboxContractData from './components/Checkbox.contract.json';
-import cardContractData from './components/Card.contract.json';
-import checkboxGroupContractData from './components/CheckboxGroup.contract.json';
-import dropdownContractData from './components/Dropdown.contract.json';
-import dialogContractData from './components/Dialog.contract.json';
-import inputContractData from './components/Input.contract.json';
-import buttonIconContractData from './components/ButtonIcon.contract.json';
-import radioGroupContractData from './components/RadioGroup.contract.json';
-import selectContractData from './components/Select.contract.json';
-import switchContractData from './components/Switch.contract.json';
-import tabsContractData from './components/Tabs.contract.json';
-import textareaContractData from './components/Textarea.contract.json';
-import tooltipContractData from './components/Tooltip.contract.json';
+import avatarContractData from './components/avatar/Avatar.contract.json';
+import buttonContractData from './components/button/Button.contract.json';
+import checkboxContractData from './components/checkbox/Checkbox.contract.json';
+import cardContractData from './components/card/Card.contract.json';
+import checkboxGroupContractData from './components/checkbox-group/CheckboxGroup.contract.json';
+import dropdownContractData from './components/dropdown/Dropdown.contract.json';
+import dialogContractData from './components/dialog/Dialog.contract.json';
+import inputContractData from './components/input/Input.contract.json';
+import buttonIconContractData from './components/button/ButtonIcon.contract.json';
+import radioGroupContractData from './components/radio-group/RadioGroup.contract.json';
+import selectContractData from './components/select/Select.contract.json';
+import switchContractData from './components/switch/Switch.contract.json';
+import tabsContractData from './components/tabs/Tabs.contract.json';
+import textareaContractData from './components/textarea/Textarea.contract.json';
+import tooltipContractData from './components/tooltip/Tooltip.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
@@ -111,7 +111,7 @@ function highlightJsonLine(line: string) {
 }
 
 const examples = Object.entries(
-  import.meta.glob<ExampleModule>('./docs/*.examples.tsx', {
+  import.meta.glob<ExampleModule>('./components/**/*.examples.tsx', {
     eager: true,
     import: 'default',
   }),

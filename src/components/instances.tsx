@@ -1,7 +1,7 @@
 import { createElement, Fragment, type ReactNode } from 'react';
-import { Button, type ButtonProps } from './Button';
-import { Card, type CardProps } from './Card';
-import { Checkbox, type CheckboxProps } from './Checkbox';
+import { Button, type ButtonProps } from './button';
+import { Card, type CardProps } from './card';
+import { Checkbox, type CheckboxProps } from './checkbox';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,

@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
-import buttonContractData from './Button.contract.json';
-import cardInstanceData from './Card.instance.json';
-import checkboxInstanceData from './Checkbox.instance.json';
+import buttonContractData from './button/Button.contract.json';
+import cardInstanceData from './card/Card.instance.json';
+import checkboxInstanceData from './checkbox/Checkbox.instance.json';
 import { validateComponentContract } from './contracts.types';
 import { instanceContracts } from './instance-contracts';
 import {
