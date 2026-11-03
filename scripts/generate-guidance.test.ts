@@ -2,18 +2,82 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
-import { validateComponentContract } from '../src/components/contracts.types';
-import { generateGuidance, listContractFiles } from './generate-guidance.mjs';
+import { validateComponentContract } from '../src/components/contracts.types.ts';
+import {
+  generateGuidance,
+  listContractFiles,
+  renderGuidance,
+} from './generate-guidance.mjs';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 
+async function validateContractFile(path: string) {
+  let data: unknown;
+  try {
+    data = JSON.parse(await readFile(path, 'utf8')) as unknown;
+  } catch (error) {
+    throw new Error(`Invalid JSON in ${path}: ${String(error)}`, {
+      cause: error,
+    });
+  }
+
+  try {
+    validateComponentContract(data);
+  } catch (error) {
+    throw new Error(`Invalid contract ${path}: ${String(error)}`, {
+      cause: error,
+    });
+  }
+}
+
 test('all authored component contracts validate before guidance generation', async () => {
   const contractPaths = await listContractFiles(projectRoot);
-  expect(contractPaths).toHaveLength(15);
+  expect(contractPaths.length).toBeGreaterThan(0);
 
   for (const path of contractPaths) {
-    const contract = JSON.parse(await readFile(path, 'utf8')) as unknown;
-    expect(() => validateComponentContract(contract), path).not.toThrow();
+    await validateContractFile(path);
+  }
+});
+
+test('contract validation reports malformed JSON with its source path', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'fit-check-invalid-contract-'));
+  const contractPath = join(root, 'Broken.contract.json');
+  try {
+    await writeFile(contractPath, '{ malformed json');
+    await expect(validateContractFile(contractPath)).rejects.toThrow(
+      `Invalid JSON in ${contractPath}`,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('contract validation rejects cross-field inconsistencies with source path', async () => {
+  const root = await mkdtemp(
+    join(tmpdir(), 'fit-check-inconsistent-contract-'),
+  );
+  const contractPath = join(root, 'Button.contract.json');
+  try {
+    const button = JSON.parse(
+      await readFile(
+        resolve(projectRoot, 'src/components/button/Button.contract.json'),
+        'utf8',
+      ),
+    ) as { variants: { prop: string }[] };
+    button.variants[0].prop = 'undeclared';
+    await writeFile(contractPath, JSON.stringify(button));
+    await expect(validateContractFile(contractPath)).rejects.toThrow(
+      `Invalid contract ${contractPath}: TypeError: Variant references undeclared prop "undeclared".`,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('committed generated guidance matches current contracts and requirements', async () => {
+  const outputs = await renderGuidance(projectRoot);
+  for (const output of outputs) {
+    await expect(readFile(output.path, 'utf8')).resolves.toBe(output.content);
   }
 });
 

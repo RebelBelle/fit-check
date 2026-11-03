@@ -9,6 +9,7 @@
     "lint": "eslint . && stylelint \"src/**/*.scss\"",
     "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
+    "validate:contracts": "vitest run scripts/generate-guidance.test.ts",
     "tokens:build": "node scripts/build-tokens.mjs",
     "generate": "node scripts/generate-guidance.mjs",
     "check": "npm run format:check && npm run lint && npm test && npm run build",
@@ -35,7 +36,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.13.3",
+    "@types/node": "^24.19.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",

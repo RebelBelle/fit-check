@@ -216,7 +216,7 @@ function renderAgents(contracts, requirements) {
   ].join('\n');
 }
 
-export async function generateGuidance(root = defaultRoot) {
+export async function renderGuidance(root = defaultRoot) {
   const contractPaths = await listFiles(
     resolve(root, 'src/components'),
     (path) => path.endsWith('.contract.json'),
@@ -265,12 +265,21 @@ export async function generateGuidance(root = defaultRoot) {
       content: renderAgents(contracts, requirements),
     },
   ];
+  return Promise.all(
+    outputs.map(async (output) => ({
+      ...output,
+      content: await prettier.format(output.content, {
+        filepath: output.path,
+      }),
+    })),
+  );
+}
+
+export async function generateGuidance(root = defaultRoot) {
+  const outputs = await renderGuidance(root);
   for (const output of outputs) {
     await mkdir(dirname(output.path), { recursive: true });
-    const content = await prettier.format(output.content, {
-      filepath: output.path,
-    });
-    await writeFile(output.path, content);
+    await writeFile(output.path, output.content);
   }
   return outputs.map((output) => portablePath(relative(root, output.path)));
 }
