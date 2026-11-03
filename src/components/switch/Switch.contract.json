@@ -20,7 +20,9 @@
   "slots": [
     {
       "name": "label",
-      "description": "Required visible content that labels the switch."
+      "description": "Required visible content that labels the switch.",
+      "required": true,
+      "contentType": "text"
     }
   ],
   "propsCoverage": "selected",

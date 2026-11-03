@@ -13,7 +13,9 @@
   "slots": [
     {
       "name": "label",
-      "description": "Required content rendered in the visible label associated with the input."
+      "description": "Required content rendered in the visible label associated with the input.",
+      "required": true,
+      "contentType": "text"
     },
     {
       "name": "hint",

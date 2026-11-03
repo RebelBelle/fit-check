@@ -1,6 +1,9 @@
 import buttonContractData from './button/Button.contract.json';
 import cardContractData from './card/Card.contract.json';
 import checkboxContractData from './checkbox/Checkbox.contract.json';
+import avatarContractData from './avatar/Avatar.contract.json';
+import inputContractData from './input/Input.contract.json';
+import switchContractData from './switch/Switch.contract.json';
 import {
   validateComponentContract,
   type ComponentContract,
@@ -10,4 +13,7 @@ export const instanceContracts = {
   button: validateComponentContract(buttonContractData),
   card: validateComponentContract(cardContractData),
   checkbox: validateComponentContract(checkboxContractData),
+  avatar: validateComponentContract(avatarContractData),
+  input: validateComponentContract(inputContractData),
+  switch: validateComponentContract(switchContractData),
 } satisfies Readonly<Record<string, ComponentContract>>;

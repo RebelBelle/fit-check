@@ -2,6 +2,9 @@ import { createElement, Fragment, type ReactNode } from 'react';
 import { Button, type ButtonProps } from './button';
 import { Card, type CardProps } from './card';
 import { Checkbox, type CheckboxProps } from './checkbox';
+import { Avatar, type AvatarProps } from './avatar';
+import { Input, type InputProps } from './input';
+import { Switch, type SwitchProps } from './switch';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -15,6 +18,9 @@ export const reactRendererRegistry = {
   card: (props) => createElement(Card, props as CardProps),
   checkbox: (props) =>
     createElement(Checkbox, props as unknown as CheckboxProps),
+  avatar: (props) => createElement(Avatar, props as AvatarProps),
+  input: (props) => createElement(Input, props as unknown as InputProps),
+  switch: (props) => createElement(Switch, props as SwitchProps),
 } satisfies ReactRendererRegistry;
 
 function isContentArray(

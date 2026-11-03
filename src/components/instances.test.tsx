@@ -12,6 +12,9 @@ import {
   type ButtonInstance,
   type CardInstance,
   type CheckboxInstance,
+  type AvatarInstance,
+  type InputInstance,
+  type SwitchInstance,
   type InstanceContracts,
 } from './instances.core';
 import { renderComponentInstance } from './instances';
@@ -61,6 +64,25 @@ const invalidCheckboxProps: CheckboxInstance['props'] = {
   onChange: () => undefined,
 };
 void invalidCheckboxProps;
+
+const invalidAvatarProps: AvatarInstance['props'] = {
+  // @ts-expect-error Avatar instances reject props absent from the contract.
+  alt: 'Portrait',
+};
+void invalidAvatarProps;
+
+const invalidInputSlots: InputInstance['slots'] = {
+  label: 'Email',
+  // @ts-expect-error Input text slots do not accept component instances.
+  hint: { component: 'avatar', props: {}, slots: {} },
+};
+void invalidInputSlots;
+
+const invalidSwitchProps: SwitchInstance['props'] = {
+  // @ts-expect-error Switch instances reject props absent from the contract.
+  onChange: () => undefined,
+};
+void invalidSwitchProps;
 
 describe('framework-independent instance core', () => {
   it('normalizes defaults into a fresh tree without mutating input', () => {
@@ -178,6 +200,110 @@ describe('framework-independent instance core', () => {
     expect(normalized.props.size).toBe('md');
     expect(markup).toContain('Email me product updates');
     expect(markup).toContain('You can unsubscribe at any time');
+  });
+
+  it('normalizes and renders Avatar, Input, and Switch instances', () => {
+    const avatar = normalizeInstance(
+      {
+        component: 'avatar',
+        props: { name: 'Jordan Lee' },
+        slots: {},
+      },
+      instanceContracts,
+    );
+    const input = normalizeInstance(
+      {
+        component: 'input',
+        props: { type: 'email', required: false },
+        slots: { label: 'Email Address', hint: 'Used for updates' },
+      },
+      instanceContracts,
+    );
+    const toggle = normalizeInstance(
+      {
+        component: 'switch',
+        props: { checked: false },
+        slots: { label: 'Email notifications' },
+      },
+      instanceContracts,
+    );
+
+    expect(avatar.props).toEqual({ size: 'md', name: 'Jordan Lee' });
+    expect(input.props).toEqual({
+      type: 'email',
+      required: false,
+      size: 'md',
+      disabled: false,
+    });
+    expect(toggle.props).toEqual({
+      checked: false,
+      size: 'md',
+      labelPosition: 'right',
+    });
+    expect(renderToStaticMarkup(renderComponentInstance(avatar))).toContain(
+      'aria-label="Jordan Lee"',
+    );
+    expect(renderToStaticMarkup(renderComponentInstance(input))).toContain(
+      'Used for updates',
+    );
+    expect(renderToStaticMarkup(renderComponentInstance(toggle))).toContain(
+      'role="switch"',
+    );
+  });
+
+  it('validates required Input and Switch label slots', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'input', props: {}, slots: {} },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'label'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'switch',
+            props: { labelPosition: 'top' },
+            slots: { label: 'Email notifications' },
+          },
+          instanceContracts,
+        ),
+      'INVALID_PROP_VALUE',
+      ['props', 'labelPosition'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'switch', props: {}, slots: { label: '  ' } },
+          instanceContracts,
+        ),
+      'BLANK_REQUIRED_SLOT',
+      ['slots', 'label'],
+    );
+  });
+
+  it('renders Avatar as nested content in a Card image slot', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'card',
+        props: {},
+        slots: {
+          image: {
+            component: 'avatar',
+            props: { name: 'Jordan Lee' },
+            slots: {},
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(markup).toContain('class="card card-vertical"');
+    expect(markup).toContain('aria-label="Jordan Lee"');
   });
 
   it('serializes normalized trees as ordinary JSON and preserves array order', () => {

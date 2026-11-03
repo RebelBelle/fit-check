@@ -3,7 +3,12 @@ import type { ComponentContract } from './contracts.types';
 export type InstanceContracts = Readonly<Record<string, ComponentContract>>;
 export type InstancePathSegment = string | number;
 export type ComponentInstance =
-  ButtonInstance | CheckboxInstance | CardInstance;
+  | ButtonInstance
+  | CheckboxInstance
+  | CardInstance
+  | AvatarInstance
+  | InputInstance
+  | SwitchInstance;
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
 
 export type ButtonInstance = {
@@ -42,6 +47,42 @@ export type CardInstance = {
     titleActions?: ComponentInstance | ComponentInstance[];
     children?: InstanceContent;
   };
+};
+
+export type AvatarInstance = {
+  component: 'avatar';
+  props: {
+    name?: string;
+    src?: string;
+    initials?: string;
+    size?: 'sm' | 'md' | 'lg';
+  };
+  slots: Record<string, never>;
+};
+
+export type InputInstance = {
+  component: 'input';
+  props: {
+    size?: 'sm' | 'md' | 'lg';
+    type?: string;
+    id?: string;
+    required?: boolean;
+    disabled?: boolean;
+    className?: string;
+  };
+  slots: { label: string; hint?: string; error?: string };
+};
+
+export type SwitchInstance = {
+  component: 'switch';
+  props: {
+    size?: 'sm' | 'md' | 'lg';
+    labelPosition?: 'left' | 'right';
+    checked?: boolean;
+    disabled?: boolean;
+    className?: string;
+  };
+  slots: { label: string };
 };
 
 export type InstanceErrorCode =
