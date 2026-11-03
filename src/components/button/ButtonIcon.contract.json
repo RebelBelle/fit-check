@@ -9,7 +9,9 @@
   "slots": [
     {
       "name": "children",
-      "description": "A single React element rendered as the button's icon."
+      "description": "Required component content rendered as the button's icon.",
+      "required": true,
+      "contentType": "component"
     }
   ],
   "propsCoverage": "selected",

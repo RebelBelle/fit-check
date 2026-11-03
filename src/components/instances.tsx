@@ -5,6 +5,9 @@ import { Checkbox, type CheckboxProps } from './checkbox';
 import { Avatar, type AvatarProps } from './avatar';
 import { Input, type InputProps } from './input';
 import { Switch, type SwitchProps } from './switch';
+import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group';
+import { Textarea, type TextareaProps } from './textarea';
+import { IconButton, type IconButtonProps } from './button';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -21,6 +24,12 @@ export const reactRendererRegistry = {
   avatar: (props) => createElement(Avatar, props as AvatarProps),
   input: (props) => createElement(Input, props as unknown as InputProps),
   switch: (props) => createElement(Switch, props as SwitchProps),
+  checkboxGroup: (props) =>
+    createElement(CheckboxGroup, props as unknown as CheckboxGroupProps),
+  textarea: (props) =>
+    createElement(Textarea, props as unknown as TextareaProps),
+  iconButton: (props) =>
+    createElement(IconButton, props as unknown as IconButtonProps),
 } satisfies ReactRendererRegistry;
 
 function isContentArray(

@@ -1,6 +1,8 @@
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import buttonContractData from './button/Button.contract.json';
+import { IconButton } from './button';
+import { Avatar } from './avatar';
 import cardInstanceData from './card/Card.instance.json';
 import checkboxInstanceData from './checkbox/Checkbox.instance.json';
 import { validateComponentContract } from './contracts.types';
@@ -15,6 +17,9 @@ import {
   type AvatarInstance,
   type InputInstance,
   type SwitchInstance,
+  type CheckboxGroupInstance,
+  type TextareaInstance,
+  type IconButtonInstance,
   type InstanceContracts,
 } from './instances.core';
 import { renderComponentInstance } from './instances';
@@ -83,6 +88,26 @@ const invalidSwitchProps: SwitchInstance['props'] = {
   onChange: () => undefined,
 };
 void invalidSwitchProps;
+
+const invalidCheckboxGroupSlots: CheckboxGroupInstance['slots'] = {
+  legend: 'Preferences',
+  // @ts-expect-error Checkbox Group children must be component instances.
+  children: 'Email updates',
+};
+void invalidCheckboxGroupSlots;
+
+const invalidTextareaProps: TextareaInstance['props'] = {
+  // @ts-expect-error Textarea instances reject props absent from the contract.
+  onChange: () => undefined,
+};
+void invalidTextareaProps;
+
+const invalidIconButtonProps: IconButtonInstance['props'] = {
+  label: 'Profile',
+  // @ts-expect-error IconButton instances reject props absent from the contract.
+  size: 'lg',
+};
+void invalidIconButtonProps;
 
 describe('framework-independent instance core', () => {
   it('normalizes defaults into a fresh tree without mutating input', () => {
@@ -304,6 +329,139 @@ describe('framework-independent instance core', () => {
 
     expect(markup).toContain('class="card card-vertical"');
     expect(markup).toContain('aria-label="Jordan Lee"');
+  });
+
+  it('normalizes and renders Checkbox Group with nested Checkbox instances', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'checkboxGroup',
+        props: { name: 'notifications' },
+        slots: {
+          legend: 'Notifications',
+          children: [
+            {
+              component: 'checkbox',
+              props: { value: 'email' },
+              slots: { label: 'Email' },
+            },
+            {
+              component: 'checkbox',
+              props: { value: 'sms', disabled: true },
+              slots: { label: 'Text message' },
+            },
+          ],
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props).toEqual({
+      name: 'notifications',
+      disabled: false,
+      required: false,
+      size: 'md',
+      orientation: 'vertical',
+    });
+    expect(markup).toContain('<legend class="form-label">Notifications');
+    expect(markup).toContain('name="notifications"');
+    expect(markup).toContain('>Email</span>');
+    expect(markup).toContain('disabled=""');
+  });
+
+  it('normalizes and renders Textarea defaults and text slots', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'textarea',
+        props: { rows: 4, required: false },
+        slots: { label: 'Project Summary', hint: 'Keep it brief' },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props).toEqual({
+      rows: 4,
+      required: false,
+      size: 'md',
+    });
+    expect(markup).toContain('rows="4"');
+    expect(markup).toContain('>Project Summary</label>');
+    expect(markup).toContain('Keep it brief');
+  });
+
+  it('builds IconButton with a nested Avatar React element as icon content', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'iconButton',
+        props: { label: 'Open profile' },
+        slots: {
+          children: {
+            component: 'avatar',
+            props: { name: 'Jordan Lee' },
+            slots: {},
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const rendered = renderComponentInstance(normalized);
+
+    expect(normalized.props).toMatchObject({
+      label: 'Open profile',
+      disabled: false,
+      loading: false,
+      type: 'button',
+    });
+    expect(isValidElement(rendered)).toBe(true);
+    if (!isValidElement(rendered)) {
+      throw new Error('Expected IconButton to render a React element.');
+    }
+    const iconButtonElement = rendered as ReactElement<{
+      label: string;
+      children: ReactElement;
+    }>;
+    expect(iconButtonElement.type).toBe(IconButton);
+    expect(iconButtonElement.props.label).toBe('Open profile');
+    expect(iconButtonElement.props.children.type).toBe(Avatar);
+  });
+
+  it('enforces required component and text slots for new instances', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'checkboxGroup',
+            props: { name: 'preferences' },
+            slots: { legend: 'Preferences' },
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'children'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          { component: 'textarea', props: {}, slots: {} },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_SLOT',
+      ['slots', 'label'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'iconButton',
+            props: { label: 'Open profile' },
+            slots: { children: 'avatar' },
+          },
+          instanceContracts,
+        ),
+      'INVALID_SLOT_CONTENT',
+      ['slots', 'children'],
+    );
   });
 
   it('serializes normalized trees as ordinary JSON and preserves array order', () => {

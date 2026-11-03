@@ -8,8 +8,12 @@ export type ComponentInstance =
   | CardInstance
   | AvatarInstance
   | InputInstance
-  | SwitchInstance;
+  | SwitchInstance
+  | CheckboxGroupInstance
+  | TextareaInstance
+  | IconButtonInstance;
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
+export type ComponentContent = ComponentInstance | ComponentContent[];
 
 export type ButtonInstance = {
   component: 'button';
@@ -83,6 +87,46 @@ export type SwitchInstance = {
     className?: string;
   };
   slots: { label: string };
+};
+
+export type CheckboxGroupInstance = {
+  component: 'checkboxGroup';
+  props: {
+    name: string;
+    disabled?: boolean;
+    required?: boolean;
+    size?: 'sm' | 'md' | 'lg';
+    orientation?: 'vertical' | 'horizontal';
+  };
+  slots: {
+    legend: string;
+    children: ComponentContent;
+  };
+};
+
+export type TextareaInstance = {
+  component: 'textarea';
+  props: {
+    size?: 'sm' | 'md' | 'lg';
+    rows?: number;
+    id?: string;
+    required?: boolean;
+    disabled?: boolean;
+    className?: string;
+  };
+  slots: { label: string; hint?: string; error?: string };
+};
+
+export type IconButtonInstance = {
+  component: 'iconButton';
+  props: {
+    label: string;
+    disabled?: boolean;
+    loading?: boolean;
+    type?: 'button' | 'submit' | 'reset';
+    className?: string;
+  };
+  slots: { children: ComponentContent };
 };
 
 export type InstanceErrorCode =

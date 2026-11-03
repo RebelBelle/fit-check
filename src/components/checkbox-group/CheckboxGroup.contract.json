@@ -20,11 +20,15 @@
   "slots": [
     {
       "name": "legend",
-      "description": "Required visible label for the group."
+      "description": "Required visible label for the group.",
+      "required": true,
+      "contentType": "text"
     },
     {
       "name": "children",
-      "description": "Checkbox choices; each grouped Checkbox needs a value."
+      "description": "Checkbox choices; each grouped Checkbox needs a value.",
+      "required": true,
+      "contentType": "component"
     }
   ],
   "propsCoverage": "selected",
