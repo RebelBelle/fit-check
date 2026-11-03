@@ -9,7 +9,43 @@
   "slots": [
     {
       "name": "items",
-      "description": "Tab definitions provide a value, visible label, panel content, and optional disabled state."
+      "description": "Ordered tab definitions.",
+      "required": true,
+      "contentType": "component",
+      "components": [
+        {
+          "key": "tab",
+          "name": "Tab item",
+          "props": [
+            {
+              "name": "value",
+              "description": "Unique value used to identify and select the tab.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "description": "Prevents this tab from being selected.",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Visible tab label.",
+              "required": true,
+              "contentType": "mixed"
+            },
+            {
+              "name": "content",
+              "description": "Panel content displayed when selected.",
+              "required": true,
+              "contentType": "mixed"
+            }
+          ]
+        }
+      ]
     }
   ],
   "propsCoverage": "selected",
@@ -57,8 +93,8 @@
     "Renders native buttons as tabs and div elements as tab panels; it does not compose another React component."
   ],
   "rules": [
-    "The props list is selected. items is required and contains definitions with a unique value, a label, content, and optional disabled boolean; label is required.",
-    "The label prop is a string. Item labels and panel content accept ReactNode values.",
+    "The props list is selected. The required items slot contains ordered Tab item definitions with unique value props, required label and content slots, and optional disabled state. Labels and panel content may be text or nested component instances. onValueChange is a callback and is not representable in JSON instances.",
+    "The label prop is a required string. The React API accepts ReactNode labels and panel content; the JSON instance format supports text and registered nested component instances.",
     "The contract does not define a tab orientation option; the implementation provides a horizontal tab list."
   ]
 }

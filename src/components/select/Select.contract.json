@@ -16,19 +16,106 @@
   "slots": [
     {
       "name": "label",
-      "description": "Required content rendered in the visible label associated with the select."
+      "description": "Required content rendered in the visible label associated with the select.",
+      "required": true,
+      "contentType": "text"
     },
     {
       "name": "children",
-      "description": "Native option and optgroup elements."
+      "description": "Native option and optgroup elements.",
+      "contentType": "component",
+      "components": [
+        {
+          "key": "option",
+          "name": "Option",
+          "props": [
+            {
+              "name": "value",
+              "description": "Option value submitted by the select.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "description": "Disables this option.",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "children",
+              "description": "Visible option text.",
+              "required": true,
+              "contentType": "text"
+            }
+          ]
+        },
+        {
+          "key": "optgroup",
+          "name": "Optgroup",
+          "props": [
+            {
+              "name": "label",
+              "description": "Visible group label.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "description": "Disables all options in this group.",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "slots": [
+            {
+              "name": "children",
+              "description": "Options in this group.",
+              "required": true,
+              "contentType": "component",
+              "components": [
+                {
+                  "key": "option",
+                  "name": "Option",
+                  "props": [
+                    {
+                      "name": "value",
+                      "description": "Option value submitted by the select.",
+                      "required": true,
+                      "type": "string"
+                    },
+                    {
+                      "name": "disabled",
+                      "description": "Disables this option.",
+                      "required": false,
+                      "type": "boolean"
+                    }
+                  ],
+                  "slots": [
+                    {
+                      "name": "children",
+                      "description": "Visible option text.",
+                      "required": true,
+                      "contentType": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "hint",
-      "description": "Optional supporting content shown when there is no truthy error."
+      "description": "Optional supporting content shown when there is no truthy error.",
+      "contentType": "text"
     },
     {
       "name": "error",
-      "description": "Optional error content; a truthy value takes precedence over hint."
+      "description": "Optional error content; a truthy value takes precedence over hint.",
+      "contentType": "text"
     }
   ],
   "propsCoverage": "selected",
@@ -37,7 +124,9 @@
       "name": "size",
       "description": "Sets the select, label, and message size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {

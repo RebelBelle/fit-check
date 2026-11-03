@@ -18,7 +18,10 @@ export type ComponentInstance =
   | IconButtonInstance
   | TooltipInstance
   | DropdownInstance
-  | RadioGroupInstance;
+  | RadioGroupInstance
+  | DialogInstance
+  | SelectInstance
+  | TabsInstance;
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
 export type ComponentContent = ComponentInstance | ComponentContent[];
 
@@ -196,6 +199,64 @@ export type RadioGroupInstance = {
     hint?: string;
     error?: string;
   };
+};
+
+export type DialogInstance = {
+  component: 'dialog';
+  props: {
+    open: boolean;
+    variant?: 'default' | 'confirm';
+    size?: 'sm' | 'md' | 'lg';
+  };
+  slots: {
+    title?: string;
+    children?: InstanceContent;
+    footer?: InstanceContent;
+  };
+};
+
+export type SelectOptionInstance = {
+  component: 'option';
+  props: { value: string; disabled?: boolean };
+  slots: { children: string };
+};
+
+export type SelectOptgroupInstance = {
+  component: 'optgroup';
+  props: { label: string; disabled?: boolean };
+  slots: { children: SelectOptionInstance | SelectOptionInstance[] };
+};
+
+export type SelectInstance = {
+  component: 'select';
+  props: {
+    size?: 'sm' | 'md' | 'lg';
+    id?: string;
+    required?: boolean;
+    disabled?: boolean;
+    className?: string;
+  };
+  slots: {
+    label: string;
+    children?:
+      | SelectOptionInstance
+      | SelectOptgroupInstance
+      | (SelectOptionInstance | SelectOptgroupInstance)[];
+    hint?: string;
+    error?: string;
+  };
+};
+
+export type TabDefinitionInstance = {
+  component: 'tab';
+  props: { value: string; disabled?: boolean };
+  slots: { label: InstanceContent; content: InstanceContent };
+};
+
+export type TabsInstance = {
+  component: 'tabs';
+  props: { label: string; value?: string; defaultValue?: string };
+  slots: { items: TabDefinitionInstance | TabDefinitionInstance[] };
 };
 
 export type InstanceErrorCode =

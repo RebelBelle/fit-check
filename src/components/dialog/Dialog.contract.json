@@ -20,15 +20,18 @@
   "slots": [
     {
       "name": "title",
-      "description": "Dialog heading; required for the default variant and optional for confirm."
+      "description": "Dialog heading; required for the default variant and optional for confirm.",
+      "contentType": "text"
     },
     {
       "name": "children",
-      "description": "Optional main dialog content."
+      "description": "Optional main dialog content.",
+      "contentType": "mixed"
     },
     {
       "name": "footer",
-      "description": "Optional footer content, commonly actions."
+      "description": "Optional footer content, commonly actions.",
+      "contentType": "mixed"
     }
   ],
   "propsCoverage": "selected",
@@ -43,14 +46,18 @@
       "name": "variant",
       "description": "Selects the standard dialog or alert-style confirmation dialog.",
       "required": false,
-      "type": { "enum": ["default", "confirm"] },
+      "type": {
+        "enum": ["default", "confirm"]
+      },
       "default": "default"
     },
     {
       "name": "size",
       "description": "Selects the maximum width for a default dialog; confirm dialogs are fixed to small.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     }
   ],
@@ -95,8 +102,8 @@
     "Provides its own close or cancel control and accepts caller-supplied footer content for additional actions."
   ],
   "rules": [
-    "The props list is selected. open and onClose are required; onClose is a callback notified when the native dialog closes.",
+    "The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.",
     "The default variant requires a title. Confirm allows an omitted title, which displays Are you sure?, and accepts only small size.",
-    "children and footer are optional content slots."
+    "children and footer are optional mixed-content slots. title is text; the default variant requires it, while confirm allows it to be omitted and displays Are you sure?. The JSON schema does not encode this variant-dependent requirement."
   ]
 }

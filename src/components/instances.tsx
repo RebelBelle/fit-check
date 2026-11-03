@@ -17,6 +17,9 @@ import { Tooltip } from './tooltip';
 import { RadioGroup, type RadioGroupProps } from './radio-group';
 import { Radio, type RadioProps } from './radio';
 import { Dropdown, type DropdownProps } from './dropdown';
+import { Dialog, type DialogProps } from './dialog';
+import { Select, type SelectProps } from './select';
+import { Tabs, type TabsProps } from './tabs';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -51,6 +54,15 @@ export const reactRendererRegistry = {
   radio: (props) => createElement(Radio, props as unknown as RadioProps),
   dropdown: (props) =>
     createElement(Dropdown, props as unknown as DropdownProps),
+  dialog: (props) =>
+    createElement(Dialog, {
+      ...props,
+      onClose: () => undefined,
+    } as unknown as DialogProps),
+  select: (props) => createElement(Select, props as unknown as SelectProps),
+  tabs: (props) => createElement(Tabs, props as unknown as TabsProps),
+  option: (props) => createElement('option', props),
+  optgroup: (props) => createElement('optgroup', props),
 } satisfies ReactRendererRegistry;
 
 function isContentArray(
@@ -93,12 +105,23 @@ function renderNormalizedInstance(
       renderPropValue(value, renderers),
     ]),
   );
-  const slots = Object.fromEntries(
-    Object.entries(instance.slots).map(([name, content]) => [
-      name,
-      renderContent(content, renderers),
-    ]),
+  const slots: Record<string, unknown> = Object.fromEntries(
+    Object.entries(instance.slots)
+      .filter(([name]) => instance.component !== 'tabs' || name !== 'items')
+      .map(([name, content]) => [name, renderContent(content, renderers)]),
   );
+  if (instance.component === 'tabs') {
+    const entries = instance.slots.items;
+    const items = Array.isArray(entries) ? entries : [entries];
+    slots.items = items.map((item) => {
+      const tab = item as NormalizedComponentInstance;
+      return {
+        ...tab.props,
+        label: renderContent(tab.slots.label, renderers),
+        content: renderContent(tab.slots.content, renderers),
+      };
+    });
+  }
   return render({ ...props, ...slots });
 }
 

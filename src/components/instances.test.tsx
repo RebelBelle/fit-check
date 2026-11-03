@@ -26,6 +26,7 @@ import { renderComponentInstance } from './instances';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tooltip } from './tooltip';
 import { Dropdown } from './dropdown';
+import { Dialog } from './dialog';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
@@ -325,6 +326,186 @@ describe('framework-independent instance core', () => {
         ),
       'UNSUPPORTED_PROP',
       ['props', 'items', 0, 'onSelect'],
+    );
+  });
+
+  it('normalizes and renders Dialog slots with nested footer actions', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'dialog',
+        props: { open: false, variant: 'confirm' },
+        slots: {
+          children: [
+            'This action is permanent. ',
+            {
+              component: 'button',
+              props: {},
+              slots: { children: 'Review details' },
+            },
+          ],
+          footer: {
+            component: 'button',
+            props: { variant: 'primary' },
+            slots: { children: 'Delete' },
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const rendered = renderComponentInstance(normalized);
+    const markup = renderToStaticMarkup(rendered);
+
+    expect(isValidElement(rendered)).toBe(true);
+    if (isValidElement(rendered)) {
+      expect(rendered.type).toBe(Dialog);
+      const dialogElement = rendered as ReactElement<{
+        onClose: () => void;
+        variant: string;
+        title?: string;
+      }>;
+      expect(dialogElement.props.onClose).toBeTypeOf('function');
+      expect(dialogElement.props.variant).toBe('confirm');
+      expect(dialogElement.props.title).toBeUndefined();
+    }
+    expect(markup).toContain('This action is permanent.');
+    expect(markup).toContain('>Review details</button>');
+    expect(markup).toContain('>Delete</button>');
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'dialog',
+            props: { open: false },
+            slots: { title: { component: 'avatar', props: {}, slots: {} } },
+          },
+          instanceContracts,
+        ),
+      'INVALID_SLOT_CONTENT',
+      ['slots', 'title'],
+    );
+  });
+
+  it('normalizes and renders Select options and grouped options', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'select',
+        props: { required: true, disabled: false },
+        slots: {
+          label: 'Country',
+          children: [
+            {
+              component: 'option',
+              props: { value: 'ca' },
+              slots: { children: 'Canada' },
+            },
+            {
+              component: 'optgroup',
+              props: { label: 'Other' },
+              slots: {
+                children: [
+                  {
+                    component: 'option',
+                    props: { value: 'us', disabled: true },
+                    slots: { children: 'United States' },
+                  },
+                ],
+              },
+            },
+          ],
+          hint: 'Choose a country',
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(normalized.props.size).toBe('md');
+    expect(markup).toContain('<label class="form-label"');
+    expect(markup).toContain('<option value="ca">Canada</option>');
+    expect(markup).toContain('<optgroup label="Other">');
+    expect(markup).toContain('value="us" disabled=""');
+    expect(markup).toContain('Choose a country');
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'select',
+            props: {},
+            slots: {
+              label: 'Country',
+              children: {
+                component: 'button',
+                props: {},
+                slots: { children: 'Invalid option' },
+              },
+            },
+          },
+          instanceContracts,
+        ),
+      'UNKNOWN_COMPONENT',
+      ['slots', 'children', 'component'],
+    );
+  });
+
+  it('normalizes and renders Tabs with mixed nested panel content', () => {
+    const normalized = normalizeInstance(
+      {
+        component: 'tabs',
+        props: { label: 'Project sections', defaultValue: 'overview' },
+        slots: {
+          items: [
+            {
+              component: 'tab',
+              props: { value: 'overview' },
+              slots: { label: 'Overview', content: 'Project status' },
+            },
+            {
+              component: 'tab',
+              props: { value: 'files', disabled: true },
+              slots: {
+                label: 'Files',
+                content: [
+                  'Browse files ',
+                  {
+                    component: 'button',
+                    props: {},
+                    slots: { children: 'Open files' },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(markup).toContain('aria-label="Project sections"');
+    expect(markup).toContain('role="tab"');
+    expect(markup).toContain('aria-selected="true"');
+    expect(markup).toContain('disabled=""');
+    expect(markup).toContain('Project status');
+    expect(markup).toContain('Browse files');
+    expect(markup).toContain('>Open files</button>');
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'tabs',
+            props: { label: 'Sections' },
+            slots: {
+              items: {
+                component: 'tab',
+                props: {},
+                slots: { label: 'Missing value', content: 'Panel' },
+              },
+            },
+          },
+          instanceContracts,
+        ),
+      'MISSING_REQUIRED_PROP',
+      ['slots', 'items', 'props', 'value'],
     );
   });
 
