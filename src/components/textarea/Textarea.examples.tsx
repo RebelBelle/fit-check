@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
+import { useState } from 'react';
 import { Textarea } from './index';
 import textareaContractData from './Textarea.contract.json';
 import { validateComponentContract } from '../contracts.types';
@@ -8,13 +9,20 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const textareaContract = validateComponentContract(textareaContractData);
+const invalidState = textareaContract.states.find(
+  (state) => state === 'invalid',
+);
+if (!invalidState)
+  throw new Error('Textarea contract must declare invalid state.');
 
 const label = 'Project Summary';
 const placeholder = 'Describe the project';
 const rows = 4;
 const hint = 'A short overview is enough';
+const errorMessage = 'Add a project summary';
 
 function TextareaExample({ theme }: { theme: ProductTheme }) {
+  const [showInvalid, setShowInvalid] = useState(false);
   const {
     size,
     state,
@@ -33,6 +41,7 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
     `hint="${hint}"`,
     ...(state === 'disabled' ? ['disabled'] : []),
     ...(required ? ['required'] : []),
+    ...(showInvalid ? [`error="${errorMessage}"`] : []),
   ].join(' ');
 
   return (
@@ -47,6 +56,7 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
           hint={hint}
           required={required}
           disabled={state === 'disabled'}
+          error={showInvalid ? errorMessage : undefined}
           className={stateClass}
         />
       }
@@ -55,6 +65,19 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
           {sizeControl}
           {stateControl}
           {requiredControl}
+          <fieldset className="control-group">
+            <legend>Contract State</legend>
+            <label>
+              <input
+                checked={showInvalid}
+                onChange={(event) =>
+                  setShowInvalid(event.currentTarget.checked)
+                }
+                type="checkbox"
+              />{' '}
+              {invalidState}
+            </label>
+          </fieldset>
         </>
       }
       code={createCodeSample('Textarea', propsText, stateComment)}

@@ -15,9 +15,15 @@ const choices = [
   { value: 'business', label: 'Business' },
 ];
 const radioGroupContract = validateComponentContract(radioGroupContractData);
+const invalidState = radioGroupContract.states.find(
+  (state) => state === 'invalid',
+);
+if (!invalidState)
+  throw new Error('Radio Group contract must declare invalid state.');
 const childrenCode = choices
   .map(({ value, label }) => `<Radio value="${value}" label="${label}" />`)
   .join('\n  ');
+const errorMessage = 'Choose an account type';
 
 function RadioExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -30,17 +36,22 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
     stateClass,
     stateComment,
   } = useFormFieldControls();
+  const [showInvalid, setShowInvalid] = useState(false);
+  const [selectedValue, setSelectedValue] = useState('personal');
+  const error = showInvalid ? errorMessage : undefined;
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
     'horizontal',
   );
   const propsText = [
     'legend="Account Type"',
     'name="account-type"',
-    'defaultValue="personal"',
     `size="${size}"`,
     `orientation="${orientation}"`,
-    ...(required ? ['required'] : []),
+    ...(required || showInvalid ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
+    showInvalid ? 'value=""' : `value="${selectedValue}"`,
+    'onChange={setSelectedValue}',
+    ...(showInvalid ? [`error="${errorMessage}"`] : []),
   ].join(' ');
 
   return (
@@ -50,11 +61,13 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
         <RadioGroup
           legend="Account Type"
           name="account-type"
-          defaultValue="personal"
+          value={showInvalid ? '' : selectedValue}
+          onChange={setSelectedValue}
           size={size}
           orientation={orientation}
-          required={required}
+          required={required || showInvalid}
           disabled={state === 'disabled'}
+          error={error}
           className={stateClass}>
           {choices.map((choice) => (
             <Radio key={choice.value} {...choice} />
@@ -72,6 +85,19 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
             value={orientation}
             onChange={setOrientation}
           />
+          <fieldset className="control-group">
+            <legend>Contract State</legend>
+            <label>
+              <input
+                checked={showInvalid}
+                onChange={(event) =>
+                  setShowInvalid(event.currentTarget.checked)
+                }
+                type="checkbox"
+              />{' '}
+              {invalidState}
+            </label>
+          </fieldset>
         </>
       }
       code={createCodeSample(

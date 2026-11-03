@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
+import { useState, type ChangeEvent } from 'react';
 import { Select } from './index';
 import selectContractData from './Select.contract.json';
 import { validateComponentContract } from '../contracts.types';
@@ -8,10 +9,14 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const selectContract = validateComponentContract(selectContractData);
+const invalidState = selectContract.states.find((state) => state === 'invalid');
+if (!invalidState)
+  throw new Error('Select contract must declare invalid state.');
 
 const label = 'Country';
 const defaultValue = 'ca';
 const hint = 'Select your country';
+const errorMessage = 'Choose a country';
 const options = [
   { value: 'ca', label: 'Canada' },
   { value: 'us', label: 'United States' },
@@ -19,6 +24,8 @@ const options = [
 ];
 
 function SelectExample({ theme }: { theme: ProductTheme }) {
+  const [showInvalid, setShowInvalid] = useState(false);
+  const [country, setCountry] = useState(defaultValue);
   const {
     size,
     state,
@@ -29,20 +36,26 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
     stateClass,
     stateComment,
   } = useFormFieldControls();
+  const handleCountryChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    setCountry(event.currentTarget.value);
+  };
   const propsText = [
     `label="${label}"`,
-    `defaultValue="${defaultValue}"`,
+    showInvalid ? 'value=""' : `value="${country}"`,
     `size="${size}"`,
     `hint="${hint}"`,
     ...(state === 'disabled' ? ['disabled'] : []),
     ...(required ? ['required'] : []),
+    'onChange={handleCountryChange}',
+    ...(showInvalid ? [`error="${errorMessage}"`] : []),
   ].join(' ');
-  const optionCode = options
-    .map(
+  const optionCode = [
+    '  <option value="">Choose a country</option>',
+    ...options.map(
       ({ value, label: optionLabel }) =>
         `  <option value="${value}">${optionLabel}</option>`,
-    )
-    .join('\n');
+    ),
+  ].join('\n');
 
   return (
     <Playground
@@ -50,12 +63,15 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
       preview={
         <Select
           label={label}
-          defaultValue={defaultValue}
+          value={showInvalid ? '' : country}
+          onChange={handleCountryChange}
           size={size}
           hint={hint}
           required={required}
           disabled={state === 'disabled'}
+          error={showInvalid ? errorMessage : undefined}
           className={stateClass}>
+          <option value="">Choose a country</option>
           {options.map(({ value, label: optionLabel }) => (
             <option key={value} value={value}>
               {optionLabel}
@@ -68,6 +84,19 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
           {sizeControl}
           {stateControl}
           {requiredControl}
+          <fieldset className="control-group">
+            <legend>Contract State</legend>
+            <label>
+              <input
+                checked={showInvalid}
+                onChange={(event) =>
+                  setShowInvalid(event.currentTarget.checked)
+                }
+                type="checkbox"
+              />{' '}
+              {invalidState}
+            </label>
+          </fieldset>
         </>
       }
       code={createCodeSample('Select', propsText, stateComment, optionCode)}

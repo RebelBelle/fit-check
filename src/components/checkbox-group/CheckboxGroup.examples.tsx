@@ -13,6 +13,11 @@ import type { ExampleModule } from '../../docs/types';
 const checkboxGroupContract = validateComponentContract(
   checkboxGroupContractData,
 );
+const invalidState = checkboxGroupContract.states.find(
+  (state) => state === 'invalid',
+);
+if (!invalidState)
+  throw new Error('Checkbox Group contract must declare invalid state.');
 
 const choices = [
   { value: 'summary', label: 'Project Summary' },
@@ -21,6 +26,7 @@ const choices = [
 const childrenCode = choices
   .map(({ value, label }) => `<Checkbox value="${value}" label="${label}" />`)
   .join('\n  ');
+const errorMessage = 'Select at least one update';
 
 function CheckboxExample({ theme }: { theme: ProductTheme }) {
   const {
@@ -33,6 +39,8 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     stateClass,
     stateComment,
   } = useFormFieldControls();
+  const [showInvalid, setShowInvalid] = useState(false);
+  const error = showInvalid ? errorMessage : undefined;
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
     'horizontal',
   );
@@ -44,6 +52,7 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     `orientation="${orientation}"`,
     ...(required ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
+    ...(showInvalid ? [`error="${errorMessage}"`] : []),
   ].join(' ');
 
   return (
@@ -58,6 +67,7 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
           orientation={orientation}
           required={required}
           disabled={state === 'disabled'}
+          error={error}
           className={stateClass}>
           {choices.map((choice) => (
             <Checkbox key={choice.value} {...choice} />
@@ -75,6 +85,19 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
             value={orientation}
             onChange={setOrientation}
           />
+          <fieldset className="control-group">
+            <legend>Contract State</legend>
+            <label>
+              <input
+                checked={showInvalid}
+                onChange={(event) =>
+                  setShowInvalid(event.currentTarget.checked)
+                }
+                type="checkbox"
+              />{' '}
+              {invalidState}
+            </label>
+          </fieldset>
         </>
       }
       code={createCodeSample(
