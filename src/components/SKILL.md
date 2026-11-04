@@ -92,11 +92,11 @@ Variants:
 
 Props:
 
-- `variant` (enum: primary | secondary | outline | ghost; optional; default: "primary") — Selects the button visual treatment.
+- `variant` (enum: primary | secondary | outline | ghost; optional; default: "primary") — Selects the button visual treatment and emphasis level.
 - `size` (enum: sm | md | lg; optional; default: "md") — Selects the button size.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form-submission behavior.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
-- `loading` (boolean; optional; default: false) — Marks the button as busy while preserving its content and width.
+- `loading` (boolean; optional; default: false) — Marks the button busy and overlays a spinner on its label without changing its width or variant styling.
 
 Slots:
 
@@ -106,7 +106,7 @@ Behavior:
 
 - Uses standard button activation and form behavior.
 - Disabled buttons cannot be activated.
-- Loading preserves button width and prevents repeated activation.
+- Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events without applying disabled styling.
 - Disables transitions when reduced motion is preferred.
 
 Accessibility:
@@ -114,6 +114,7 @@ Accessibility:
 - Must have an accessible name through its content or naming attributes.
 - Keyboard focus must be visibly indicated.
 - Disabled buttons must expose and honor disabled state.
+- Loading exposes aria-busy=true and keeps the visible label available as the button's accessible name.
 - Supports keyboard activation using Enter and Space.
 
 Composition:
@@ -124,7 +125,8 @@ Rules:
 
 - This contract covers Button only; IconButton is separate.
 - The props list is selected; standard button attributes are also forwarded.
-- Disabled styling takes precedence over hover styling.
+- Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, and ghost has no border.
+- Disabled styling takes precedence over hover styling; loading retains the selected variant styling.
 - Limit high-emphasis buttons within a view.
 
 States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `loading`
@@ -134,7 +136,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.primary.shadow`, `button.secondary.background`, `button.secondary.foreground`, `button.secondary.border`, `button.secondary.hover`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.radius`, `button.shadow`, `button.sm.font-size`, `button.sm.min-height`, `button.sm.padding-inline`, `button.md.font-size`, `button.md.min-height`, `button.md.padding-inline`, `button.lg.font-size`, `button.lg.min-height`, `button.lg.padding-inline`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.radius`, `button.shadow`, `button.sm.font-size`, `button.sm.min-height`, `button.sm.padding-inline`, `button.md.font-size`, `button.md.min-height`, `button.md.padding-inline`, `button.lg.font-size`, `button.lg.min-height`, `button.lg.padding-inline`
 
 ### Button Icon
 
@@ -150,7 +152,7 @@ Props:
 
 - `label` (string; required) — Required accessible name for the button and text used by its tooltip.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
-- `loading` (boolean; optional; default: false) — Marks the button busy and prevents activation while loading.
+- `loading` (boolean; optional; default: false) — Marks the button busy, overlays a spinner on its icon without changing its size, and suppresses pointer events while loading.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form behavior.
 - `className` (string; optional) — Adds a class to the button alongside its icon-button class.
 
@@ -163,14 +165,14 @@ Behavior:
 - Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.
 - Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.
 - The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.
-- Loading sets aria-busy and disables the button. Disabled and loading buttons cannot be activated.
+- Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events without applying disabled styling.
 - Forwards supported native button attributes such as name, value, form, and onClick.
 
 Accessibility:
 
 - Uses a native button with aria-label set from the required label prop.
 - Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.
-- Loading exposes aria-busy=true and uses the native disabled state to prevent activation.
+- Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.
 - Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.
 - Icon content is not automatically hidden from assistive technology; mark decorative icons aria-hidden.
 
@@ -245,6 +247,7 @@ States: `withMedia`, `withTitle`, `titleActionsOnly`, `withFooterActions`
 Layout:
 
 - Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.
+- Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
 
 Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`

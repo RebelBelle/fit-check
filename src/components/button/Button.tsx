@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactElement, Ref } from 'react';
+import { LoaderCircle } from 'lucide-react';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
 
@@ -32,18 +33,27 @@ export function Button({
   type = 'button',
   disabled = false,
   loading = false,
+  children,
   ref,
   ...props
 }: ButtonProps) {
   return (
     <button
-      className={`button button-${variant} button-${size} ${className}`.trim()}
+      className={`button button-${variant} button-${size} ${loading ? 'is-loading' : ''} ${className}`.trim()}
       ref={ref}
       type={type}
       {...props}
       aria-busy={loading || undefined}
-      disabled={disabled || loading}
-    />
+      disabled={disabled}>
+      {loading ? (
+        <>
+          <span className="button-loading-content">{children}</span>
+          <LoaderCircle aria-hidden="true" className="button-loading-icon" />
+        </>
+      ) : (
+        children
+      )}
+    </button>
   );
 }
 

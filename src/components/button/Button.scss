@@ -8,6 +8,7 @@
   font-weight: 600;
   justify-content: center;
   line-height: 1;
+  position: relative;
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
@@ -47,7 +48,6 @@
 
   &.button-primary {
     background: var(--product-button-primary-background);
-    box-shadow: var(--product-button-primary-shadow);
     color: var(--product-button-primary-foreground);
 
     &:hover,
@@ -57,15 +57,12 @@
   }
 
   &.button-secondary {
-    background: var(--product-button-secondary-background);
-    border-color: var(--product-button-secondary-border);
-    box-shadow: var(--product-button-shadow);
+    background: var(--product-surface-hover);
     color: var(--product-button-secondary-foreground);
 
     &:hover,
     &.is-hovered {
-      background: var(--product-button-secondary-hover);
-      border-color: var(--product-button-secondary-border);
+      background: var(--product-border-default);
     }
   }
 
@@ -112,10 +109,38 @@
       width: 1.25em;
     }
   }
+
+  &.is-loading {
+    pointer-events: none;
+  }
+
+  &-loading-content {
+    opacity: 0;
+  }
+
+  &-loading-icon {
+    animation: button-spinner 800ms linear infinite;
+    block-size: 1em;
+    inline-size: 1em;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes button-spinner {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+
+  .button-loading-icon {
+    animation: none;
   }
 }

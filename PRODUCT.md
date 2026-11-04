@@ -1,9 +1,3 @@
-# Product
-
-## Register
-
-product
-
 ## Users
 
 Frontend engineers and AI coding agents using reusable React components to build interfaces.

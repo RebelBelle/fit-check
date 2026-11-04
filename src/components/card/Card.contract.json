@@ -54,6 +54,7 @@
   ],
   "layout": [
     "Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.",
+    "Text content aligns to the start edge of the card.",
     "Provided images fill and crop to the media area."
   ],
   "a11y": [

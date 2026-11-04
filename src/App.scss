@@ -581,22 +581,13 @@ p {
   transition:
     background-color 150ms ease,
     color 150ms ease;
-
-  &:hover {
-    background: oklch(93% 0.008 255deg);
-    color: var(--app-color-ink);
-  }
 }
 
 .nav-link {
-  &-active {
-    background: var(--app-color-accent-soft);
-    color: var(--app-color-accent-ink);
-    font-weight: 600;
-
-    &:hover {
-      background: var(--app-color-accent-soft);
-    }
+  &:hover,
+  &-active &-active:hover {
+    background: oklch(93% 0.008 255deg);
+    color: var(--app-color-ink);
 
     .nav-symbol {
       opacity: 1;
@@ -799,25 +790,6 @@ p {
     opacity: 1;
     transform: translate(-50%, 0);
     visibility: visible;
-  }
-}
-
-.inspector-live {
-  align-items: center;
-  background: var(--app-color-surface-tint);
-  border-radius: var(--app-radius-full);
-  color: var(--app-color-accent-ink);
-  display: inline-flex;
-  font-size: var(--app-font-size-sm);
-  gap: 0.35rem;
-  padding: 0.3rem 0.5rem;
-
-  span {
-    background: var(--app-color-accent-ink);
-    border-radius: var(--app-radius-full);
-    display: inline-block;
-    height: 0.3rem;
-    width: 0.3rem;
   }
 }
 

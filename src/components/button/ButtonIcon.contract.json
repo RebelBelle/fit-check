@@ -32,7 +32,7 @@
     },
     {
       "name": "loading",
-      "description": "Marks the button busy and prevents activation while loading.",
+      "description": "Marks the button busy, overlays a spinner on its icon without changing its size, and suppresses pointer events while loading.",
       "required": false,
       "type": "boolean",
       "default": false
@@ -65,7 +65,7 @@
     "Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.",
     "Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.",
     "The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.",
-    "Loading sets aria-busy and disables the button. Disabled and loading buttons cannot be activated.",
+    "Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events without applying disabled styling.",
     "Forwards supported native button attributes such as name, value, form, and onClick."
   ],
   "layout": [
@@ -76,7 +76,7 @@
   "a11y": [
     "Uses a native button with aria-label set from the required label prop.",
     "Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.",
-    "Loading exposes aria-busy=true and uses the native disabled state to prevent activation.",
+    "Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.",
     "Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.",
     "Icon content is not automatically hidden from assistive technology; mark decorative icons aria-hidden."
   ],

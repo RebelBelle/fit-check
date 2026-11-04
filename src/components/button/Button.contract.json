@@ -29,7 +29,7 @@
   "props": [
     {
       "name": "variant",
-      "description": "Selects the button visual treatment.",
+      "description": "Selects the button visual treatment and emphasis level.",
       "required": false,
       "type": { "enum": ["primary", "secondary", "outline", "ghost"] },
       "default": "primary"
@@ -57,7 +57,7 @@
     },
     {
       "name": "loading",
-      "description": "Marks the button as busy while preserving its content and width.",
+      "description": "Marks the button busy and overlays a spinner on its label without changing its width or variant styling.",
       "required": false,
       "type": "boolean",
       "default": false
@@ -74,7 +74,7 @@
   "behaviour": [
     "Uses standard button activation and form behavior.",
     "Disabled buttons cannot be activated.",
-    "Loading preserves button width and prevents repeated activation.",
+    "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events without applying disabled styling.",
     "Disables transitions when reduced motion is preferred."
   ],
   "layout": [
@@ -85,17 +85,16 @@
     "Must have an accessible name through its content or naming attributes.",
     "Keyboard focus must be visibly indicated.",
     "Disabled buttons must expose and honor disabled state.",
+    "Loading exposes aria-busy=true and keeps the visible label available as the button's accessible name.",
     "Supports keyboard activation using Enter and Space."
   ],
   "tokens": [
     "button.primary.background",
     "button.primary.hover",
     "button.primary.foreground",
-    "button.primary.shadow",
-    "button.secondary.background",
     "button.secondary.foreground",
-    "button.secondary.border",
-    "button.secondary.hover",
+    "surface.hover",
+    "border.default",
     "button.outline.foreground",
     "button.outline.border",
     "button.outline.hover",
@@ -124,7 +123,8 @@
   "rules": [
     "This contract covers Button only; IconButton is separate.",
     "The props list is selected; standard button attributes are also forwarded.",
-    "Disabled styling takes precedence over hover styling.",
+    "Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, and ghost has no border.",
+    "Disabled styling takes precedence over hover styling; loading retains the selected variant styling.",
     "Limit high-emphasis buttons within a view."
   ]
 }

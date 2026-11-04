@@ -122,9 +122,6 @@ export function Playground({
           <div className="inspector-heading">
             <div className="section-kicker">Playground</div>
             <div className="inspector-heading-actions">
-              <span className="inspector-live">
-                <span /> Live
-              </span>
               <button
                 aria-label="Reset Preview"
                 className="inspector-reset"

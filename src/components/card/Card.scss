@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden; // clips image to card radius
+  text-align: start;
 
   &-image {
     aspect-ratio: var(--product-card-image-aspect-ratio);
