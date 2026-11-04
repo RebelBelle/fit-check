@@ -55,16 +55,18 @@ Accessibility:
 
 - Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank.
 - Marks the root as an image and treats the nested profile image as decorative to avoid duplicate announcements.
+- When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name.
 
 Composition:
 
 - AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.
+- Keep Avatar non-interactive when it is informational. For actions, use it as Dropdown triggerContent; for navigation, wrap it in a link. The wrapper supplies interaction behavior and semantics.
 
 Rules:
 
 - This contract covers Avatar; AvatarGroup has a separate component API.
 - The props list is selected and covers the Avatar props rather than the AvatarGroup API.
-- Avatar is a non-interactive image representation.
+- Avatar itself remains a non-interactive image representation; consumers add interaction through a button or link wrapper.
 
 States: `image`, `initials`, `placeholder`, `imageErrorFallback`, `hover`
 

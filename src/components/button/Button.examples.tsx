@@ -2,11 +2,7 @@
 import { useState } from 'react';
 import { Button, type ButtonSize, type ButtonVariant } from './index';
 import buttonContractData from './Button.contract.json';
-import buttonInstanceData from './Button.instance.json';
-import { instanceContracts } from '../instance-contracts';
-import { normalizeInstance } from '../instances.core';
 import { validateComponentContract } from '../contracts.types';
-import { renderComponentInstance } from '../instances';
 import { getContractVariantOptions } from '../../docs/contractOptions';
 import { createCodeSample, Playground } from '../../docs/Playground';
 import {
@@ -50,19 +46,14 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
       label="Interactive Button example"
       theme={theme}
       preview={
-        <>
-          <Button
-            variant={variant}
-            size={size}
-            disabled={statePreview.disabled}
-            loading={statePreview.loading}
-            className={statePreview.className}>
-            {label}
-          </Button>
-          {renderComponentInstance(
-            normalizeInstance(buttonInstanceData, instanceContracts),
-          )}
-        </>
+        <Button
+          variant={variant}
+          size={size}
+          disabled={statePreview.disabled}
+          loading={statePreview.loading}
+          className={statePreview.className}>
+          {label}
+        </Button>
       }
       inspector={
         <>

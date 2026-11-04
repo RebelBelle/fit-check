@@ -1,11 +1,15 @@
 /* eslint-disable react-refresh/only-export-components -- The reset context is exported with the Playground that consumes it. */
 import { createContext, use, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { ProductTheme } from '../theming/types';
 
 export const PlaygroundResetContext = createContext(() => {});
+export const PlaygroundUsageTargetContext = createContext<HTMLElement | null>(
+  null,
+);
 export const PlaygroundControlContext = createContext<
   ((legend: string, changed: boolean) => void) | null
 >(null);
@@ -34,7 +38,7 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
           <span className="code-mark" aria-hidden="true">
             ⌘
           </span>{' '}
-          Example Code
+          Example
         </span>
         <span className="code-language">TSX</span>
       </div>
@@ -93,6 +97,7 @@ export function Playground({
   code,
 }: PlaygroundProps) {
   const resetExample = use(PlaygroundResetContext);
+  const usageTarget = use(PlaygroundUsageTargetContext);
   const playgroundLabel =
     label ?? `Interactive ${code.component.replace(/Group$/, '')} Example`;
   const [changedControls, setChangedControls] = useState<
@@ -104,38 +109,39 @@ export function Playground({
   };
 
   return (
-    <section className="playground" aria-label={playgroundLabel}>
-      <div className="playground-canvas">
-        <div className="section-kicker">Preview</div>
-        <div className="preview-stage">
-          <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
-        </div>
-      </div>
-
-      <div className="playground-inspector">
-        <div className="inspector-heading">
-          <div className="section-kicker">Playground</div>
-          <div className="inspector-heading-actions">
-            <span className="inspector-live">
-              <span /> Live
-            </span>
-            <button
-              aria-label="Reset Preview"
-              className="inspector-reset"
-              data-tooltip="Reset Preview"
-              disabled={!hasChangedControls}
-              onClick={resetExample}
-              type="button">
-              <RotateCcw aria-hidden="true" />
-            </button>
+    <>
+      <section className="playground" aria-label={playgroundLabel}>
+        <div className="playground-canvas">
+          <div className="section-kicker">Preview</div>
+          <div className="preview-stage">
+            <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
           </div>
         </div>
-        <PlaygroundControlContext value={reportControlChange}>
-          {inspector}
-        </PlaygroundControlContext>
-      </div>
 
-      <CodeSample {...code} />
-    </section>
+        <div className="playground-inspector">
+          <div className="inspector-heading">
+            <div className="section-kicker">Playground</div>
+            <div className="inspector-heading-actions">
+              <span className="inspector-live">
+                <span /> Live
+              </span>
+              <button
+                aria-label="Reset Preview"
+                className="inspector-reset"
+                data-tooltip="Reset Preview"
+                disabled={!hasChangedControls}
+                onClick={resetExample}
+                type="button">
+                <RotateCcw aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <PlaygroundControlContext value={reportControlChange}>
+            {inspector}
+          </PlaygroundControlContext>
+        </div>
+      </section>
+      {usageTarget && createPortal(<CodeSample {...code} />, usageTarget)}
+    </>
   );
 }

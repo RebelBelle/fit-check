@@ -28,22 +28,23 @@ All initial components are implemented:
 
 - Avatar
 - Button
-- Icon-Only Button
+- Button (icon-only)
 - Card
-- Checkbox and Checkbox Group
+- Checkbox
+- Checkbox Group
+- Dialog (native `<dialog>`)
 - Dropdown
 - Input
-- Radio and Radio Group
+- Radio Group
 - Select
 - Switch
 - Tabs
 - Textarea
 - Tooltip
-- Dialog (native `<dialog>`)
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
 
-## 3. Contracts and Generated Artifacts — IN PROGRESS
+## 3. Contracts and Generated Artifacts — COMPLETED
 
 - Establish a platform-agnostic, machine-readable JSON component contract format.
 - Define and maintain a shared TypeScript type for contract validation.
@@ -51,7 +52,7 @@ Continue refining components as needed, following established token, accessibili
 - Establish JSON contracts as the source of truth for component specifications and documentation in Fit-Check.
 - Define a JSON format for component instance configuration.
 - Ensure contracts and instance configurations can be consumed deterministically without AI.
-- Authored JSON contracts, contract-driven guidance, and read-only JSON panels cover all independently documented components. Components used only through a parent API are covered by the parent contract. Component folders are now established before expanding remaining contract coverage.
+- Authored JSON contracts, contract-driven guidance, and read-only JSON panels cover all independently documented components. Components used only through a parent API are covered by the parent contract.
 - Generate SKILL.md and AGENTS.md from contracts and authored requirements.
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools. Platform-specific implementations and adapters may consume them.

@@ -9,7 +9,6 @@ type SegmentedControlProps<T extends string> = {
   options: readonly T[];
   value: T;
   onChange: (value: T) => void;
-  className?: string;
 };
 
 export function SegmentedControl<T extends string>({
@@ -17,7 +16,6 @@ export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
-  className,
 }: SegmentedControlProps<T>) {
   const reportControlChange = use(PlaygroundControlContext);
   const initialValue = useRef(value);
@@ -25,10 +23,7 @@ export function SegmentedControl<T extends string>({
   return (
     <fieldset className="control-group">
       <legend>{legend}</legend>
-      <div
-        className={
-          className ? `segmented-control ${className}` : 'segmented-control'
-        }>
+      <div className="segmented-control">
         {options.map((option) => (
           <button
             key={option}
@@ -60,7 +55,6 @@ export function ButtonStateControl({
   return (
     <SegmentedControl
       legend="State"
-      className="button-state-control"
       options={options as readonly ButtonPlaygroundState[]}
       value={value}
       onChange={onChange}

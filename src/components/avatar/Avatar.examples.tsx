@@ -1,11 +1,13 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
+import { UserRound } from 'lucide-react';
 import {
   Avatar,
   AvatarGroup,
   type AvatarGroupItem,
   type AvatarSize,
 } from './index';
+import { Dropdown, type DropdownItem } from '../dropdown';
 import avatarContractData from './Avatar.contract.json';
 import { validateComponentContract } from '../contracts.types';
 import {
@@ -18,16 +20,21 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const avatarContract = validateComponentContract(avatarContractData);
+const noop = () => {};
 
 type AvatarContent =
-  'initials' | 'image' | 'placeholder' | 'imageErrorFallback' | 'hover';
-const avatarContentStates = getContractStateOptions(avatarContract, [
+  'initials' | 'image' | 'placeholder' | 'imageErrorFallback';
+const avatarContentOptions = getContractStateOptions(avatarContract, [
   'initials',
   'image',
   'placeholder',
   'imageErrorFallback',
-  'hover',
 ]) as readonly AvatarContent[];
+const avatarInteractionStates = [
+  'default',
+  ...getContractStateOptions(avatarContract, ['hover']),
+] as const;
+type AvatarInteractionState = (typeof avatarInteractionStates)[number];
 const avatarSizes = getContractVariantOptions<AvatarSize>(
   avatarContract,
   'size',
@@ -55,47 +62,88 @@ const fallbackAvatars: AvatarGroupItem[] = [
 
 function AvatarExample({ theme }: { theme: ProductTheme }) {
   const [content, setContent] = useState<AvatarContent>('initials');
+  const [contentState, setContentState] =
+    useState<AvatarInteractionState>('default');
   const [group, setGroup] = useState<'no' | 'yes'>('no');
+  const [interactive, setInteractive] = useState<'no' | 'yes'>('no');
   const [size, setSize] = useState<AvatarSize>('md');
   const isImage = content === 'image';
   const isImageErrorFallback = content === 'imageErrorFallback';
   const isPlaceholder = content === 'placeholder';
   const isGroup = group === 'yes';
+  const personName = isPlaceholder
+    ? 'Unknown person'
+    : isImage || isImageErrorFallback
+      ? 'Jordan Lee'
+      : 'Darth Vader';
   const contentAvatars =
-    content === 'initials' || content === 'hover'
+    content === 'initials'
       ? initialsAvatars
       : content === 'image'
         ? groupAvatars
         : content === 'imageErrorFallback'
           ? fallbackAvatars
           : placeholderAvatars;
+  const menuLabel = isGroup ? 'Team profiles' : `${personName} profile`;
+  const profileActions: DropdownItem[] = [
+    {
+      label: isGroup ? 'View team profiles' : 'View profile',
+      icon: <UserRound aria-hidden="true" />,
+      onSelect: noop,
+    },
+  ];
+  const avatarContentPreview = isGroup ? (
+    <AvatarGroup avatars={contentAvatars} size={size} />
+  ) : isImage || isImageErrorFallback ? (
+    <Avatar
+      name="Jordan Lee"
+      src={isImageErrorFallback ? brokenPortrait : portrait}
+      size={size}
+    />
+  ) : isPlaceholder ? (
+    <Avatar size={size} />
+  ) : (
+    <Avatar name="Darth Vader" size={size} />
+  );
+  const isInteractive = interactive === 'yes';
 
   return (
     <Playground
       label="Interactive Avatar example"
       theme={theme}
       preview={
-        isGroup ? (
-          <AvatarGroup avatars={contentAvatars} size={size} />
-        ) : isImage || isImageErrorFallback ? (
-          <Avatar
-            name="Jordan Lee"
-            src={isImageErrorFallback ? brokenPortrait : portrait}
-            size={size}
-          />
-        ) : isPlaceholder ? (
-          <Avatar size={size} />
-        ) : (
-          <Avatar name="Darth Vader" size={size} />
-        )
+        <div className={contentState === 'hover' ? 'avatar-preview-hover' : ''}>
+          {isInteractive ? (
+            <Dropdown
+              items={profileActions}
+              label={menuLabel}
+              triggerContent={avatarContentPreview}
+              closeOnBlur={false}
+            />
+          ) : (
+            avatarContentPreview
+          )}
+        </div>
       }
       inspector={
         <>
           <SegmentedControl
-            legend="State"
-            options={avatarContentStates}
+            legend="Content"
+            options={avatarContentOptions}
             value={content}
             onChange={setContent}
+          />
+          <SegmentedControl
+            legend="State"
+            options={avatarInteractionStates}
+            value={contentState}
+            onChange={setContentState}
+          />
+          <SegmentedControl
+            legend="Interactive"
+            options={['no', 'yes'] as const}
+            value={interactive}
+            onChange={setInteractive}
           />
           <SegmentedControl
             legend="Group"
@@ -109,31 +157,35 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
             value={size}
             onChange={setSize}
           />
-          <p>Hover the avatar to see its hover state.</p>
         </>
       }
       code={
-        isGroup
+        isInteractive
           ? createCodeSample(
-              'AvatarGroup',
-              `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : content === 'imageErrorFallback' ? 'fallbackAvatars' : 'initialsAvatars'}} size="${size}"`,
+              'Dropdown',
+              `items={profileActions} label="${menuLabel}" triggerContent={${isGroup ? ` <AvatarGroup avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : content === 'imageErrorFallback' ? 'fallbackAvatars' : 'initialsAvatars'} size="${size}" />` : ` <Avatar name="${personName}" size="${size}" />`}}`,
             )
-          : isImage
+          : isGroup
             ? createCodeSample(
-                'Avatar',
-                `name="Jordan Lee" src={portrait} size="${size}"`,
+                'AvatarGroup',
+                `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : content === 'imageErrorFallback' ? 'fallbackAvatars' : 'initialsAvatars'}} size="${size}"`,
               )
-            : isImageErrorFallback
+            : isImage
               ? createCodeSample(
                   'Avatar',
-                  `name="Jordan Lee" src={brokenPortrait} size="${size}"`,
+                  `name="Jordan Lee" src={portrait} size="${size}"`,
                 )
-              : isPlaceholder
-                ? createCodeSample('Avatar', `size="${size}"`)
-                : createCodeSample(
+              : isImageErrorFallback
+                ? createCodeSample(
                     'Avatar',
-                    `name="Darth Vader" size="${size}"`,
+                    `name="Jordan Lee" src={brokenPortrait} size="${size}"`,
                   )
+                : isPlaceholder
+                  ? createCodeSample('Avatar', `size="${size}"`)
+                  : createCodeSample(
+                      'Avatar',
+                      `name="Darth Vader" size="${size}"`,
+                    )
       }
     />
   );

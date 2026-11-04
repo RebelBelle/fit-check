@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Check, ChevronDown } from 'lucide-react';
 import avatarContractData from './components/avatar/Avatar.contract.json';
 import buttonContractData from './components/button/Button.contract.json';
 import checkboxContractData from './components/checkbox/Checkbox.contract.json';
@@ -17,7 +18,10 @@ import tooltipContractData from './components/tooltip/Tooltip.contract.json';
 import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
 import type { ExampleModule } from './docs/types';
-import { PlaygroundResetContext } from './docs/Playground';
+import {
+  PlaygroundResetContext,
+  PlaygroundUsageTargetContext,
+} from './docs/Playground';
 import {
   getProductThemeLabel,
   productThemes,
@@ -42,25 +46,25 @@ const switchContract = validateComponentContract(switchContractData);
 const tabsContract = validateComponentContract(tabsContractData);
 const textareaContract = validateComponentContract(textareaContractData);
 const tooltipContract = validateComponentContract(tooltipContractData);
-const buttonContractJson = JSON.stringify(buttonContractData, null, 2);
-const checkboxContractJson = JSON.stringify(checkboxContractData, null, 2);
-const avatarContractJson = JSON.stringify(avatarContractData, null, 2);
-const cardContractJson = JSON.stringify(cardContractData, null, 2);
-const checkboxGroupContractJson = JSON.stringify(
-  checkboxGroupContractData,
-  null,
-  2,
+const contractJsonByContract = new Map(
+  [
+    buttonContract,
+    checkboxContract,
+    avatarContract,
+    cardContract,
+    checkboxGroupContract,
+    dialogContract,
+    dropdownContract,
+    inputContract,
+    buttonIconContract,
+    radioGroupContract,
+    selectContract,
+    switchContract,
+    tabsContract,
+    textareaContract,
+    tooltipContract,
+  ].map((contract) => [contract, JSON.stringify(contract, null, 2)] as const),
 );
-const dialogContractJson = JSON.stringify(dialogContractData, null, 2);
-const dropdownContractJson = JSON.stringify(dropdownContractData, null, 2);
-const inputContractJson = JSON.stringify(inputContractData, null, 2);
-const buttonIconContractJson = JSON.stringify(buttonIconContractData, null, 2);
-const radioGroupContractJson = JSON.stringify(radioGroupContractData, null, 2);
-const selectContractJson = JSON.stringify(selectContractData, null, 2);
-const switchContractJson = JSON.stringify(switchContractData, null, 2);
-const tabsContractJson = JSON.stringify(tabsContractData, null, 2);
-const textareaContractJson = JSON.stringify(textareaContractData, null, 2);
-const tooltipContractJson = JSON.stringify(tooltipContractData, null, 2);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -157,6 +161,139 @@ const navigation = navigationEntries.map((entry) => ({
 
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
+type CodePanelTab = 'json' | 'usage';
+
+type AppDropdownOption<Value extends string> = {
+  label: string;
+  value: Value;
+};
+
+function AppDropdown<Value extends string>({
+  ariaLabel,
+  onChange,
+  options,
+  value,
+}: {
+  ariaLabel: string;
+  onChange: (value: Value) => void;
+  options: readonly AppDropdownOption<Value>[];
+  value: Value;
+}) {
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const selectedIndex = Math.max(
+    options.findIndex((option) => option.value === value),
+    0,
+  );
+  const selectedOption = options[selectedIndex];
+
+  useEffect(() => {
+    if (open) optionRefs.current[activeIndex]?.focus();
+  }, [activeIndex, open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+  }, [open]);
+
+  const openAtSelectedOption = () => {
+    setActiveIndex(selectedIndex);
+    setOpen(true);
+  };
+
+  const handleMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    let nextIndex: number | undefined;
+
+    if (event.key === 'ArrowDown') {
+      nextIndex = (activeIndex + 1) % options.length;
+    } else if (event.key === 'ArrowUp') {
+      nextIndex = (activeIndex - 1 + options.length) % options.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = options.length - 1;
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+
+    if (nextIndex !== undefined) {
+      event.preventDefault();
+      setActiveIndex(nextIndex);
+      optionRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  return (
+    <div
+      className="app-dropdown"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setOpen(false);
+        }
+      }}
+      ref={rootRef}>
+      <button
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={`${ariaLabel}: ${selectedOption?.label ?? ''}`}
+        aria-controls={open ? 'theme-picker-options' : undefined}
+        className="app-button app-dropdown-trigger"
+        onClick={() => (open ? setOpen(false) : openAtSelectedOption())}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            openAtSelectedOption();
+          }
+        }}
+        ref={triggerRef}
+        type="button">
+        <span>{selectedOption?.label}</span>
+        <ChevronDown aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          aria-label={`${ariaLabel} options`}
+          className="app-dropdown-menu"
+          id="theme-picker-options"
+          onKeyDown={handleMenuKeyDown}
+          role="menu">
+          {options.map((option, index) => (
+            <button
+              aria-checked={option.value === value}
+              className="app-dropdown-option"
+              key={option.value}
+              onClick={() => {
+                onChange(option.value);
+                setOpen(false);
+                triggerRef.current?.focus();
+              }}
+              ref={(element) => {
+                optionRefs.current[index] = element;
+              }}
+              role="menuitemradio"
+              tabIndex={index === activeIndex ? 0 : -1}
+              type="button">
+              <span>{option.label}</span>
+              {option.value === value && <Check aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
@@ -164,6 +301,14 @@ function App() {
   const [exampleReset, setExampleReset] = useState(0);
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
   const [contractPanelMounted, setContractPanelMounted] = useState(false);
+  const [contractPanelRendered, setContractPanelRendered] = useState(false);
+  const [codePanelTab, setCodePanelTab] = useState<CodePanelTab>('json');
+  const [usagePanelTarget, setUsagePanelTarget] =
+    useState<HTMLDivElement | null>(null);
+  const codeTabRefs = useRef<Record<CodePanelTab, HTMLButtonElement | null>>({
+    json: null,
+    usage: null,
+  });
 
   useEffect(() => {
     document.title = `${brandName} · Component Workbench`;
@@ -196,22 +341,6 @@ function App() {
   const isTabs = active.slug === 'tabs';
   const isTextarea = active.slug === 'textarea';
   const isTooltip = active.slug === 'tooltip';
-  const isContractPage =
-    isButton ||
-    isAvatar ||
-    isCard ||
-    isCheckbox ||
-    isCheckboxGroup ||
-    isDialog ||
-    isDropdown ||
-    isInput ||
-    isRadioGroup ||
-    isSelect ||
-    isSwitch ||
-    isTabs ||
-    isTextarea ||
-    isTooltip ||
-    isButtonIcon;
   const activeContract = isButton
     ? buttonContract
     : isAvatar
@@ -243,35 +372,10 @@ function App() {
                               : isButtonIcon
                                 ? buttonIconContract
                                 : null;
-  const activeContractJson = isButton
-    ? buttonContractJson
-    : isAvatar
-      ? avatarContractJson
-      : isCard
-        ? cardContractJson
-        : isCheckbox
-          ? checkboxContractJson
-          : isCheckboxGroup
-            ? checkboxGroupContractJson
-            : isDialog
-              ? dialogContractJson
-              : isDropdown
-                ? dropdownContractJson
-                : isInput
-                  ? inputContractJson
-                  : isRadioGroup
-                    ? radioGroupContractJson
-                    : isSelect
-                      ? selectContractJson
-                      : isSwitch
-                        ? switchContractJson
-                        : isTabs
-                          ? tabsContractJson
-                          : isTextarea
-                            ? textareaContractJson
-                            : isTooltip
-                              ? tooltipContractJson
-                              : buttonIconContractJson;
+  const activeContractJson = activeContract
+    ? (contractJsonByContract.get(activeContract) ?? '')
+    : '';
+  const isContractPage = activeContract !== null;
   const workbenchClassName =
     isContractPage && contractPanelMounted
       ? contractPanelOpen
@@ -283,6 +387,17 @@ function App() {
     : active.accessibility
       ? [active.accessibility]
       : [];
+  const handleCodeTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentTab: CodePanelTab,
+  ) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+    event.preventDefault();
+    const nextTab = currentTab === 'json' ? 'usage' : 'json';
+    setCodePanelTab(nextTab);
+    codeTabRefs.current[nextTab]?.focus();
+  };
   const renderNavLink = ({
     example,
     number,
@@ -311,21 +426,18 @@ function App() {
           <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
-          <label className="theme-control">
+          <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
-            <select
-              aria-label="Choose product theme"
+            <AppDropdown
+              ariaLabel="Choose product theme"
               value={theme}
-              onChange={(event) =>
-                setTheme(event.currentTarget.value as ProductTheme)
-              }>
-              {productThemes.map((productTheme) => (
-                <option key={productTheme} value={productTheme}>
-                  {getProductThemeLabel(productTheme)}
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={setTheme}
+              options={productThemes.map((productTheme) => ({
+                value: productTheme,
+                label: getProductThemeLabel(productTheme),
+              }))}
+            />
+          </div>
         </div>
       </header>
 
@@ -365,103 +477,170 @@ function App() {
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
-          <div className="page-container">
-            {active ? (
-              <>
-                <div className="page-intro" id={active.slug}>
-                  <div className="breadcrumbs">
-                    Components <span aria-hidden="true">/</span> {active.title}
-                  </div>
-                  <section className="page-heading">
-                    <div>
-                      <h1>{active.title}</h1>
-                      <p className="component-purpose">{active.description}</p>
-                    </div>
-                    {isContractPage && (
-                      <button
-                        aria-controls="component-contract-panel"
-                        aria-expanded={contractPanelOpen}
-                        className="contract-toggle"
-                        onClick={() => {
-                          if (contractPanelOpen) {
-                            setContractPanelOpen(false);
-                          } else {
-                            setContractPanelMounted(true);
-                            setContractPanelOpen(true);
-                          }
-                        }}
-                        type="button">
-                        {contractPanelOpen ? 'Hide JSON' : 'Show JSON'}
-                      </button>
-                    )}
-                  </section>
-                </div>
+          <>
+            <div className="page-intro">
+              <div className="breadcrumbs">
+                Components <span aria-hidden="true">/</span> {active.title}
+              </div>
+              {isContractPage && (
+                <button
+                  aria-controls="component-code-panel"
+                  aria-expanded={contractPanelOpen}
+                  className="app-button contract-toggle"
+                  onClick={() => {
+                    if (contractPanelOpen) {
+                      setContractPanelOpen(false);
+                    } else {
+                      setCodePanelTab('json');
+                      setContractPanelMounted(true);
+                      setContractPanelRendered(true);
+                      setContractPanelOpen(true);
+                    }
+                  }}
+                  type="button">
+                  {contractPanelOpen ? 'Hide Code' : 'Show Code'}
+                </button>
+              )}
+            </div>
+            <section id={active.slug} className="page-heading">
+              <h1>{active.title}</h1>
+              <p className="component-purpose">{active.description}</p>
+            </section>
+            <div className="page-content">
+              <PlaygroundUsageTargetContext value={usagePanelTarget}>
                 <PlaygroundResetContext
                   value={() => setExampleReset((value) => value + 1)}>
                   <section
                     className="component-section"
-                    aria-labelledby={`${active.slug}-section`}>
-                    <active.Example
-                      key={`${active.slug}-${exampleReset}`}
-                      theme={theme}
-                    />
+                    aria-label={`${active.title} example`}>
+                    {active.Example ? (
+                      <active.Example
+                        key={`${active.slug}-${exampleReset}`}
+                        theme={theme}
+                      />
+                    ) : (
+                      <p className="missing-example">
+                        Add a `*.examples.tsx` file to register a live example.
+                      </p>
+                    )}
                   </section>
                 </PlaygroundResetContext>
-                <section
-                  className="accessibility-note"
-                  aria-labelledby={`${active.slug}-accessibility`}>
-                  <div>
-                    <h2 id={`${active.slug}-accessibility`}>Accessibility</h2>
-                  </div>
-                  <p>{accessibilityNotes.join(' ')}</p>
-                </section>
-              </>
-            ) : (
-              <p className="missing-example">
-                Add a `*.examples.tsx` file to register a live example.
-              </p>
-            )}
-          </div>
+              </PlaygroundUsageTargetContext>
+              <section
+                className="component-section"
+                aria-labelledby={`${active.slug}-accessibility`}>
+                <div
+                  id={`${active.slug}-accessibility`}
+                  className="section-kicker">
+                  Accessibility
+                </div>
+                <p>{accessibilityNotes.join(' ')}</p>
+              </section>
+            </div>
+          </>
         </main>
-        {activeContract && contractPanelMounted && (
+        {activeContract && contractPanelRendered && (
           <aside
-            aria-labelledby="component-contract-heading"
+            aria-label="Component code"
             aria-hidden={!contractPanelOpen}
-            className={`code-panel contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
-            id="component-contract-panel"
+            className={`contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
+            id="component-code-panel"
             inert={!contractPanelOpen}
             onAnimationEnd={(event) => {
               if (
+                event.target === event.currentTarget &&
                 !contractPanelOpen &&
-                event.animationName === 'soft-expand' &&
-                event.currentTarget.classList.contains('animate-expand-reverse')
+                event.animationName === 'soft-collapse'
               ) {
-                setContractPanelMounted(false);
+                setContractPanelRendered(false);
               }
             }}>
             <div
-              aria-level={2}
-              className="code-heading"
-              id="component-contract-heading"
-              role="heading">
-              <span>
-                <span className="code-mark" aria-hidden="true">
-                  ⌘
-                </span>
-                <span>Contract</span>
-              </span>
-              <span className="code-language">JSON</span>
+              aria-label="Component code views"
+              className="contract-tabs"
+              role="tablist">
+              <button
+                aria-controls="component-json-panel"
+                aria-selected={codePanelTab === 'json'}
+                className={
+                  codePanelTab === 'json'
+                    ? 'contract-tab contract-tab-active'
+                    : 'contract-tab'
+                }
+                id="component-json-tab"
+                onClick={() => setCodePanelTab('json')}
+                onKeyDown={(event) => handleCodeTabKeyDown(event, 'json')}
+                ref={(element) => {
+                  codeTabRefs.current.json = element;
+                }}
+                role="tab"
+                tabIndex={codePanelTab === 'json' ? 0 : -1}
+                type="button">
+                JSON
+              </button>
+              <button
+                aria-controls="component-usage-panel"
+                aria-selected={codePanelTab === 'usage'}
+                className={
+                  codePanelTab === 'usage'
+                    ? 'contract-tab contract-tab-active'
+                    : 'contract-tab'
+                }
+                id="component-usage-tab"
+                onClick={() => setCodePanelTab('usage')}
+                onKeyDown={(event) => handleCodeTabKeyDown(event, 'usage')}
+                ref={(element) => {
+                  codeTabRefs.current.usage = element;
+                }}
+                role="tab"
+                tabIndex={codePanelTab === 'usage' ? 0 : -1}
+                type="button">
+                Usage
+              </button>
             </div>
-            <pre>
-              <code>
-                {activeContractJson.split('\n').map((line, index, lines) => (
-                  <span key={index}>
-                    {highlightJsonLine(line)}
-                    {index < lines.length - 1 ? '\n' : ''}
+            <div
+              aria-labelledby="component-json-tab"
+              className="contract-tab-panel"
+              hidden={codePanelTab !== 'json'}
+              id="component-json-panel"
+              role="tabpanel"
+              tabIndex={0}>
+              <div className="code-panel contract-json-card">
+                <div className="code-heading">
+                  <span>
+                    <span className="code-mark" aria-hidden="true">
+                      ⌘
+                    </span>{' '}
+                    Contract
                   </span>
-                ))}
-              </code>
-            </pre>
+                  <span className="code-language">JSON</span>
+                </div>
+                <pre>
+                  <code>
+                    {activeContractJson
+                      .split('\n')
+                      .map((line, index, lines) => (
+                        <span key={index}>
+                          {highlightJsonLine(line)}
+                          {index < lines.length - 1 ? '\n' : ''}
+                        </span>
+                      ))}
+                  </code>
+                </pre>
+              </div>
+            </div>
+            <div
+              aria-labelledby="component-usage-tab"
+              className="contract-tab-panel"
+              hidden={codePanelTab !== 'usage'}
+              id="component-usage-panel"
+              role="tabpanel"
+              tabIndex={0}>
+              <div
+                className="contract-usage-target"
+                ref={setUsagePanelTarget}
+              />
+            </div>
           </aside>
         )}
       </div>

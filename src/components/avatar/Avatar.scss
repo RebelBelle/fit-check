@@ -17,7 +17,8 @@
   vertical-align: middle;
   width: var(--product-avatar-size-md);
 
-  &:hover {
+  &:hover,
+  .avatar-preview-hover & {
     outline: calc(var(--product-avatar-border-width) * 4) solid
       var(--product-avatar-border-color);
     outline-offset: 0;

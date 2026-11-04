@@ -5,5 +5,5 @@ export type ExampleModule = {
   group?: string;
   description: string;
   accessibility?: string;
-  Example: (props: { theme: ProductTheme }) => React.JSX.Element;
+  Example?: (props: { theme: ProductTheme }) => React.JSX.Element;
 };
