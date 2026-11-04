@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Component tokens: `avatar.size.sm`, `avatar.size.md`, `avatar.size.lg`, `avatar.font-size.sm`, `avatar.font-size.md`, `avatar.font-size.lg`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`
+Tokens: `avatar.size.sm`, `avatar.size.md`, `avatar.size.lg`, `avatar.font-size.sm`, `avatar.font-size.md`, `avatar.font-size.lg`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`
 
 ### Button
 
@@ -134,7 +134,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Component tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.primary.shadow`, `button.secondary.background`, `button.secondary.foreground`, `button.secondary.border`, `button.secondary.hover`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.radius`, `button.shadow`, `button.sm.font-size`, `button.sm.min-height`, `button.sm.padding-inline`, `button.md.font-size`, `button.md.min-height`, `button.md.padding-inline`, `button.lg.font-size`, `button.lg.min-height`, `button.lg.padding-inline`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.primary.shadow`, `button.secondary.background`, `button.secondary.foreground`, `button.secondary.border`, `button.secondary.hover`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.radius`, `button.shadow`, `button.sm.font-size`, `button.sm.min-height`, `button.sm.padding-inline`, `button.md.font-size`, `button.md.min-height`, `button.md.padding-inline`, `button.lg.font-size`, `button.lg.min-height`, `button.lg.padding-inline`
 
 ### Button Icon
 
@@ -191,7 +191,7 @@ Layout:
 - Uses the ghost button visual treatment and a compact icon sized relative to the button font size.
 - The Tooltip wrapper positions its content relative to the button and viewport.
 
-Component tokens: `button.radius`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.md.font-size`, `button.md.min-height`
+Tokens: `button.radius`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.md.font-size`, `button.md.min-height`
 
 ### Card
 
@@ -247,7 +247,7 @@ Layout:
 - Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.
 - Provided images fill and crop to the media area.
 
-Component tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`
+Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`
 
 ### Checkbox
 
@@ -309,7 +309,7 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
-Component tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Checkbox Group
 
@@ -382,7 +382,7 @@ Layout:
 - Uses a fieldset and legend to group the choices.
 - Vertical orientation stacks choices; horizontal orientation wraps them in a row.
 
-Component tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Dialog
 
@@ -440,7 +440,7 @@ Layout:
 - Centers the dialog within viewport margins and constrains its maximum width by size.
 - Uses a header, scrollable content area, and optional footer; the document behind an open dialog cannot scroll.
 
-Component tokens: `dialog.sm-max-width`, `dialog.md-max-width`, `dialog.lg-max-width`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border-color`, `dialog.surface`, `dialog.foreground`, `dialog.backdrop-color`, `dialog.backdrop-blur`, `dialog.backdrop-opacity`, `dialog.shadow`, `dialog.title-font-size`
+Tokens: `dialog.sm-max-width`, `dialog.md-max-width`, `dialog.lg-max-width`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border-color`, `dialog.surface`, `dialog.foreground`, `dialog.backdrop-color`, `dialog.backdrop-blur`, `dialog.backdrop-opacity`, `dialog.shadow`, `dialog.title-font-size`
 
 ### Dropdown
 
@@ -499,7 +499,55 @@ Layout:
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
 
-Component tokens: `dropdown.shadow`
+Tokens: `dropdown.shadow`
+
+### Grid
+
+Source: `src/components/grid/Grid.contract.json`  
+Purpose: Arranges content in responsive columns with consistent gaps and item alignment.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- `columns` (object { base: number (integer; range 1–4); tablet?: number (integer; range 1–4); desktop?: number (integer; range 1–4) }; optional) — Sets column counts at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts are integers from 1 to 4.
+- `gap` (enum: sm | md | lg; optional; default: "md") — Selects the spacing between grid items.
+- `alignItems` (enum: start | center | end | stretch; optional; default: "stretch") — Aligns grid items within each row.
+- `className` (string; optional) — Adds a class to the grid container.
+
+Slots:
+
+- `children` (optional; mixed; multiple) — Grid items in source order.
+
+Behavior:
+
+- Renders children in source order.
+- Uses one column by default when columns is omitted.
+- At the tablet breakpoint (48rem), omitted tablet columns inherit base; at the desktop breakpoint (64rem), omitted desktop columns inherit tablet or base.
+
+Accessibility:
+
+- Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation.
+
+Composition:
+
+- Place components such as form fields or Cards as direct children to arrange them in responsive columns.
+
+Rules:
+
+- Grid forwards standard div attributes.
+- When columns is provided, base is required; tablet and desktop are optional and inherit the previous breakpoint when omitted.
+- Column counts must be integers from 1 to 4.
+
+Layout:
+
+- Uses CSS Grid with equal-width columns and token-backed gaps.
+- Uses viewport breakpoints at 48rem and 64rem.
+
+Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 
 ### Input
 
@@ -557,7 +605,7 @@ Layout:
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
 
-Component tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Radio Group
 
@@ -630,7 +678,7 @@ Layout:
 - Uses a fieldset and legend to group the options.
 - Vertical orientation stacks options; horizontal orientation places them in a wrapping row.
 
-Component tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`
+Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`
 
 ### Select
 
@@ -708,7 +756,7 @@ Layout:
 - Displays a decorative downward caret over the select; the native control remains responsible for selection behavior.
 - The selected size sets the label and message font sizes and the select text size, padding, and minimum height.
 
-Component tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Switch
 
@@ -764,7 +812,7 @@ Layout:
 - The labelPosition variant reverses their visual order when set to left.
 - The size variant scales the label text and switch track and thumb dimensions.
 
-Component tokens: `form.label.foreground`, `button.primary.background`, `button.primary.hover`
+Tokens: `form.label.foreground`, `button.primary.background`, `button.primary.hover`
 
 ### Tabs
 
@@ -826,7 +874,7 @@ Layout:
 - Displays a horizontally scrollable tab list above its associated content panels.
 - Only the selected panel is displayed; each panel can receive keyboard focus.
 
-Component tokens: `form.gap`
+Tokens: `form.gap`
 
 ### Textarea
 
@@ -885,7 +933,7 @@ Layout:
 - The selected size sets label and message font sizes and the textarea text size and padding.
 - Has a minimum height of three times the size-specific form control height and allows vertical resizing.
 
-Component tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Tooltip
 

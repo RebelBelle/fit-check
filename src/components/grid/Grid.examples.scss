@@ -1,0 +1,11 @@
+.grid-example {
+  width: 100%;
+}
+
+.grid-example-cell {
+  background: var(--product-control-disabled-background);
+  border: var(--product-control-border-width) solid
+    var(--product-border-default);
+  border-radius: var(--product-radius-sm);
+  min-block-size: var(--product-control-md-height);
+}

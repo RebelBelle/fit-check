@@ -2,10 +2,17 @@ export type ContractPropType =
   | 'string'
   | 'number'
   | 'boolean'
+  | { number: ContractNumberConstraints }
   | { enum: readonly string[] }
   | { array: ContractPropType }
   | { object: readonly ContractProp[] }
   | { component: true };
+
+export type ContractNumberConstraints = {
+  minimum?: number;
+  maximum?: number;
+  integer?: boolean;
+};
 
 export type ContractProp = {
   name: string;
@@ -73,6 +80,38 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');
 
+const isNumberConstraints = (
+  value: unknown,
+): value is ContractNumberConstraints => {
+  if (!isRecord(value) || Object.keys(value).length === 0) return false;
+
+  const minimum = value.minimum;
+  const maximum = value.maximum;
+  return (
+    (!('minimum' in value) ||
+      (typeof minimum === 'number' && Number.isFinite(minimum))) &&
+    (!('maximum' in value) ||
+      (typeof maximum === 'number' && Number.isFinite(maximum))) &&
+    (!('integer' in value) || typeof value.integer === 'boolean') &&
+    Object.keys(value).every((key) =>
+      ['minimum', 'maximum', 'integer'].includes(key),
+    ) &&
+    (typeof minimum !== 'number' ||
+      typeof maximum !== 'number' ||
+      minimum <= maximum)
+  );
+};
+
+const matchesNumberConstraints = (
+  value: unknown,
+  constraints: ContractNumberConstraints,
+) =>
+  typeof value === 'number' &&
+  Number.isFinite(value) &&
+  (!constraints.integer || Number.isInteger(value)) &&
+  (constraints.minimum === undefined || value >= constraints.minimum) &&
+  (constraints.maximum === undefined || value <= constraints.maximum);
+
 const isCondition = (value: unknown): value is ContractCondition =>
   isRecord(value) &&
   typeof value.prop === 'string' &&
@@ -100,6 +139,7 @@ const isPropType = (value: unknown): value is ContractPropType => {
   }
 
   if (!isRecord(value) || Object.keys(value).length !== 1) return false;
+  if ('number' in value) return isNumberConstraints(value.number);
   if ('enum' in value) return isStringArray(value.enum);
   if ('array' in value) return isPropType(value.array);
   if ('component' in value) return value.component === true;
@@ -110,10 +150,14 @@ const isPropType = (value: unknown): value is ContractPropType => {
 
 const matchesPropType = (type: ContractPropType, value: unknown): boolean =>
   typeof type === 'string'
-    ? typeof value === type
-    : isEnumPropType(type) &&
-      typeof value === 'string' &&
-      type.enum.includes(value);
+    ? type === 'number'
+      ? typeof value === 'number' && Number.isFinite(value)
+      : typeof value === type
+    : 'number' in type
+      ? matchesNumberConstraints(value, type.number)
+      : isEnumPropType(type) &&
+        typeof value === 'string' &&
+        type.enum.includes(value);
 
 const isContractProp = (value: unknown): value is ContractProp => {
   if (

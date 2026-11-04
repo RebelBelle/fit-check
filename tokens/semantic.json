@@ -123,6 +123,13 @@
       "padding-inline": { "$type": "dimension", "$value": "{space.inline.lg}" }
     }
   },
+  "layout": {
+    "gap": {
+      "sm": { "$type": "dimension", "$value": "{space.stack.xs}" },
+      "md": { "$type": "dimension", "$value": "{space.inline.sm}" },
+      "lg": { "$type": "dimension", "$value": "{space.inline.md}" }
+    }
+  },
   "elevation": {
     "sm": {
       "$type": "shadow",

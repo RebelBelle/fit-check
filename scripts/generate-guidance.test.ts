@@ -118,6 +118,12 @@ test('guidance includes contract and authored requirement data reproducibly', as
             type: { enum: ['vertical', 'horizontal'] },
             default: 'vertical',
           },
+          {
+            name: 'columns',
+            description: 'Sets the column count.',
+            required: false,
+            type: { number: { integer: true, minimum: 1, maximum: 4 } },
+          },
         ],
         states: [],
         behaviour: ['Renders related content together.'],
@@ -138,6 +144,9 @@ test('guidance includes contract and authored requirement data reproducibly', as
     expect(first[0]).toContain('Groups related information.');
     expect(first[0]).toContain(
       '`layout` (enum: vertical | horizontal; optional; default: "vertical")',
+    );
+    expect(first[0]).toContain(
+      '`columns` (number (integer; range 1–4); optional) — Sets the column count.',
     );
     expect(first[0]).toContain('`title` (required; text; multiple)');
     expect(first[1]).toContain('Visible controls must have labels.');

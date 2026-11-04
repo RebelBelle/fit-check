@@ -7,6 +7,7 @@ import cardContractData from './components/card/Card.contract.json';
 import checkboxGroupContractData from './components/checkbox-group/CheckboxGroup.contract.json';
 import dropdownContractData from './components/dropdown/Dropdown.contract.json';
 import dialogContractData from './components/dialog/Dialog.contract.json';
+import gridContractData from './components/grid/Grid.contract.json';
 import inputContractData from './components/input/Input.contract.json';
 import buttonIconContractData from './components/button/ButtonIcon.contract.json';
 import radioGroupContractData from './components/radio-group/RadioGroup.contract.json';
@@ -38,6 +39,7 @@ const checkboxGroupContract = validateComponentContract(
 );
 const dialogContract = validateComponentContract(dialogContractData);
 const dropdownContract = validateComponentContract(dropdownContractData);
+const gridContract = validateComponentContract(gridContractData);
 const inputContract = validateComponentContract(inputContractData);
 const buttonIconContract = validateComponentContract(buttonIconContractData);
 const radioGroupContract = validateComponentContract(radioGroupContractData);
@@ -55,6 +57,7 @@ const contractJsonByContract = new Map(
     checkboxGroupContract,
     dialogContract,
     dropdownContract,
+    gridContract,
     inputContract,
     buttonIconContract,
     radioGroupContract,
@@ -151,13 +154,27 @@ const navigationEntries = examples
   .toSorted((a, b) => a.label.localeCompare(b.label));
 
 let navigationCount = 0;
-const navigation = navigationEntries.map((entry) => ({
-  ...entry,
-  examples: entry.examples.map((example) => ({
-    example,
-    number: ++navigationCount,
-  })),
+const navigationSections = (
+  [
+    { category: 'component', label: 'Components' },
+    { category: 'primitive', label: 'Primitives' },
+  ] as const
+).map(({ category, label }) => ({
+  label,
+  entries: navigationEntries
+    .filter(
+      (entry) => (entry.examples[0]?.category ?? 'component') === category,
+    )
+    .map((entry) => ({
+      ...entry,
+      examples: entry.examples.map((example) => ({
+        example,
+        number: ++navigationCount,
+      })),
+    })),
 }));
+type NavigationLink =
+  (typeof navigationSections)[number]['entries'][number]['examples'][number];
 
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
@@ -326,6 +343,8 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
+  const activeNavigationSection =
+    active.category === 'primitive' ? 'Primitives' : 'Components';
   const isButton = active.slug === 'button';
   const isAvatar = active.slug === 'avatar';
   const isCard = active.slug === 'card';
@@ -333,6 +352,7 @@ function App() {
   const isCheckboxGroup = active.slug === 'checkboxgroup';
   const isDialog = active.slug === 'dialog';
   const isDropdown = active.slug === 'dropdown';
+  const isGrid = active.slug === 'grid';
   const isInput = active.slug === 'input';
   const isButtonIcon = active.slug === 'buttonicon';
   const isRadioGroup = active.slug === 'radio';
@@ -355,23 +375,25 @@ function App() {
               ? dialogContract
               : isDropdown
                 ? dropdownContract
-                : isInput
-                  ? inputContract
-                  : isRadioGroup
-                    ? radioGroupContract
-                    : isSelect
-                      ? selectContract
-                      : isSwitch
-                        ? switchContract
-                        : isTabs
-                          ? tabsContract
-                          : isTextarea
-                            ? textareaContract
-                            : isTooltip
-                              ? tooltipContract
-                              : isButtonIcon
-                                ? buttonIconContract
-                                : null;
+                : isGrid
+                  ? gridContract
+                  : isInput
+                    ? inputContract
+                    : isRadioGroup
+                      ? radioGroupContract
+                      : isSelect
+                        ? selectContract
+                        : isSwitch
+                          ? switchContract
+                          : isTabs
+                            ? tabsContract
+                            : isTextarea
+                              ? textareaContract
+                              : isTooltip
+                                ? tooltipContract
+                                : isButtonIcon
+                                  ? buttonIconContract
+                                  : null;
   const activeContractJson = activeContract
     ? (contractJsonByContract.get(activeContract) ?? '')
     : '';
@@ -398,10 +420,7 @@ function App() {
     setCodePanelTab(nextTab);
     codeTabRefs.current[nextTab]?.focus();
   };
-  const renderNavLink = ({
-    example,
-    number,
-  }: (typeof navigation)[number]['examples'][number]) => (
+  const renderNavLink = ({ example, number }: NavigationLink) => (
     <a
       key={example.slug}
       className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
@@ -447,40 +466,54 @@ function App() {
             <span className="sidebar-eyebrow">Theme</span>
             <strong>{getProductThemeLabel(theme)}</strong>
           </div>
-          <div className="sidebar-topline">
-            <span className="sidebar-eyebrow">Components</span>
-          </div>
-          <nav className="side-nav" aria-label="Components">
-            <ul className="side-nav-list">
-              {navigation.map((entry) => (
-                <li
-                  key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
-                  {entry.grouped ? (
-                    <>
-                      <span className="nav-item">
-                        <span className="nav-symbol" aria-hidden="true"></span>
-                        {entry.label}
-                      </span>
-                      <ul className="nav-sublist">
-                        {entry.examples.map((item) => (
-                          <li key={item.example.slug}>{renderNavLink(item)}</li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    renderNavLink(entry.examples[0])
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {navigationSections.map((section) => (
+            <div className="sidebar-nav-group" key={section.label}>
+              <div
+                className={`sidebar-topline${
+                  section.label === 'Primitives'
+                    ? ' sidebar-topline-primitives'
+                    : ''
+                }`}>
+                <span className="sidebar-eyebrow">{section.label}</span>
+              </div>
+              <nav className="side-nav" aria-label={section.label}>
+                <ul className="side-nav-list">
+                  {section.entries.map((entry) => (
+                    <li
+                      key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
+                      {entry.grouped ? (
+                        <>
+                          <span className="nav-item">
+                            <span
+                              className="nav-symbol"
+                              aria-hidden="true"></span>
+                            {entry.label}
+                          </span>
+                          <ul className="nav-sublist">
+                            {entry.examples.map((item) => (
+                              <li key={item.example.slug}>
+                                {renderNavLink(item)}
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        renderNavLink(entry.examples[0])
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          ))}
         </aside>
 
         <main id="main-content" className="main-content" tabIndex={-1}>
           <>
             <div className="page-intro">
               <div className="breadcrumbs">
-                Components <span aria-hidden="true">/</span> {active.title}
+                {activeNavigationSection} <span aria-hidden="true">/</span>{' '}
+                {active.title}
               </div>
               {isContractPage && (
                 <button

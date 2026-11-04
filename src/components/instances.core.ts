@@ -712,6 +712,19 @@ function normalizePropValue(
       fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
     return value as string | number | boolean;
   }
+  if ('number' in type) {
+    const { minimum, maximum, integer } = type.number;
+    if (
+      typeof value !== 'number' ||
+      !Number.isFinite(value) ||
+      (integer && !Number.isInteger(value)) ||
+      (minimum !== undefined && value < minimum) ||
+      (maximum !== undefined && value > maximum)
+    ) {
+      fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
+    }
+    return value;
+  }
   if ('enum' in type) {
     if (typeof value !== 'string' || !type.enum.includes(value))
       fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');

@@ -38,6 +38,23 @@ function requiredArray(contract, key, source) {
 
 function formatType(type) {
   if (typeof type === 'string') return type;
+  if (type.number) {
+    const constraints = type.number;
+    const details = [
+      ...(constraints.integer ? ['integer'] : []),
+      ...(constraints.minimum !== undefined || constraints.maximum !== undefined
+        ? [
+            constraints.minimum !== undefined &&
+            constraints.maximum !== undefined
+              ? `range ${constraints.minimum}–${constraints.maximum}`
+              : constraints.minimum !== undefined
+                ? `minimum ${constraints.minimum}`
+                : `maximum ${constraints.maximum}`,
+          ]
+        : []),
+    ];
+    return `number${details.length ? ` (${details.join('; ')})` : ''}`;
+  }
   if (type.enum) return `enum: ${type.enum.join(' | ')}`;
   if (type.array) return `array of ${formatType(type.array)}`;
   if (type.component) return 'component instance';
@@ -144,7 +161,7 @@ function renderContract(contract, source) {
   if (contract.tokens.length) {
     sections.push(
       '',
-      `Component tokens: ${contract.tokens.map((token) => `\`${token}\``).join(', ')}`,
+      `Tokens: ${contract.tokens.map((token) => `\`${token}\``).join(', ')}`,
     );
   }
   return sections.join('\n');

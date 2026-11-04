@@ -2,20 +2,27 @@
   --form-label-font-size: var(--product-form-md-label-font-size);
   --form-message-font-size: var(--product-form-md-message-font-size);
   --form-control-height: var(--product-control-md-height);
+  --input-font-size: var(--product-control-md-font-size);
+  --input-padding-inline: var(--product-control-md-padding-inline);
 
   display: grid;
   gap: var(--product-form-gap);
+  text-align: start;
 
   &[data-size='sm'] {
     --form-label-font-size: var(--product-form-sm-label-font-size);
     --form-message-font-size: var(--product-form-sm-message-font-size);
     --form-control-height: var(--product-control-sm-height);
+    --input-font-size: var(--product-control-sm-font-size);
+    --input-padding-inline: var(--product-control-sm-padding-inline);
   }
 
   &[data-size='lg'] {
     --form-label-font-size: var(--product-form-lg-label-font-size);
     --form-message-font-size: var(--product-form-lg-message-font-size);
     --form-control-height: var(--product-control-lg-height);
+    --input-font-size: var(--product-control-lg-font-size);
+    --input-padding-inline: var(--product-control-lg-padding-inline);
   }
 }
 

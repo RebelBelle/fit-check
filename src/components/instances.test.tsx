@@ -130,6 +130,105 @@ const invalidTextareaProps: TextareaInstance['props'] = {
 void invalidTextareaProps;
 
 describe('framework-independent instance core', () => {
+  const boundedNumberContract = validateComponentContract({
+    ...buttonContractData,
+    name: 'Bounded Number Example',
+    variants: [],
+    slots: [],
+    propsCoverage: 'complete',
+    props: [
+      {
+        name: 'columns',
+        description: 'Sets columns at supported responsive breakpoints.',
+        required: true,
+        type: {
+          object: [
+            {
+              name: 'base',
+              description: 'Sets the base column count.',
+              required: true,
+              type: { number: { integer: true, minimum: 1, maximum: 4 } },
+            },
+            {
+              name: 'tablet',
+              description: 'Sets the tablet column count.',
+              required: false,
+              type: { number: { integer: true, minimum: 1, maximum: 4 } },
+            },
+            {
+              name: 'desktop',
+              description: 'Sets the desktop column count.',
+              required: false,
+              type: { number: { integer: true, minimum: 1, maximum: 4 } },
+            },
+          ],
+        },
+      },
+    ],
+  });
+
+  it('validates reusable numeric constraints and defaults in contracts', () => {
+    expect(() =>
+      validateComponentContract({
+        ...buttonContractData,
+        variants: [],
+        slots: [],
+        props: [
+          {
+            name: 'columns',
+            description: 'Selects the number of columns.',
+            required: false,
+            type: { number: { integer: true, minimum: 1, maximum: 4 } },
+            default: 5,
+          },
+        ],
+      }),
+    ).toThrow('Invalid default for contract prop "columns".');
+
+    expect(() =>
+      validateComponentContract({
+        ...buttonContractData,
+        variants: [],
+        slots: [],
+        props: [
+          {
+            name: 'columns',
+            description: 'Selects the number of columns.',
+            required: false,
+            type: { number: { minimum: 4, maximum: 1 } },
+          },
+        ],
+      }),
+    ).toThrow('Invalid component contract.');
+  });
+
+  it('normalizes integer values within declared numeric bounds', () => {
+    for (const columns of [{ base: 1 }, { base: 1, tablet: 2, desktop: 4 }]) {
+      expect(
+        normalizeInstance(
+          { component: 'boundedNumber', props: { columns }, slots: {} },
+          { boundedNumber: boundedNumberContract },
+        ).props.columns,
+      ).toEqual(columns);
+    }
+
+    for (const [columns, field] of [
+      [{ base: 0 }, 'base'],
+      [{ base: 1, tablet: 5 }, 'tablet'],
+      [{ base: 1.5 }, 'base'],
+    ] as const) {
+      expectValidationError(
+        () =>
+          normalizeInstance(
+            { component: 'boundedNumber', props: { columns }, slots: {} },
+            { boundedNumber: boundedNumberContract },
+          ),
+        'INVALID_PROP_VALUE',
+        ['props', 'columns', field],
+      );
+    }
+  });
+
   it('normalizes and renders Avatar instances', () => {
     const normalized = normalizeInstance(
       {

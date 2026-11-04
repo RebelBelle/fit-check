@@ -1,5 +1,5 @@
-// Builds one CSS file per theme from tokens/. Component tokens and the shared
-// control group are emitted; foundation and other semantic tokens resolve into them.
+// Builds one CSS file per theme from tokens/. Component, control, and layout
+// presentation tokens are emitted; foundation values resolve into them.
 import StyleDictionary from 'style-dictionary';
 import { globSync, readFileSync, rmSync } from 'node:fs';
 
@@ -58,8 +58,14 @@ for (const theme of themes) {
             destination: `${theme}.css`,
             format: 'css/variables',
             filter: (token) =>
-              token.path[0] === 'control' ||
-              token.path[0] === 'motion' ||
+              [
+                'border',
+                'control',
+                'layout',
+                'motion',
+                'radius',
+                'surface',
+              ].includes(token.path[0]) ||
               token.filePath.includes('/components/'),
             options: {
               outputReferences: false,

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "Grid",
+  "purpose": "Arranges content in responsive columns with consistent gaps and item alignment.",
+  "useInstead": [],
+  "variants": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Grid items in source order.",
+      "required": false,
+      "contentType": "mixed",
+      "multiple": true
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "columns",
+      "description": "Sets column counts at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts are integers from 1 to 4.",
+      "required": false,
+      "type": {
+        "object": [
+          {
+            "name": "base",
+            "description": "Column count below the tablet breakpoint.",
+            "required": true,
+            "type": {
+              "number": { "minimum": 1, "maximum": 4, "integer": true }
+            }
+          },
+          {
+            "name": "tablet",
+            "description": "Column count from 48rem; omitted values inherit base.",
+            "required": false,
+            "type": {
+              "number": { "minimum": 1, "maximum": 4, "integer": true }
+            }
+          },
+          {
+            "name": "desktop",
+            "description": "Column count from 64rem; omitted values inherit tablet or base.",
+            "required": false,
+            "type": {
+              "number": { "minimum": 1, "maximum": 4, "integer": true }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gap",
+      "description": "Selects the spacing between grid items.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "alignItems",
+      "description": "Aligns grid items within each row.",
+      "required": false,
+      "type": { "enum": ["start", "center", "end", "stretch"] },
+      "default": "stretch"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the grid container.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Renders children in source order.",
+    "Uses one column by default when columns is omitted.",
+    "At the tablet breakpoint (48rem), omitted tablet columns inherit base; at the desktop breakpoint (64rem), omitted desktop columns inherit tablet or base."
+  ],
+  "layout": [
+    "Uses CSS Grid with equal-width columns and token-backed gaps.",
+    "Uses viewport breakpoints at 48rem and 64rem."
+  ],
+  "a11y": [
+    "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
+  ],
+  "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],
+  "composition": [
+    "Place components such as form fields or Cards as direct children to arrange them in responsive columns."
+  ],
+  "rules": [
+    "Grid forwards standard div attributes.",
+    "When columns is provided, base is required; tablet and desktop are optional and inherit the previous breakpoint when omitted.",
+    "Column counts must be integers from 1 to 4."
+  ]
+}

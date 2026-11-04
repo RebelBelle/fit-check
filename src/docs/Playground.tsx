@@ -113,9 +113,9 @@ export function Playground({
       <section className="playground" aria-label={playgroundLabel}>
         <div className="playground-canvas">
           <div className="section-kicker">Preview</div>
-          <div className="preview-stage">
-            <ProductThemeScope theme={theme}>{preview}</ProductThemeScope>
-          </div>
+          <ProductThemeScope className="preview-theme-scope" theme={theme}>
+            <div className="preview-stage">{preview}</div>
+          </ProductThemeScope>
         </div>
 
         <div className="playground-inspector">

@@ -3,6 +3,15 @@
  */
 
 .product-theme-scope[data-product-theme='theme-2'] {
+  --product-radius-control: 0.625rem;
+  --product-radius-sm: 0.25rem;
+  --product-radius-md: 0.5rem;
+  --product-radius-lg: 1.5rem;
+  --product-surface-default: oklch(0.9990 0.0030 145.00);
+  --product-surface-hover: oklch(0.9500 0.0210 145.00);
+  --product-surface-accent-subtle: oklch(0.9300 0.0500 150.00);
+  --product-border-default: oklch(0.8900 0.0220 148.00);
+  --product-border-strong: oklch(0.8000 0.0310 149.00);
   --product-motion-duration-fast: 180ms;
   --product-motion-duration-slow: 500ms;
   --product-control-background: oklch(0.9990 0.0030 145.00);
@@ -27,6 +36,9 @@
   --product-control-lg-font-size: 1rem;
   --product-control-lg-height: 2.875rem;
   --product-control-lg-padding-inline: 1.25rem;
+  --product-layout-gap-sm: 0.375rem;
+  --product-layout-gap-md: 0.75rem;
+  --product-layout-gap-lg: 1rem;
   --product-avatar-size-sm: 2rem;
   --product-avatar-size-md: 2.5rem;
   --product-avatar-size-lg: 2.875rem;

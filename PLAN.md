@@ -19,7 +19,7 @@ Maintain a platform-independent, machine-readable design-system specification th
 - CI for formatting, linting, typechecking and builds.
 - Three-tier token architecture and token build pipeline.
 - Dynamic theme discovery and theme switching.
-- Custom documentation shell, navigation, playground and example registration.
+- Assemble the component reference page: custom documentation shell, navigation, playground and example registration.
 - SCSS styling architecture.
 
 ## 2. Component Library — COMPLETED
@@ -57,18 +57,23 @@ Continue refining components as needed, following established token, accessibili
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools. Platform-specific implementations and adapters may consume them.
 
-## 4. Documentation and Requirements
+## 4. Primitives
 
-- Complete component examples covering declared variants and meaningful states.
-- Assemble the component reference page.
-- Add layout primitives only where justified by actual requirements.
+- Assess and define a minimal, token-driven layout system
+- Establish grid, column sizing, responsive behavior, and spacing
+- Define contracts and examples for shipped primitives
+- Validate composition with existing components
+
+## 5. Documentation and Reference Page
+
+- [ ] Complete component examples covering declared variants and meaningful states.
 - Keep documentation independent of its design source.
-- Write `requirements/` rules using MUST/SHOULD/COULD statements.
-- Document accessibility and behavioral requirements.
-- Enforce approved component abstractions, token usage, accessible labels and required examples.
-- Document component versioning rules in `CONTRIBUTING.md`.
+- [ ] Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
+- [ ] Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components.
+- [ ] Implement automated enforcement for abstractions, token usage, accessible labels, and required examples.
+- [ ] Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
-## 5. Validation
+## 6. Validation
 
 - Verify token changes propagate correctly.
 - Verify hardcoded values are caught by enforcement.
@@ -78,7 +83,7 @@ Continue refining components as needed, following established token, accessibili
 - Verify component implementations conform to their contracts through deterministic validation.
 - Evaluate AI coding-agent performance with and without generated guidance; record results in `evals/results.md`.
 
-## 6. Future Roadmap — Not Current Scope
+## 7. Future Roadmap — Not Current Scope
 
 - Advanced contract-to-code conformance reporting beyond initial deterministic validation: identify drift in props, variants, states, token usage and accessibility.
 - Contract-to-design-source validation: compare design-tool components, properties, anatomy and variable bindings against platform-independent contracts.
@@ -90,11 +95,9 @@ Continue refining components as needed, following established token, accessibili
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing and accepting changes.
 
-## 7. Deferred
+## 8. Deferred
 
 - Component scaffold automation.
-- Reusable base GitHub template repository.
-- Segmented-control refinements.
 - Token naming convention audit.
 - Token-root `$description` collision warnings.
 - Figma component audit and Specs CLI exploration.
