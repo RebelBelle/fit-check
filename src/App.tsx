@@ -128,6 +128,7 @@ const examples = Object.entries(
     slug: path.split('/').pop()!.replace('.examples.tsx', '').toLowerCase(),
   }))
   .sort((a, b) => a.title.localeCompare(b.title));
+type RegisteredExample = (typeof examples)[number];
 
 const navigationEntries = examples
   .reduce<{ label: string; grouped: boolean; examples: typeof examples }[]>(
@@ -153,28 +154,22 @@ const navigationEntries = examples
   }))
   .toSorted((a, b) => a.label.localeCompare(b.label));
 
-let navigationCount = 0;
 const navigationSections = (
   [
     { category: 'component', label: 'Components' },
     { category: 'primitive', label: 'Primitives' },
   ] as const
-).map(({ category, label }) => ({
-  label,
-  entries: navigationEntries
-    .filter(
-      (entry) => (entry.examples[0]?.category ?? 'component') === category,
-    )
-    .map((entry) => ({
-      ...entry,
-      examples: entry.examples.map((example) => ({
-        example,
-        number: ++navigationCount,
-      })),
-    })),
-}));
-type NavigationLink =
-  (typeof navigationSections)[number]['entries'][number]['examples'][number];
+).map(({ category, label }) => {
+  const entries = navigationEntries.filter(
+    (entry) => (entry.examples[0]?.category ?? 'component') === category,
+  );
+
+  return {
+    label,
+    count: entries.reduce((total, entry) => total + entry.examples.length, 0),
+    entries,
+  };
+});
 
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
@@ -420,7 +415,7 @@ function App() {
     setCodePanelTab(nextTab);
     codeTabRefs.current[nextTab]?.focus();
   };
-  const renderNavLink = ({ example, number }: NavigationLink) => (
+  const renderNavLink = (example: RegisteredExample) => (
     <a
       key={example.slug}
       className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
@@ -431,7 +426,6 @@ function App() {
       aria-current={example === active ? 'page' : undefined}>
       <span className="nav-symbol" aria-hidden="true"></span>
       {example.title}
-      <span className="nav-count">{String(number).padStart(2, '0')}</span>
     </a>
   );
 
@@ -475,6 +469,9 @@ function App() {
                     : ''
                 }`}>
                 <span className="sidebar-eyebrow">{section.label}</span>
+                <span className="nav-count">
+                  {String(section.count).padStart(2, '0')}
+                </span>
               </div>
               <nav className="side-nav" aria-label={section.label}>
                 <ul className="side-nav-list">
@@ -490,9 +487,9 @@ function App() {
                             {entry.label}
                           </span>
                           <ul className="nav-sublist">
-                            {entry.examples.map((item) => (
-                              <li key={item.example.slug}>
-                                {renderNavLink(item)}
+                            {entry.examples.map((example) => (
+                              <li key={example.slug}>
+                                {renderNavLink(example)}
                               </li>
                             ))}
                           </ul>

@@ -19,8 +19,15 @@ const labelPositions = getContractVariantOptions<SwitchLabelPosition>(
 );
 
 function SwitchExample({ theme }: { theme: ProductTheme }) {
-  const { size, state, sizeControl, stateControl, stateClass, stateComment } =
-    useFormFieldControls(switchContract);
+  const {
+    size,
+    state,
+    setState,
+    sizeControl,
+    stateControl,
+    stateClass,
+    stateComment,
+  } = useFormFieldControls(switchContract, ['checked']);
   const [labelPosition, setLabelPosition] =
     useState<SwitchLabelPosition>('right');
   const disabled = state === 'disabled';
@@ -40,8 +47,12 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
           label={switchLabel}
           size={size}
           labelPosition={labelPosition}
+          checked={state === 'checked'}
           disabled={disabled}
           className={stateClass}
+          onChange={(event) => {
+            setState(event.currentTarget.checked ? 'checked' : 'unchecked');
+          }}
         />
       }
       inspector={

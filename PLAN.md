@@ -66,12 +66,14 @@ Continue refining components as needed, following established token, accessibili
 
 ## 5. Documentation and Reference Page
 
-- [ ] Complete component examples covering declared variants and meaningful states.
+- Complete component examples covering declared variants and meaningful states, distinguishing component-owned states from composition states where applicable.
+- Support composed playgrounds that expose relevant parent/trigger states alongside the component's own states, without misattributing those states to the child contract. Expose only states relevant to the composition.
+- Implement automated checks for contract-to-playground state coverage, including explicit controls and interaction-driven demonstrations.
 - Keep documentation independent of its design source.
-- [ ] Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
-- [ ] Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components.
-- [ ] Implement automated enforcement for abstractions, token usage, accessible labels, and required examples.
-- [ ] Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
+- Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
+- Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components.
+- Implement automated enforcement for abstractions, token usage, accessible labels, and required examples.
+- Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
 ## 6. Validation
 
@@ -81,6 +83,7 @@ Continue refining components as needed, following established token, accessibili
 - Verify representative components conform to their contracts and requirements.
 - Verify generated artifacts are reproducible and CI catches stale output.
 - Verify component implementations conform to their contracts through deterministic validation.
+- Verify composed playgrounds distinguish component-owned states from parent/trigger states, expose relevant composition states, and demonstrate the intended interaction behavior.
 - Evaluate AI coding-agent performance with and without generated guidance; record results in `evals/results.md`.
 
 ## 7. Future Roadmap — Not Current Scope

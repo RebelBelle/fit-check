@@ -8,6 +8,7 @@ import {
   type AvatarSize,
 } from './index';
 import { Dropdown, type DropdownItem } from '../dropdown';
+import buttonContractData from '../button/Button.contract.json';
 import avatarContractData from './Avatar.contract.json';
 import { validateComponentContract } from '../contracts.types';
 import {
@@ -20,6 +21,7 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const avatarContract = validateComponentContract(avatarContractData);
+const buttonContract = validateComponentContract(buttonContractData);
 const noop = () => {};
 
 type AvatarContent =
@@ -30,11 +32,26 @@ const avatarContentOptions = getContractStateOptions(avatarContract, [
   'placeholder',
   'imageErrorFallback',
 ]) as readonly AvatarContent[];
-const avatarInteractionStates = [
+const avatarInteractiveStateIds = [
   'default',
-  ...getContractStateOptions(avatarContract, ['hover']),
+  'hover',
+  'focusVisible',
+  'active',
 ] as const;
-type AvatarInteractionState = (typeof avatarInteractionStates)[number];
+const avatarInteractiveStates = getContractStateOptions(
+  buttonContract,
+  avatarInteractiveStateIds,
+);
+type AvatarInteractiveState = (typeof avatarInteractiveStates)[number];
+const avatarTriggerStateClassNames: Record<
+  AvatarInteractiveState,
+  string | undefined
+> = {
+  default: undefined,
+  hover: 'avatar-trigger-preview-hover',
+  focusVisible: 'avatar-trigger-preview-focus-visible',
+  active: 'avatar-trigger-preview-active',
+};
 const avatarSizes = getContractVariantOptions<AvatarSize>(
   avatarContract,
   'size',
@@ -62,8 +79,8 @@ const fallbackAvatars: AvatarGroupItem[] = [
 
 function AvatarExample({ theme }: { theme: ProductTheme }) {
   const [content, setContent] = useState<AvatarContent>('initials');
-  const [contentState, setContentState] =
-    useState<AvatarInteractionState>('default');
+  const [triggerState, setTriggerState] =
+    useState<AvatarInteractiveState>('default');
   const [group, setGroup] = useState<'no' | 'yes'>('no');
   const [interactive, setInteractive] = useState<'no' | 'yes'>('no');
   const [size, setSize] = useState<AvatarSize>('md');
@@ -112,7 +129,12 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
       label="Interactive Avatar example"
       theme={theme}
       preview={
-        <div className={contentState === 'hover' ? 'avatar-preview-hover' : ''}>
+        <div
+          className={[
+            isInteractive && avatarTriggerStateClassNames[triggerState],
+          ]
+            .filter(Boolean)
+            .join(' ')}>
           {isInteractive ? (
             <Dropdown
               items={profileActions}
@@ -133,12 +155,14 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
             value={content}
             onChange={setContent}
           />
-          <SegmentedControl
-            legend="State"
-            options={avatarInteractionStates}
-            value={contentState}
-            onChange={setContentState}
-          />
+          {isInteractive && (
+            <SegmentedControl
+              legend="Trigger State"
+              options={avatarInteractiveStates}
+              value={triggerState}
+              onChange={setTriggerState}
+            />
+          )}
           <SegmentedControl
             legend="Interactive"
             options={['no', 'yes'] as const}

@@ -47,9 +47,8 @@ Behavior:
 - Falls back from a failed image to name-based content or a generic person icon.
 - Uses a neutral accessible name when name is missing or blank.
 - Selects one of four background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.
-- On hover, adds an outline and scales the avatar to 1.08 times its size.
 - Loads images lazily and decodes them asynchronously.
-- Disables hover motion when reduced motion is preferred.
+- Disables AvatarGroup hover motion when reduced motion is preferred.
 
 Accessibility:
 
@@ -70,7 +69,7 @@ Rules:
 - The props list is selected and covers the Avatar props rather than the AvatarGroup API.
 - Avatar itself remains a non-interactive image representation; consumers add interaction through a button or link wrapper.
 
-States: `image`, `initials`, `placeholder`, `imageErrorFallback`, `hover`
+States: `image`, `initials`, `placeholder`, `imageErrorFallback`
 
 Layout:
 

@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export metadata for the Vite glob registry. */
+import { type ChangeEvent } from 'react';
 import { Checkbox } from './index';
 import checkboxContractData from './Checkbox.contract.json';
 import { validateComponentContract } from '../contracts.types';
@@ -22,12 +23,19 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls(checkboxContract);
+    setState,
+  } = useFormFieldControls(checkboxContract, ['checked']);
+  const checked = state === 'checked';
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setState(event.currentTarget.checked ? 'checked' : 'unchecked');
+  };
   const error = state === 'invalid' ? errorMessage : undefined;
   const propsText = [
     `label="${label}"`,
     `size="${size}"`,
     `hint="${hint}"`,
+    'checked={checked}',
+    'onChange={handleChange}',
     ...(required ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
     ...(state === 'invalid' ? [`error="${errorMessage}"`] : []),
@@ -42,8 +50,10 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
           size={size}
           hint={hint}
           required={required}
+          checked={checked}
           disabled={state === 'disabled'}
           error={error}
+          onChange={handleChange}
           className={stateClass}
         />
       }

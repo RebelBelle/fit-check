@@ -28,6 +28,10 @@ const orientations = getContractVariantOptions<'vertical' | 'horizontal'>(
 );
 
 function CheckboxExample({ theme }: { theme: ProductTheme }) {
+  const [selectedValues, setSelectedValues] = useState<string[]>([]);
+  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
+    'horizontal',
+  );
   const {
     size,
     state,
@@ -37,15 +41,24 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls(checkboxGroupContract);
+    setState,
+  } = useFormFieldControls(checkboxGroupContract, ['checked']);
+  const handleChange = (nextValues: string[]) => {
+    setSelectedValues(nextValues);
+    setState(nextValues.length ? 'checked' : 'unchecked');
+  };
+  const previewValues =
+    state === 'checked'
+      ? selectedValues.length
+        ? selectedValues
+        : [choices[0].value]
+      : [];
   const error = state === 'error' ? errorMessage : undefined;
-  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
-    'horizontal',
-  );
   const propsText = [
     'legend="Project Updates"',
     'name="project-updates"',
-    'defaultValue={[]}',
+    'value={selectedValues}',
+    'onChange={handleChange}',
     `size="${size}"`,
     `orientation="${orientation}"`,
     ...(required ? ['required'] : []),
@@ -60,7 +73,8 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
         <CheckboxGroup
           legend="Project Updates"
           name="project-updates"
-          defaultValue={[]}
+          value={previewValues}
+          onChange={handleChange}
           size={size}
           orientation={orientation}
           required={required}
