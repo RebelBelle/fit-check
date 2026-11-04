@@ -41,6 +41,12 @@
     border-color: var(--product-control-border-hover);
   }
 
+  &:active:not(:disabled),
+  .is-active &:not(:disabled) {
+    border-color: var(--product-control-border-hover);
+    transform: translateY(1px);
+  }
+
   &:focus-visible {
     outline: var(--product-control-focus-width) solid
       var(--product-control-focus);

@@ -35,10 +35,17 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
     requiredControl,
     stateClass,
     stateComment,
-  } = useFormFieldControls(radioGroupContract);
-  const [selectedValue, setSelectedValue] = useState('personal');
+    setState,
+  } = useFormFieldControls(radioGroupContract, ['checked']);
+  const [selectedValue, setSelectedValue] = useState('');
   const showInvalid = state === 'invalid';
   const error = showInvalid ? errorMessage : undefined;
+  const value =
+    showInvalid || state === 'unchecked'
+      ? ''
+      : state === 'checked'
+        ? selectedValue || choices[0].value
+        : selectedValue;
   const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
     'horizontal',
   );
@@ -49,7 +56,7 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
     `orientation="${orientation}"`,
     ...(required || showInvalid ? ['required'] : []),
     ...(state === 'disabled' ? ['disabled'] : []),
-    showInvalid ? 'value=""' : `value="${selectedValue}"`,
+    `value="${value}"`,
     'onChange={setSelectedValue}',
     ...(showInvalid ? [`error="${errorMessage}"`] : []),
   ].join(' ');
@@ -61,8 +68,11 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
         <RadioGroup
           legend="Account Type"
           name="account-type"
-          value={showInvalid ? '' : selectedValue}
-          onChange={setSelectedValue}
+          value={value}
+          onChange={(nextValue) => {
+            setSelectedValue(nextValue);
+            setState('checked');
+          }}
           size={size}
           orientation={orientation}
           required={required || showInvalid}

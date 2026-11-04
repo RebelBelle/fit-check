@@ -60,11 +60,13 @@ Accessibility:
 Composition:
 
 - AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.
+- AvatarGroup accepts an optional maxVisible value to limit displayed avatars and automatically shows a trailing +N circle for the remaining items.
 - Keep Avatar non-interactive when it is informational. For actions, use it as Dropdown triggerContent; for navigation, wrap it in a link. The wrapper supplies interaction behavior and semantics.
 
 Rules:
 
 - This contract covers Avatar; AvatarGroup has a separate component API.
+- AvatarGroup calculates the overflow count from avatars.length minus the number displayed, and renders the badge only when that count is greater than zero.
 - The props list is selected and covers the Avatar props rather than the AvatarGroup API.
 - Avatar itself remains a non-interactive image representation; consumers add interaction through a button or link wrapper.
 
@@ -300,7 +302,7 @@ Rules:
 - Standard native input attributes are generally forwarded. Checkbox controls type, id, size, value, checked, defaultChecked, disabled, required, onChange, ARIA message attributes, and className; className applies to the wrapper.
 - Inside Checkbox Group, value is required and the group overrides name, checked state, size, and required behavior.
 
-States: `unchecked`, `checked`, `hover`, `focusVisible`, `disabled`, `required`, `invalid`
+States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 
@@ -548,7 +550,7 @@ Rules:
 - The props list is selected. label is required; hint and error accept ReactNode content.
 - Most standard native input attributes are forwarded. Input controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values.
 
-States: `default`, `hover`, `focusVisible`, `disabled`, `required`, `invalid`
+States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 
@@ -621,7 +623,7 @@ Rules:
 - The props list is selected. legend and children are required; children contains one or more Radio instances, each with a required text label and string value. Callback props are not representable in JSON instances.
 - Radio throws an error when rendered outside RadioGroup. Radio fixes the native input type to radio. The group controls each option's name, checked value, required state, size, and change handler; an option may add its own disabled state.
 
-States: `unchecked`, `checked`, `hover`, `focusVisible`, `disabled`, `required`, `invalid`
+States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 
@@ -698,7 +700,7 @@ Rules:
 - The props list is selected. label is required; hint and error accept ReactNode content, and children provide native option content.
 - Most standard native select attributes are forwarded. Select controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values.
 
-States: `default`, `hover`, `focusVisible`, `disabled`, `required`, `invalid`
+States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 
@@ -754,7 +756,7 @@ Rules:
 - The props list is selected. label is required and accepts ReactNode content.
 - The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping label.
 
-States: `unchecked`, `checked`, `disabled`, `hover`, `focusVisible`
+States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`
 
 Layout:
 
@@ -875,7 +877,7 @@ Rules:
 - The props list is selected. label is required; hint and error accept ReactNode content.
 - Most standard native textarea attributes are forwarded. Textarea controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values.
 
-States: `default`, `hover`, `focusVisible`, `disabled`, `required`, `invalid`
+States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 

@@ -11,10 +11,11 @@ export type FormFieldSize = 'sm' | 'md' | 'lg';
 export type FormFieldState =
   | 'default'
   | 'unchecked'
+  | 'checked'
   | 'hover'
   | 'focusVisible'
+  | 'active'
   | 'disabled'
-  | 'required'
   | 'invalid'
   | 'error';
 const commonStateDemos: FormFieldState[] = [
@@ -22,17 +23,24 @@ const commonStateDemos: FormFieldState[] = [
   'unchecked',
   'hover',
   'focusVisible',
+  'active',
   'disabled',
-  'required',
   'invalid',
   'error',
 ];
 
-export function useFormFieldControls(contract: ComponentContract) {
+export function useFormFieldControls(
+  contract: ComponentContract,
+  additionalStateDemos: readonly FormFieldState[] = [],
+) {
   const sizes = getContractVariantOptions<FormFieldSize>(contract, 'size');
+  const configuredStates = [
+    ...commonStateDemos.filter((state) => contract.states.includes(state)),
+    ...additionalStateDemos,
+  ];
   const states = getContractStateOptions(
     contract,
-    commonStateDemos.filter((state) => contract.states.includes(state)),
+    configuredStates,
   ) as readonly FormFieldState[];
   const [size, setSize] = useState<FormFieldSize>(
     (contract.variants.find((variant) => variant.prop === 'size')?.default ??
@@ -50,7 +58,8 @@ export function useFormFieldControls(contract: ComponentContract) {
   return {
     size,
     state,
-    required: required || state === 'required',
+    setState,
+    required,
     stateClass:
       state === 'focusVisible' ? forcedClass.focus : forcedClass[state],
     stateComment: stateComments[state === 'focusVisible' ? 'focus' : state],
@@ -74,14 +83,9 @@ export function useFormFieldControls(contract: ComponentContract) {
       <SegmentedControl
         legend="Required"
         options={['no', 'yes'] as const}
-        value={required || state === 'required' ? 'yes' : 'no'}
+        value={required ? 'yes' : 'no'}
         onChange={(value) => {
           setRequired(value === 'yes');
-          if (value === 'no' && state === 'required') {
-            setState(
-              states.includes('default') ? 'default' : (states[0] ?? state),
-            );
-          }
         }}
       />
     ),

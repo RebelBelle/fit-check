@@ -64,7 +64,8 @@
     position: absolute;
     transition:
       background-color var(--product-motion-duration-fast) ease,
-      border-color var(--product-motion-duration-fast) ease;
+      border-color var(--product-motion-duration-fast) ease,
+      transform var(--product-motion-duration-fast) ease;
   }
 
   &-thumb {
@@ -99,6 +100,11 @@
   &:hover &-track,
   &.is-hovered &-track {
     border-color: var(--product-control-border-hover);
+  }
+
+  &-input:active:not(:disabled) + &-track,
+  &.is-active &-track {
+    transform: translateY(1px);
   }
 
   &-input:checked:hover + &-track,

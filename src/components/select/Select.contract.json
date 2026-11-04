@@ -158,6 +158,7 @@
     "default",
     "hover",
     "focusVisible",
+    "active",
     "disabled",
     "required",
     "invalid"

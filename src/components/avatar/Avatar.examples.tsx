@@ -93,7 +93,7 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
     },
   ];
   const avatarContentPreview = isGroup ? (
-    <AvatarGroup avatars={contentAvatars} size={size} />
+    <AvatarGroup avatars={contentAvatars} size={size} maxVisible={3} />
   ) : isImage || isImageErrorFallback ? (
     <Avatar
       name="Jordan Lee"
@@ -168,7 +168,7 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
           : isGroup
             ? createCodeSample(
                 'AvatarGroup',
-                `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : content === 'imageErrorFallback' ? 'fallbackAvatars' : 'initialsAvatars'}} size="${size}"`,
+                `avatars={${content === 'placeholder' ? 'placeholderAvatars' : content === 'image' ? 'groupAvatars' : content === 'imageErrorFallback' ? 'fallbackAvatars' : 'initialsAvatars'}} size="${size}" maxVisible={3}`,
               )
             : isImage
               ? createCodeSample(

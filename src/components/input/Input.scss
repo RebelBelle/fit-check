@@ -82,6 +82,14 @@
       var(--product-control-focus);
   }
 
+  &:active:not(:disabled),
+  &.is-active:not(:disabled),
+  .is-active &:not(:disabled) {
+    --input-border: var(--product-control-border-hover);
+
+    transform: translateY(1px);
+  }
+
   &:disabled {
     background: var(--product-control-disabled-background);
     color: var(--product-control-disabled-foreground);

@@ -17,6 +17,7 @@ export type AvatarGroupProps = {
   avatars: AvatarGroupItem[];
   size?: AvatarSize;
   label?: string;
+  maxVisible?: number;
 };
 
 function getTone(name: string) {
@@ -71,25 +72,47 @@ export function AvatarGroup({
   avatars,
   size = 'md',
   label = 'People',
+  maxVisible,
 }: AvatarGroupProps) {
+  const visibleLimit =
+    maxVisible === undefined
+      ? avatars.length
+      : Math.max(0, Math.floor(maxVisible));
+  const visibleAvatars = avatars.slice(0, visibleLimit);
+  const overflowCount = avatars.length - visibleAvatars.length;
+
   return (
     <div
       aria-label={label}
       className={`avatar-group avatar-group-${size}`}
       role="group">
-      {avatars.map((avatar, index) => (
+      {visibleAvatars.map((avatar, index) => (
         <span
           className="avatar-group-item"
           key={`${avatar.name}-${index}`}
           style={
             {
               '--avatar-index': index,
-              zIndex: avatars.length - index,
+              zIndex: visibleAvatars.length - index,
             } as CSSProperties
           }>
           <Avatar {...avatar} size={size} />
         </span>
       ))}
+      {overflowCount !== undefined && overflowCount > 0 && (
+        <span
+          aria-label={`${overflowCount} more ${overflowCount === 1 ? 'person' : 'people'}`}
+          className="avatar-group-overflow"
+          role="img"
+          style={
+            {
+              '--avatar-index': visibleAvatars.length,
+              zIndex: visibleAvatars.length + 1,
+            } as CSSProperties
+          }>
+          +{overflowCount}
+        </span>
+      )}
     </div>
   );
 }

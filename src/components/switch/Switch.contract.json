@@ -60,7 +60,14 @@
       "type": "string"
     }
   ],
-  "states": ["unchecked", "checked", "disabled", "hover", "focusVisible"],
+  "states": [
+    "unchecked",
+    "checked",
+    "hover",
+    "focusVisible",
+    "active",
+    "disabled"
+  ],
   "behaviour": [
     "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.",
     "The switch thumb and track reflect the native checked state.",

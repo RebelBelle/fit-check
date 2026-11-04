@@ -849,6 +849,7 @@ p {
   border-radius: var(--app-radius-sm);
   clear: both;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.15rem;
   padding: 0.35rem;
 }

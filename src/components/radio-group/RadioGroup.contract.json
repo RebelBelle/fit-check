@@ -149,6 +149,7 @@
     "checked",
     "hover",
     "focusVisible",
+    "active",
     "disabled",
     "required",
     "invalid"
