@@ -3,6 +3,7 @@ import type {
   ContractChildDefinition,
   ContractPropType,
 } from './contracts.types';
+import { matchesContractPropType } from './contracts.types';
 
 export type InstanceContracts = Readonly<Record<string, ComponentContract>>;
 export type InstancePathSegment = string | number;
@@ -21,7 +22,9 @@ export type ComponentInstance =
   | RadioGroupInstance
   | DialogInstance
   | SelectInstance
-  | TabsInstance;
+  | TabsInstance
+  | FlexInstance
+  | GridInstance;
 export type CheckboxGroupChildInstance = {
   component: 'checkbox';
   props: Omit<CheckboxInstance['props'], 'value'> & { value: string };
@@ -262,6 +265,45 @@ export type TabsInstance = {
   component: 'tabs';
   props: { label: string; value?: string; defaultValue?: string };
   slots: { items: TabDefinitionInstance | TabDefinitionInstance[] };
+};
+
+export type FlexInstance = {
+  component: 'flex';
+  props: {
+    direction?: 'row' | 'column';
+    gap?: 'sm' | 'md' | 'lg';
+    alignItems?: 'start' | 'center' | 'end' | 'stretch';
+    justifyContent?: 'start' | 'center' | 'end' | 'between';
+    wrap?: boolean;
+    className?: string;
+  };
+  slots: { children?: InstanceContent };
+};
+
+export type GridTrackWeight = 1 | 2 | 3 | 4;
+export type GridWeightedTracks =
+  | readonly [GridTrackWeight, GridTrackWeight]
+  | readonly [GridTrackWeight, GridTrackWeight, GridTrackWeight]
+  | readonly [
+      GridTrackWeight,
+      GridTrackWeight,
+      GridTrackWeight,
+      GridTrackWeight,
+    ];
+export type GridColumnLayout = GridTrackWeight | GridWeightedTracks;
+export type GridInstance = {
+  component: 'grid';
+  props: {
+    columns?: {
+      base: GridColumnLayout;
+      tablet?: GridColumnLayout;
+      desktop?: GridColumnLayout;
+    };
+    gap?: 'sm' | 'md' | 'lg';
+    alignItems?: 'start' | 'center' | 'end' | 'stretch';
+    className?: string;
+  };
+  slots: { children?: InstanceContent };
 };
 
 export type InstanceErrorCode =
@@ -712,6 +754,14 @@ function normalizePropValue(
       fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
     return value as string | number | boolean;
   }
+  if ('oneOf' in type) {
+    const matches = type.oneOf.filter((candidate) =>
+      matchesContractPropType(candidate, value),
+    );
+    if (matches.length !== 1)
+      fail('INVALID_PROP_VALUE', path, 'Invalid prop value.');
+    return normalizePropValue(value, matches[0], contracts, path, ancestors);
+  }
   if ('number' in type) {
     const { minimum, maximum, integer } = type.number;
     if (
@@ -738,6 +788,11 @@ function normalizePropValue(
   if ('array' in type) {
     if (!Array.isArray(value))
       fail('INVALID_PROP_VALUE', path, 'Expected an array.');
+    if (
+      (type.minItems !== undefined && value.length < type.minItems) ||
+      (type.maxItems !== undefined && value.length > type.maxItems)
+    )
+      fail('INVALID_PROP_VALUE', path, 'Invalid array length.');
     if (ancestors.has(value))
       fail(
         'NON_JSON_VALUE',

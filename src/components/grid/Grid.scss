@@ -1,10 +1,7 @@
 .layout-grid {
   display: grid;
   gap: var(--product-layout-gap-md);
-  grid-template-columns: repeat(
-    var(--layout-grid-columns-base, 1),
-    minmax(0, 1fr)
-  );
+  grid-template-columns: var(--layout-grid-template-base);
 
   &[data-gap='sm'] {
     gap: var(--product-layout-gap-sm);
@@ -17,21 +14,12 @@
 
 @media (width >= 48rem) {
   .layout-grid {
-    grid-template-columns: repeat(
-      var(--layout-grid-columns-tablet, var(--layout-grid-columns-base, 1)),
-      minmax(0, 1fr)
-    );
+    grid-template-columns: var(--layout-grid-template-tablet);
   }
 }
 
 @media (width >= 64rem) {
   .layout-grid {
-    grid-template-columns: repeat(
-      var(
-        --layout-grid-columns-desktop,
-        var(--layout-grid-columns-tablet, var(--layout-grid-columns-base, 1))
-      ),
-      minmax(0, 1fr)
-    );
+    grid-template-columns: var(--layout-grid-template-desktop);
   }
 }

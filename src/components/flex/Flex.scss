@@ -1,0 +1,54 @@
+.layout-flex {
+  display: flex;
+  flex-direction: row;
+  gap: var(--product-layout-gap-md);
+  justify-content: flex-start;
+
+  &[data-direction='column'] {
+    flex-direction: column;
+  }
+
+  &[data-gap='sm'] {
+    gap: var(--product-layout-gap-sm);
+  }
+
+  &[data-gap='lg'] {
+    gap: var(--product-layout-gap-lg);
+  }
+
+  &[data-align-items='start'] {
+    align-items: flex-start;
+  }
+
+  &[data-align-items='center'] {
+    align-items: center;
+  }
+
+  &[data-align-items='end'] {
+    align-items: flex-end;
+  }
+
+  &[data-align-items='stretch'] {
+    align-items: stretch;
+  }
+
+  &[data-justify-content='center'] {
+    justify-content: center;
+  }
+
+  &[data-justify-content='start'] {
+    justify-content: flex-start;
+  }
+
+  &[data-justify-content='end'] {
+    justify-content: flex-end;
+  }
+
+  &[data-justify-content='between'] {
+    justify-content: space-between;
+  }
+
+  &[data-wrap='true'] {
+    flex-wrap: wrap;
+  }
+}

@@ -17,32 +17,65 @@
   "props": [
     {
       "name": "columns",
-      "description": "Sets column counts at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts are integers from 1 to 4.",
+      "description": "Sets equal column counts or weighted column tracks at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts and track weights are integers from 1 to 4.",
       "required": false,
       "type": {
         "object": [
           {
             "name": "base",
-            "description": "Column count below the tablet breakpoint.",
+            "description": "Equal column count or ordered track weights below the tablet breakpoint.",
             "required": true,
             "type": {
-              "number": { "minimum": 1, "maximum": 4, "integer": true }
+              "oneOf": [
+                {
+                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                },
+                {
+                  "array": {
+                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  },
+                  "minItems": 2,
+                  "maxItems": 4
+                }
+              ]
             }
           },
           {
             "name": "tablet",
-            "description": "Column count from 48rem; omitted values inherit base.",
+            "description": "Equal column count or ordered track weights from 48rem; omitted values inherit base.",
             "required": false,
             "type": {
-              "number": { "minimum": 1, "maximum": 4, "integer": true }
+              "oneOf": [
+                {
+                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                },
+                {
+                  "array": {
+                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  },
+                  "minItems": 2,
+                  "maxItems": 4
+                }
+              ]
             }
           },
           {
             "name": "desktop",
-            "description": "Column count from 64rem; omitted values inherit tablet or base.",
+            "description": "Equal column count or ordered track weights from 64rem; omitted values inherit tablet or base.",
             "required": false,
             "type": {
-              "number": { "minimum": 1, "maximum": 4, "integer": true }
+              "oneOf": [
+                {
+                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                },
+                {
+                  "array": {
+                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  },
+                  "minItems": 2,
+                  "maxItems": 4
+                }
+              ]
             }
           }
         ]
@@ -73,10 +106,11 @@
   "behaviour": [
     "Renders children in source order.",
     "Uses one column by default when columns is omitted.",
+    "Numeric breakpoint values create equal-width columns; arrays create tracks sized by their relative weights.",
     "At the tablet breakpoint (48rem), omitted tablet columns inherit base; at the desktop breakpoint (64rem), omitted desktop columns inherit tablet or base."
   ],
   "layout": [
-    "Uses CSS Grid with equal-width columns and token-backed gaps.",
+    "Uses CSS Grid with equal-width columns or relative weighted tracks and token-backed gaps.",
     "Uses viewport breakpoints at 48rem and 64rem."
   ],
   "a11y": [
@@ -89,6 +123,7 @@
   "rules": [
     "Grid forwards standard div attributes.",
     "When columns is provided, base is required; tablet and desktop are optional and inherit the previous breakpoint when omitted.",
-    "Column counts must be integers from 1 to 4."
+    "Numeric column values must be integers from 1 to 4 and create equal-width tracks.",
+    "Track-weight arrays must contain 2 to 4 integers from 1 to 4; larger weights receive proportionally more width."
   ]
 }

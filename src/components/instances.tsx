@@ -20,6 +20,8 @@ import { Dropdown, type DropdownProps } from './dropdown';
 import { Dialog, type DialogProps } from './dialog';
 import { Select, type SelectProps } from './select';
 import { Tabs, type TabsProps } from './tabs';
+import { Flex, type FlexProps } from './flex';
+import { Grid, type GridProps } from './grid';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -61,6 +63,8 @@ export const reactRendererRegistry = {
     } as unknown as DialogProps),
   select: (props) => createElement(Select, props as unknown as SelectProps),
   tabs: (props) => createElement(Tabs, props as unknown as TabsProps),
+  flex: (props) => createElement(Flex, props as FlexProps),
+  grid: (props) => createElement(Grid, props as GridProps),
   option: (props) => createElement('option', props),
   optgroup: (props) => createElement('optgroup', props),
 } satisfies ReactRendererRegistry;

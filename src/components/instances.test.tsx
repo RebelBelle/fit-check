@@ -13,6 +13,8 @@ import { instanceContracts } from './instance-contracts';
 import { renderComponentInstance } from './instances';
 import {
   InstanceValidationError,
+  type FlexInstance,
+  type GridInstance,
   normalizeInstance,
   serializeInstance,
   type AvatarInstance,
@@ -1233,6 +1235,105 @@ describe('framework-independent instance core', () => {
         ),
       'INVALID_SLOT_CONTENT',
       ['slots', 'titleActions'],
+    );
+  });
+
+  it('normalizes and renders recursively composed Flex instances', () => {
+    const input = {
+      component: 'flex',
+      props: { justifyContent: 'between' },
+      slots: {
+        children: [
+          {
+            component: 'flex',
+            props: { direction: 'column', gap: 'sm' },
+            slots: {
+              children: [
+                'Notifications',
+                {
+                  component: 'switch',
+                  props: {},
+                  slots: { label: 'Email updates' },
+                },
+              ],
+            },
+          },
+          {
+            component: 'button',
+            props: { variant: 'outline' },
+            slots: { children: 'Manage' },
+          },
+        ],
+      },
+    } satisfies FlexInstance;
+
+    const normalized = normalizeInstance(input, instanceContracts);
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(JSON.parse(serializeInstance(normalized))).toEqual(normalized);
+    expect(normalized.props).toMatchObject({
+      direction: 'row',
+      gap: 'md',
+      alignItems: 'stretch',
+      justifyContent: 'between',
+      wrap: false,
+    });
+    expect(markup).toContain('class="layout-flex"');
+    expect(markup).toContain('data-direction="column"');
+    expect(markup).toContain('Notifications');
+    expect(markup).toContain('Email updates');
+    expect(markup).toContain('Manage</button>');
+  });
+
+  it('normalizes and renders responsive weighted Grid tracks', () => {
+    const input = {
+      component: 'grid',
+      props: { columns: { base: 1, desktop: [1, 3] } },
+      slots: {
+        children: [
+          { component: 'card', props: {}, slots: { title: 'Navigation' } },
+          { component: 'card', props: {}, slots: { title: 'Main content' } },
+        ],
+      },
+    } satisfies GridInstance;
+
+    const normalized = normalizeInstance(input, instanceContracts);
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+
+    expect(JSON.parse(serializeInstance(normalized))).toEqual(normalized);
+    expect(markup).toContain(
+      '--layout-grid-template-desktop:minmax(0, 1fr) minmax(0, 3fr)',
+    );
+    expect(markup).toContain('Navigation');
+    expect(markup).toContain('Main content');
+  });
+
+  it('rejects weighted Grid tracks outside the declared bounds', () => {
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'grid',
+            props: { columns: { base: 1, desktop: [1, 5] } },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'INVALID_PROP_VALUE',
+      ['props', 'columns', 'desktop'],
+    );
+    expectValidationError(
+      () =>
+        normalizeInstance(
+          {
+            component: 'grid',
+            props: { columns: { base: 1, desktop: [1] } },
+            slots: {},
+          },
+          instanceContracts,
+        ),
+      'INVALID_PROP_VALUE',
+      ['props', 'columns', 'desktop'],
     );
   });
 });

@@ -6,6 +6,8 @@ import checkboxContractData from './checkbox/Checkbox.contract.json';
 import checkboxGroupContractData from './checkbox-group/CheckboxGroup.contract.json';
 import dialogContractData from './dialog/Dialog.contract.json';
 import dropdownContractData from './dropdown/Dropdown.contract.json';
+import flexContractData from './flex/Flex.contract.json';
+import gridContractData from './grid/Grid.contract.json';
 import inputContractData from './input/Input.contract.json';
 import radioGroupContractData from './radio-group/RadioGroup.contract.json';
 import selectContractData from './select/Select.contract.json';
@@ -26,6 +28,8 @@ export const instanceContracts = {
   checkboxGroup: validateComponentContract(checkboxGroupContractData),
   dialog: validateComponentContract(dialogContractData),
   dropdown: validateComponentContract(dropdownContractData),
+  flex: validateComponentContract(flexContractData),
+  grid: validateComponentContract(gridContractData),
   iconButton: validateComponentContract(buttonIconContractData),
   input: validateComponentContract(inputContractData),
   radioGroup: validateComponentContract(radioGroupContractData),

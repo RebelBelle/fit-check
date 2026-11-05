@@ -56,7 +56,14 @@ function formatType(type) {
     return `number${details.length ? ` (${details.join('; ')})` : ''}`;
   }
   if (type.enum) return `enum: ${type.enum.join(' | ')}`;
-  if (type.array) return `array of ${formatType(type.array)}`;
+  if (type.oneOf) return type.oneOf.map(formatType).join(' or ');
+  if (type.array) {
+    const bounds =
+      type.minItems !== undefined || type.maxItems !== undefined
+        ? ` (${type.minItems ?? 0}–${type.maxItems ?? '∞'} items)`
+        : '';
+    return `array${bounds} of ${formatType(type.array)}`;
+  }
   if (type.component) return 'component instance';
   return `object { ${type.object
     .map(
@@ -104,7 +111,7 @@ function renderContract(contract, source) {
   const sections = [
     `### ${contract.name}`,
     '',
-    `Source: \`${source}\`  `,
+    `Source: \`${source}\`\\`,
     `Purpose: ${contract.purpose}`,
     `Props coverage: \`${contract.propsCoverage}\``,
     '',

@@ -4,7 +4,8 @@ export type ContractPropType =
   | 'boolean'
   | { number: ContractNumberConstraints }
   | { enum: readonly string[] }
-  | { array: ContractPropType }
+  | { array: ContractPropType; minItems?: number; maxItems?: number }
+  | { oneOf: readonly ContractPropType[] }
   | { object: readonly ContractProp[] }
   | { component: true };
 
@@ -138,26 +139,79 @@ const isPropType = (value: unknown): value is ContractPropType => {
     return true;
   }
 
-  if (!isRecord(value) || Object.keys(value).length !== 1) return false;
-  if ('number' in value) return isNumberConstraints(value.number);
-  if ('enum' in value) return isStringArray(value.enum);
-  if ('array' in value) return isPropType(value.array);
-  if ('component' in value) return value.component === true;
+  if (!isRecord(value)) return false;
+  if ('number' in value)
+    return Object.keys(value).length === 1 && isNumberConstraints(value.number);
+  if ('enum' in value)
+    return Object.keys(value).length === 1 && isStringArray(value.enum);
+  if ('array' in value) {
+    const minItems = value.minItems;
+    const maxItems = value.maxItems;
+    return (
+      isPropType(value.array) &&
+      (!('minItems' in value) ||
+        (typeof minItems === 'number' &&
+          Number.isInteger(minItems) &&
+          minItems >= 0)) &&
+      (!('maxItems' in value) ||
+        (typeof maxItems === 'number' &&
+          Number.isInteger(maxItems) &&
+          maxItems >= 0)) &&
+      (typeof minItems !== 'number' ||
+        typeof maxItems !== 'number' ||
+        minItems <= maxItems) &&
+      Object.keys(value).every((key) =>
+        ['array', 'minItems', 'maxItems'].includes(key),
+      )
+    );
+  }
+  if ('oneOf' in value)
+    return (
+      Object.keys(value).length === 1 &&
+      Array.isArray(value.oneOf) &&
+      value.oneOf.length >= 2 &&
+      value.oneOf.every(isPropType)
+    );
+  if ('component' in value)
+    return Object.keys(value).length === 1 && value.component === true;
   if ('object' in value)
-    return Array.isArray(value.object) && value.object.every(isContractProp);
+    return (
+      Object.keys(value).length === 1 &&
+      Array.isArray(value.object) &&
+      value.object.every(isContractProp)
+    );
   return false;
 };
 
-const matchesPropType = (type: ContractPropType, value: unknown): boolean =>
-  typeof type === 'string'
-    ? type === 'number'
+export const matchesContractPropType = (
+  type: ContractPropType,
+  value: unknown,
+): boolean => {
+  if (typeof type === 'string') {
+    return type === 'number'
       ? typeof value === 'number' && Number.isFinite(value)
-      : typeof value === type
-    : 'number' in type
-      ? matchesNumberConstraints(value, type.number)
-      : isEnumPropType(type) &&
-        typeof value === 'string' &&
-        type.enum.includes(value);
+      : typeof value === type;
+  }
+  if ('number' in type) return matchesNumberConstraints(value, type.number);
+  if ('enum' in type)
+    return typeof value === 'string' && type.enum.includes(value);
+  if ('array' in type) {
+    return (
+      Array.isArray(value) &&
+      (type.minItems === undefined || value.length >= type.minItems) &&
+      (type.maxItems === undefined || value.length <= type.maxItems) &&
+      value.every((item) => matchesContractPropType(type.array, item))
+    );
+  }
+  if ('oneOf' in type)
+    return (
+      type.oneOf.filter((candidate) =>
+        matchesContractPropType(candidate, value),
+      ).length === 1
+    );
+  if ('object' in type || 'component' in type) return isRecord(value);
+  return false;
+};
 
 const isContractProp = (value: unknown): value is ContractProp => {
   if (
@@ -229,7 +283,10 @@ export function validateComponentContract(value: unknown): ComponentContract {
   const contract = value as unknown as ComponentContract;
 
   for (const prop of contract.props) {
-    if ('default' in prop && !matchesPropType(prop.type, prop.default)) {
+    if (
+      'default' in prop &&
+      !matchesContractPropType(prop.type, prop.default)
+    ) {
       throw new TypeError(`Invalid default for contract prop "${prop.name}".`);
     }
   }
@@ -241,16 +298,18 @@ export function validateComponentContract(value: unknown): ComponentContract {
     );
     if (
       !conditionProp ||
-      !matchesPropType(conditionProp.type, prop.when.equals)
+      !matchesContractPropType(conditionProp.type, prop.when.equals)
     ) {
       throw new TypeError(
         `Invalid condition for contract prop "${prop.name}".`,
       );
     }
     if (
-      prop.when.values?.some((item) => !matchesPropType(prop.type, item)) ||
+      prop.when.values?.some(
+        (item) => !matchesContractPropType(prop.type, item),
+      ) ||
       (prop.when.default !== undefined &&
-        (!matchesPropType(prop.type, prop.when.default) ||
+        (!matchesContractPropType(prop.type, prop.when.default) ||
           (prop.when.values &&
             !prop.when.values.includes(String(prop.when.default)))))
     ) {
@@ -267,7 +326,7 @@ export function validateComponentContract(value: unknown): ComponentContract {
     );
     if (
       !conditionProp ||
-      !matchesPropType(conditionProp.type, slot.requiredWhen.equals)
+      !matchesContractPropType(conditionProp.type, slot.requiredWhen.equals)
     ) {
       throw new TypeError(
         `Invalid condition for contract slot "${slot.name}".`,
@@ -296,7 +355,7 @@ export function validateComponentContract(value: unknown): ComponentContract {
         );
       }
     }
-    if (!matchesPropType(prop.type, variant.default)) {
+    if (!matchesContractPropType(prop.type, variant.default)) {
       throw new TypeError(
         `Variant default does not match prop "${variant.prop}".`,
       );

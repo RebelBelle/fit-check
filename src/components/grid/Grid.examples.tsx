@@ -11,15 +11,28 @@ import type { ExampleModule } from '../../docs/types';
 
 const gridContract = validateComponentContract(gridContractData);
 const columnOptions = ['2', '3'] as const;
+const layoutOptions = ['equal', 'sidebar'] as const;
 const gapOptions = ['sm', 'md', 'lg'] as const;
 
 function GridExample({ theme }: { theme: ProductTheme }) {
+  const [layout, setLayout] = useState<(typeof layoutOptions)[number]>('equal');
   const [columnCount, setColumnCount] =
     useState<(typeof columnOptions)[number]>('3');
   const [gap, setGap] = useState<GridGap>('md');
   const desktopColumns = Number(columnCount) as 2 | 3;
-  const columns = { base: 1, tablet: 2, desktop: desktopColumns } as const;
-  const propsText = `columns={{ base: 1, tablet: 2, desktop: ${desktopColumns} }} gap="${gap}"`;
+  const columns =
+    layout === 'sidebar'
+      ? ({ base: 1, tablet: [1, 2], desktop: [1, 3] } as const)
+      : ({ base: 1, tablet: 2, desktop: desktopColumns } as const);
+  const columnsText =
+    layout === 'sidebar'
+      ? 'columns={{ base: 1, tablet: [1, 2], desktop: [1, 3] }}'
+      : `columns={{ base: 1, tablet: 2, desktop: ${desktopColumns} }}`;
+  const propsText = `${columnsText} gap="${gap}"`;
+  const childrenCode =
+    layout === 'sidebar'
+      ? '<aside>Sidebar</aside>\n<main>Main content</main>'
+      : '<Card title="Avatar">Profile information</Card>\n<Card title="Button">Primary actions</Card>\n<Card title="Input">Form fields</Card>';
 
   return (
     <Playground
@@ -29,17 +42,27 @@ function GridExample({ theme }: { theme: ProductTheme }) {
         <Grid className="grid-example" columns={columns} gap={gap}>
           <div aria-hidden="true" className="grid-example-cell" />
           <div aria-hidden="true" className="grid-example-cell" />
-          <div aria-hidden="true" className="grid-example-cell" />
+          {layout === 'equal' && (
+            <div aria-hidden="true" className="grid-example-cell" />
+          )}
         </Grid>
       }
       inspector={
         <>
           <SegmentedControl
-            legend="Desktop Columns"
-            options={columnOptions}
-            value={columnCount}
-            onChange={setColumnCount}
+            legend="Layout"
+            options={layoutOptions}
+            value={layout}
+            onChange={setLayout}
           />
+          {layout === 'equal' && (
+            <SegmentedControl
+              legend="Desktop Columns"
+              options={columnOptions}
+              value={columnCount}
+              onChange={setColumnCount}
+            />
+          )}
           <SegmentedControl
             legend="Gap"
             options={gapOptions}
@@ -51,8 +74,8 @@ function GridExample({ theme }: { theme: ProductTheme }) {
       code={createCodeSample(
         'Grid',
         propsText,
-        'Tablet and desktop values apply at 48rem and 64rem; omitted values inherit.',
-        '<Card title="Avatar">Profile information</Card>\n<Card title="Button">Primary actions</Card>\n<Card title="Input">Form fields</Card>',
+        'Tablet and desktop values apply at 48rem and 64rem; omitted values inherit. Track weights set relative widths.',
+        childrenCode,
       )}
     />
   );

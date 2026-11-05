@@ -23,6 +23,7 @@ The repository root `AGENTS.md` remains the authored source for general working 
 | Checkbox Group | `src/components/checkbox-group/CheckboxGroup.contract.json` | Collects independent checkbox choices under one accessible group label.                                              |
 | Dialog         | `src/components/dialog/Dialog.contract.json`                | Presents focused modal content, decisions, and actions above the current page.                                       |
 | Dropdown       | `src/components/dropdown/Dropdown.contract.json`            | Presents a menu of actions or options from a compact trigger.                                                        |
+| Flex           | `src/components/flex/Flex.contract.json`                    | Arranges content along one axis with consistent spacing and alignment.                                               |
 | Grid           | `src/components/grid/Grid.contract.json`                    | Arranges content in responsive columns with consistent gaps and item alignment.                                      |
 | Input          | `src/components/input/Input.contract.json`                  | Provides a labeled native input with optional hint and error content.                                                |
 | Radio Group    | `src/components/radio-group/RadioGroup.contract.json`       | Collects one selection from a labeled set of radio options.                                                          |

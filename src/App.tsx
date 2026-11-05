@@ -1,23 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import avatarContractData from './components/avatar/Avatar.contract.json';
-import buttonContractData from './components/button/Button.contract.json';
-import checkboxContractData from './components/checkbox/Checkbox.contract.json';
-import cardContractData from './components/card/Card.contract.json';
-import checkboxGroupContractData from './components/checkbox-group/CheckboxGroup.contract.json';
-import dropdownContractData from './components/dropdown/Dropdown.contract.json';
-import dialogContractData from './components/dialog/Dialog.contract.json';
-import gridContractData from './components/grid/Grid.contract.json';
-import inputContractData from './components/input/Input.contract.json';
-import buttonIconContractData from './components/button/ButtonIcon.contract.json';
-import radioGroupContractData from './components/radio-group/RadioGroup.contract.json';
-import selectContractData from './components/select/Select.contract.json';
-import switchContractData from './components/switch/Switch.contract.json';
-import tabsContractData from './components/tabs/Tabs.contract.json';
-import textareaContractData from './components/textarea/Textarea.contract.json';
-import tooltipContractData from './components/tooltip/Tooltip.contract.json';
-import { validateComponentContract } from './components/contracts.types';
 import { Logo } from './core/Logo';
+import { componentContractsByExampleSlug } from './docs/componentContracts';
 import type { ExampleModule } from './docs/types';
 import {
   PlaygroundResetContext,
@@ -29,45 +13,6 @@ import {
   type ProductTheme,
 } from './theming/types';
 import './App.scss';
-
-const buttonContract = validateComponentContract(buttonContractData);
-const checkboxContract = validateComponentContract(checkboxContractData);
-const avatarContract = validateComponentContract(avatarContractData);
-const cardContract = validateComponentContract(cardContractData);
-const checkboxGroupContract = validateComponentContract(
-  checkboxGroupContractData,
-);
-const dialogContract = validateComponentContract(dialogContractData);
-const dropdownContract = validateComponentContract(dropdownContractData);
-const gridContract = validateComponentContract(gridContractData);
-const inputContract = validateComponentContract(inputContractData);
-const buttonIconContract = validateComponentContract(buttonIconContractData);
-const radioGroupContract = validateComponentContract(radioGroupContractData);
-const selectContract = validateComponentContract(selectContractData);
-const switchContract = validateComponentContract(switchContractData);
-const tabsContract = validateComponentContract(tabsContractData);
-const textareaContract = validateComponentContract(textareaContractData);
-const tooltipContract = validateComponentContract(tooltipContractData);
-const contractJsonByContract = new Map(
-  [
-    buttonContract,
-    checkboxContract,
-    avatarContract,
-    cardContract,
-    checkboxGroupContract,
-    dialogContract,
-    dropdownContract,
-    gridContract,
-    inputContract,
-    buttonIconContract,
-    radioGroupContract,
-    selectContract,
-    switchContract,
-    tabsContract,
-    textareaContract,
-    tooltipContract,
-  ].map((contract) => [contract, JSON.stringify(contract, null, 2)] as const),
-);
 
 function highlightJsonLine(line: string) {
   const parts = line.split(
@@ -156,8 +101,8 @@ const navigationEntries = examples
 
 const navigationSections = (
   [
-    { category: 'component', label: 'Components' },
     { category: 'primitive', label: 'Primitives' },
+    { category: 'component', label: 'Components' },
   ] as const
 ).map(({ category, label }) => {
   const entries = navigationEntries.filter(
@@ -340,57 +285,9 @@ function App() {
     examples.find((example) => example.slug === slug) ?? examples[0];
   const activeNavigationSection =
     active.category === 'primitive' ? 'Primitives' : 'Components';
-  const isButton = active.slug === 'button';
-  const isAvatar = active.slug === 'avatar';
-  const isCard = active.slug === 'card';
-  const isCheckbox = active.slug === 'checkbox';
-  const isCheckboxGroup = active.slug === 'checkboxgroup';
-  const isDialog = active.slug === 'dialog';
-  const isDropdown = active.slug === 'dropdown';
-  const isGrid = active.slug === 'grid';
-  const isInput = active.slug === 'input';
-  const isButtonIcon = active.slug === 'buttonicon';
-  const isRadioGroup = active.slug === 'radio';
-  const isSelect = active.slug === 'select';
-  const isSwitch = active.slug === 'switch';
-  const isTabs = active.slug === 'tabs';
-  const isTextarea = active.slug === 'textarea';
-  const isTooltip = active.slug === 'tooltip';
-  const activeContract = isButton
-    ? buttonContract
-    : isAvatar
-      ? avatarContract
-      : isCard
-        ? cardContract
-        : isCheckbox
-          ? checkboxContract
-          : isCheckboxGroup
-            ? checkboxGroupContract
-            : isDialog
-              ? dialogContract
-              : isDropdown
-                ? dropdownContract
-                : isGrid
-                  ? gridContract
-                  : isInput
-                    ? inputContract
-                    : isRadioGroup
-                      ? radioGroupContract
-                      : isSelect
-                        ? selectContract
-                        : isSwitch
-                          ? switchContract
-                          : isTabs
-                            ? tabsContract
-                            : isTextarea
-                              ? textareaContract
-                              : isTooltip
-                                ? tooltipContract
-                                : isButtonIcon
-                                  ? buttonIconContract
-                                  : null;
+  const activeContract = componentContractsByExampleSlug[active.slug] ?? null;
   const activeContractJson = activeContract
-    ? (contractJsonByContract.get(activeContract) ?? '')
+    ? JSON.stringify(activeContract, null, 2)
     : '';
   const isContractPage = activeContract !== null;
   const workbenchClassName =

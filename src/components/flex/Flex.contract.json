@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "Flex",
+  "purpose": "Arranges content along one axis with consistent spacing and alignment.",
+  "useInstead": [],
+  "variants": [
+    {
+      "prop": "direction",
+      "values": ["row", "column"],
+      "default": "row"
+    },
+    {
+      "prop": "gap",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Items arranged in source order along the selected axis.",
+      "required": false,
+      "contentType": "mixed",
+      "multiple": true
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "direction",
+      "description": "Arranges children in a row or column.",
+      "required": false,
+      "type": { "enum": ["row", "column"] },
+      "default": "row"
+    },
+    {
+      "name": "gap",
+      "description": "Sets the token-backed space between children.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "alignItems",
+      "description": "Aligns children on the cross axis.",
+      "required": false,
+      "type": { "enum": ["start", "center", "end", "stretch"] },
+      "default": "stretch"
+    },
+    {
+      "name": "justifyContent",
+      "description": "Distributes children along the main axis.",
+      "required": false,
+      "type": { "enum": ["start", "center", "end", "between"] },
+      "default": "start"
+    },
+    {
+      "name": "wrap",
+      "description": "Allows children to continue on another line when needed.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the flex container.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Renders children in source order.",
+    "Uses a horizontal row by default.",
+    "Wrapping is disabled by default."
+  ],
+  "layout": [
+    "Arranges children along one axis and preserves their intrinsic sizing.",
+    "Uses semantic layout gap tokens."
+  ],
+  "a11y": [
+    "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
+  ],
+  "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],
+  "composition": [
+    "Use a row to align related controls, or a column to group content vertically.",
+    "Use justifyContent=between for content at opposite ends of a row."
+  ],
+  "rules": [
+    "Flex forwards standard div attributes.",
+    "Flex is one-dimensional; use Grid for equal-width responsive columns."
+  ]
+}

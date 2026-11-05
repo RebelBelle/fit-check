@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-05 — Layout primitives
+
+- Grid handles responsive tracks; Flex handles one-axis alignment. Both are available to normalized JSON instance trees through their contracts.
+
 ## 2026-11-02 — JSON component instances
 
 - Component instances use stable registry keys and a JSON-safe normalized tree, independent of renderer adapters.

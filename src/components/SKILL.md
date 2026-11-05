@@ -21,7 +21,7 @@ Use this guide to locate the authored contract for a component. Read the linked 
 
 ### Avatar
 
-Source: `src/components/avatar/Avatar.contract.json`  
+Source: `src/components/avatar/Avatar.contract.json`\
 Purpose: Represents a person or entity with a profile image, initials, or a placeholder.
 Props coverage: `selected`
 
@@ -80,7 +80,7 @@ Tokens: `avatar.size.sm`, `avatar.size.md`, `avatar.size.lg`, `avatar.font-size.
 
 ### Button
 
-Source: `src/components/button/Button.contract.json`  
+Source: `src/components/button/Button.contract.json`\
 Purpose: Triggers an action in the current interface.
 Props coverage: `selected`
 
@@ -139,7 +139,7 @@ Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.for
 
 ### Button Icon
 
-Source: `src/components/button/ButtonIcon.contract.json`  
+Source: `src/components/button/ButtonIcon.contract.json`\
 Purpose: Triggers an action through an icon-only native button with a required accessible label.
 Props coverage: `selected`
 
@@ -196,7 +196,7 @@ Tokens: `button.radius`, `button.focus`, `button.disabled.background`, `button.d
 
 ### Card
 
-Source: `src/components/card/Card.contract.json`  
+Source: `src/components/card/Card.contract.json`\
 Purpose: Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.
 Props coverage: `selected`
 
@@ -253,7 +253,7 @@ Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`,
 
 ### Checkbox
 
-Source: `src/components/checkbox/Checkbox.contract.json`  
+Source: `src/components/checkbox/Checkbox.contract.json`\
 Purpose: Provides a native checkbox with a visible label and optional hint or error content.
 Props coverage: `selected`
 
@@ -315,7 +315,7 @@ Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.
 
 ### Checkbox Group
 
-Source: `src/components/checkbox-group/CheckboxGroup.contract.json`  
+Source: `src/components/checkbox-group/CheckboxGroup.contract.json`\
 Purpose: Collects independent checkbox choices under one accessible group label.
 Props coverage: `selected`
 
@@ -388,7 +388,7 @@ Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.
 
 ### Dialog
 
-Source: `src/components/dialog/Dialog.contract.json`  
+Source: `src/components/dialog/Dialog.contract.json`\
 Purpose: Presents focused modal content, decisions, and actions above the current page.
 Props coverage: `selected`
 
@@ -446,7 +446,7 @@ Tokens: `dialog.sm-max-width`, `dialog.md-max-width`, `dialog.lg-max-width`, `di
 
 ### Dropdown
 
-Source: `src/components/dropdown/Dropdown.contract.json`  
+Source: `src/components/dropdown/Dropdown.contract.json`\
 Purpose: Presents a menu of actions or options from a compact trigger.
 Props coverage: `selected`
 
@@ -503,9 +503,60 @@ Layout:
 
 Tokens: `dropdown.shadow`
 
+### Flex
+
+Source: `src/components/flex/Flex.contract.json`\
+Purpose: Arranges content along one axis with consistent spacing and alignment.
+Props coverage: `selected`
+
+Variants:
+
+- `direction`: row | column (default: `row`)
+- `gap`: sm | md | lg (default: `md`)
+
+Props:
+
+- `direction` (enum: row | column; optional; default: "row") — Arranges children in a row or column.
+- `gap` (enum: sm | md | lg; optional; default: "md") — Sets the token-backed space between children.
+- `alignItems` (enum: start | center | end | stretch; optional; default: "stretch") — Aligns children on the cross axis.
+- `justifyContent` (enum: start | center | end | between; optional; default: "start") — Distributes children along the main axis.
+- `wrap` (boolean; optional; default: false) — Allows children to continue on another line when needed.
+- `className` (string; optional) — Adds a class to the flex container.
+
+Slots:
+
+- `children` (optional; mixed; multiple) — Items arranged in source order along the selected axis.
+
+Behavior:
+
+- Renders children in source order.
+- Uses a horizontal row by default.
+- Wrapping is disabled by default.
+
+Accessibility:
+
+- Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation.
+
+Composition:
+
+- Use a row to align related controls, or a column to group content vertically.
+- Use justifyContent=between for content at opposite ends of a row.
+
+Rules:
+
+- Flex forwards standard div attributes.
+- Flex is one-dimensional; use Grid for equal-width responsive columns.
+
+Layout:
+
+- Arranges children along one axis and preserves their intrinsic sizing.
+- Uses semantic layout gap tokens.
+
+Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
+
 ### Grid
 
-Source: `src/components/grid/Grid.contract.json`  
+Source: `src/components/grid/Grid.contract.json`\
 Purpose: Arranges content in responsive columns with consistent gaps and item alignment.
 Props coverage: `selected`
 
@@ -515,7 +566,7 @@ Variants:
 
 Props:
 
-- `columns` (object { base: number (integer; range 1–4); tablet?: number (integer; range 1–4); desktop?: number (integer; range 1–4) }; optional) — Sets column counts at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts are integers from 1 to 4.
+- `columns` (object { base: number (integer; range 1–4) or array (2–4 items) of number (integer; range 1–4); tablet?: number (integer; range 1–4) or array (2–4 items) of number (integer; range 1–4); desktop?: number (integer; range 1–4) or array (2–4 items) of number (integer; range 1–4) }; optional) — Sets equal column counts or weighted column tracks at the base, tablet, and desktop breakpoints. Base is required when columns is supplied; omitted later values inherit the previous breakpoint. Counts and track weights are integers from 1 to 4.
 - `gap` (enum: sm | md | lg; optional; default: "md") — Selects the spacing between grid items.
 - `alignItems` (enum: start | center | end | stretch; optional; default: "stretch") — Aligns grid items within each row.
 - `className` (string; optional) — Adds a class to the grid container.
@@ -528,6 +579,7 @@ Behavior:
 
 - Renders children in source order.
 - Uses one column by default when columns is omitted.
+- Numeric breakpoint values create equal-width columns; arrays create tracks sized by their relative weights.
 - At the tablet breakpoint (48rem), omitted tablet columns inherit base; at the desktop breakpoint (64rem), omitted desktop columns inherit tablet or base.
 
 Accessibility:
@@ -542,18 +594,19 @@ Rules:
 
 - Grid forwards standard div attributes.
 - When columns is provided, base is required; tablet and desktop are optional and inherit the previous breakpoint when omitted.
-- Column counts must be integers from 1 to 4.
+- Numeric column values must be integers from 1 to 4 and create equal-width tracks.
+- Track-weight arrays must contain 2 to 4 integers from 1 to 4; larger weights receive proportionally more width.
 
 Layout:
 
-- Uses CSS Grid with equal-width columns and token-backed gaps.
+- Uses CSS Grid with equal-width columns or relative weighted tracks and token-backed gaps.
 - Uses viewport breakpoints at 48rem and 64rem.
 
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 
 ### Input
 
-Source: `src/components/input/Input.contract.json`  
+Source: `src/components/input/Input.contract.json`\
 Purpose: Provides a labeled native input with optional hint and error content.
 Props coverage: `selected`
 
@@ -611,7 +664,7 @@ Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `for
 
 ### Radio Group
 
-Source: `src/components/radio-group/RadioGroup.contract.json`  
+Source: `src/components/radio-group/RadioGroup.contract.json`\
 Purpose: Collects one selection from a labeled set of radio options.
 Props coverage: `selected`
 
@@ -684,7 +737,7 @@ Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `for
 
 ### Select
 
-Source: `src/components/select/Select.contract.json`  
+Source: `src/components/select/Select.contract.json`\
 Purpose: Provides a labeled native choice field with optional hint and error content.
 Props coverage: `selected`
 
@@ -762,7 +815,7 @@ Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `for
 
 ### Switch
 
-Source: `src/components/switch/Switch.contract.json`  
+Source: `src/components/switch/Switch.contract.json`\
 Purpose: Toggles a setting on or off using a labeled native checkbox with switch semantics.
 Props coverage: `selected`
 
@@ -818,7 +871,7 @@ Tokens: `form.label.foreground`, `button.primary.background`, `button.primary.ho
 
 ### Tabs
 
-Source: `src/components/tabs/Tabs.contract.json`  
+Source: `src/components/tabs/Tabs.contract.json`\
 Purpose: Organizes related content into selectable sections with one panel visible at a time.
 Props coverage: `selected`
 
@@ -880,7 +933,7 @@ Tokens: `form.gap`
 
 ### Textarea
 
-Source: `src/components/textarea/Textarea.contract.json`  
+Source: `src/components/textarea/Textarea.contract.json`\
 Purpose: Provides a labeled native multiline text field with optional hint and error content.
 Props coverage: `selected`
 
@@ -939,7 +992,7 @@ Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `for
 
 ### Tooltip
 
-Source: `src/components/tooltip/Tooltip.contract.json`  
+Source: `src/components/tooltip/Tooltip.contract.json`\
 Purpose: Shows supplementary text for a trigger on pointer hover or keyboard focus.
 Props coverage: `selected`
 
