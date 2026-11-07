@@ -74,7 +74,7 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
 
 const switchExample: ExampleModule = {
   title: switchContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: switchContract.purpose,
   accessibility: switchContract.a11y.join(' '),
   Example: SwitchExample,

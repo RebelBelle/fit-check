@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "name": "Form",
+  "purpose": "Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.",
+  "useInstead": [
+    "Use Card when grouped content is not submitted together.",
+    "Use Checkbox Group or Radio Group to group related options within a single field."
+  ],
+  "variants": [],
+  "slots": [
+    {
+      "name": "title",
+      "description": "Optional heading that names the form.",
+      "contentType": "mixed"
+    },
+    {
+      "name": "description",
+      "description": "Optional supporting text below the title.",
+      "contentType": "mixed"
+    },
+    {
+      "name": "children",
+      "description": "Form fields and layout primitives in source order.",
+      "contentType": "mixed",
+      "multiple": true
+    },
+    {
+      "name": "actions",
+      "description": "Optional buttons, such as Cancel and Save, rendered after the fields.",
+      "contentType": "component",
+      "multiple": true
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [],
+  "states": ["withTitle", "withDescription", "withActions"],
+  "behaviour": [
+    "Renders a native form element and forwards native form attributes such as onSubmit, noValidate, and action.",
+    "Shows a header when title or description is provided.",
+    "Does not render form-level errors; each field displays its own error message."
+  ],
+  "layout": [
+    "Stacks the header, fields, and actions vertically with consistent spacing.",
+    "Actions align to the end edge and wrap when space is limited.",
+    "Use Grid or Flex inside children to place fields side by side."
+  ],
+  "a11y": [
+    "A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.",
+    "A provided description is associated with the form through aria-describedby.",
+    "Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component."
+  ],
+  "tokens": [
+    "form.field-gap",
+    "form.header-gap",
+    "form.actions-gap",
+    "form.title-font-size",
+    "form.title-color",
+    "form.description-color"
+  ],
+  "composition": [
+    "Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.",
+    "Form uses Button for actions; use type=\"submit\" for the primary action."
+  ],
+  "rules": [
+    "Form has no variants, sizes, or layout prop.",
+    "The props list is selected; content slots, className, and standard form attributes are documented separately or forwarded by the implementation.",
+    "States describe supported content configurations; field error states belong to each field's contract."
+  ]
+}

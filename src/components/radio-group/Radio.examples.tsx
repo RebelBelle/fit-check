@@ -109,7 +109,7 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
 
 const radioExample: ExampleModule = {
   title: radioGroupContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: radioGroupContract.purpose,
   accessibility: radioGroupContract.a11y.join(' '),
   Example: RadioExample,

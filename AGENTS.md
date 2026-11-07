@@ -44,8 +44,14 @@
 
 - One `*.examples.tsx` per component, colocated in its component folder and registered by glob using the filename stem.
 - Do not build a shared playground template until a second component example exists.
-- Form-field labels use Title Case (for example, `Project Summary`). Error messages are concise and have no terminal period (for example, `Field is required`).
 - In component examples, define prop values once and reuse them in both the live preview and the Code sample; do not hardcode the same value in multiple places.
+
+## UI Text
+
+- Title Case for short UI names: page and section headings, breadcrumbs, dialog and card titles, form-field labels and legends, option labels, button and link text, tab, menu, and navigation labels (for example, `Project Summary`, `Save Details`, `Remove This Project?`).
+- Title Case capitalizes the first and last word and all major words; lowercase articles, coordinating conjunctions, and prepositions of three letters or fewer (`a`, `and`, `of`, `to`) unless first or last.
+- Sentence case for running text: descriptions, hints, placeholders, tooltips, status, and error messages.
+- Error messages are concise and have no terminal period (for example, `Field is required`).
 
 ## Scope
 

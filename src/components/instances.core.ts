@@ -24,6 +24,7 @@ export type ComponentInstance =
   | SelectInstance
   | TabsInstance
   | FlexInstance
+  | FormInstance
   | GridInstance;
 export type CheckboxGroupChildInstance = {
   component: 'checkbox';
@@ -278,6 +279,17 @@ export type FlexInstance = {
     className?: string;
   };
   slots: { children?: InstanceContent };
+};
+
+export type FormInstance = {
+  component: 'form';
+  props: { className?: string };
+  slots: {
+    title?: InstanceContent;
+    description?: InstanceContent;
+    children?: InstanceContent;
+    actions?: ComponentInstance | ComponentInstance[];
+  };
 };
 
 export type GridTrackWeight = 1 | 2 | 3 | 4;

@@ -153,5 +153,10 @@
         "spread": { "value": 0, "unit": "px" }
       }
     }
+  },
+  "typography": {
+    "title": {
+      "font-size": { "$type": "dimension", "$value": "{font-size.lg}" }
+    }
   }
 }

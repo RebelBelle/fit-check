@@ -60,6 +60,15 @@
         "$type": "color",
         "$value": "{danger}"
       }
-    }
+    },
+    "field-gap": { "$type": "dimension", "$value": "{layout.gap.lg}" },
+    "header-gap": { "$type": "dimension", "$value": "{layout.gap.sm}" },
+    "actions-gap": { "$type": "dimension", "$value": "{layout.gap.md}" },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{typography.title.font-size}"
+    },
+    "title-color": { "$type": "color", "$value": "{text.default}" },
+    "description-color": { "$type": "color", "$value": "{text.muted}" }
   }
 }

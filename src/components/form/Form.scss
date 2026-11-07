@@ -1,0 +1,31 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-form-field-gap);
+  text-align: start;
+
+  &-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--product-form-header-gap);
+  }
+
+  &-title {
+    color: var(--product-form-title-color);
+    font-size: var(--product-form-title-font-size);
+    margin: 0;
+  }
+
+  &-description {
+    color: var(--product-form-description-color);
+    margin: 0;
+    max-inline-size: none;
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--product-form-actions-gap);
+    justify-content: flex-end;
+  }
+}

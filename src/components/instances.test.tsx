@@ -14,6 +14,7 @@ import { renderComponentInstance } from './instances';
 import {
   InstanceValidationError,
   type FlexInstance,
+  type FormInstance,
   type GridInstance,
   normalizeInstance,
   serializeInstance,
@@ -1306,6 +1307,40 @@ describe('framework-independent instance core', () => {
     );
     expect(markup).toContain('Navigation');
     expect(markup).toContain('Main content');
+  });
+
+  it('normalizes and renders Form with a labelled header, fields, and actions', () => {
+    const input = {
+      component: 'form',
+      props: {},
+      slots: {
+        title: 'Project Details',
+        description: 'Share the basics.',
+        children: {
+          component: 'input',
+          props: {},
+          slots: { label: 'Project Name' },
+        },
+        actions: {
+          component: 'button',
+          props: {},
+          slots: { children: 'Save' },
+        },
+      },
+    } satisfies FormInstance;
+
+    const normalized = normalizeInstance(input, instanceContracts);
+    const markup = renderToStaticMarkup(renderComponentInstance(normalized));
+    const titleId = markup.match(/<h2 class="form-title" id="([^"]+)"/)?.[1];
+
+    expect(JSON.parse(serializeInstance(normalized))).toEqual(normalized);
+    expect(markup.startsWith('<form class="form"')).toBe(true);
+    expect(titleId).toBeTruthy();
+    expect(markup).toContain(`aria-labelledby="${titleId}"`);
+    expect(markup.indexOf('Project Name')).toBeLessThan(
+      markup.indexOf('<div class="form-actions">'),
+    );
+    expect(markup).toContain('>Save</button>');
   });
 
   it('rejects weighted Grid tracks outside the declared bounds', () => {

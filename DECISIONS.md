@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-11-07 — Form component
+
+- Form is a composed component around the native `<form>`: it owns header, field spacing, and actions; fields keep their own labels and errors, with no form-level error summary.
+- Heading sizes come from semantic `typography.*` tokens so component tokens never reference foundation font sizes.
+
 ## 2026-11-07 — Single source of scope
 
 - `PLAN.md` owns project scope; `AGENTS.md` owns working rules and defers to the plan for what to build.

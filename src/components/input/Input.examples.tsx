@@ -89,7 +89,7 @@ function InputExample({ theme }: { theme: ProductTheme }) {
 
 const inputExample: ExampleModule = {
   title: inputContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: inputContract.purpose,
   accessibility: inputContract.a11y.join(' '),
   Example: InputExample,

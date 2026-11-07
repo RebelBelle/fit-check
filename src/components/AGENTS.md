@@ -24,6 +24,7 @@ The repository root `AGENTS.md` remains the authored source for general working 
 | Dialog         | `src/components/dialog/Dialog.contract.json`                | Presents focused modal content, decisions, and actions above the current page.                                       |
 | Dropdown       | `src/components/dropdown/Dropdown.contract.json`            | Presents a menu of actions or options from a compact trigger.                                                        |
 | Flex           | `src/components/flex/Flex.contract.json`                    | Arranges content along one axis with consistent spacing and alignment.                                               |
+| Form           | `src/components/form/Form.contract.json`                    | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions. |
 | Grid           | `src/components/grid/Grid.contract.json`                    | Arranges content in responsive columns with consistent gaps and item alignment.                                      |
 | Input          | `src/components/input/Input.contract.json`                  | Provides a labeled native input with optional hint and error content.                                                |
 | Radio Group    | `src/components/radio-group/RadioGroup.contract.json`       | Collects one selection from a labeled set of radio options.                                                          |

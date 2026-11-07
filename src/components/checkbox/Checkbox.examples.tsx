@@ -71,7 +71,7 @@ function CheckboxExample({ theme }: { theme: ProductTheme }) {
 
 const checkboxExample: ExampleModule = {
   title: checkboxContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: checkboxContract.purpose,
   accessibility: checkboxContract.a11y.join(' '),
   Example: CheckboxExample,

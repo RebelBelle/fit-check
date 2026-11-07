@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
+import { DocumentationNavigation } from './docs/DocumentationNavigation';
+import { OverviewPage } from './docs/OverviewPage';
 import type { ExampleModule } from './docs/types';
 import {
   PlaygroundResetContext,
@@ -73,49 +75,6 @@ const examples = Object.entries(
     slug: path.split('/').pop()!.replace('.examples.tsx', '').toLowerCase(),
   }))
   .sort((a, b) => a.title.localeCompare(b.title));
-type RegisteredExample = (typeof examples)[number];
-
-const navigationEntries = examples
-  .reduce<{ label: string; grouped: boolean; examples: typeof examples }[]>(
-    (entries, example) => {
-      const grouped = Boolean(example.group);
-      const label = example.group ?? example.title;
-      const existing = entries.find(
-        (entry) => entry.label === label && entry.grouped === grouped,
-      );
-
-      if (existing) {
-        existing.examples.push(example);
-      } else {
-        entries.push({ label, grouped, examples: [example] });
-      }
-      return entries;
-    },
-    [],
-  )
-  .map((entry) => ({
-    ...entry,
-    examples: entry.examples.toSorted((a, b) => a.title.localeCompare(b.title)),
-  }))
-  .toSorted((a, b) => a.label.localeCompare(b.label));
-
-const navigationSections = (
-  [
-    { category: 'primitive', label: 'Primitives' },
-    { category: 'component', label: 'Components' },
-  ] as const
-).map(({ category, label }) => {
-  const entries = navigationEntries.filter(
-    (entry) => (entry.examples[0]?.category ?? 'component') === category,
-  );
-
-  return {
-    label,
-    count: entries.reduce((total, entry) => total + entry.examples.length, 0),
-    entries,
-  };
-});
-
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
 type CodePanelTab = 'json' | 'usage';
@@ -272,7 +231,7 @@ function App() {
 
     const onHashChange = () => {
       const next = readHash();
-      if (examples.some((example) => example.slug === next)) {
+      if (next === '' || examples.some((example) => example.slug === next)) {
         setSlug(next);
       }
     };
@@ -285,7 +244,10 @@ function App() {
     examples.find((example) => example.slug === slug) ?? examples[0];
   const activeNavigationSection =
     active.category === 'primitive' ? 'Primitives' : 'Components';
-  const activeContract = componentContractsByExampleSlug[active.slug] ?? null;
+  const isOverview = slug === '';
+  const activeContract = isOverview
+    ? null
+    : (componentContractsByExampleSlug[active.slug] ?? null);
   const activeContractJson = activeContract
     ? JSON.stringify(activeContract, null, 2)
     : '';
@@ -312,20 +274,6 @@ function App() {
     setCodePanelTab(nextTab);
     codeTabRefs.current[nextTab]?.focus();
   };
-  const renderNavLink = (example: RegisteredExample) => (
-    <a
-      key={example.slug}
-      className={example === active ? 'nav-link nav-link-active' : 'nav-link'}
-      href={`#${example.slug}`}
-      onClick={() => {
-        setSlug(example.slug);
-      }}
-      aria-current={example === active ? 'page' : undefined}>
-      <span className="nav-symbol" aria-hidden="true"></span>
-      {example.title}
-    </a>
-  );
-
   return (
     <div className="app-shell" id="top">
       <a className="skip-link" href="#main-content">
@@ -352,119 +300,80 @@ function App() {
       </header>
 
       <div className={workbenchClassName}>
-        <aside className="sidebar" aria-label="Documentation navigation">
-          <div className="sidebar-theme-indicator" aria-live="polite">
-            <span className="sidebar-eyebrow">Theme</span>
-            <strong>{getProductThemeLabel(theme)}</strong>
-          </div>
-          {navigationSections.map((section) => (
-            <div className="sidebar-nav-group" key={section.label}>
-              <div
-                className={`sidebar-topline${
-                  section.label === 'Primitives'
-                    ? ' sidebar-topline-primitives'
-                    : ''
-                }`}>
-                <span className="sidebar-eyebrow">{section.label}</span>
-                <span className="nav-count">
-                  {String(section.count).padStart(2, '0')}
-                </span>
-              </div>
-              <nav className="side-nav" aria-label={section.label}>
-                <ul className="side-nav-list">
-                  {section.entries.map((entry) => (
-                    <li
-                      key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
-                      {entry.grouped ? (
-                        <>
-                          <span className="nav-item">
-                            <span
-                              className="nav-symbol"
-                              aria-hidden="true"></span>
-                            {entry.label}
-                          </span>
-                          <ul className="nav-sublist">
-                            {entry.examples.map((example) => (
-                              <li key={example.slug}>
-                                {renderNavLink(example)}
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      ) : (
-                        renderNavLink(entry.examples[0])
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-          ))}
-        </aside>
+        <DocumentationNavigation
+          activeSlug={isOverview ? '' : active.slug}
+          examples={examples}
+          theme={theme}
+        />
 
         <main id="main-content" className="main-content" tabIndex={-1}>
-          <>
-            <div className="page-intro">
-              <div className="breadcrumbs">
-                {activeNavigationSection} <span aria-hidden="true">/</span>{' '}
-                {active.title}
-              </div>
-              {isContractPage && (
-                <button
-                  aria-controls="component-code-panel"
-                  aria-expanded={contractPanelOpen}
-                  className="app-button contract-toggle"
-                  onClick={() => {
-                    if (contractPanelOpen) {
-                      setContractPanelOpen(false);
-                    } else {
-                      setCodePanelTab('json');
-                      setContractPanelMounted(true);
-                      setContractPanelRendered(true);
-                      setContractPanelOpen(true);
-                    }
-                  }}
-                  type="button">
-                  {contractPanelOpen ? 'Hide Code' : 'Show Code'}
-                </button>
-              )}
-            </div>
-            <section id={active.slug} className="page-heading">
-              <h1>{active.title}</h1>
-              <p className="component-purpose">{active.description}</p>
-            </section>
-            <div className="page-content">
-              <PlaygroundUsageTargetContext value={usagePanelTarget}>
-                <PlaygroundResetContext
-                  value={() => setExampleReset((value) => value + 1)}>
-                  <section
-                    className="component-section"
-                    aria-label={`${active.title} example`}>
-                    {active.Example ? (
-                      <active.Example
-                        key={`${active.slug}-${exampleReset}`}
-                        theme={theme}
-                      />
-                    ) : (
-                      <p className="missing-example">
-                        Add a `*.examples.tsx` file to register a live example.
-                      </p>
-                    )}
-                  </section>
-                </PlaygroundResetContext>
-              </PlaygroundUsageTargetContext>
-              <section
-                className="component-section"
-                aria-labelledby={`${active.slug}-accessibility`}>
-                <div
-                  id={`${active.slug}-accessibility`}
-                  className="section-kicker">
-                  Accessibility
+          {isOverview ? (
+            <OverviewPage examples={examples} theme={theme} />
+          ) : (
+            <>
+              <div className="page-intro">
+                <div className="breadcrumbs">
+                  {activeNavigationSection} <span aria-hidden="true">/</span>{' '}
+                  {active.title}
                 </div>
-                <p>{accessibilityNotes.join(' ')}</p>
+                {isContractPage && (
+                  <button
+                    aria-controls="component-code-panel"
+                    aria-expanded={contractPanelOpen}
+                    className="app-button contract-toggle"
+                    onClick={() => {
+                      if (contractPanelOpen) {
+                        setContractPanelOpen(false);
+                      } else {
+                        setCodePanelTab('json');
+                        setContractPanelMounted(true);
+                        setContractPanelRendered(true);
+                        setContractPanelOpen(true);
+                      }
+                    }}
+                    type="button">
+                    {contractPanelOpen ? 'Hide Code' : 'Show Code'}
+                  </button>
+                )}
+              </div>
+              <section id={active.slug} className="page-heading">
+                <h1>{active.title}</h1>
+                <p className="component-purpose">{active.description}</p>
               </section>
-            </div>
-          </>
+              <div className="page-content">
+                <PlaygroundUsageTargetContext value={usagePanelTarget}>
+                  <PlaygroundResetContext
+                    value={() => setExampleReset((value) => value + 1)}>
+                    <section
+                      className="component-section"
+                      aria-label={`${active.title} example`}>
+                      {active.Example ? (
+                        <active.Example
+                          key={`${active.slug}-${exampleReset}`}
+                          theme={theme}
+                        />
+                      ) : (
+                        <p className="missing-example">
+                          Add a `*.examples.tsx` file to register a live
+                          example.
+                        </p>
+                      )}
+                    </section>
+                  </PlaygroundResetContext>
+                </PlaygroundUsageTargetContext>
+                <section
+                  className="component-section"
+                  aria-labelledby={`${active.slug}-accessibility`}>
+                  <div
+                    id={`${active.slug}-accessibility`}
+                    className="section-kicker">
+                    Accessibility
+                  </div>
+                  <p>{accessibilityNotes.join(' ')}</p>
+                </section>
+              </div>
+            </>
+          )}
         </main>
         {activeContract && contractPanelRendered && (
           <aside

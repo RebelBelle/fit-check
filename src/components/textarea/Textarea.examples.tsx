@@ -68,7 +68,7 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
 
 const textareaExample: ExampleModule = {
   title: textareaContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: textareaContract.purpose,
   accessibility: textareaContract.a11y.join(' '),
   Example: TextareaExample,

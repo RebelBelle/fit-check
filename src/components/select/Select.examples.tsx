@@ -90,7 +90,7 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
 
 const selectExample: ExampleModule = {
   title: selectContract.name,
-  group: 'Form Fields',
+  group: 'Form',
   description: selectContract.purpose,
   accessibility: selectContract.a11y.join(' '),
   Example: SelectExample,

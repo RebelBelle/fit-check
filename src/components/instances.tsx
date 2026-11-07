@@ -21,6 +21,7 @@ import { Dialog, type DialogProps } from './dialog';
 import { Select, type SelectProps } from './select';
 import { Tabs, type TabsProps } from './tabs';
 import { Flex, type FlexProps } from './flex';
+import { Form, type FormProps } from './form';
 import { Grid, type GridProps } from './grid';
 import type {
   NormalizedComponentInstance,
@@ -64,6 +65,7 @@ export const reactRendererRegistry = {
   select: (props) => createElement(Select, props as unknown as SelectProps),
   tabs: (props) => createElement(Tabs, props as unknown as TabsProps),
   flex: (props) => createElement(Flex, props as FlexProps),
+  form: (props) => createElement(Form, props as FormProps),
   grid: (props) => createElement(Grid, props as GridProps),
   option: (props) => createElement('option', props),
   optgroup: (props) => createElement('optgroup', props),

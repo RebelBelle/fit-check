@@ -554,6 +554,60 @@ Layout:
 
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 
+### Form
+
+Source: `src/components/form/Form.contract.json`\
+Purpose: Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- None declared.
+
+Slots:
+
+- `title` (optional; mixed; multiple) — Optional heading that names the form.
+- `description` (optional; mixed; multiple) — Optional supporting text below the title.
+- `children` (optional; mixed; multiple) — Form fields and layout primitives in source order.
+- `actions` (optional; component; multiple) — Optional buttons, such as Cancel and Save, rendered after the fields.
+
+Behavior:
+
+- Renders a native form element and forwards native form attributes such as onSubmit, noValidate, and action.
+- Shows a header when title or description is provided.
+- Does not render form-level errors; each field displays its own error message.
+
+Accessibility:
+
+- A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.
+- A provided description is associated with the form through aria-describedby.
+- Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component.
+
+Composition:
+
+- Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.
+- Form uses Button for actions; use type="submit" for the primary action.
+
+Rules:
+
+- Form has no variants, sizes, or layout prop.
+- The props list is selected; content slots, className, and standard form attributes are documented separately or forwarded by the implementation.
+- States describe supported content configurations; field error states belong to each field's contract.
+
+States: `withTitle`, `withDescription`, `withActions`
+
+Layout:
+
+- Stacks the header, fields, and actions vertically with consistent spacing.
+- Actions align to the end edge and wrap when space is limited.
+- Use Grid or Flex inside children to place fields side by side.
+
+Tokens: `form.field-gap`, `form.header-gap`, `form.actions-gap`, `form.title-font-size`, `form.title-color`, `form.description-color`
+
 ### Grid
 
 Source: `src/components/grid/Grid.contract.json`\

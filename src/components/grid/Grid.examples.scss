@@ -3,9 +3,15 @@
 }
 
 .grid-example-cell {
-  background: var(--product-control-disabled-background);
-  border: var(--product-control-border-width) solid
-    var(--product-border-default);
+  background-color: var(--app-color-surface-raised);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--app-color-border) 0,
+    var(--app-color-border) var(--app-space-xs),
+    var(--app-color-surface-raised) var(--app-space-xs),
+    var(--app-color-surface-raised) var(--app-space-sm)
+  );
+  border: var(--product-control-border-width) solid var(--app-color-border);
   border-radius: var(--product-radius-sm);
   min-block-size: var(--product-control-md-height);
 }
