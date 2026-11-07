@@ -74,6 +74,24 @@ const checkboxExample: ExampleModule = {
   group: 'Form',
   description: checkboxContract.purpose,
   accessibility: checkboxContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'unchecked',
+          'checked',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'invalid',
+        ],
+      },
+      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
+    ],
+    interactionDrivenStates: ['unchecked', 'checked'],
+  },
   Example: CheckboxExample,
 };
 

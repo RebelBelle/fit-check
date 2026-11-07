@@ -219,6 +219,18 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
 const avatarExample: ExampleModule = {
   title: avatarContract.name,
   description: avatarContract.purpose,
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'Content',
+        options: ['initials', 'image', 'placeholder', 'imageErrorFallback'],
+      },
+    ],
+    composition: {
+      contract: buttonContract,
+      states: ['default', 'hover', 'focusVisible', 'active'],
+    },
+  },
   Example: AvatarExample,
 };
 

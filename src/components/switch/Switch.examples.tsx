@@ -77,6 +77,22 @@ const switchExample: ExampleModule = {
   group: 'Form',
   description: switchContract.purpose,
   accessibility: switchContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'unchecked',
+          'checked',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+        ],
+      },
+    ],
+    interactionDrivenStates: ['unchecked', 'checked'],
+  },
   Example: SwitchExample,
 };
 

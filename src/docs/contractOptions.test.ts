@@ -1,24 +1,13 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import {
-  validateComponentContract,
-  type ComponentContract,
-} from '../components/contracts.types';
+import type { ComponentContract } from '../components/contracts.types';
 import type { ExampleModule } from './types';
 import {
   getContractStateOptions,
   getContractVariantOptions,
 } from './contractOptions';
-import avatarContractData from '../components/avatar/Avatar.contract.json';
-import avatarExample from '../components/avatar/Avatar.examples';
-import buttonContractData from '../components/button/Button.contract.json';
-import checkboxContractData from '../components/checkbox/Checkbox.contract.json';
-import checkboxExample from '../components/checkbox/Checkbox.examples';
-import checkboxGroupContractData from '../components/checkbox-group/CheckboxGroup.contract.json';
-import checkboxGroupExample from '../components/checkbox-group/CheckboxGroup.examples';
-import switchContractData from '../components/switch/Switch.contract.json';
-import switchExample from '../components/switch/Switch.examples';
+import { componentContractsByExampleSlug } from './componentContracts';
 
 const contract: ComponentContract = {
   schemaVersion: 1,
@@ -63,105 +52,77 @@ describe('contract example options', () => {
   });
 });
 
-const avatarContract = validateComponentContract(avatarContractData);
-const buttonContract = validateComponentContract(buttonContractData);
+const examplesBySlug = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<ExampleModule>('../components/**/*.examples.tsx', {
+      eager: true,
+      import: 'default',
+    }),
+  ).map(([path, example]) => [
+    path
+      .slice(path.lastIndexOf('/') + 1, -'.examples.tsx'.length)
+      .toLowerCase(),
+    example,
+  ]),
+);
 
-type StateDemonstration = {
-  contract: ComponentContract;
-  example: ExampleModule;
-  controls: readonly {
-    legend: string;
-    options: readonly string[];
-    states: readonly string[];
-  }[];
-  interactionDrivenStates: readonly string[];
-  composition?: {
-    contract: ComponentContract;
-    states: readonly string[];
-  };
-};
+const contractsWithStates = Object.entries(componentContractsByExampleSlug)
+  .filter(([, contract]) => contract.states.length > 0)
+  .map(([slug, contract]) => ({
+    slug,
+    contract,
+    example: examplesBySlug[slug],
+  }));
 
-const control = (
-  legend: string,
-  options: readonly string[],
-  states = options,
-) => ({ legend, options, states });
+// Examples that do not declare stateCoverage yet. This is the work list for
+// completing examples; remove a slug once its example declares coverage.
+const pendingStateCoverage = new Set<string>([
+  'button',
+  'buttonicon',
+  'card',
+  'dialog',
+  'dropdown',
+  'form',
+  'icon',
+  'input',
+  'radio',
+  'select',
+  'tabs',
+  'textarea',
+  'tooltip',
+]);
 
-const stateDemonstrations: readonly StateDemonstration[] = [
-  {
-    contract: avatarContract,
-    example: avatarExample,
-    controls: [
-      control('Content', [
-        'initials',
-        'image',
-        'placeholder',
-        'imageErrorFallback',
-      ]),
-    ],
-    interactionDrivenStates: [],
-    composition: {
-      contract: buttonContract,
-      states: ['default', 'hover', 'focusVisible', 'active'],
-    },
-  },
-  {
-    contract: validateComponentContract(checkboxContractData),
-    example: checkboxExample,
-    controls: [
-      control('State', [
-        'unchecked',
-        'checked',
-        'hover',
-        'focusVisible',
-        'active',
-        'disabled',
-        'invalid',
-      ]),
-      control('Required', ['no', 'yes'], ['required']),
-    ],
-    interactionDrivenStates: ['unchecked', 'checked'],
-  },
-  {
-    contract: validateComponentContract(checkboxGroupContractData),
-    example: checkboxGroupExample,
-    controls: [
-      control('State', [
-        'unchecked',
-        'checked',
-        'hover',
-        'focusVisible',
-        'disabled',
-        'error',
-      ]),
-    ],
-    interactionDrivenStates: ['unchecked', 'checked'],
-  },
-  {
-    contract: validateComponentContract(switchContractData),
-    example: switchExample,
-    controls: [
-      control('State', [
-        'unchecked',
-        'checked',
-        'hover',
-        'focusVisible',
-        'active',
-        'disabled',
-      ]),
-    ],
-    interactionDrivenStates: ['unchecked', 'checked'],
-  },
-];
+const coveredContracts = contractsWithStates.filter(
+  ({ example }) => example.stateCoverage,
+);
 
 describe('component contract state demonstrations', () => {
-  it.each(stateDemonstrations)(
+  it.each(contractsWithStates)(
+    '$contract.name declares state coverage or is pending',
+    ({ slug, example }) => {
+      expect(
+        Boolean(example.stateCoverage),
+        pendingStateCoverage.has(slug)
+          ? `"${slug}" now declares stateCoverage; remove it from pendingStateCoverage`
+          : `"${slug}" must declare stateCoverage in its example`,
+      ).toBe(!pendingStateCoverage.has(slug));
+    },
+  );
+
+  it.each(coveredContracts)(
     '$contract.name accounts for component and composition states separately',
-    ({ contract, example, controls, interactionDrivenStates, composition }) => {
+    ({ contract, example }) => {
+      const {
+        controls,
+        interactionDrivenStates = [],
+        composition,
+      } = example.stateCoverage!;
       const markup = renderToStaticMarkup(
         createElement(example.Example!, { theme: 'theme-1' }),
       );
-      const selectableStates = controls.flatMap(({ states }) => states);
+      const selectableStates = controls.flatMap(
+        ({ options, states = options }) => states,
+      );
       const demonstratedStates = new Set([
         ...selectableStates,
         ...interactionDrivenStates,

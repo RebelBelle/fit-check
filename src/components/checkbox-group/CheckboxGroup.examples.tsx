@@ -113,6 +113,22 @@ const checkboxExample: ExampleModule = {
   title: checkboxGroupContract.name,
   group: 'Form',
   description: checkboxGroupContract.purpose,
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'unchecked',
+          'checked',
+          'hover',
+          'focusVisible',
+          'disabled',
+          'error',
+        ],
+      },
+    ],
+    interactionDrivenStates: ['unchecked', 'checked'],
+  },
   Example: CheckboxExample,
 };
 

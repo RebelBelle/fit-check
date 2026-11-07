@@ -1,4 +1,25 @@
+import type { ComponentContract } from '../components/contracts.types';
 import type { ProductTheme } from '../theming/types';
+
+/**
+ * How an example demonstrates its contract's states. Every contract with
+ * declared states must provide this; `contractOptions.test.ts` enforces it.
+ */
+export type StateCoverage = {
+  /** Inspector controls; `states` defaults to `options` when they match. */
+  controls: readonly {
+    legend: string;
+    options: readonly string[];
+    states?: readonly string[];
+  }[];
+  /** States reached by interacting with the preview rather than a control. */
+  interactionDrivenStates?: readonly string[];
+  /** Parent or trigger states shown alongside the component's own states. */
+  composition?: {
+    contract: ComponentContract;
+    states: readonly string[];
+  };
+};
 
 export type ExampleModule = {
   title: string;
@@ -6,5 +27,6 @@ export type ExampleModule = {
   group?: string;
   description: string;
   accessibility?: string;
+  stateCoverage?: StateCoverage;
   Example?: (props: { theme: ProductTheme }) => React.JSX.Element;
 };

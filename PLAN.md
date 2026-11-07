@@ -57,7 +57,7 @@ Continue refining components as needed, following established token, accessibili
 - Ensure CI validates contracts and detects invalid or stale generated artifacts.
 - Keep contracts independent of React and design tools. Platform-specific implementations and adapters may consume them.
 
-## 4. Primitives
+## 4. Primitives — COMPLETED
 
 - Assess and define a minimal, token-driven layout system
 - Establish grid, column sizing, responsive behavior, and spacing
@@ -66,14 +66,15 @@ Continue refining components as needed, following established token, accessibili
 
 ## 5. Documentation and Reference Page
 
-- Complete component examples covering declared variants and meaningful states, distinguishing component-owned states from composition states where applicable.
-- Support composed playgrounds that expose relevant parent/trigger states alongside the component's own states, without misattributing those states to the child contract. Expose only states relevant to the composition.
-- Implement automated checks for contract-to-playground state coverage, including explicit controls and interaction-driven demonstrations.
-- Keep documentation independent of its design source.
-- Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
-- Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components.
-- Implement automated enforcement for abstractions, token usage, accessible labels, and required examples.
-- Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
+Ordered so each step builds on the previous one. Documentation stays independent of its design source throughout.
+
+1. Implement automated checks for contract-to-playground state coverage, including explicit controls and interaction-driven demonstrations. Discover every contract with declared states automatically so no component can skip the check.
+2. Complete component examples covering declared variants and meaningful states, distinguishing component-owned states from composition states where applicable. Use the step 1 failures as the work list.
+3. Support composed playgrounds that expose relevant parent/trigger states alongside the component's own states, without misattributing those states to the child contract. Expose only states relevant to the composition.
+4. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
+5. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the step 4 audit.
+6. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 5 rules.
+7. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
 ## 6. Validation
 
