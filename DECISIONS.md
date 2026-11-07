@@ -1,15 +1,16 @@
 # Decisions
 
+## 2026-11-07 — Single source of scope
+
+- `PLAN.md` owns project scope; `AGENTS.md` owns working rules and defers to the plan for what to build.
+
 ## 2026-11-05 — Layout primitives
 
 - Grid handles responsive tracks; Flex handles one-axis alignment. Both are available to normalized JSON instance trees through their contracts.
 
-## 2026-11-02 — JSON component instances
+## 2026-11-02 — JSON component instances and coverage boundaries
 
 - Component instances use stable registry keys and a JSON-safe normalized tree, independent of renderer adapters.
-
-## 2026-11-01 — Contract coverage boundaries
-
 - Components used only through a parent component are documented by the parent contract; avoid duplicating contracts for them.
 
 ## 2026-10-27 — Token namespaces

@@ -47,10 +47,18 @@
 - Form-field labels use Title Case (for example, `Project Summary`). Error messages are concise and have no terminal period (for example, `Field is required`).
 - In component examples, define prop values once and reuse them in both the live preview and the Code sample; do not hardcode the same value in multiple places.
 
-## Non-goals (do not build unless asked)
+## Scope
 
-- Layout primitives (Stack, Grid, Container, Text), utility classes, icon systems, polymorphic `as`/`asChild`, animation libraries, loading states, Storybook, contract generation, enforcement scripts.
+- Scope comes from `PLAN.md`. Don't start work from the "Future Roadmap" or "Deferred" sections unless asked.
+- Non-goals (do not build unless asked): polymorphic `as`/`asChild`, animation libraries, Storybook.
 
 ## Decisions
 
 - Log any structural or architectural decision as 1-2 lines in `DECISIONS.md`. Keep entries general, with no specific brand names.
+
+## Commits
+
+- One line of comma-separated changes, present tense, imperative mood. Most important changes only.
+- No type prefixes or tags (`feat:`, `fix:`, `@feat`).
+- Example: `Add user authentication, fix login timeout bug, update readme instructions`
+- Add a short "why" only when the change would otherwise be unclear. Example: `Pin bundler to 0.1, version 0.2 introduces a severe memory leak. This is a temp stopgap`
