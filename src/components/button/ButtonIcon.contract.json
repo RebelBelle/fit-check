@@ -9,7 +9,7 @@
   "slots": [
     {
       "name": "children",
-      "description": "Required component content rendered as the button's icon.",
+      "description": "Required component content rendered as the button's icon, normally a decorative medium Icon.",
       "required": true,
       "contentType": "component",
       "multiple": false
@@ -70,7 +70,7 @@
   ],
   "layout": [
     "Renders a square medium button with centered icon content.",
-    "Uses the ghost button visual treatment and a compact icon sized relative to the button font size.",
+    "Uses the ghost button visual treatment; the Icon child sets the icon size.",
     "The Tooltip wrapper positions its content relative to the button and viewport."
   ],
   "a11y": [
@@ -78,7 +78,7 @@
     "Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.",
     "Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.",
     "Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.",
-    "Icon content is not automatically hidden from assistive technology; mark decorative icons aria-hidden."
+    "Pass a decorative Icon without a label; the button's required label provides the accessible name."
   ],
   "tokens": [
     "button.radius",
@@ -92,10 +92,10 @@
     "button.md.min-height"
   ],
   "composition": [
-    "Composes Button with a single icon element and Tooltip with the label as its content."
+    "Composes Button with a single Icon element and Tooltip with the label as its content."
   ],
   "rules": [
-    "The props list is selected. label and children are required; children must be a single ReactElement and is intended to be an icon.",
+    "The props list is selected. label and children are required; children must be a single ReactElement, normally an Icon.",
     "The component sets aria-label, size=md, and variant=ghost. Native button attributes and ref are forwarded to the underlying button; tooltip is a configuration object for placement, open, and onOpenChange."
   ]
 }

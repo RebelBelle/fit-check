@@ -16,10 +16,8 @@
 }
 
 .form-select-caret {
-  block-size: calc(var(--input-font-size) * 0.75);
   color: var(--product-control-foreground);
   grid-area: 1 / 1;
-  inline-size: calc(var(--input-font-size) * 0.75);
   margin-inline-end: var(--input-padding-inline);
   place-self: center end;
   pointer-events: none;

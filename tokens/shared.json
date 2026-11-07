@@ -21,6 +21,14 @@
         "$type": "dimension",
         "$value": { "value": 2.875, "unit": "rem" }
       }
+    },
+    "icon": {
+      "sm": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
+      "md": {
+        "$type": "dimension",
+        "$value": { "value": 1.25, "unit": "rem" }
+      },
+      "lg": { "$type": "dimension", "$value": { "value": 1.5, "unit": "rem" } }
     }
   },
   "space": {

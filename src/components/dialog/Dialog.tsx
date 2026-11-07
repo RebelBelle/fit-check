@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { X } from 'lucide-react';
+import { Icon } from '../icon';
 import { Button } from '../button';
 import './Dialog.scss';
 
@@ -97,7 +98,7 @@ export function Dialog({
             onClick={closeDialog}
             size="md"
             variant="ghost">
-            <X aria-hidden="true" />
+            <Icon icon={X} />
           </Button>
         )}
       </header>

@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { UserRound } from 'lucide-react';
+import { Icon } from '../icon';
 import './Avatar.scss';
 
 export type AvatarSize = 'sm' | 'md' | 'lg';
@@ -62,7 +63,7 @@ export function Avatar({ name, size = 'md', initials, src }: AvatarProps) {
       ) : displayName ? (
         (initials ?? getInitials(displayName))
       ) : (
-        <UserRound aria-hidden="true" />
+        <Icon icon={UserRound} />
       )}
     </span>
   );

@@ -5,6 +5,7 @@ import {
   type SelectHTMLAttributes,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Icon } from '../icon';
 import '../input/Input.scss';
 import './Select.scss';
 
@@ -60,7 +61,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             aria-describedby={message ? messageId : undefined}>
             {children}
           </select>
-          <ChevronDown aria-hidden="true" className="form-select-caret" />
+          <Icon className="form-select-caret" icon={ChevronDown} size="sm" />
         </span>
         <div
           id={messageId}

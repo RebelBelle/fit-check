@@ -118,7 +118,8 @@
     "button.lg.padding-inline"
   ],
   "composition": [
-    "IconButton composes Button with an icon and an accessible label."
+    "IconButton composes Button with an icon and an accessible label.",
+    "The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg."
   ],
   "rules": [
     "This contract covers Button only; IconButton is separate.",

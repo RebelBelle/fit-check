@@ -61,6 +61,7 @@ Composition:
 - AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.
 - AvatarGroup accepts an optional maxVisible value to limit displayed avatars and automatically shows a trailing +N circle for the remaining items.
 - Keep Avatar non-interactive when it is informational. For actions, use it as Dropdown triggerContent; for navigation, wrap it in a link. The wrapper supplies interaction behavior and semantics.
+- The placeholder person icon renders through a decorative Icon scaled to the avatar size.
 
 Rules:
 
@@ -119,6 +120,7 @@ Accessibility:
 Composition:
 
 - IconButton composes Button with an icon and an accessible label.
+- The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.
 
 Rules:
 
@@ -157,7 +159,7 @@ Props:
 
 Slots:
 
-- `children` (required; component; single) — Required component content rendered as the button's icon.
+- `children` (required; component; single) — Required component content rendered as the button's icon, normally a decorative medium Icon.
 
 Behavior:
 
@@ -173,15 +175,15 @@ Accessibility:
 - Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.
 - Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.
 - Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.
-- Icon content is not automatically hidden from assistive technology; mark decorative icons aria-hidden.
+- Pass a decorative Icon without a label; the button's required label provides the accessible name.
 
 Composition:
 
-- Composes Button with a single icon element and Tooltip with the label as its content.
+- Composes Button with a single Icon element and Tooltip with the label as its content.
 
 Rules:
 
-- The props list is selected. label and children are required; children must be a single ReactElement and is intended to be an icon.
+- The props list is selected. label and children are required; children must be a single ReactElement, normally an Icon.
 - The component sets aria-label, size=md, and variant=ghost. Native button attributes and ref are forwarded to the underlying button; tooltip is a configuration object for placement, open, and onOpenChange.
 
 States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `loading`
@@ -189,7 +191,7 @@ States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `loading`
 Layout:
 
 - Renders a square medium button with centered icon content.
-- Uses the ghost button visual treatment and a compact icon sized relative to the button font size.
+- Uses the ghost button visual treatment; the Icon child sets the icon size.
 - The Tooltip wrapper positions its content relative to the button and viewport.
 
 Tokens: `button.radius`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.md.font-size`, `button.md.min-height`
@@ -428,6 +430,7 @@ Accessibility:
 Composition:
 
 - Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.
+- The default close control renders a decorative medium Icon.
 
 Rules:
 
@@ -487,6 +490,7 @@ Accessibility:
 Composition:
 
 - Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar.
+- Trigger chevron, icon trigger, and submenu arrow render through decorative Icons; pass small Icons as item icons.
 
 Rules:
 
@@ -657,6 +661,56 @@ Layout:
 - Uses viewport breakpoints at 48rem and 64rem.
 
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
+
+### Icon
+
+Source: `src/components/icon/Icon.contract.json`\
+Purpose: Renders an SVG icon at a token-defined size, decorative by default, in the current text color.
+Props coverage: `selected`
+
+Variants:
+
+- `size`: sm | md | lg (default: `md`)
+
+Props:
+
+- `icon` (component instance; required) — SVG icon component to render, such as an icon from the project's icon library.
+- `size` (enum: sm | md | lg; optional; default: "md") — Selects the icon size.
+- `label` (string; optional) — Accessible name for an icon that conveys meaning on its own; omit for decorative icons.
+
+Slots:
+
+- None declared.
+
+Behavior:
+
+- Renders the supplied SVG component with the selected size applied to both dimensions.
+- Forwards className and native SVG attributes to the rendered SVG.
+
+Accessibility:
+
+- Without a label, the icon is hidden from assistive technology with aria-hidden=true.
+- With a label, the icon is exposed as role=img with the label as its accessible name.
+- A label, the icon's accessible name, is required when the icon stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative.
+- Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative.
+
+Composition:
+
+- Button Icon, Button, Dropdown, Dialog, Select, and Avatar render their icons through Icon.
+
+Rules:
+
+- Icon has no color prop; set color on the surrounding element.
+- Icon is not available in JSON instances because its icon prop is a component reference.
+
+States: `decorative`, `labelled`
+
+Layout:
+
+- Icon does not shrink inside flex layouts.
+- Color inherits from surrounding text through currentColor.
+
+Tokens: `icon.sm.size`, `icon.md.size`, `icon.lg.size`
 
 ### Input
 
@@ -850,7 +904,7 @@ Accessibility:
 
 Composition:
 
-- Wraps a native select in the shared form-group pattern and places a decorative caret beside it; it does not compose another React component.
+- Wraps a native select in the shared form-group pattern and places a decorative small Icon caret beside it.
 
 Rules:
 

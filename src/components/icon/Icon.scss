@@ -1,0 +1,17 @@
+.icon {
+  block-size: var(--icon-size);
+  flex-shrink: 0;
+  inline-size: var(--icon-size);
+
+  &-sm {
+    --icon-size: var(--product-icon-sm-size);
+  }
+
+  &-md {
+    --icon-size: var(--product-icon-md-size);
+  }
+
+  &-lg {
+    --icon-size: var(--product-icon-lg-size);
+  }
+}

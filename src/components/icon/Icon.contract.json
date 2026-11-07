@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "name": "Icon",
+  "purpose": "Renders an SVG icon at a token-defined size, decorative by default, in the current text color.",
+  "useInstead": [
+    "Use Button Icon when the icon triggers an action.",
+    "Use Avatar to represent a person or entity."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "icon",
+      "description": "SVG icon component to render, such as an icon from the project's icon library.",
+      "required": true,
+      "type": { "component": true }
+    },
+    {
+      "name": "size",
+      "description": "Selects the icon size.",
+      "required": false,
+      "type": { "enum": ["sm", "md", "lg"] },
+      "default": "md"
+    },
+    {
+      "name": "label",
+      "description": "Accessible name for an icon that conveys meaning on its own; omit for decorative icons.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": ["decorative", "labelled"],
+  "behaviour": [
+    "Renders the supplied SVG component with the selected size applied to both dimensions.",
+    "Forwards className and native SVG attributes to the rendered SVG."
+  ],
+  "layout": [
+    "Icon does not shrink inside flex layouts.",
+    "Color inherits from surrounding text through currentColor."
+  ],
+  "a11y": [
+    "Without a label, the icon is hidden from assistive technology with aria-hidden=true.",
+    "With a label, the icon is exposed as role=img with the label as its accessible name.",
+    "A label, the icon's accessible name, is required when the icon stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative.",
+    "Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative."
+  ],
+  "tokens": ["icon.sm.size", "icon.md.size", "icon.lg.size"],
+  "composition": [
+    "Button Icon, Button, Dropdown, Dialog, Select, and Avatar render their icons through Icon."
+  ],
+  "rules": [
+    "Icon has no color prop; set color on the surrounding element.",
+    "Icon is not available in JSON instances because its icon prop is a component reference."
+  ]
+}

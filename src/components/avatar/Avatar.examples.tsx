@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { UserRound } from 'lucide-react';
+import { Icon } from '../icon';
 import {
   Avatar,
   AvatarGroup,
@@ -105,7 +106,7 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
   const profileActions: DropdownItem[] = [
     {
       label: isGroup ? 'View team profiles' : 'View profile',
-      icon: <UserRound aria-hidden="true" />,
+      icon: <Icon icon={UserRound} size="sm" />,
       onSelect: noop,
     },
   ];

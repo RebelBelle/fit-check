@@ -123,6 +123,11 @@
       "padding-inline": { "$type": "dimension", "$value": "{space.inline.lg}" }
     }
   },
+  "icon-size": {
+    "sm": { "$type": "dimension", "$value": "{size.icon.sm}" },
+    "md": { "$type": "dimension", "$value": "{size.icon.md}" },
+    "lg": { "$type": "dimension", "$value": "{size.icon.lg}" }
+  },
   "layout": {
     "gap": {
       "sm": { "$type": "dimension", "$value": "{space.stack.xs}" },

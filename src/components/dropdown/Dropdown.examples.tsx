@@ -10,6 +10,7 @@ import {
   FolderPlus,
   Trash2,
 } from 'lucide-react';
+import { Icon } from '../icon';
 import { Dropdown, type DropdownItem } from './index';
 import { validateComponentContract } from '../contracts.types';
 import { getContractVariantOptions } from '../../docs/contractOptions';
@@ -27,27 +28,33 @@ const triggers = getContractVariantOptions<'button' | 'icon'>(
 const items: DropdownItem[] = [
   {
     label: 'Edit',
-    icon: <FilePenLine />,
+    icon: <Icon icon={FilePenLine} size="sm" />,
     onSelect: noop,
   },
   {
     label: 'Duplicate',
-    icon: <Copy />,
+    icon: <Icon icon={Copy} size="sm" />,
     onSelect: noop,
   },
   {
     label: 'Archive',
-    icon: <Archive />,
+    icon: <Icon icon={Archive} size="sm" />,
     onSelect: noop,
   },
   {
     label: 'Move to Group',
-    icon: <Folder />,
-    submenu: [{ label: 'New Group…', icon: <FolderPlus />, onSelect: noop }],
+    icon: <Icon icon={Folder} size="sm" />,
+    submenu: [
+      {
+        label: 'New Group…',
+        icon: <Icon icon={FolderPlus} size="sm" />,
+        onSelect: noop,
+      },
+    ],
   },
   {
     label: 'Delete',
-    icon: <Trash2 />,
+    icon: <Icon icon={Trash2} size="sm" />,
     onSelect: noop,
     variant: 'danger',
   },

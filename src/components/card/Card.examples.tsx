@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
+import { Icon } from '../icon';
 import { Avatar } from '../avatar';
 import cardContractData from './Card.contract.json';
 import { Card, CardImage } from './index';
@@ -25,9 +26,18 @@ const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
 const titleText = 'Title';
 const titleActionItems: DropdownItem[] = [
-  { label: 'Edit', icon: <FilePenLine />, onSelect: noop },
-  { label: 'Duplicate', icon: <Copy />, onSelect: noop },
-  { label: 'Delete', icon: <Trash2 />, onSelect: noop, variant: 'danger' },
+  {
+    label: 'Edit',
+    icon: <Icon icon={FilePenLine} size="sm" />,
+    onSelect: noop,
+  },
+  { label: 'Duplicate', icon: <Icon icon={Copy} size="sm" />, onSelect: noop },
+  {
+    label: 'Delete',
+    icon: <Icon icon={Trash2} size="sm" />,
+    onSelect: noop,
+    variant: 'danger',
+  },
 ];
 const body =
   'A card description is a concise overview of the functionality or context referenced in the title.';

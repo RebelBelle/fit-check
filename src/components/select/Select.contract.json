@@ -195,7 +195,7 @@
     "form.error.foreground"
   ],
   "composition": [
-    "Wraps a native select in the shared form-group pattern and places a decorative caret beside it; it does not compose another React component."
+    "Wraps a native select in the shared form-group pattern and places a decorative small Icon caret beside it."
   ],
   "rules": [
     "The props list is selected. label is required; hint and error accept ReactNode content, and children provide native option content.",

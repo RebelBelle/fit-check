@@ -151,7 +151,8 @@
   ],
   "tokens": ["dropdown.shadow"],
   "composition": [
-    "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar."
+    "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar.",
+    "Trigger chevron, icon trigger, and submenu arrow render through decorative Icons; pass small Icons as item icons."
   ],
   "rules": [
     "The props list is selected. items is required and contains ordered objects with required label and icon component instance fields. Entries may define variant, disabled, and one submenu level. Callback fields such as onSelect are not representable in JSON instances.",

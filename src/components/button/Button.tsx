@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactElement, Ref } from 'react';
 import { LoaderCircle } from 'lucide-react';
+import { Icon } from '../icon';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
 
@@ -48,7 +49,11 @@ export function Button({
       {loading ? (
         <>
           <span className="button-loading-content">{children}</span>
-          <LoaderCircle aria-hidden="true" className="button-loading-icon" />
+          <Icon
+            className="button-loading-icon"
+            icon={LoaderCircle}
+            size={size === 'lg' ? 'md' : 'sm'}
+          />
         </>
       ) : (
         children

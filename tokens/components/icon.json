@@ -1,0 +1,8 @@
+{
+  "$description": "Icon tokens. References semantic tokens only. Output names match the --product-icon-* variables.",
+  "icon": {
+    "sm": { "size": { "$type": "dimension", "$value": "{icon-size.sm}" } },
+    "md": { "size": { "$type": "dimension", "$value": "{icon-size.md}" } },
+    "lg": { "size": { "$type": "dimension", "$value": "{icon-size.lg}" } }
+  }
+}

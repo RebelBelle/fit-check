@@ -90,7 +90,7 @@ Continue refining components as needed, following established token, accessibili
 
 - Advanced contract-to-code conformance reporting beyond initial deterministic validation: identify drift in props, variants, states, token usage and accessibility.
 - Contract-to-design-source validation: compare design-tool components, properties, anatomy and variable bindings against platform-independent contracts.
-- Visual component contract editor with structured authoring and editing.
+- Visual component contract editor with structured authoring and editing. Creating a contract here triggers scaffolding, and the same UI guides a human or agent through the authored portion scaffolding cannot generate (visual design and behavior).
 - Figma integration for generating and updating component sets, variants, properties and variable bindings from contracts.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
 - Bidirectional synchronization across design and code.
@@ -100,7 +100,13 @@ Continue refining components as needed, following established token, accessibili
 
 ## 8. Deferred
 
-- Component scaffold automation.
+- Component scaffold automation, deterministic and agent-agnostic, in two steps:
+  1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
+  2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
 - Token naming convention audit.
 - Token-root `$description` collision warnings.
 - Figma component audit and Specs CLI exploration.
+- Heading-level option for Form and Card titles, which are fixed at `h2` and `h3`.
+- Title Case sweep of existing UI text against the `AGENTS.md` UI Text rules.
+- Card component tokens reference foundation tokens (`space.inline.lg`, `font-size.lg`) directly; move them to semantic tokens.
+- Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.

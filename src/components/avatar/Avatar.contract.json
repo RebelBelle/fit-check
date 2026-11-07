@@ -80,7 +80,8 @@
   "composition": [
     "AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.",
     "AvatarGroup accepts an optional maxVisible value to limit displayed avatars and automatically shows a trailing +N circle for the remaining items.",
-    "Keep Avatar non-interactive when it is informational. For actions, use it as Dropdown triggerContent; for navigation, wrap it in a link. The wrapper supplies interaction behavior and semantics."
+    "Keep Avatar non-interactive when it is informational. For actions, use it as Dropdown triggerContent; for navigation, wrap it in a link. The wrapper supplies interaction behavior and semantics.",
+    "The placeholder person icon renders through a decorative Icon scaled to the avatar size."
   ],
   "rules": [
     "This contract covers Avatar; AvatarGroup has a separate component API.",

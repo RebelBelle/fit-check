@@ -129,4 +129,7 @@
   --product-form-title-font-size: 1.125rem;
   --product-form-title-color: oklch(0.2500 0.0220 44.00);
   --product-form-description-color: oklch(0.5500 0.0220 51.00);
+  --product-icon-sm-size: 1rem;
+  --product-icon-md-size: 1.25rem;
+  --product-icon-lg-size: 1.5rem;
 }

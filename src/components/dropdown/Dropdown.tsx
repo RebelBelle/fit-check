@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ChevronDown, ChevronRight, Ellipsis } from 'lucide-react';
+import { Icon } from '../icon';
 import { createPortal } from 'react-dom';
 import { Button, IconButton } from '../button';
 import './Dropdown.scss';
@@ -263,7 +264,7 @@ export function Dropdown({
       label={label}
       onClick={handleTriggerClick}
       ref={triggerRef}>
-      <Ellipsis aria-hidden="true" />
+      <Icon icon={Ellipsis} />
     </IconButton>
   ) : (
     <Button
@@ -274,7 +275,7 @@ export function Dropdown({
       ref={triggerRef}
       variant="secondary">
       {label}
-      <ChevronDown aria-hidden="true" className="dropdown-chevron" />
+      <Icon className="dropdown-chevron" icon={ChevronDown} size="sm" />
     </Button>
   );
 
@@ -337,9 +338,10 @@ export function Dropdown({
                     )}
                     {item.label}
                     {item.submenu && (
-                      <ChevronRight
-                        aria-hidden="true"
+                      <Icon
                         className="dropdown-submenu-arrow"
+                        icon={ChevronRight}
+                        size="sm"
                       />
                     )}
                   </button>

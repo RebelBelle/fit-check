@@ -26,6 +26,7 @@ The repository root `AGENTS.md` remains the authored source for general working 
 | Flex           | `src/components/flex/Flex.contract.json`                    | Arranges content along one axis with consistent spacing and alignment.                                               |
 | Form           | `src/components/form/Form.contract.json`                    | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions. |
 | Grid           | `src/components/grid/Grid.contract.json`                    | Arranges content in responsive columns with consistent gaps and item alignment.                                      |
+| Icon           | `src/components/icon/Icon.contract.json`                    | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                       |
 | Input          | `src/components/input/Input.contract.json`                  | Provides a labeled native input with optional hint and error content.                                                |
 | Radio Group    | `src/components/radio-group/RadioGroup.contract.json`       | Collects one selection from a labeled set of radio options.                                                          |
 | Select         | `src/components/select/Select.contract.json`                | Provides a labeled native choice field with optional hint and error content.                                         |

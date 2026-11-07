@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Pencil } from 'lucide-react';
+import { Icon } from '../icon';
 import { IconButton } from '../button';
 import type { TooltipPlacement } from './index';
 import tooltipContractData from './Tooltip.contract.json';
@@ -36,7 +37,7 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
         <IconButton
           label={label}
           tooltip={{ placement, open, onOpenChange: setOpen }}>
-          <Pencil aria-hidden="true" />
+          <Icon icon={Pencil} />
         </IconButton>
       }
       inspector={
@@ -54,7 +55,7 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
         'IconButton',
         propsText,
         undefined,
-        `<Pencil aria-hidden="true" />`,
+        `<Icon icon={Pencil} />`,
       )}
     />
   );

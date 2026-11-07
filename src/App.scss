@@ -90,6 +90,7 @@ $app-accent-stops: (
   --app-space-md: 1rem;
   --app-space-lg: 1.5rem;
   --app-preview-max-inline-size: 40rem;
+  --app-prose-max-inline-size: 60%;
   --app-shadow-low:
     0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%);
   --app-shadow-panel:
@@ -173,7 +174,12 @@ p {
   color: var(--app-color-ink-muted);
   line-height: 1.6;
   margin: 0;
-  max-width: 60%;
+  max-inline-size: var(--app-prose-max-inline-size);
+}
+
+// Docs prose width must not constrain product components.
+.product-theme-scope {
+  --app-prose-max-inline-size: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -942,46 +948,11 @@ p {
   margin-bottom: var(--app-space-md);
 }
 
-.overview-theme-scope {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.overview-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--app-space-lg);
-
-  section {
-    background: var(--app-color-surface-raised);
-    border-radius: var(--app-radius-md);
-    box-shadow: var(--app-shadow-panel);
-    padding: var(--app-space-md);
-  }
-}
-
-.overview-header .breadcrumbs {
-  margin-bottom: var(--app-space-sm);
-}
-
-.overview-section-heading {
-  align-items: baseline;
-  display: flex;
-  gap: var(--app-space-sm);
-  justify-content: space-between;
-  margin-bottom: var(--app-space-md);
-
-  h2 {
-    font-size: var(--app-font-size-lg);
-    font-weight: 600;
-    margin: 0;
-  }
-
-  span {
-    color: var(--app-color-ink-subtle);
-    font-size: var(--app-font-size-sm);
-  }
+.overview-panel {
+  background: var(--app-color-surface-raised);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-panel);
+  padding: var(--app-space-md);
 }
 
 .overview-component-link {
