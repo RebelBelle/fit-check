@@ -3,15 +3,15 @@
   "dialog": {
     "sm-max-width": {
       "$type": "dimension",
-      "$value": { "value": 18.75, "unit": "rem" }
+      "$value": "{container.max-width.sm}"
     },
     "md-max-width": {
       "$type": "dimension",
-      "$value": { "value": 31.25, "unit": "rem" }
+      "$value": "{container.max-width.md}"
     },
     "lg-max-width": {
       "$type": "dimension",
-      "$value": { "value": 50, "unit": "rem" }
+      "$value": "{container.max-width.lg}"
     },
     "viewport-margin": { "$type": "dimension", "$value": "{container.margin}" },
     "padding": { "$type": "dimension", "$value": "{container.padding}" },
@@ -25,11 +25,8 @@
     "surface": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
     "backdrop-color": { "$type": "color", "$value": "{text.default}" },
-    "backdrop-blur": {
-      "$type": "dimension",
-      "$value": { "value": 0.25, "unit": "rem" }
-    },
-    "backdrop-opacity": { "$type": "number", "$value": 0.5 },
+    "backdrop-blur": { "$type": "dimension", "$value": "{overlay.blur}" },
+    "backdrop-opacity": { "$type": "number", "$value": "{overlay.opacity}" },
     "shadow": { "$type": "shadow", "$value": "{elevation.lg}" },
     "title-font-size": {
       "$type": "dimension",

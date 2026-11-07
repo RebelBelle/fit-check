@@ -3,7 +3,10 @@
     "shadow": { "$type": "shadow", "$value": "{elevation.md}" },
     "radius": { "$type": "dimension", "$value": "{radius.lg}" },
     "padding": { "$type": "dimension", "$value": "{container.padding}" },
-    "image-aspect-ratio": { "$type": "number", "$value": 1.78 },
+    "image-aspect-ratio": {
+      "$type": "number",
+      "$value": "{media.aspect-ratio}"
+    },
     "image-color-1": {
       "$type": "color",
       "$value": "{action.primary.background}"

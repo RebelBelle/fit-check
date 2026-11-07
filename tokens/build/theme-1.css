@@ -7,6 +7,7 @@
   --product-radius-sm: 0.25rem;
   --product-radius-md: 0.5rem;
   --product-radius-lg: 1.5rem;
+  --product-radius-full: 9999px;
   --product-surface-default: oklch(1.0000 0.0020 75.00);
   --product-surface-hover: oklch(0.9550 0.0120 70.00);
   --product-surface-accent-subtle: oklch(0.9400 0.0450 60.00);
@@ -30,12 +31,15 @@
   --product-control-sm-font-size: 0.75rem;
   --product-control-sm-height: 2rem;
   --product-control-sm-padding-inline: 0.75rem;
+  --product-control-sm-indicator-size: 0.875rem;
   --product-control-md-font-size: 0.875rem;
   --product-control-md-height: 2.5rem;
   --product-control-md-padding-inline: 1rem;
+  --product-control-md-indicator-size: 1rem;
   --product-control-lg-font-size: 1rem;
   --product-control-lg-height: 2.875rem;
   --product-control-lg-padding-inline: 1.25rem;
+  --product-control-lg-indicator-size: 1.25rem;
   --product-layout-gap-sm: 0.375rem;
   --product-layout-gap-md: 0.75rem;
   --product-layout-gap-lg: 1rem;
@@ -109,7 +113,7 @@
   --product-dialog-shadow: 0px 12px 24px 0px oklch(29% 0.025 48 / 0.16), 0px 4px 8px 0px oklch(29% 0.025 48 / 0.1);
   --product-dialog-title-font-size: 1.125rem;
   --product-dropdown-shadow: 0px 12px 24px 0px oklch(29% 0.025 48 / 0.16), 0px 4px 8px 0px oklch(29% 0.025 48 / 0.1);
-  --product-form-choice-radius: 50%;
+  --product-form-choice-radius: 9999px;
   --product-form-choice-sm-indicator-size: 0.875rem;
   --product-form-choice-md-indicator-size: 1rem;
   --product-form-choice-lg-indicator-size: 1.25rem;

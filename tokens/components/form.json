@@ -2,12 +2,25 @@
   "$description": "Form group tokens (label, hint, error). References semantic tokens only. Output names match the --product-form-* variables.",
   "form": {
     "choice": {
-      "radius": { "$type": "dimension", "$value": "50%" },
+      "radius": { "$type": "dimension", "$value": "{radius.full}" },
       "sm": {
-        "indicator-size": { "$type": "dimension", "$value": "0.875rem" }
+        "indicator-size": {
+          "$type": "dimension",
+          "$value": "{control.sm.indicator-size}"
+        }
       },
-      "md": { "indicator-size": { "$type": "dimension", "$value": "1rem" } },
-      "lg": { "indicator-size": { "$type": "dimension", "$value": "1.25rem" } }
+      "md": {
+        "indicator-size": {
+          "$type": "dimension",
+          "$value": "{control.md.indicator-size}"
+        }
+      },
+      "lg": {
+        "indicator-size": {
+          "$type": "dimension",
+          "$value": "{control.lg.indicator-size}"
+        }
+      }
     },
     "gap": {
       "$type": "dimension",

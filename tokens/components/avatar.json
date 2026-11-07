@@ -11,10 +11,7 @@
       "md": { "$type": "dimension", "$value": "{control.md.font-size}" },
       "lg": { "$type": "dimension", "$value": "{control.lg.font-size}" }
     },
-    "radius": {
-      "$type": "dimension",
-      "$value": { "value": 9999, "unit": "px" }
-    },
+    "radius": { "$type": "dimension", "$value": "{radius.full}" },
     "foreground": {
       "$type": "color",
       "$value": "{action.primary.foreground}"
