@@ -60,7 +60,8 @@
 
 ## Decisions
 
-- Log any structural or architectural decision as 1-2 lines in `DECISIONS.md`. Keep entries general, with no specific brand names.
+- Add to `DECISIONS.md` only for decisions that change the project's overall direction. Do not log individual components, tokens, fixes, or per-commit choices. Ask first if unsure.
+- Keep entries to 1-2 general lines, with no specific brand names.
 
 ## Commits
 
