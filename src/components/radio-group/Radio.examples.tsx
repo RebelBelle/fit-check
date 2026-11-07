@@ -112,6 +112,24 @@ const radioExample: ExampleModule = {
   group: 'Form',
   description: radioGroupContract.purpose,
   accessibility: radioGroupContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'unchecked',
+          'checked',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'invalid',
+        ],
+      },
+      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
+    ],
+    interactionDrivenStates: ['unchecked', 'checked'],
+  },
   Example: RadioExample,
 };
 

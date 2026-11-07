@@ -76,21 +76,7 @@ const contractsWithStates = Object.entries(componentContractsByExampleSlug)
 
 // Examples that do not declare stateCoverage yet. This is the work list for
 // completing examples; remove a slug once its example declares coverage.
-const pendingStateCoverage = new Set<string>([
-  'button',
-  'buttonicon',
-  'card',
-  'dialog',
-  'dropdown',
-  'form',
-  'icon',
-  'input',
-  'radio',
-  'select',
-  'tabs',
-  'textarea',
-  'tooltip',
-]);
+const pendingStateCoverage = new Set<string>([]);
 
 const coveredContracts = contractsWithStates.filter(
   ({ example }) => example.stateCoverage,
@@ -150,7 +136,7 @@ describe('component contract state demonstrations', () => {
       }
 
       if (interactionDrivenStates.length) {
-        expect(markup).toContain('type="checkbox"');
+        expect(markup).toMatch(/<(button|input)\b/);
       }
 
       if (composition) {

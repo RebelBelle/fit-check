@@ -65,6 +65,7 @@ const tooltipExample: ExampleModule = {
   title: tooltipContract.name,
   description: tooltipContract.purpose,
   accessibility: tooltipContract.a11y.join(' '),
+  stateCoverage: { controls: [], interactionDrivenStates: ['closed', 'open'] },
   Example: TooltipExample,
 };
 

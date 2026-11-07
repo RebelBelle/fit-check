@@ -71,6 +71,22 @@ const textareaExample: ExampleModule = {
   group: 'Form',
   description: textareaContract.purpose,
   accessibility: textareaContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'default',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'invalid',
+        ],
+      },
+      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
+    ],
+  },
   Example: TextareaExample,
 };
 

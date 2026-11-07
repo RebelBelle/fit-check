@@ -51,6 +51,15 @@ const tabsExample: ExampleModule = {
   title: tabsContract.name,
   description: tabsContract.purpose,
   accessibility: tabsContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [],
+    interactionDrivenStates: [
+      'selected',
+      'unselected',
+      'disabled',
+      'focusVisible',
+    ],
+  },
   Example: TabsExample,
 };
 

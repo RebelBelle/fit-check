@@ -84,6 +84,21 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 const buttonExample: ExampleModule = {
   title: buttonContract.name,
   description: buttonContract.purpose,
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'default',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'loading',
+        ],
+      },
+    ],
+  },
   Example: ButtonExample,
 };
 

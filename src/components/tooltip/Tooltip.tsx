@@ -5,10 +5,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactElement,
 } from 'react';
 import { createPortal } from 'react-dom';
 import './Tooltip.scss';
+
+const subscribeToNothing = () => () => {};
 
 export type TooltipPlacement = 'auto' | 'top' | 'bottom' | 'left' | 'right';
 type TooltipPosition = {
@@ -35,6 +38,12 @@ export function Tooltip({
   const id = useId();
   const rootRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
+  // The tooltip portals into document.body, which only exists in the browser.
+  const isClient = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [theme, setTheme] = useState<string>();
@@ -177,19 +186,20 @@ export function Tooltip({
         ref={rootRef}>
         {cloneElement(children, { 'aria-describedby': describedBy })}
       </span>
-      {createPortal(
-        <span
-          className={`tooltip tooltip-${position.side} product-theme-scope${open ? ' tooltip-open' : ''}`}
-          data-product-theme={theme}
-          hidden={!open}
-          id={id}
-          ref={tooltipRef}
-          role="tooltip"
-          style={position}>
-          {content}
-        </span>,
-        document.body,
-      )}
+      {isClient &&
+        createPortal(
+          <span
+            className={`tooltip tooltip-${position.side} product-theme-scope${open ? ' tooltip-open' : ''}`}
+            data-product-theme={theme}
+            hidden={!open}
+            id={id}
+            ref={tooltipRef}
+            role="tooltip"
+            style={position}>
+            {content}
+          </span>,
+          document.body,
+        )}
     </>
   );
 }

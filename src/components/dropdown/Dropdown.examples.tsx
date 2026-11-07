@@ -124,6 +124,10 @@ const dropdownExample: ExampleModule = {
   title: dropdownContract.name,
   description: dropdownContract.purpose,
   accessibility: dropdownContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [],
+    interactionDrivenStates: ['closed', 'open', 'submenuOpen'],
+  },
   Example: DropdownExample,
 };
 

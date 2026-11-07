@@ -166,6 +166,22 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 const cardExample: ExampleModule = {
   title: cardContract.name,
   description: cardContract.purpose,
+  stateCoverage: {
+    controls: [
+      { legend: 'Image', options: ['no', 'yes'], states: ['withMedia'] },
+      { legend: 'Title', options: ['no', 'yes'], states: ['withTitle'] },
+      {
+        legend: 'Title Actions',
+        options: ['no', 'yes'],
+        states: ['titleActionsOnly'],
+      },
+      {
+        legend: 'Footer Actions',
+        options: ['no', 'yes'],
+        states: ['withFooterActions'],
+      },
+    ],
+  },
   Example: CardExample,
 };
 

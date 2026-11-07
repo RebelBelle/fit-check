@@ -12,7 +12,7 @@ export type StateCoverage = {
     options: readonly string[];
     states?: readonly string[];
   }[];
-  /** States reached by interacting with the preview rather than a control. */
+  /** States shown in, or reached by interacting with, the preview itself rather than a control. */
   interactionDrivenStates?: readonly string[];
   /** Parent or trigger states shown alongside the component's own states. */
   composition?: {

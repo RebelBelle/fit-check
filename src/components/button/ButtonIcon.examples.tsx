@@ -89,6 +89,21 @@ const iconButtonExample: ExampleModule = {
   title: buttonIconContract.name,
   description: buttonIconContract.purpose,
   accessibility: buttonIconContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'default',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'loading',
+        ],
+      },
+    ],
+  },
   Example: IconButtonExample,
 };
 

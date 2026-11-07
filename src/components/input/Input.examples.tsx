@@ -92,6 +92,22 @@ const inputExample: ExampleModule = {
   group: 'Form',
   description: inputContract.purpose,
   accessibility: inputContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'default',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'invalid',
+        ],
+      },
+      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
+    ],
+  },
   Example: InputExample,
 };
 

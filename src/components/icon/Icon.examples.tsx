@@ -61,6 +61,9 @@ function IconExample({ theme }: { theme: ProductTheme }) {
 const iconExample: ExampleModule = {
   title: iconContract.name,
   description: iconContract.purpose,
+  stateCoverage: {
+    controls: [{ legend: 'State', options: ['decorative', 'labelled'] }],
+  },
   Example: IconExample,
 };
 

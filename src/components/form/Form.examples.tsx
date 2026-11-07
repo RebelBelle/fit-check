@@ -138,6 +138,17 @@ const formExample: ExampleModule = {
   title: formContract.name,
   group: 'Form',
   description: formContract.purpose,
+  stateCoverage: {
+    controls: [
+      { legend: 'Title', options: ['no', 'yes'], states: ['withTitle'] },
+      {
+        legend: 'Description',
+        options: ['no', 'yes'],
+        states: ['withDescription'],
+      },
+      { legend: 'Actions', options: ['no', 'yes'], states: ['withActions'] },
+    ],
+  },
   Example: FormExample,
 };
 

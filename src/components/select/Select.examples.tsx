@@ -93,6 +93,22 @@ const selectExample: ExampleModule = {
   group: 'Form',
   description: selectContract.purpose,
   accessibility: selectContract.a11y.join(' '),
+  stateCoverage: {
+    controls: [
+      {
+        legend: 'State',
+        options: [
+          'default',
+          'hover',
+          'focusVisible',
+          'active',
+          'disabled',
+          'invalid',
+        ],
+      },
+      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
+    ],
+  },
   Example: SelectExample,
 };
 

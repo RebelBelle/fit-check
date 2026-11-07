@@ -104,6 +104,7 @@ const dialogExample: ExampleModule = {
   title: dialogContract.name,
   description: dialogContract.purpose,
   accessibility: dialogContract.a11y.join(' '),
+  stateCoverage: { controls: [], interactionDrivenStates: ['closed', 'open'] },
   Example: DialogExample,
 };
 
