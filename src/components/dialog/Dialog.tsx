@@ -47,7 +47,7 @@ export function Dialog({
   const bodyId = useId();
   const resolvedSize = variant === 'confirm' ? 'sm' : (size ?? 'md');
   const resolvedTitle =
-    variant === 'confirm' ? (title ?? 'Are you sure?') : title;
+    variant === 'confirm' ? (title ?? 'Are You Sure?') : title;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -93,7 +93,7 @@ export function Dialog({
         </h2>
         {variant === 'default' && (
           <Button
-            aria-label="Close dialog"
+            aria-label="Close Dialog"
             className="dialog-close button-icon"
             onClick={closeDialog}
             size="md"

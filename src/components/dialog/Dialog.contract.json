@@ -75,8 +75,8 @@
   "behaviour": [
     "Uses the native modal dialog state controlled by open; opening calls showModal and closing calls the native close method.",
     "Calls onClose when the native dialog closes, including Escape and the built-in close or cancel buttons; the parent controls open state in response.",
-    "The default variant requires a title, provides a Close dialog button, and closes when a pointer click lands outside the dialog bounds.",
-    "The confirm variant uses the fallback title Are you sure? when title is omitted, has fixed small size, and does not close from a backdrop click.",
+    "The default variant requires a title, provides a Close Dialog button, and closes when a pointer click lands outside the dialog bounds.",
+    "The confirm variant uses the fallback title Are You Sure? when title is omitted, has fixed small size, and does not close from a backdrop click.",
     "The confirm variant provides a Cancel button that closes the dialog; optional footer content can provide the decision action.",
     "Moves initial focus to Cancel when a confirm dialog opens."
   ],
@@ -88,7 +88,7 @@
     "Uses the native modal dialog element and labels it with its visible heading.",
     "Confirm dialogs use alertdialog semantics and describe the dialog with its body content.",
     "Confirm dialogs move initial focus to Cancel; native modal behavior contains focus and returns it to the invoking element when closed.",
-    "The default close control has the accessible name Close dialog; Escape closes either variant and triggers onClose."
+    "The default close control has the accessible name Close Dialog; Escape closes either variant and triggers onClose."
   ],
   "tokens": [
     "dialog.sm-max-width",
@@ -114,7 +114,7 @@
   ],
   "rules": [
     "The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.",
-    "The default variant requires a title. Confirm allows an omitted title, which displays Are you sure?, and normalizes its size to sm; other confirm sizes are rejected.",
-    "children and footer are optional mixed-content slots. title is text; the default variant requires it, while confirm allows it to be omitted and displays Are you sure?. The JSON schema does not encode this variant-dependent requirement."
+    "The default variant requires a title. Confirm allows an omitted title, which displays Are You Sure?, and normalizes its size to sm; other confirm sizes are rejected.",
+    "children and footer are optional mixed-content slots. title is text; the default variant requires it, while confirm allows it to be omitted and displays Are You Sure?. The JSON schema does not encode this variant-dependent requirement."
   ]
 }

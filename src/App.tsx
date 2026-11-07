@@ -287,7 +287,7 @@ function App() {
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
             <AppDropdown
-              ariaLabel="Choose product theme"
+              ariaLabel="Choose Product Theme"
               value={theme}
               onChange={setTheme}
               options={productThemes.map((productTheme) => ({
@@ -377,7 +377,7 @@ function App() {
         </main>
         {activeContract && contractPanelRendered && (
           <aside
-            aria-label="Component code"
+            aria-label="Component Code"
             aria-hidden={!contractPanelOpen}
             className={`contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
             id="component-code-panel"
@@ -392,7 +392,7 @@ function App() {
               }
             }}>
             <div
-              aria-label="Component code views"
+              aria-label="Component Code Views"
               className="contract-tabs"
               role="tablist">
               <button

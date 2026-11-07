@@ -43,7 +43,7 @@ function ButtonExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Button example"
+      label="Interactive Button Example"
       theme={theme}
       preview={
         <Button

@@ -76,7 +76,7 @@ function CardExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Card example"
+      label="Interactive Card Example"
       theme={theme}
       preview={
         <Card

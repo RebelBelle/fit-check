@@ -13,9 +13,9 @@
       "$type": "dimension",
       "$value": { "value": 50, "unit": "rem" }
     },
-    "viewport-margin": { "$type": "dimension", "$value": "{space.inline.md}" },
-    "padding": { "$type": "dimension", "$value": "{space.inline.lg}" },
-    "gap": { "$type": "dimension", "$value": "{space.stack.xs}" },
+    "viewport-margin": { "$type": "dimension", "$value": "{container.margin}" },
+    "padding": { "$type": "dimension", "$value": "{container.padding}" },
+    "gap": { "$type": "dimension", "$value": "{layout.gap.sm}" },
     "radius": { "$type": "dimension", "$value": "{radius.lg}" },
     "border-width": {
       "$type": "dimension",
@@ -31,6 +31,9 @@
     },
     "backdrop-opacity": { "$type": "number", "$value": 0.5 },
     "shadow": { "$type": "shadow", "$value": "{elevation.lg}" },
-    "title-font-size": { "$type": "dimension", "$value": "{font-size.lg}" }
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{typography.title.font-size}"
+    }
   }
 }

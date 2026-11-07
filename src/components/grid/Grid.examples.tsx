@@ -36,7 +36,7 @@ function GridExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Responsive Grid example"
+      label="Responsive Grid Example"
       theme={theme}
       preview={
         <Grid className="grid-example" columns={columns} gap={gap}>

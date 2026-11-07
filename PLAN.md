@@ -107,6 +107,4 @@ Continue refining components as needed, following established token, accessibili
 - Token-root `$description` collision warnings.
 - Figma component audit and Specs CLI exploration.
 - Heading-level option for Form and Card titles, which are fixed at `h2` and `h3`.
-- Title Case sweep of existing UI text against the `AGENTS.md` UI Text rules.
-- Card component tokens reference foundation tokens (`space.inline.lg`, `font-size.lg`) directly; move them to semantic tokens.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.

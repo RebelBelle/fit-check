@@ -8,7 +8,7 @@ import type { ExampleModule } from '../../docs/types';
 
 const tabsContract = validateComponentContract(tabsContractData);
 
-const label = 'Project sections';
+const label = 'Project Sections';
 const items: TabsItem[] = [
   {
     value: 'overview',

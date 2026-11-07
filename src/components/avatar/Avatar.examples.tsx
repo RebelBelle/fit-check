@@ -102,10 +102,10 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
         : content === 'imageErrorFallback'
           ? fallbackAvatars
           : placeholderAvatars;
-  const menuLabel = isGroup ? 'Team profiles' : `${personName} profile`;
+  const menuLabel = isGroup ? 'Team Profiles' : `${personName} Profile`;
   const profileActions: DropdownItem[] = [
     {
-      label: isGroup ? 'View team profiles' : 'View profile',
+      label: isGroup ? 'View Team Profiles' : 'View Profile',
       icon: <Icon icon={UserRound} size="sm" />,
       onSelect: noop,
     },
@@ -127,7 +127,7 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Avatar example"
+      label="Interactive Avatar Example"
       theme={theme}
       preview={
         <div

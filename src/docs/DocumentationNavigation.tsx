@@ -79,7 +79,7 @@ export function DocumentationNavigation({
   );
 
   return (
-    <aside className="sidebar" aria-label="Documentation navigation">
+    <aside className="sidebar" aria-label="Documentation Navigation">
       <div className="sidebar-theme-indicator" aria-live="polite">
         <span className="sidebar-eyebrow">Theme</span>
         <strong>{getProductThemeLabel(theme)}</strong>

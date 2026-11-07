@@ -58,7 +58,7 @@ function FormExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Form example"
+      label="Interactive Form Example"
       theme={theme}
       preview={
         <Form

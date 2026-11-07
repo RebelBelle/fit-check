@@ -70,7 +70,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="Interactive Dropdown example"
+      label="Interactive Dropdown Example"
       theme={theme}
       preview={
         <Dropdown
@@ -80,7 +80,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
           triggerContent={
             avatarTrigger ? <Avatar name="Darth Vader" size="md" /> : undefined
           }
-          label={avatarTrigger ? 'Darth Vader profile' : 'Actions'}
+          label={avatarTrigger ? 'Darth Vader Profile' : 'Actions'}
           closeOnBlur={false}
         />
       }
@@ -114,7 +114,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
       }
       code={createCodeSample(
         'Dropdown',
-        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${avatarTrigger ? ' label="Darth Vader profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
+        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${avatarTrigger ? ' label="Darth Vader Profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
       )}
     />
   );

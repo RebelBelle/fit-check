@@ -31,7 +31,7 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
-      label="One-dimensional Flex layout example"
+      label="One-Dimensional Flex Layout Example"
       theme={theme}
       preview={
         <Flex
@@ -40,10 +40,10 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
           alignItems={alignItems}
           justifyContent={justifyContent}>
           <Flex className="flex-example-copy" direction="column" gap="sm">
-            <strong>Weekly summary</strong>
+            <strong>Weekly Summary</strong>
             <p>Receive a concise overview of product activity</p>
           </Flex>
-          <Switch label="Email updates" />
+          <Switch label="Email Updates" />
         </Flex>
       }
       inspector={
@@ -66,7 +66,7 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
         'Flex',
         propsText,
         undefined,
-        '<Flex direction="column" gap="sm">\n  <strong>Weekly summary</strong>\n  <p>Receive a concise overview of product activity</p>\n</Flex>\n<Switch label="Email updates" />',
+        '<Flex direction="column" gap="sm">\n  <strong>Weekly Summary</strong>\n  <p>Receive a concise overview of product activity</p>\n</Flex>\n<Switch label="Email Updates" />',
       )}
     />
   );

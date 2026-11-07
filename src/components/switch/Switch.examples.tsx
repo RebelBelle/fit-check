@@ -12,7 +12,7 @@ import type { ExampleModule } from '../../docs/types';
 
 const switchContract = validateComponentContract(switchContractData);
 
-const switchLabel = 'Email notifications';
+const switchLabel = 'Email Notifications';
 const labelPositions = getContractVariantOptions<SwitchLabelPosition>(
   switchContract,
   'labelPosition',

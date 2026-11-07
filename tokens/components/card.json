@@ -2,7 +2,7 @@
   "card": {
     "shadow": { "$type": "shadow", "$value": "{elevation.md}" },
     "radius": { "$type": "dimension", "$value": "{radius.lg}" },
-    "padding": { "$type": "dimension", "$value": "{space.inline.lg}" },
+    "padding": { "$type": "dimension", "$value": "{container.padding}" },
     "image-aspect-ratio": { "$type": "number", "$value": 1.78 },
     "image-color-1": {
       "$type": "color",
@@ -10,7 +10,10 @@
     },
     "image-color-2": { "$type": "color", "$value": "{action.accent-ink}" },
     "image-color-3": { "$type": "color", "$value": "{surface.accent-subtle}" },
-    "title-font-size": { "$type": "dimension", "$value": "{font-size.lg}" },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{typography.title.font-size}"
+    },
     "title-color": { "$type": "color", "$value": "{text.default}" }
   }
 }
