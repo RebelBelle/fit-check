@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-08 — Themes as seeds and bases
+
+- Theme files hold color seeds and a few base sizes; the token build generates every color, spacing, size, type, and radius step from them.
+
 ## 2026-11-07 — Single source of scope
 
 - `PLAN.md` owns project scope; `AGENTS.md` owns working rules and defers to the plan for what to build.

@@ -11,7 +11,7 @@
       "$type": "color",
       "$value": "{action.primary.background}"
     },
-    "image-color-2": { "$type": "color", "$value": "{action.accent-ink}" },
+    "image-color-2": { "$type": "color", "$value": "{surface.accent-strong}" },
     "image-color-3": { "$type": "color", "$value": "{surface.accent-subtle}" },
     "title-font-size": {
       "$type": "dimension",

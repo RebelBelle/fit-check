@@ -20,24 +20,28 @@
     }
   },
   "border-radius": {
-    "sm": {
-      "$type": "dimension",
-      "$value": {
-        "value": 0.25,
-        "unit": "rem"
-      }
-    },
-    "md": {
+    "base": {
       "$type": "dimension",
       "$value": {
         "value": 0.5,
         "unit": "rem"
       }
-    },
-    "lg": {
+    }
+  },
+  "space": {
+    "unit": {
       "$type": "dimension",
       "$value": {
-        "value": 1.5,
+        "value": 0.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "font-size": {
+    "base": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
         "unit": "rem"
       }
     }

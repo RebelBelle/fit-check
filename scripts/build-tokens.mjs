@@ -48,6 +48,32 @@ const scaleSteps = {
 const shadowStep = 950;
 const shadowAlphas = [8, 10, 14, 16];
 
+// Like Bootstrap's $spacer, each theme sets a few base sizes and the build
+// multiplies them into named steps. Change a base to rescale everything that
+// uses it. Control heights step by 8px at the default unit.
+const dimensionScales = [
+  {
+    base: 'space.unit',
+    target: 'space',
+    steps: { xs: 1, sm: 2, md: 3, lg: 4, xl: 6 },
+  },
+  {
+    base: 'space.unit',
+    target: 'size.control',
+    steps: { sm: 8, md: 10, lg: 12 },
+  },
+  {
+    base: 'font-size.base',
+    target: 'font-size',
+    steps: { xs: 0.75, sm: 0.875, md: 1, lg: 1.25, xl: 1.5 },
+  },
+  {
+    base: 'border-radius.base',
+    target: 'border-radius',
+    steps: { sm: 0.5, md: 1, lg: 3 },
+  },
+];
+
 // The action step is the lightest shade of each seed that keeps white text at
 // WCAG AA, so filled buttons stay as bright as the hue allows. Blues and
 // purples land lighter than greens. Action hover sits a fixed amount darker.
@@ -155,6 +181,27 @@ StyleDictionary.registerPreprocessor({
           },
         ]),
       );
+    }
+    for (const { base, target, steps } of dimensionScales) {
+      const baseToken = base
+        .split('.')
+        .reduce((node, key) => node?.[key], tokens);
+      if (!baseToken?.$value) continue;
+      const parent = target
+        .split('.')
+        .reduce((node, key) => (node[key] ??= {}), tokens);
+      for (const [step, multiplier] of Object.entries(steps)) {
+        parent[step] = {
+          $type: 'dimension',
+          $value: {
+            value: Number((baseToken.$value.value * multiplier).toFixed(4)),
+            unit: baseToken.$value.unit,
+          },
+          $extensions: generatedFrom(base),
+          filePath: baseToken.filePath,
+          isSource: true,
+        };
+      }
     }
     return tokens;
   },

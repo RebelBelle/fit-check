@@ -14,11 +14,8 @@
         "$type": "color",
         "$value": "{action.primary.hover}"
       },
-      "placeholder": {
-        "$type": "color",
-        "$value": "{border.strong}"
-      },
-      "accent": { "$type": "color", "$value": "{action.accent-ink}" },
+      "placeholder": { "$type": "color", "$value": "{surface.strong}" },
+      "accent": { "$type": "color", "$value": "{surface.accent-strong}" },
       "danger": { "$type": "color", "$value": "{danger}" }
     },
     "border": {

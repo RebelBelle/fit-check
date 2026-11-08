@@ -23,7 +23,7 @@
     "border-color": { "$type": "color", "$value": "{border.default}" },
     "surface": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
-    "backdrop-color": { "$type": "color", "$value": "{text.default}" },
+    "backdrop-color": { "$type": "color", "$value": "{overlay.backdrop}" },
     "backdrop-blur": { "$type": "dimension", "$value": "{overlay.blur}" },
     "backdrop-opacity": { "$type": "number", "$value": "{overlay.opacity}" },
     "shadow": { "$type": "shadow", "$value": "{elevation.lg}" },
