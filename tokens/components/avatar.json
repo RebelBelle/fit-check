@@ -1,15 +1,5 @@
 {
   "avatar": {
-    "size": {
-      "sm": { "$type": "dimension", "$value": "{control.sm.height}" },
-      "md": { "$type": "dimension", "$value": "{control.md.height}" },
-      "lg": { "$type": "dimension", "$value": "{control.lg.height}" }
-    },
-    "font-size": {
-      "sm": { "$type": "dimension", "$value": "{control.sm.font-size}" },
-      "md": { "$type": "dimension", "$value": "{control.md.font-size}" },
-      "lg": { "$type": "dimension", "$value": "{control.lg.font-size}" }
-    },
     "radius": { "$type": "dimension", "$value": "{radius.full}" },
     "foreground": {
       "$type": "color",

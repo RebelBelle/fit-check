@@ -175,19 +175,16 @@
   ],
   "tokens": [
     "form.gap",
-    "form.sm.label-font-size",
-    "form.sm.message-font-size",
-    "form.md.label-font-size",
-    "form.md.message-font-size",
-    "form.lg.label-font-size",
-    "form.lg.message-font-size",
+    "control.sm.font-size",
+    "control.md.font-size",
+    "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
     "form.error.foreground",
     "form.choice.radius",
-    "form.choice.sm.indicator-size",
-    "form.choice.md.indicator-size",
-    "form.choice.lg.indicator-size"
+    "control.sm.indicator-size",
+    "control.md.indicator-size",
+    "control.lg.indicator-size"
   ],
   "composition": [
     "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."

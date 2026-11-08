@@ -3,66 +3,88 @@
  */
 
 .product-theme-scope[data-product-theme='theme-1'] {
-  --product-radius-control: 0.625rem; /* tokens/shared.json › radius › control */
-  --product-radius-sm: 0.25rem; /* tokens/semantic.json › radius › sm → tokens/themes/theme-1.json › border-radius › sm */
-  --product-radius-md: 0.5rem; /* tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
-  --product-radius-lg: 1.5rem; /* tokens/semantic.json › radius › lg → tokens/themes/theme-1.json › border-radius › lg */
-  --product-radius-full: 9999px; /* tokens/semantic.json › radius › full → tokens/shared.json › border-radius › full */
+  --product-action-primary-background: oklch(0.5850 0.2371 295.00); /* tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-1.json › color › brand › seed */
+  --product-action-primary-hover: oklch(0.5250 0.2172 295.00); /* tokens/semantic.json › action › primary › hover → generated color › brand › action-hover from tokens/themes/theme-1.json › color › brand › seed */
+  --product-action-primary-foreground: oklch(1.0000 0.0000 260.00); /* tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-action-accent-ink: oklch(0.4200 0.1738 295.00); /* tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-surface-default: oklch(1.0000 0.0000 260.00); /* tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-surface-hover: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-surface-accent-subtle: oklch(0.9700 0.0158 295.00); /* tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-text-default: oklch(0.2600 0.0014 260.00); /* tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-text-muted: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-border-default: oklch(0.8800 0.0008 260.00); /* tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-border-strong: oklch(0.8000 0.0013 260.00); /* tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-motion-duration-fast: 180ms; /* tokens/semantic.json › motion › duration › fast → tokens/shared.json › duration › fast */
-  --product-motion-duration-slow: 500ms; /* tokens/semantic.json › motion › duration › slow → tokens/shared.json › duration › slow */
+  --product-focus-ring: oklch(0.5800 0.2400 295.00); /* tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-disabled-surface: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-disabled-text: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-radius-sm: 0.25rem; /* tokens/semantic.json › radius › sm → tokens/themes/theme-1.json › border-radius › sm */
+  --product-radius-md: 0.5rem; /* tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
+  --product-radius-lg: 1.5rem; /* tokens/semantic.json › radius › lg → tokens/themes/theme-1.json › border-radius › lg */
+  --product-radius-full: 9999px; /* tokens/semantic.json › radius › full */
+  --product-motion-duration-fast: 180ms; /* tokens/semantic.json › motion › duration › fast */
+  --product-motion-duration-slow: 500ms; /* tokens/semantic.json › motion › duration › slow */
+  --product-motion-duration-loop: 800ms; /* tokens/semantic.json › motion › duration › loop */
+  --product-motion-enter-offset: 0.5rem; /* tokens/semantic.json › motion › enter-offset */
+  --product-motion-easing-spring: cubic-bezier(0.16, 1, 0.3, 1); /* tokens/semantic.json › motion › easing › spring */
   --product-control-background: oklch(1.0000 0.0000 260.00); /* tokens/semantic.json › control › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-foreground: oklch(0.2600 0.0014 260.00); /* tokens/semantic.json › control › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-placeholder: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › control › placeholder → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-border: oklch(0.6600 0.0023 260.00); /* tokens/semantic.json › control › border → generated color › neutral › 500 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-border-hover: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › control › border-hover → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-border-invalid: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › control › border-invalid → tokens/shared.json › color › danger */
-  --product-control-border-width: 1px; /* tokens/semantic.json › control › border-width → tokens/shared.json › border-width › default */
-  --product-control-focus-width: 2px; /* tokens/semantic.json › control › focus-width → tokens/shared.json › border-width › focus */
+  --product-control-border-width: 1px; /* tokens/semantic.json › control › border-width */
+  --product-control-focus-width: 2px; /* tokens/semantic.json › control › focus-width */
+  --product-control-press-offset: 1px; /* tokens/semantic.json › control › press-offset */
+  --product-control-focus-offset: 3px; /* tokens/semantic.json › control › focus-offset */
   --product-control-focus: oklch(0.5800 0.2400 295.00); /* tokens/semantic.json › control › focus → tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-1.json › color › brand › seed */
   --product-control-disabled-background: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › control › disabled › background → tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-disabled-foreground: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-control-disabled-border: oklch(0.8800 0.0008 260.00); /* tokens/semantic.json › control › disabled › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-control-radius: 0.625rem; /* tokens/semantic.json › control › radius → tokens/shared.json › radius › control */
+  --product-control-radius: 0.625rem; /* tokens/semantic.json › control › radius */
   --product-control-gap: 0.375rem; /* tokens/semantic.json › control › gap → tokens/shared.json › space › stack › xs */
-  --product-control-sm-font-size: 0.75rem; /* tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-control-sm-height: 2rem; /* tokens/semantic.json › control › sm › height → tokens/shared.json › size › control › sm */
+  --product-control-sm-font-size: 0.75rem; /* tokens/semantic.json › control › sm › font-size */
+  --product-control-sm-height: 2rem; /* tokens/semantic.json › control › sm › height */
   --product-control-sm-padding-inline: 0.75rem; /* tokens/semantic.json › control › sm › padding-inline → tokens/shared.json › space › inline › sm */
-  --product-control-sm-indicator-size: 0.875rem; /* tokens/semantic.json › control › sm › indicator-size → tokens/shared.json › size › indicator › sm */
-  --product-control-md-font-size: 0.875rem; /* tokens/semantic.json › control › md › font-size → tokens/shared.json › font-size › sm */
-  --product-control-md-height: 2.5rem; /* tokens/semantic.json › control › md › height → tokens/shared.json › size › control › md */
+  --product-control-sm-indicator-size: 0.875rem; /* tokens/semantic.json › control › sm › indicator-size */
+  --product-control-md-font-size: 0.875rem; /* tokens/semantic.json › control › md › font-size */
+  --product-control-md-height: 2.5rem; /* tokens/semantic.json › control › md › height */
   --product-control-md-padding-inline: 1rem; /* tokens/semantic.json › control › md › padding-inline → tokens/shared.json › space › inline › md */
-  --product-control-md-indicator-size: 1rem; /* tokens/semantic.json › control › md › indicator-size → tokens/shared.json › size › indicator › md */
-  --product-control-lg-font-size: 1rem; /* tokens/semantic.json › control › lg › font-size → tokens/shared.json › font-size › md */
-  --product-control-lg-height: 2.875rem; /* tokens/semantic.json › control › lg › height → tokens/shared.json › size › control › lg */
+  --product-control-md-indicator-size: 1rem; /* tokens/semantic.json › control › md › indicator-size */
+  --product-control-lg-font-size: 1rem; /* tokens/semantic.json › control › lg › font-size */
+  --product-control-lg-height: 2.875rem; /* tokens/semantic.json › control › lg › height */
   --product-control-lg-padding-inline: 1.25rem; /* tokens/semantic.json › control › lg › padding-inline → tokens/shared.json › space › inline › lg */
-  --product-control-lg-indicator-size: 1.25rem; /* tokens/semantic.json › control › lg › indicator-size → tokens/shared.json › size › indicator › lg */
+  --product-control-lg-indicator-size: 1.25rem; /* tokens/semantic.json › control › lg › indicator-size */
+  --product-container-padding: 1.25rem; /* tokens/semantic.json › container › padding → tokens/shared.json › space › inline › lg */
+  --product-container-margin: 1rem; /* tokens/semantic.json › container › margin → tokens/shared.json › space › inline › md */
+  --product-container-max-width-sm: 18.75rem; /* tokens/semantic.json › container › max-width › sm */
+  --product-container-max-width-md: 31.25rem; /* tokens/semantic.json › container › max-width › md */
+  --product-container-max-width-lg: 50rem; /* tokens/semantic.json › container › max-width › lg */
+  --product-media-aspect-ratio: 1.78; /* tokens/semantic.json › media › aspect-ratio */
+  --product-overlay-blur: 0.25rem; /* tokens/semantic.json › overlay › blur */
+  --product-overlay-opacity: 0.5; /* tokens/semantic.json › overlay › opacity */
+  --product-icon-size-sm: 1rem; /* tokens/semantic.json › icon-size › sm */
+  --product-icon-size-md: 1.25rem; /* tokens/semantic.json › icon-size › md */
+  --product-icon-size-lg: 1.5rem; /* tokens/semantic.json › icon-size › lg */
   --product-layout-gap-sm: 0.375rem; /* tokens/semantic.json › layout › gap › sm → tokens/shared.json › space › stack › xs */
   --product-layout-gap-md: 0.75rem; /* tokens/semantic.json › layout › gap › md → tokens/shared.json › space › inline › sm */
   --product-layout-gap-lg: 1rem; /* tokens/semantic.json › layout › gap › lg → tokens/shared.json › space › inline › md */
-  --product-avatar-size-sm: 2rem; /* tokens/components/avatar.json › avatar › size › sm → tokens/semantic.json › control › sm › height → tokens/shared.json › size › control › sm */
-  --product-avatar-size-md: 2.5rem; /* tokens/components/avatar.json › avatar › size › md → tokens/semantic.json › control › md › height → tokens/shared.json › size › control › md */
-  --product-avatar-size-lg: 2.875rem; /* tokens/components/avatar.json › avatar › size › lg → tokens/semantic.json › control › lg › height → tokens/shared.json › size › control › lg */
-  --product-avatar-font-size-sm: 0.75rem; /* tokens/components/avatar.json › avatar › font-size › sm → tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-avatar-font-size-md: 0.875rem; /* tokens/components/avatar.json › avatar › font-size › md → tokens/semantic.json › control › md › font-size → tokens/shared.json › font-size › sm */
-  --product-avatar-font-size-lg: 1rem; /* tokens/components/avatar.json › avatar › font-size › lg → tokens/semantic.json › control › lg › font-size → tokens/shared.json › font-size › md */
-  --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full → tokens/shared.json › border-radius › full */
+  --product-elevation-md: 0px 4px 10px 0px oklch(0.2600 0.0014 260.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0014 260.00 / 0.08); /* tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
+  --product-elevation-lg: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
+  --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
+  --product-typography-title-font-size: 1.125rem; /* tokens/semantic.json › typography › title › font-size */
+  --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-avatar-background-primary: oklch(0.5850 0.2371 295.00); /* tokens/components/avatar.json › avatar › background › primary → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-1.json › color › brand › seed */
   --product-avatar-background-primary-hover: oklch(0.5250 0.2172 295.00); /* tokens/components/avatar.json › avatar › background › primary-hover → tokens/semantic.json › action › primary › hover → generated color › brand › action-hover from tokens/themes/theme-1.json › color › brand › seed */
   --product-avatar-background-placeholder: oklch(0.8000 0.0013 260.00); /* tokens/components/avatar.json › avatar › background › placeholder → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-avatar-background-accent: oklch(0.4200 0.1738 295.00); /* tokens/components/avatar.json › avatar › background › accent → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-avatar-background-danger: oklch(0.5800 0.2200 27.00); /* tokens/components/avatar.json › avatar › background › danger → tokens/semantic.json › danger → tokens/shared.json › color › danger */
-  --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border › width → tokens/semantic.json › control › border-width → tokens/shared.json › border-width › default */
+  --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border › width → tokens/semantic.json › control › border-width */
   --product-avatar-border-color: oklch(0.8800 0.0008 260.00); /* tokens/components/avatar.json › avatar › border › color → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-primary-background: oklch(0.5850 0.2371 295.00); /* tokens/components/button.json › button › primary › background → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-1.json › color › brand › seed */
   --product-button-primary-hover: oklch(0.5250 0.2172 295.00); /* tokens/components/button.json › button › primary › hover → tokens/semantic.json › action › primary › hover → generated color › brand › action-hover from tokens/themes/theme-1.json › color › brand › seed */
   --product-button-primary-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › primary › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-button-primary-shadow: 0px 2px 0px 0px oklch(0.4200 0.1738 295.00); /* tokens/components/button.json › button › primary › shadow → tokens/semantic.json › elevation › edge (uses generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed) */
   --product-button-secondary-background: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › secondary › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-secondary-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/button.json › button › secondary › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-secondary-border: oklch(0.8800 0.0008 260.00); /* tokens/components/button.json › button › secondary › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
@@ -74,67 +96,41 @@
   --product-button-ghost-hover: oklch(0.9700 0.0002 260.00); /* tokens/components/button.json › button › ghost › hover → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/button.json › button › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-accent-ink: oklch(0.4200 0.1738 295.00); /* tokens/components/button.json › button › accent-ink → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
-  --product-button-focus: oklch(0.5800 0.2400 295.00); /* tokens/components/button.json › button › focus → tokens/semantic.json › control › focus → tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-1.json › color › brand › seed */
-  --product-button-disabled-background: oklch(0.9700 0.0002 260.00); /* tokens/components/button.json › button › disabled › background → tokens/semantic.json › control › disabled › background → tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-button-disabled-foreground: oklch(0.5800 0.0028 260.00); /* tokens/components/button.json › button › disabled › foreground → tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-button-radius: 0.625rem; /* tokens/components/button.json › button › radius → tokens/semantic.json › control › radius → tokens/shared.json › radius › control */
-  --product-button-shadow: 0px 1px 2px 0px oklch(0.2600 0.0014 260.00 / 0.07), 0px 1px 1px 0px oklch(0.2600 0.0014 260.00 / 0.04); /* tokens/components/button.json › button › shadow → tokens/semantic.json › elevation › sm → tokens/shared.json › shadow › sm (uses generated color › shadow › 7 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 4 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
-  --product-button-sm-font-size: 0.75rem; /* tokens/components/button.json › button › sm › font-size → tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-button-sm-min-height: 2rem; /* tokens/components/button.json › button › sm › min-height → tokens/semantic.json › control › sm › height → tokens/shared.json › size › control › sm */
-  --product-button-sm-padding-inline: 0.75rem; /* tokens/components/button.json › button › sm › padding-inline → tokens/semantic.json › control › sm › padding-inline → tokens/shared.json › space › inline › sm */
-  --product-button-md-font-size: 0.875rem; /* tokens/components/button.json › button › md › font-size → tokens/semantic.json › control › md › font-size → tokens/shared.json › font-size › sm */
-  --product-button-md-min-height: 2.5rem; /* tokens/components/button.json › button › md › min-height → tokens/semantic.json › control › md › height → tokens/shared.json › size › control › md */
-  --product-button-md-padding-inline: 1rem; /* tokens/components/button.json › button › md › padding-inline → tokens/semantic.json › control › md › padding-inline → tokens/shared.json › space › inline › md */
-  --product-button-lg-font-size: 1rem; /* tokens/components/button.json › button › lg › font-size → tokens/semantic.json › control › lg › font-size → tokens/shared.json › font-size › md */
-  --product-button-lg-min-height: 2.875rem; /* tokens/components/button.json › button › lg › min-height → tokens/semantic.json › control › lg › height → tokens/shared.json › size › control › lg */
-  --product-button-lg-padding-inline: 1.25rem; /* tokens/components/button.json › button › lg › padding-inline → tokens/semantic.json › control › lg › padding-inline → tokens/shared.json › space › inline › lg */
-  --product-card-shadow: 0px 4px 10px 0px oklch(0.2600 0.0014 260.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0014 260.00 / 0.08); /* tokens/components/card.json › card › shadow → tokens/semantic.json › elevation › md → tokens/shared.json › shadow › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
+  --product-button-radius: 0.625rem; /* tokens/components/button.json › button › radius → tokens/semantic.json › control › radius */
+  --product-card-shadow: 0px 4px 10px 0px oklch(0.2600 0.0014 260.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0014 260.00 / 0.08); /* tokens/components/card.json › card › shadow → tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
   --product-card-radius: 1.5rem; /* tokens/components/card.json › card › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-1.json › border-radius › lg */
   --product-card-padding: 1.25rem; /* tokens/components/card.json › card › padding → tokens/semantic.json › container › padding → tokens/shared.json › space › inline › lg */
-  --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image-aspect-ratio → tokens/semantic.json › media › aspect-ratio → tokens/shared.json › aspect-ratio › wide */
+  --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image-aspect-ratio → tokens/semantic.json › media › aspect-ratio */
   --product-card-image-color-1: oklch(0.5850 0.2371 295.00); /* tokens/components/card.json › card › image-color-1 → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-1.json › color › brand › seed */
   --product-card-image-color-2: oklch(0.4200 0.1738 295.00); /* tokens/components/card.json › card › image-color-2 → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-card-image-color-3: oklch(0.9700 0.0158 295.00); /* tokens/components/card.json › card › image-color-3 → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
-  --product-card-title-font-size: 1.125rem; /* tokens/components/card.json › card › title-font-size → tokens/semantic.json › typography › title › font-size → tokens/shared.json › font-size › lg */
+  --product-card-title-font-size: 1.125rem; /* tokens/components/card.json › card › title-font-size → tokens/semantic.json › typography › title › font-size */
   --product-card-title-color: oklch(0.2600 0.0014 260.00); /* tokens/components/card.json › card › title-color → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-dialog-sm-max-width: 18.75rem; /* tokens/components/dialog.json › dialog › sm-max-width → tokens/semantic.json › container › max-width › sm → tokens/shared.json › size › container › sm */
-  --product-dialog-md-max-width: 31.25rem; /* tokens/components/dialog.json › dialog › md-max-width → tokens/semantic.json › container › max-width › md → tokens/shared.json › size › container › md */
-  --product-dialog-lg-max-width: 50rem; /* tokens/components/dialog.json › dialog › lg-max-width → tokens/semantic.json › container › max-width › lg → tokens/shared.json › size › container › lg */
+  --product-dialog-sm-max-width: 18.75rem; /* tokens/components/dialog.json › dialog › sm-max-width → tokens/semantic.json › container › max-width › sm */
+  --product-dialog-md-max-width: 31.25rem; /* tokens/components/dialog.json › dialog › md-max-width → tokens/semantic.json › container › max-width › md */
+  --product-dialog-lg-max-width: 50rem; /* tokens/components/dialog.json › dialog › lg-max-width → tokens/semantic.json › container › max-width › lg */
   --product-dialog-viewport-margin: 1rem; /* tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → tokens/shared.json › space › inline › md */
   --product-dialog-padding: 1.25rem; /* tokens/components/dialog.json › dialog › padding → tokens/semantic.json › container › padding → tokens/shared.json › space › inline › lg */
   --product-dialog-gap: 0.375rem; /* tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → tokens/shared.json › space › stack › xs */
   --product-dialog-radius: 1.5rem; /* tokens/components/dialog.json › dialog › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-1.json › border-radius › lg */
-  --product-dialog-border-width: 1px; /* tokens/components/dialog.json › dialog › border-width → tokens/semantic.json › control › border-width → tokens/shared.json › border-width › default */
+  --product-dialog-border-width: 1px; /* tokens/components/dialog.json › dialog › border-width → tokens/semantic.json › control › border-width */
   --product-dialog-border-color: oklch(0.8800 0.0008 260.00); /* tokens/components/dialog.json › dialog › border-color → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-dialog-surface: oklch(1.0000 0.0000 260.00); /* tokens/components/dialog.json › dialog › surface → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-dialog-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/dialog.json › dialog › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-dialog-backdrop-color: oklch(0.2600 0.0014 260.00); /* tokens/components/dialog.json › dialog › backdrop-color → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-dialog-backdrop-blur: 0.25rem; /* tokens/components/dialog.json › dialog › backdrop-blur → tokens/semantic.json › overlay › blur → tokens/shared.json › blur › sm */
-  --product-dialog-backdrop-opacity: 0.5; /* tokens/components/dialog.json › dialog › backdrop-opacity → tokens/semantic.json › overlay › opacity → tokens/shared.json › opacity › md */
-  --product-dialog-shadow: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/components/dialog.json › dialog › shadow → tokens/semantic.json › elevation › lg → tokens/shared.json › shadow › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
-  --product-dialog-title-font-size: 1.125rem; /* tokens/components/dialog.json › dialog › title-font-size → tokens/semantic.json › typography › title › font-size → tokens/shared.json › font-size › lg */
-  --product-dropdown-shadow: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/components/dropdown.json › dropdown › shadow → tokens/semantic.json › elevation › lg → tokens/shared.json › shadow › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
-  --product-form-choice-radius: 9999px; /* tokens/components/form.json › form › choice › radius → tokens/semantic.json › radius › full → tokens/shared.json › border-radius › full */
-  --product-form-choice-sm-indicator-size: 0.875rem; /* tokens/components/form.json › form › choice › sm › indicator-size → tokens/semantic.json › control › sm › indicator-size → tokens/shared.json › size › indicator › sm */
-  --product-form-choice-md-indicator-size: 1rem; /* tokens/components/form.json › form › choice › md › indicator-size → tokens/semantic.json › control › md › indicator-size → tokens/shared.json › size › indicator › md */
-  --product-form-choice-lg-indicator-size: 1.25rem; /* tokens/components/form.json › form › choice › lg › indicator-size → tokens/semantic.json › control › lg › indicator-size → tokens/shared.json › size › indicator › lg */
+  --product-dialog-backdrop-blur: 0.25rem; /* tokens/components/dialog.json › dialog › backdrop-blur → tokens/semantic.json › overlay › blur */
+  --product-dialog-backdrop-opacity: 0.5; /* tokens/components/dialog.json › dialog › backdrop-opacity → tokens/semantic.json › overlay › opacity */
+  --product-dialog-shadow: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/components/dialog.json › dialog › shadow → tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
+  --product-dialog-title-font-size: 1.125rem; /* tokens/components/dialog.json › dialog › title-font-size → tokens/semantic.json › typography › title › font-size */
+  --product-form-choice-radius: 9999px; /* tokens/components/form.json › form › choice › radius → tokens/semantic.json › radius › full */
   --product-form-gap: 0.375rem; /* tokens/components/form.json › form › gap → tokens/semantic.json › control › gap → tokens/shared.json › space › stack › xs */
-  --product-form-sm-label-font-size: 0.75rem; /* tokens/components/form.json › form › sm › label-font-size → tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-form-sm-message-font-size: 0.75rem; /* tokens/components/form.json › form › sm › message-font-size → tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-form-md-label-font-size: 0.875rem; /* tokens/components/form.json › form › md › label-font-size → tokens/semantic.json › control › md › font-size → tokens/shared.json › font-size › sm */
-  --product-form-md-message-font-size: 0.75rem; /* tokens/components/form.json › form › md › message-font-size → tokens/semantic.json › control › sm › font-size → tokens/shared.json › font-size › xs */
-  --product-form-lg-label-font-size: 1rem; /* tokens/components/form.json › form › lg › label-font-size → tokens/semantic.json › control › lg › font-size → tokens/shared.json › font-size › md */
-  --product-form-lg-message-font-size: 0.875rem; /* tokens/components/form.json › form › lg › message-font-size → tokens/semantic.json › control › md › font-size → tokens/shared.json › font-size › sm */
   --product-form-label-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/form.json › form › label › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-form-hint-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/form.json › form › hint › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-form-error-foreground: oklch(0.5800 0.2200 27.00); /* tokens/components/form.json › form › error › foreground → tokens/semantic.json › danger → tokens/shared.json › color › danger */
   --product-form-field-gap: 1rem; /* tokens/components/form.json › form › field-gap → tokens/semantic.json › layout › gap › lg → tokens/shared.json › space › inline › md */
   --product-form-header-gap: 0.375rem; /* tokens/components/form.json › form › header-gap → tokens/semantic.json › layout › gap › sm → tokens/shared.json › space › stack › xs */
   --product-form-actions-gap: 0.75rem; /* tokens/components/form.json › form › actions-gap → tokens/semantic.json › layout › gap › md → tokens/shared.json › space › inline › sm */
-  --product-form-title-font-size: 1.125rem; /* tokens/components/form.json › form › title-font-size → tokens/semantic.json › typography › title › font-size → tokens/shared.json › font-size › lg */
+  --product-form-title-font-size: 1.125rem; /* tokens/components/form.json › form › title-font-size → tokens/semantic.json › typography › title › font-size */
   --product-form-title-color: oklch(0.2600 0.0014 260.00); /* tokens/components/form.json › form › title-color → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-form-description-color: oklch(0.5000 0.0027 260.00); /* tokens/components/form.json › form › description-color → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-icon-sm-size: 1rem; /* tokens/components/icon.json › icon › sm › size → tokens/semantic.json › icon-size › sm → tokens/shared.json › size › icon › sm */
-  --product-icon-md-size: 1.25rem; /* tokens/components/icon.json › icon › md › size → tokens/semantic.json › icon-size › md → tokens/shared.json › size › icon › md */
-  --product-icon-lg-size: 1.5rem; /* tokens/components/icon.json › icon › lg › size → tokens/semantic.json › icon-size › lg → tokens/shared.json › size › icon › lg */
 }

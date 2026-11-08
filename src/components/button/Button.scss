@@ -1,49 +1,50 @@
 .button {
   align-items: center;
-  border: 1px solid transparent;
+  border: var(--product-control-border-width) solid transparent;
   border-radius: var(--product-button-radius);
   cursor: pointer;
   display: inline-flex;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--product-typography-font-weight-strong);
   justify-content: center;
   line-height: 1;
   position: relative;
   transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease,
-    box-shadow 140ms ease,
-    transform 140ms ease;
+    background-color var(--product-motion-duration-fast) ease,
+    border-color var(--product-motion-duration-fast) ease,
+    color var(--product-motion-duration-fast) ease,
+    box-shadow var(--product-motion-duration-fast) ease,
+    transform var(--product-motion-duration-fast) ease;
   white-space: nowrap;
 
   &:focus-visible,
   &.is-focused {
-    outline: 3px solid var(--product-button-focus);
-    outline-offset: 3px;
+    outline: var(--product-control-focus-width) solid
+      var(--product-control-focus);
+    outline-offset: var(--product-control-focus-offset);
   }
 
   &:active:not(:disabled),
   &.is-active:not(:disabled) {
-    transform: translateY(1px);
+    transform: translateY(var(--product-control-press-offset));
   }
 
   &.button-sm {
-    font-size: var(--product-button-sm-font-size);
-    min-height: var(--product-button-sm-min-height);
-    padding: 0 var(--product-button-sm-padding-inline);
+    font-size: var(--product-control-sm-font-size);
+    min-height: var(--product-control-sm-height);
+    padding: 0 var(--product-control-sm-padding-inline);
   }
 
   &.button-md {
-    font-size: var(--product-button-md-font-size);
-    min-height: var(--product-button-md-min-height);
-    padding: 0 var(--product-button-md-padding-inline);
+    font-size: var(--product-control-md-font-size);
+    min-height: var(--product-control-md-height);
+    padding: 0 var(--product-control-md-padding-inline);
   }
 
   &.button-lg {
-    font-size: var(--product-button-lg-font-size);
-    min-height: var(--product-button-lg-min-height);
-    padding: 0 var(--product-button-lg-padding-inline);
+    font-size: var(--product-control-lg-font-size);
+    min-height: var(--product-control-lg-height);
+    padding: 0 var(--product-control-lg-padding-inline);
   }
 
   &.button-primary {
@@ -91,18 +92,18 @@
   }
 
   &.button:is(:disabled, .is-disabled) {
-    background: var(--product-button-disabled-background);
+    background: var(--product-control-disabled-background);
     border-color: transparent;
     box-shadow: none;
-    color: var(--product-button-disabled-foreground);
+    color: var(--product-control-disabled-foreground);
     cursor: not-allowed;
     transform: none;
   }
 
   &.button-icon {
-    min-height: var(--product-button-md-min-height);
+    min-height: var(--product-control-md-height);
     padding: 0;
-    width: var(--product-button-md-min-height);
+    width: var(--product-control-md-height);
   }
 
   &.is-loading {
@@ -114,7 +115,8 @@
   }
 
   &-loading-icon {
-    animation: button-spinner 800ms linear infinite;
+    animation: button-spinner var(--product-motion-duration-loop) linear
+      infinite;
     inset-block-start: 50%;
     inset-inline-start: 50%;
     position: absolute;

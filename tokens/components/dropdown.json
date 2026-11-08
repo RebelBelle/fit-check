@@ -1,5 +1,0 @@
-{
-  "dropdown": {
-    "shadow": { "$type": "shadow", "$value": "{elevation.lg}" }
-  }
-}

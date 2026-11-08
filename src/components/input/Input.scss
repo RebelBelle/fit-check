@@ -1,6 +1,6 @@
 .form-group {
-  --form-label-font-size: var(--product-form-md-label-font-size);
-  --form-message-font-size: var(--product-form-md-message-font-size);
+  --form-label-font-size: var(--product-control-md-font-size);
+  --form-message-font-size: var(--product-control-sm-font-size);
   --form-control-height: var(--product-control-md-height);
   --input-font-size: var(--product-control-md-font-size);
   --input-padding-inline: var(--product-control-md-padding-inline);
@@ -10,16 +10,16 @@
   text-align: start;
 
   &[data-size='sm'] {
-    --form-label-font-size: var(--product-form-sm-label-font-size);
-    --form-message-font-size: var(--product-form-sm-message-font-size);
+    --form-label-font-size: var(--product-control-sm-font-size);
+    --form-message-font-size: var(--product-control-sm-font-size);
     --form-control-height: var(--product-control-sm-height);
     --input-font-size: var(--product-control-sm-font-size);
     --input-padding-inline: var(--product-control-sm-padding-inline);
   }
 
   &[data-size='lg'] {
-    --form-label-font-size: var(--product-form-lg-label-font-size);
-    --form-message-font-size: var(--product-form-lg-message-font-size);
+    --form-label-font-size: var(--product-control-lg-font-size);
+    --form-message-font-size: var(--product-control-md-font-size);
     --form-control-height: var(--product-control-lg-height);
     --input-font-size: var(--product-control-lg-font-size);
     --input-padding-inline: var(--product-control-lg-padding-inline);
@@ -29,6 +29,13 @@
 .form-label {
   color: var(--product-form-label-foreground);
   font-size: var(--form-label-font-size);
+
+  // Decorative marker: the empty alt text keeps it out of the accessible name,
+  // and the control's native required state is what assistive tech announces.
+  &[data-required]::after {
+    color: var(--product-form-error-foreground);
+    content: ' *' / '';
+  }
 }
 
 .form-message {
@@ -94,7 +101,7 @@
   .is-active &:not(:disabled) {
     --input-border: var(--product-control-border-hover);
 
-    transform: translateY(1px);
+    transform: translateY(var(--product-control-press-offset));
   }
 
   &:disabled {

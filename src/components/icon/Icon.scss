@@ -4,14 +4,14 @@
   inline-size: var(--icon-size);
 
   &-sm {
-    --icon-size: var(--product-icon-sm-size);
+    --icon-size: var(--product-icon-size-sm);
   }
 
   &-md {
-    --icon-size: var(--product-icon-md-size);
+    --icon-size: var(--product-icon-size-md);
   }
 
   &-lg {
-    --icon-size: var(--product-icon-lg-size);
+    --icon-size: var(--product-icon-size-lg);
   }
 }

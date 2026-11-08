@@ -11,7 +11,17 @@ export default {
       files: ['src/components/**/*.scss'],
       rules: {
         'scale-unlimited/declaration-strict-value': [
-          ['/color$/', 'border-radius', 'box-shadow', 'font-size', 'padding'],
+          [
+            '/color$/',
+            '/^border(-.+)?-width$/',
+            'border-radius',
+            'box-shadow',
+            'font-size',
+            'font-weight',
+            'outline-offset',
+            'outline-width',
+            'padding',
+          ],
           {
             expandShorthand: true,
             ignoreKeywords: ['transparent', 'currentColor', 'inherit', 'none'],
@@ -19,6 +29,14 @@ export default {
             ignoreVariables: true,
             message: 'Use a design token (var(--product-*)).',
           },
+        ],
+        // Shorthands the strict-value plugin cannot expand.
+        'declaration-property-value-disallowed-list': [
+          {
+            '/^(animation|transition)/': ['/\\d(ms|s)\\b/', '/cubic-bezier/'],
+            '/^(border|outline|transform)$/': ['/\\d+(px|rem|em)/'],
+          },
+          { message: 'Use a design token (var(--product-*)).' },
         ],
       },
     },

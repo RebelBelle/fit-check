@@ -79,8 +79,8 @@
   }
 
   &-input:checked + &-track {
-    background: var(--product-button-primary-background);
-    border-color: var(--product-button-primary-background);
+    background: var(--product-action-primary-background);
+    border-color: var(--product-action-primary-background);
   }
 
   &-input:checked + &-track &-thumb {
@@ -104,12 +104,12 @@
 
   &-input:active:not(:disabled) + &-track,
   &.is-active &-track {
-    transform: translateY(1px);
+    transform: translateY(var(--product-control-press-offset));
   }
 
   &-input:checked:hover + &-track,
   &.is-hovered &-input:checked + &-track {
-    border-color: var(--product-button-primary-hover);
+    border-color: var(--product-action-primary-hover);
   }
 
   &-input:disabled + &-track {

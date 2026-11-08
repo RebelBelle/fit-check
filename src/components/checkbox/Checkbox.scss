@@ -13,7 +13,7 @@
 }
 
 .form-check-input {
-  --form-check-size: var(--product-form-choice-md-indicator-size);
+  --form-check-size: var(--product-control-md-indicator-size);
 
   appearance: none;
   background-color: var(--product-control-background);
@@ -30,11 +30,11 @@
   position: relative;
 
   &[data-size='sm'] {
-    --form-check-size: var(--product-form-choice-sm-indicator-size);
+    --form-check-size: var(--product-control-sm-indicator-size);
   }
 
   &[data-size='lg'] {
-    --form-check-size: var(--product-form-choice-lg-indicator-size);
+    --form-check-size: var(--product-control-lg-indicator-size);
   }
 
   &:hover:not(:disabled) {
@@ -44,7 +44,7 @@
   &:active:not(:disabled),
   .is-active &:not(:disabled) {
     border-color: var(--product-control-border-hover);
-    transform: translateY(1px);
+    transform: translateY(var(--product-control-press-offset));
   }
 
   &:focus-visible {

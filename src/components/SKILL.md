@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Tokens: `avatar.size.sm`, `avatar.size.md`, `avatar.size.lg`, `avatar.font-size.sm`, `avatar.font-size.md`, `avatar.font-size.lg`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`
 
 ### Button
 
@@ -137,7 +137,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.radius`, `button.shadow`, `button.sm.font-size`, `button.sm.min-height`, `button.sm.padding-inline`, `button.md.font-size`, `button.md.min-height`, `button.md.padding-inline`, `button.lg.font-size`, `button.lg.min-height`, `button.lg.padding-inline`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`
 
 ### Button Icon
 
@@ -194,7 +194,7 @@ Layout:
 - Uses the ghost button visual treatment; the Icon child sets the icon size.
 - The Tooltip wrapper positions its content relative to the button and viewport.
 
-Tokens: `button.radius`, `button.focus`, `button.disabled.background`, `button.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.md.font-size`, `button.md.min-height`
+Tokens: `button.radius`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `control.md.height`
 
 ### Card
 
@@ -313,7 +313,7 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
-Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Checkbox Group
 
@@ -386,7 +386,7 @@ Layout:
 - Uses a fieldset and legend to group the choices.
 - Vertical orientation stacks choices; horizontal orientation wraps them in a row.
 
-Tokens: `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`, `form.gap`, `form.sm.label-font-size`, `form.md.label-font-size`, `form.lg.label-font-size`, `form.sm.message-font-size`, `form.md.message-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Dialog
 
@@ -505,7 +505,7 @@ Layout:
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
 
-Tokens: `dropdown.shadow`
+Tokens: `elevation.lg`
 
 ### Flex
 
@@ -710,7 +710,7 @@ Layout:
 - Icon does not shrink inside flex layouts.
 - Color inherits from surrounding text through currentColor.
 
-Tokens: `icon.sm.size`, `icon.md.size`, `icon.lg.size`
+Tokens: `icon-size.sm`, `icon-size.md`, `icon-size.lg`
 
 ### Input
 
@@ -742,7 +742,7 @@ Behavior:
 - Uses the supplied id or generates one with useId, then links the visible label to the input.
 - Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.
 - Applies native input attributes such as name, value, defaultValue, onChange, placeholder, and type to the input.
-- Forwards required to the native input and shows an aria-hidden asterisk beside the label when required.
+- Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses standard native input behavior, including browser validation.
 
 Accessibility:
@@ -768,7 +768,7 @@ Layout:
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
 
-Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Radio Group
 
@@ -841,7 +841,7 @@ Layout:
 - Uses a fieldset and legend to group the options.
 - Vertical orientation stacks options; horizontal orientation places them in a wrapping row.
 
-Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `form.choice.sm.indicator-size`, `form.choice.md.indicator-size`, `form.choice.lg.indicator-size`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`
 
 ### Select
 
@@ -891,7 +891,7 @@ Behavior:
 - Uses the supplied id or generates one with useId, then links the visible label to the select.
 - Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.
 - Applies standard native select attributes such as name, value, defaultValue, onChange, and autoComplete to the select.
-- Forwards required to the native select and shows an aria-hidden asterisk beside the label when required.
+- Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native select behavior, including browser validation and platform keyboard and option selection behavior.
 
 Accessibility:
@@ -919,7 +919,7 @@ Layout:
 - Displays a decorative downward caret over the select; the native control remains responsible for selection behavior.
 - The selected size sets the label and message font sizes and the select text size, padding, and minimum height.
 
-Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Switch
 
@@ -1069,7 +1069,7 @@ Behavior:
 - Uses the supplied id or generates one with useId, then links the visible label to the textarea.
 - Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.
 - Applies standard native textarea attributes such as name, value, defaultValue, onChange, placeholder, rows, and cols to the textarea.
-- Forwards required to the native textarea and shows an aria-hidden asterisk beside the label when required.
+- Forwards required to the native textarea and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native textarea behavior, including browser validation and text editing.
 
 Accessibility:
@@ -1096,7 +1096,7 @@ Layout:
 - The selected size sets label and message font sizes and the textarea text size and padding.
 - Has a minimum height of three times the size-specific form control height and allows vertical resizing.
 
-Tokens: `form.gap`, `form.sm.label-font-size`, `form.sm.message-font-size`, `form.md.label-font-size`, `form.md.message-font-size`, `form.lg.label-font-size`, `form.lg.message-font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Tooltip
 

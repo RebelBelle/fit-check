@@ -1,5 +1,5 @@
-// Builds one CSS file per theme from tokens/. Component, control, and layout
-// presentation tokens are emitted; foundation values resolve into them.
+// Builds one CSS file per theme from tokens/. Semantic and component tokens
+// are emitted; foundation values resolve into them.
 import StyleDictionary from 'style-dictionary';
 import { fileHeader } from 'style-dictionary/utils';
 import { globSync, readFileSync, rmSync } from 'node:fs';
@@ -46,7 +46,7 @@ const scaleSteps = {
 // Shadows are the darkest neutral step at these alphas (percent), so they
 // follow each theme's neutral seed instead of a fixed tint.
 const shadowStep = 950;
-const shadowAlphas = [4, 7, 8, 10, 14, 16];
+const shadowAlphas = [8, 10, 14, 16];
 
 // The action step is the lightest shade of each seed that keeps white text at
 // WCAG AA, so filled buttons stay as bright as the hue allows. Blues and
@@ -212,6 +212,7 @@ StyleDictionary.registerTransformGroup({
     'color/oklch',
     'size/rem',
     'duration/css',
+    'cubicBezier/css',
     'shadow/css/shorthand',
     'border/css/shorthand',
   ],
@@ -236,14 +237,7 @@ for (const theme of themes) {
             destination: `${theme}.css`,
             format: 'css/variables-with-sources',
             filter: (token) =>
-              [
-                'border',
-                'control',
-                'layout',
-                'motion',
-                'radius',
-                'surface',
-              ].includes(token.path[0]) ||
+              token.filePath === 'tokens/semantic.json' ||
               token.filePath.includes('/components/'),
             options: {
               outputReferences: false,

@@ -30,9 +30,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       <div
         className={className ? `form-group ${className}` : 'form-group'}
         data-size={size}>
-        <label className="form-label" htmlFor={textareaId}>
+        <label
+          className="form-label"
+          data-required={required || undefined}
+          htmlFor={textareaId}>
           {label}
-          {required && <span aria-hidden="true"> *</span>}
         </label>
         <textarea
           {...props}

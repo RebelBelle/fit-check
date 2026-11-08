@@ -6,16 +6,16 @@
   color: var(--product-avatar-foreground);
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: var(--product-avatar-font-size-md);
-  font-weight: 600;
-  height: var(--product-avatar-size-md);
+  font-size: var(--product-control-md-font-size);
+  font-weight: var(--product-typography-font-weight-strong);
+  height: var(--product-control-md-height);
   justify-content: center;
   line-height: 1;
   overflow: hidden;
   transition: transform var(--product-motion-duration-fast)
-    cubic-bezier(0.16, 1, 0.3, 1);
+    var(--product-motion-easing-spring);
   vertical-align: middle;
-  width: var(--product-avatar-size-md);
+  width: var(--product-control-md-height);
 
   .avatar-trigger-preview-hover & {
     outline: calc(var(--product-avatar-border-width) * 4) solid
@@ -55,29 +55,29 @@
   }
 
   &-sm {
-    font-size: var(--product-avatar-font-size-sm);
-    height: var(--product-avatar-size-sm);
-    width: var(--product-avatar-size-sm);
+    font-size: var(--product-control-sm-font-size);
+    height: var(--product-control-sm-height);
+    width: var(--product-control-sm-height);
   }
 
   &-lg {
-    font-size: var(--product-avatar-font-size-lg);
-    height: var(--product-avatar-size-lg);
-    width: var(--product-avatar-size-lg);
+    font-size: var(--product-control-lg-font-size);
+    height: var(--product-control-lg-height);
+    width: var(--product-control-lg-height);
   }
 }
 
 .avatar-group {
-  --avatar-group-size: var(--product-avatar-size-md);
+  --avatar-group-size: var(--product-control-md-height);
 
   display: inline-flex;
 
   &-sm {
-    --avatar-group-size: var(--product-avatar-size-sm);
+    --avatar-group-size: var(--product-control-sm-height);
   }
 
   &-lg {
-    --avatar-group-size: var(--product-avatar-size-lg);
+    --avatar-group-size: var(--product-control-lg-height);
   }
 }
 
@@ -86,7 +86,7 @@
   margin-inline-start: calc(var(--avatar-group-size) * -0.35);
   position: relative;
   transition: transform var(--product-motion-duration-slow)
-    cubic-bezier(0.16, 1, 0.3, 1);
+    var(--product-motion-easing-spring);
 
   &:first-child {
     margin-inline-start: 0;
@@ -106,10 +106,10 @@
   color: var(--product-avatar-foreground);
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: var(--product-avatar-font-size-md);
+  font-size: var(--product-control-md-font-size);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  height: var(--product-avatar-size-md);
+  font-weight: var(--product-typography-font-weight-strong);
+  height: var(--product-control-md-height);
   justify-content: center;
   line-height: 1;
   margin-inline-start: calc(var(--avatar-group-size) * -0.35);
@@ -117,30 +117,30 @@
     var(--product-avatar-border-color);
   position: relative;
   transition: transform var(--product-motion-duration-slow)
-    cubic-bezier(0.16, 1, 0.3, 1);
-  width: var(--product-avatar-size-md);
+    var(--product-motion-easing-spring);
+  width: var(--product-control-md-height);
 
   .avatar-group-sm & {
-    font-size: var(--product-avatar-font-size-sm);
-    height: var(--product-avatar-size-sm);
-    width: var(--product-avatar-size-sm);
+    font-size: var(--product-control-sm-font-size);
+    height: var(--product-control-sm-height);
+    width: var(--product-control-sm-height);
   }
 
   .avatar-group-lg & {
-    font-size: var(--product-avatar-font-size-lg);
-    height: var(--product-avatar-size-lg);
-    width: var(--product-avatar-size-lg);
+    font-size: var(--product-control-lg-font-size);
+    height: var(--product-control-lg-height);
+    width: var(--product-control-lg-height);
   }
 }
 
 .avatar-trigger-preview-focus-visible .dropdown-custom-trigger {
   outline: var(--product-control-border-width) solid
-    var(--product-button-primary-background);
-  outline-offset: var(--product-form-gap);
+    var(--product-action-primary-background);
+  outline-offset: var(--product-control-gap);
 }
 
 .avatar-trigger-preview-active .dropdown-custom-trigger {
-  transform: translateY(1px);
+  transform: translateY(var(--product-control-press-offset));
 }
 
 .avatar-group:hover .avatar-group-item,

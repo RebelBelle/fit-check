@@ -65,8 +65,8 @@
 
     > .card-image {
       align-self: stretch;
-      flex: 0 0 max(var(--product-avatar-size-md), 20%);
-      inline-size: max(var(--product-avatar-size-md), 20%);
+      flex: 0 0 max(var(--product-control-md-height), 20%);
+      inline-size: max(var(--product-control-md-height), 20%);
     }
 
     .card-body {
@@ -84,7 +84,7 @@
 
       &.card-has-title-actions .card-body {
         padding-inline-end: calc(
-          var(--product-button-md-min-height) + var(--product-card-padding)
+          var(--product-control-md-height) + var(--product-card-padding)
         );
       }
 
@@ -94,7 +94,7 @@
     }
 
     &.card-has-title-actions .card-body {
-      padding-inline-end: var(--product-button-md-min-height);
+      padding-inline-end: var(--product-control-md-height);
       position: relative;
     }
 
@@ -127,7 +127,7 @@
   }
 
   &-email {
-    color: var(--product-form-hint-foreground);
+    color: var(--product-text-muted);
     margin: 0;
   }
 }

@@ -61,12 +61,12 @@
     "When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name."
   ],
   "tokens": [
-    "avatar.size.sm",
-    "avatar.size.md",
-    "avatar.size.lg",
-    "avatar.font-size.sm",
-    "avatar.font-size.md",
-    "avatar.font-size.lg",
+    "control.sm.height",
+    "control.md.height",
+    "control.lg.height",
+    "control.sm.font-size",
+    "control.md.font-size",
+    "control.lg.font-size",
     "avatar.radius",
     "avatar.foreground",
     "avatar.background.primary",

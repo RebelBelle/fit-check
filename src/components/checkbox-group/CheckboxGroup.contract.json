@@ -175,16 +175,13 @@
     "Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region."
   ],
   "tokens": [
-    "form.choice.sm.indicator-size",
-    "form.choice.md.indicator-size",
-    "form.choice.lg.indicator-size",
+    "control.sm.indicator-size",
+    "control.md.indicator-size",
+    "control.lg.indicator-size",
     "form.gap",
-    "form.sm.label-font-size",
-    "form.md.label-font-size",
-    "form.lg.label-font-size",
-    "form.sm.message-font-size",
-    "form.md.message-font-size",
-    "form.lg.message-font-size",
+    "control.sm.font-size",
+    "control.md.font-size",
+    "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
     "form.error.foreground"

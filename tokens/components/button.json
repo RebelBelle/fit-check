@@ -12,10 +12,6 @@
       "foreground": {
         "$type": "color",
         "$value": "{action.primary.foreground}"
-      },
-      "shadow": {
-        "$type": "shadow",
-        "$value": "{elevation.edge}"
       }
     },
     "secondary": {
@@ -68,51 +64,9 @@
       "$type": "color",
       "$value": "{action.accent-ink}"
     },
-    "focus": {
-      "$type": "color",
-      "$value": "{control.focus}"
-    },
-    "disabled": {
-      "background": {
-        "$type": "color",
-        "$value": "{control.disabled.background}"
-      },
-      "foreground": {
-        "$type": "color",
-        "$value": "{control.disabled.foreground}"
-      }
-    },
     "radius": {
       "$type": "dimension",
       "$value": "{control.radius}"
-    },
-    "shadow": {
-      "$type": "shadow",
-      "$value": "{elevation.sm}"
-    },
-    "sm": {
-      "font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" },
-      "min-height": { "$type": "dimension", "$value": "{control.sm.height}" },
-      "padding-inline": {
-        "$type": "dimension",
-        "$value": "{control.sm.padding-inline}"
-      }
-    },
-    "md": {
-      "font-size": { "$type": "dimension", "$value": "{control.md.font-size}" },
-      "min-height": { "$type": "dimension", "$value": "{control.md.height}" },
-      "padding-inline": {
-        "$type": "dimension",
-        "$value": "{control.md.padding-inline}"
-      }
-    },
-    "lg": {
-      "font-size": { "$type": "dimension", "$value": "{control.lg.font-size}" },
-      "min-height": { "$type": "dimension", "$value": "{control.lg.height}" },
-      "padding-inline": {
-        "$type": "dimension",
-        "$value": "{control.lg.padding-inline}"
-      }
     }
   }
 }

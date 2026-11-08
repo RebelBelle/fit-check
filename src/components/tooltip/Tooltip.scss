@@ -4,7 +4,7 @@
 
 .tooltip {
   animation: tooltip-enter var(--product-motion-duration-fast)
-    cubic-bezier(0.16, 1, 0.3, 1) both;
+    var(--product-motion-easing-spring) both;
   background: var(--product-control-foreground);
   border-radius: var(--product-control-radius);
   color: var(--product-control-background);

@@ -111,16 +111,13 @@
     "A truthy hint or error is connected through aria-describedby and announced by a polite live region; a truthy error also exposes aria-invalid=true."
   ],
   "tokens": [
-    "form.choice.sm.indicator-size",
-    "form.choice.md.indicator-size",
-    "form.choice.lg.indicator-size",
+    "control.sm.indicator-size",
+    "control.md.indicator-size",
+    "control.lg.indicator-size",
     "form.gap",
-    "form.sm.label-font-size",
-    "form.md.label-font-size",
-    "form.lg.label-font-size",
-    "form.sm.message-font-size",
-    "form.md.message-font-size",
-    "form.lg.message-font-size",
+    "control.sm.font-size",
+    "control.md.font-size",
+    "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
     "form.error.foreground"

@@ -24,7 +24,7 @@
 
     &[aria-selected='true'] {
       border-block-end-color: var(--product-control-focus);
-      font-weight: 600;
+      font-weight: var(--product-typography-font-weight-strong);
     }
 
     &:focus-visible {

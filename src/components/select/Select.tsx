@@ -45,9 +45,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       <div
         className={className ? `form-group ${className}` : 'form-group'}
         data-size={size}>
-        <label className="form-label" htmlFor={selectId}>
+        <label
+          className="form-label"
+          data-required={required || undefined}
+          htmlFor={selectId}>
           {label}
-          {required && <span aria-hidden="true"> *</span>}
         </label>
         <span className="form-select-wrap">
           <select

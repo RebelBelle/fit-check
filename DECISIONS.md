@@ -39,7 +39,7 @@
 
 ## 2026-10-18 — Shared control tokens
 
-- Shared `control` tokens own common form-control sizing, borders, focus, and disabled styling. Button and form tokens reference them; components own only unique properties.
+- Shared `control` tokens own common form-control sizing, borders, focus, and disabled styling. Components read them directly; component tokens exist only for properties a component decides for itself.
 
 ## 2026-10-17 — Design-system architecture
 

@@ -32,9 +32,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       <div
         className={className ? `form-group ${className}` : 'form-group'}
         data-size={size}>
-        <label className="form-label" htmlFor={inputId}>
+        <label
+          className="form-label"
+          data-required={required || undefined}
+          htmlFor={inputId}>
           {label}
-          {required && <span aria-hidden="true"> *</span>}
         </label>
         <input
           {...props}

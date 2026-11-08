@@ -167,7 +167,7 @@
     "Uses the supplied id or generates one with useId, then links the visible label to the select.",
     "Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.",
     "Applies standard native select attributes such as name, value, defaultValue, onChange, and autoComplete to the select.",
-    "Forwards required to the native select and shows an aria-hidden asterisk beside the label when required.",
+    "Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
     "Uses native select behavior, including browser validation and platform keyboard and option selection behavior."
   ],
   "layout": [
@@ -184,12 +184,9 @@
   ],
   "tokens": [
     "form.gap",
-    "form.sm.label-font-size",
-    "form.sm.message-font-size",
-    "form.md.label-font-size",
-    "form.md.message-font-size",
-    "form.lg.label-font-size",
-    "form.lg.message-font-size",
+    "control.sm.font-size",
+    "control.md.font-size",
+    "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
     "form.error.foreground"

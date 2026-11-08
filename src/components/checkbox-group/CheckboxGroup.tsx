@@ -87,9 +87,8 @@ export function CheckboxGroup({
       disabled={disabled}
       aria-invalid={error ? true : undefined}
       aria-describedby={message ? messageId : undefined}>
-      <legend className="form-label">
+      <legend className="form-label" data-required={required || undefined}>
         {legend}
-        {required && <span aria-hidden="true"> *</span>}
       </legend>
       <CheckboxGroupContext value={groupContext}>
         <div className="form-check-options" data-orientation={orientation}>

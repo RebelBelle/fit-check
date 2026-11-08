@@ -82,14 +82,14 @@
   ],
   "tokens": [
     "button.radius",
-    "button.focus",
-    "button.disabled.background",
-    "button.disabled.foreground",
+    "control.focus",
+    "control.disabled.background",
+    "control.disabled.foreground",
     "button.ghost.foreground",
     "button.ghost.hover",
     "button.foreground",
-    "button.md.font-size",
-    "button.md.min-height"
+    "control.md.font-size",
+    "control.md.height"
   ],
   "composition": [
     "Composes Button with a single Icon element and Tooltip with the label as its content."

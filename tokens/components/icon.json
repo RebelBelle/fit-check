@@ -1,7 +1,0 @@
-{
-  "icon": {
-    "sm": { "size": { "$type": "dimension", "$value": "{icon-size.sm}" } },
-    "md": { "size": { "$type": "dimension", "$value": "{icon-size.md}" } },
-    "lg": { "size": { "$type": "dimension", "$value": "{icon-size.lg}" } }
-  }
-}
