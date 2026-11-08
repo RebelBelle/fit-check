@@ -43,8 +43,11 @@ $app-accent-stops: (
   }
 }
 
-/* Stable documentation identity, independent of the product theme previewed below. */
-.app-shell {
+/*
+ * Stable documentation identity, independent of the product theme previewed below.
+ * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
+ */
+:root {
   @include emit-app-accent-scale;
 
   --app-color-page: oklch(97% 0.006 255deg);
@@ -96,7 +99,9 @@ $app-accent-stops: (
   --app-shadow-panel:
     0 14px 36px oklch(35% 0.025 275deg / 6%),
     0 3px 10px oklch(35% 0.025 275deg / 3%);
+}
 
+.app-shell {
   background: var(--app-color-page);
   color: var(--app-color-ink);
   display: flex;
@@ -540,6 +545,7 @@ p {
   display: block;
   font-family: 'DM Mono', monospace;
   font-size: var(--app-font-size-sm);
+  font-weight: unset;
   letter-spacing: 0.08em;
 }
 
