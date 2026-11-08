@@ -1,5 +1,4 @@
 {
-  "$description": "Button component tokens. References semantic tokens only. Output names match the existing --product-button-* variables.",
   "button": {
     "primary": {
       "background": {

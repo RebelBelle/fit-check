@@ -1,5 +1,4 @@
 {
-  "$description": "Form group tokens (label, hint, error). References semantic tokens only. Output names match the --product-form-* variables.",
   "form": {
     "choice": {
       "radius": { "$type": "dimension", "$value": "{radius.full}" },

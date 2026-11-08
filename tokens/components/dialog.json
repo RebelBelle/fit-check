@@ -1,5 +1,4 @@
 {
-  "$description": "Dialog component tokens. References semantic tokens only.",
   "dialog": {
     "sm-max-width": {
       "$type": "dimension",

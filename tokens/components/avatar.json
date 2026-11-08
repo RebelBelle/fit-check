@@ -1,5 +1,4 @@
 {
-  "$description": "Avatar component tokens. Sizes reuse the semantic control scale.",
   "avatar": {
     "size": {
       "sm": { "$type": "dimension", "$value": "{control.sm.height}" },

@@ -1,5 +1,4 @@
 {
-  "$description": "Shared semantic layer. Names meaning, not color. References foundation tokens and other semantic tokens, never component tokens.",
   "action": {
     "primary": {
       "background": {

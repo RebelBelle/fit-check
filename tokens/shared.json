@@ -1,5 +1,4 @@
 {
-  "$description": "Foundation values shared by every theme (not brand decisions). Disabled and shadow keep their current warm tint for parity; move them into each theme's neutral scale if they should follow the brand.",
   "font-size": {
     "xs": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" } },
     "sm": {

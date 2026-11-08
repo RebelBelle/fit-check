@@ -105,7 +105,6 @@ Ordered so each step builds on the previous one. Documentation stays independent
   1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
   2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
 - Token naming convention audit.
-- Token-root `$description` collision warnings.
 - Figma component audit and Specs CLI exploration.
 - Heading-level option for Form and Card titles, which are fixed at `h2` and `h3`.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.

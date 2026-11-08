@@ -1,5 +1,4 @@
 {
-  "$description": "Foundation values for this theme. Same keys in every theme; only values differ.",
   "color": {
     "brand": {
       "50": {

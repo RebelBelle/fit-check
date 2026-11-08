@@ -1,13 +1,12 @@
 // Builds one CSS file per theme from tokens/. Component, control, and layout
 // presentation tokens are emitted; foundation values resolve into them.
 import StyleDictionary from 'style-dictionary';
+import { fileHeader } from 'style-dictionary/utils';
 import { globSync, readFileSync, rmSync } from 'node:fs';
 
 const themes = globSync('tokens/themes/*.json')
   .map((file) => file.slice(file.lastIndexOf('/') + 1, -'.json'.length))
   .sort();
-
-for (const file of globSync('tokens/build/*.css')) rmSync(file);
 
 StyleDictionary.registerTransform({
   name: 'name/product',
@@ -24,6 +23,45 @@ StyleDictionary.registerTransform({
     const value = token.value ?? token.original.$value;
     if (typeof value === 'string') return value;
     return `${value.value}${value.unit}`;
+  },
+});
+
+// Each variable carries its source chain, so a person can search the exact
+// variable name and follow file › key path hops to the value they can edit.
+const sourceOf = (token) => `${token.filePath} › ${token.path.join(' › ')}`;
+const referencePattern = /^\{([^}]+)\}$/;
+
+StyleDictionary.registerFormat({
+  name: 'css/variables-with-sources',
+  format: async ({ dictionary, file, options }) => {
+    const byPath = new Map(
+      dictionary.unfilteredAllTokens.map((token) => [
+        token.path.join('.'),
+        token,
+      ]),
+    );
+    const sourceChain = (token) => {
+      const value = token.original.$value ?? token.original.value;
+      const whole = typeof value === 'string' && referencePattern.exec(value);
+      if (whole) {
+        const next = byPath.get(whole[1]);
+        return next
+          ? `${sourceOf(token)} → ${sourceChain(next)}`
+          : sourceOf(token);
+      }
+      // Compound values (such as shadows) can reference tokens inside them.
+      const embedded = [...JSON.stringify(value).matchAll(/\{([^}"]+)\}/g)]
+        .map((match) => byPath.get(match[1]))
+        .filter(Boolean);
+      return embedded.length
+        ? `${sourceOf(token)} (uses ${embedded.map(sourceChain).join('; ')})`
+        : sourceOf(token);
+    };
+    const lines = dictionary.allTokens.map(
+      (token) =>
+        `  --${token.name}: ${token.$value ?? token.value}; /* ${sourceChain(token)} */`,
+    );
+    return `${await fileHeader({ file })}${options.selector} {\n${lines.join('\n')}\n}\n`;
   },
 });
 
@@ -56,7 +94,7 @@ for (const theme of themes) {
         files: [
           {
             destination: `${theme}.css`,
-            format: 'css/variables',
+            format: 'css/variables-with-sources',
             filter: (token) =>
               [
                 'border',
@@ -84,5 +122,11 @@ for (const theme of themes) {
   );
 
   if (bad) throw new Error(`${theme}.css contains "${bad[0]}"`);
+}
+// Remove output for deleted themes only after every theme built, so a token
+// typo leaves the previous CSS in place instead of an unstyled page.
+for (const file of globSync('tokens/build/*.css')) {
+  const theme = file.slice(file.lastIndexOf('/') + 1, -'.css'.length);
+  if (!themes.includes(theme)) rmSync(file);
 }
 console.log(`Built themes: ${themes.join(', ')}`);
