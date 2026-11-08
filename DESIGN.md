@@ -13,40 +13,40 @@ colors:
   sidebar: 'oklch(95.5% 0.008 255deg)'
   ink: 'oklch(24% 0.018 260deg)'
   ink-muted: 'oklch(47% 0.015 255deg)'
-  ink-subtle: 'oklch(54% 0.012 255deg)'
+  ink-subtle: 'oklch(51% 0.012 255deg)'
   border: 'oklch(90% 0.009 255deg)'
   border-strong: 'oklch(82% 0.012 255deg)'
   code-surface: 'oklch(25% 0.022 260deg)'
   code-text: 'oklch(92% 0.01 255deg)'
 typography:
   display:
-    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '3rem'
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: '-0.045em'
   title:
-    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '1rem'
     fontWeight: 600
     lineHeight: 1.4
   body:
-    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '0.875rem'
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
-    fontSize: '0.75rem'
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontSize: '0.8125rem'
     fontWeight: 600
   eyebrow:
     fontFamily: 'DM Mono, monospace'
-    fontSize: '0.75rem'
+    fontSize: '0.8125rem'
     fontWeight: 400
     letterSpacing: '0.08em'
   code:
     fontFamily: 'DM Mono, monospace'
-    fontSize: '0.75rem'
+    fontSize: '0.8125rem'
     lineHeight: 1.8
 rounded:
   sm: '0.5rem'
@@ -138,7 +138,7 @@ The scale (50–950) is generated in Sass from the seed by stepping lightness an
 
 - **Ink** (`oklch(24% 0.018 260deg)`): headings and primary text (15:1 on the page).
 - **Ink Muted** (`oklch(47% 0.015 255deg)`): body copy, nav links, control labels (6.3:1).
-- **Ink Subtle** (`oklch(54% 0.012 255deg)`): eyebrows, breadcrumbs, secondary meta (4.6:1 on the page, 4.4:1 on the sidebar).
+- **Ink Subtle** (`oklch(51% 0.012 255deg)`): eyebrows, breadcrumbs, secondary meta (5.2:1 on the page, 5.0:1 on the sidebar).
 - **Page** (`oklch(97% 0.006 255deg)`): the workbench background.
 - **Sidebar** (`oklch(95.5% 0.008 255deg)`): navigation column.
 - **Surface / Surface Raised** (`oklch(99.5% …)` / `oklch(100% …)`): topbar, buttons, panels.
@@ -153,27 +153,27 @@ The scale (50–950) is generated in Sass from the seed by stepping lightness an
 
 **The One Warm Signal Rule.** Sunset Coral only means state: selected, active, focused, or the brand mark. Neutrals do everything else, so the accent never competes with the product theme being previewed.
 
-**The Readable Ink Rule.** Text uses Ink, Ink Muted or Ink Subtle at 4.5:1 or better against its actual background. Ink Subtle currently falls to 4.4:1 on the sidebar; darken it before using it there for more text.
+**The Readable Ink Rule.** Text uses Ink, Ink Muted or Ink Subtle at 4.5:1 or better against its actual background. Ink Subtle is the lightest text allowed anywhere.
 
 ## Typography
 
 **Interface Font:** Inter (with -apple-system, Segoe UI, system-ui, sans-serif)
 **Mono Font:** DM Mono (with monospace)
 
-**Character:** Inter keeps the bench clean and modern; DM Mono adds a technical, labelled-drawer feel to eyebrows and code. Neither font is loaded by the project; both rely on local installation and fall back to system fonts.
+**Character:** Inter keeps the bench clean and modern; DM Mono adds a technical, labelled-drawer feel to eyebrows and code. Both are self-hosted through `@fontsource` packages imported in `src/main.tsx`.
 
 ### Hierarchy
 
 - **Display** (600, 3rem, 1.15, -0.045em): the page title, one per page.
 - **Title** (600, 1rem): panel and section titles.
 - **Body** (400, 0.875rem, 1.6): descriptions and accessibility notes; intro paragraphs are capped at 60% of the content width (`--app-prose-max-inline-size`).
-- **Label** (600, 0.75rem): nav links, control legends, buttons, segments.
-- **Eyebrow** (DM Mono 400, 0.75rem, 0.08em, uppercase for section kickers): sidebar group names, section kickers, counts.
-- **Code** (DM Mono, 0.75rem, 1.8): code panels.
+- **Label** (600, 0.8125rem): nav links, control legends, buttons, segments.
+- **Eyebrow** (DM Mono 400, 0.8125rem, 0.08em, uppercase for section kickers): sidebar group names, section kickers, counts.
+- **Code** (DM Mono, 0.8125rem, 1.8): code panels.
 
 ### Named Rules
 
-**The Comfortable Reading Rule.** Most interface text is 0.75rem (12px), the smallest readable size. Do not go smaller, and prefer 0.875rem for anything people read rather than scan.
+**The Comfortable Reading Rule.** Most interface text is 0.8125rem (13px), the smallest size allowed. Do not go smaller, and prefer 0.875rem for anything people read rather than scan.
 
 ## Layout
 
@@ -181,16 +181,17 @@ A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capp
 
 ## Elevation & Depth
 
-Depth is soft and diffuse, never hard-edged. Panels sit on the page with a wide, faint shadow; selected segments get a small one. The confirmed direction is lift on interaction: surfaces stay calm at rest and rise in response to hover and press. Today panels still carry their shadow at rest, so new work should lean toward the interaction-led model.
+Restrained, low-contrast shadows separate distinct surfaces. Static panels (playground previews, inspector sections, Overview panels) carry subtle elevation at rest. Lift on interaction is reserved for genuinely interactive surfaces, where the hover shadow signals that something can be acted on, not merely that a panel exists. Overlays such as dialogs use stronger, persistent elevation. Shadows stay few, with small blur radii, and come from tokens so they stay consistent across themes.
 
 ### Shadow Vocabulary
 
 - **Low** (`0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)`): selected segment.
-- **Panel** (`0 14px 36px oklch(35% 0.025 275deg / 6%), 0 3px 10px oklch(35% 0.025 275deg / 3%)`): playground panels, dropdown menus, overview panels.
+- **Panel** (`0 1px 2px oklch(35% 0.025 275deg / 6%), 0 4px 12px oklch(35% 0.025 275deg / 5%)`): static panels and dropdown menus at rest.
+- **Lift** (`0 2px 4px oklch(35% 0.025 275deg / 6%), 0 8px 20px oklch(35% 0.025 275deg / 9%)`): interactive cards on hover, together with a 2px rise.
 
 ### Named Rules
 
-**The Lift On Touch Rule.** Elevation answers interaction. A surface rises when it is hovered, pressed or opened, not because it exists.
+**The Earned Lift Rule.** Only surfaces that can be acted on rise on hover. Static panels keep their quiet resting shadow and never lift.
 
 ## Shapes
 
@@ -198,7 +199,7 @@ Generous, friendly corners: 1rem on panels and code blocks, 0.5rem on buttons, s
 
 ## Components
 
-Snappy and alive: crisp, instant feedback with small, bouncy transitions. Current transitions are 150ms `ease` for color and background, and 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)` for the code panel opening.
+Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens with 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 
 ### Buttons
 
@@ -213,7 +214,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Curren
 
 ### Navigation
 
-- **Style:** 0.75rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges.
+- **Style:** 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges.
 - **Hover / Active:** Surface Hover background and Ink label; the active link shows a small coral dot.
 
 ### Panels
@@ -245,7 +246,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Curren
 ### Don't:
 
 - **Don't** use generic AI-styled light beiges and terracottas as the shell palette.
-- **Don't** set interface text below 0.75rem or lighter than Ink Subtle.
+- **Don't** set interface text below 0.8125rem or lighter than Ink Subtle.
 - **Don't** use neon colors or glows.
 - **Don't** let docs styling leak into product previews; product theme scopes reset docs-only values.
 - **Don't** hard-code the shell as light-only; dark mode is planned.

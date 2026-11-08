@@ -8,6 +8,14 @@
 - Don't refactor, rename, or reformat code outside the task.
 - Run `npm run lint` and `npm run format` before finishing. Format should only change files you edited; if it touches others, stop and ask.
 
+## Side Quests
+
+- A side quest is an issue found outside the current task (a bug, a discrepancy, a rule violation). Do not fix it silently and do not drop it.
+- End each reply that finds one with a `Side quests` list: one line per item, what it is and where.
+- Repeat the list of open side quests at the end of every later reply until each is resolved.
+- "Tackle the side quest" means fix it now, leanly, as its own small change. "Defer the side quest" means add one line to the `PLAN.md` Deferred section and drop it from the list.
+- If a side quest turns out to need more than a small change, stop and say so before going further.
+
 ## Structure (fixed)
 
 - `tokens/` holds design tokens. `tokens/themes/` holds one file per theme and contains values only.

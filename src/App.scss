@@ -57,7 +57,7 @@ $app-accent-stops: (
   --app-color-surface-tint: var(--app-color-accent-50);
   --app-color-ink: oklch(24% 0.018 260deg);
   --app-color-ink-muted: oklch(47% 0.015 255deg);
-  --app-color-ink-subtle: oklch(54% 0.012 255deg);
+  --app-color-ink-subtle: oklch(51% 0.012 255deg);
   --app-color-border: oklch(90% 0.009 255deg);
   --app-color-border-strong: oklch(82% 0.012 255deg);
   --app-color-accent-ink: var(--app-color-accent-800);
@@ -84,7 +84,7 @@ $app-accent-stops: (
   --app-radius-sm: 0.5rem;
   --app-radius-md: 1rem;
   --app-radius-full: 9999px;
-  --app-font-size-sm: 0.75rem;
+  --app-font-size-sm: 0.8125rem;
   --app-font-size-md: 0.875rem;
   --app-font-size-lg: 1rem;
   --app-font-size-3xl: 3rem;
@@ -97,8 +97,13 @@ $app-accent-stops: (
   --app-shadow-low:
     0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%);
   --app-shadow-panel:
-    0 14px 36px oklch(35% 0.025 275deg / 6%),
-    0 3px 10px oklch(35% 0.025 275deg / 3%);
+    0 1px 2px oklch(35% 0.025 275deg / 6%),
+    0 4px 12px oklch(35% 0.025 275deg / 5%);
+  --app-shadow-lift:
+    0 2px 4px oklch(35% 0.025 275deg / 6%),
+    0 8px 20px oklch(35% 0.025 275deg / 9%);
+  --app-duration-fast: 150ms;
+  --app-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .app-shell {
@@ -111,6 +116,7 @@ $app-accent-stops: (
 
 :root {
   font-family:
+    'Inter Variable',
     Inter,
     -apple-system,
     BlinkMacSystemFont,
@@ -219,7 +225,7 @@ p {
 
   --app-logo-ink: #14161f; // var(--your-text-token);
   --app-logo-accent: var(--app-color-accent-500); // var(--your-accent-token);
-  --app-logo-check: #f6f1e4; // var(--your-on-accent-token);
+  --app-logo-check: var(--app-color-on-accent);
 
   > svg {
     block-size: 1.5rem;
@@ -1129,5 +1135,41 @@ p {
 
   .playground-canvas {
     min-height: 14rem;
+  }
+}
+
+// Lift on interaction: only genuinely interactive surfaces rise on hover.
+.overview-component-link:hover {
+  box-shadow: var(--app-shadow-lift);
+}
+
+// Snappy, bouncy press feedback for interactive docs controls.
+@media (prefers-reduced-motion: no-preference) {
+  .app-button,
+  .segment,
+  .nav-link,
+  .contract-tab,
+  .overview-component-link {
+    transition:
+      background-color var(--app-duration-fast) ease,
+      border-color var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-fast) ease,
+      color var(--app-duration-fast) ease,
+      transform var(--app-duration-fast) var(--app-ease-bounce);
+  }
+
+  .app-button:active,
+  .segment:active,
+  .nav-link:active,
+  .contract-tab:active {
+    transform: scale(0.96);
+  }
+
+  .overview-component-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .overview-component-link:active {
+    transform: translateY(0) scale(0.98);
   }
 }
