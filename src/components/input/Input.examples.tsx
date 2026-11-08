@@ -1,88 +1,62 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { Input } from './index';
 import inputContractData from './Input.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { useFormFieldControls } from '../../docs/useFormFieldControls';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
-const placeholder = 'name@example.com';
-const hint = "We'll never share your email";
-const errorMessage = 'Enter a valid email address';
 const inputContract = validateComponentContract(inputContractData);
+const errorMessage = 'Enter a valid email address';
+
+const playground: ContractPlaygroundOptions = {
+  values: {
+    label: 'Email Address',
+    type: 'email',
+    placeholder: 'name@example.com',
+    hint: "We'll never share your email",
+  },
+  states: {
+    invalid: { props: { error: errorMessage }, comment: 'Invalid preview' },
+  },
+  toggleStates: ['required'],
+};
 
 function InputExample({ theme }: { theme: ProductTheme }) {
-  const {
-    size,
-    state,
-    required,
-    sizeControl,
-    stateControl,
-    requiredControl,
-    stateClass,
-    stateComment,
-  } = useFormFieldControls(inputContract);
   const [email, setEmail] = useState('');
   const [hasEdited, setHasEdited] = useState(false);
-  const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const emailError =
-    state === 'invalid'
-      ? errorMessage
-      : hasEdited
-        ? required && !email.trim()
-          ? 'Email is required'
-          : email && !emailIsValid
-            ? errorMessage
-            : undefined
-        : undefined;
-  const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setEmail(event.target.value);
-    setHasEdited(true);
-  };
 
-  const propsText = [
-    'label="Email Address"',
-    'type="email"',
-    `size="${size}"`,
-    `placeholder="${placeholder}"`,
-    `hint="${hint}"`,
-    ...(required ? ['required'] : []),
-    ...(state === 'disabled' ? ['disabled'] : []),
-    'onChange={handleEmailChange}',
-    'error={emailError}',
-  ].join(' ');
   return (
-    <Playground
+    <ContractPlayground
+      contract={inputContract}
       theme={theme}
-      preview={
-        <Input
-          label="Email Address"
-          type="email"
-          size={size}
-          placeholder={placeholder}
-          hint={hint}
-          required={required}
-          disabled={state === 'disabled'}
-          value={email}
-          onChange={handleEmailChange}
-          error={emailError}
-          className={stateClass}
-        />
-      }
-      inspector={
-        <>
-          {sizeControl}
-          {stateControl}
-          {requiredControl}
-        </>
-      }
-      code={createCodeSample(
-        'Input',
-        propsText,
-        stateComment ?? '{/* Validation updates as the value changes */}',
-      )}
+      {...playground}
+      render={(props) => {
+        // Typing validates live; the Invalid state forces the error instead.
+        const liveError = !hasEdited
+          ? undefined
+          : props.required && !email.trim()
+            ? 'Email is required'
+            : email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+              ? errorMessage
+              : undefined;
+        return (
+          <Input
+            {...props}
+            error={props.error ?? liveError}
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setHasEdited(true);
+            }}
+          />
+        );
+      }}
     />
   );
 }
@@ -92,22 +66,7 @@ const inputExample: ExampleModule = {
   group: 'Form',
   description: inputContract.purpose,
   accessibility: inputContract.a11y.join(' '),
-  stateCoverage: {
-    controls: [
-      {
-        legend: 'State',
-        options: [
-          'default',
-          'hover',
-          'focusVisible',
-          'active',
-          'disabled',
-          'invalid',
-        ],
-      },
-      { legend: 'Required', options: ['no', 'yes'], states: ['required'] },
-    ],
-  },
+  stateCoverage: contractStateCoverage(inputContract, playground),
   Example: InputExample,
 };
 

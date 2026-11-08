@@ -209,16 +209,11 @@ const pendingContractPlayground = new Set([
   'avatar',
   'buttonicon',
   'card',
-  'checkboxgroup',
   'dialog',
   'dropdown',
   'flex',
   'form',
   'grid',
-  'input',
-  'radio',
-  'select',
-  'textarea',
   'tooltip',
 ]);
 

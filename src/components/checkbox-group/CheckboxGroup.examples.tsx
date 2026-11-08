@@ -1,13 +1,14 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export metadata for the Vite glob registry. */
 import { useState } from 'react';
 import { Checkbox } from '../checkbox';
-import checkboxGroupContractData from './CheckboxGroup.contract.json';
 import { CheckboxGroup } from './index';
+import checkboxGroupContractData from './CheckboxGroup.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
-import { useFormFieldControls } from '../../docs/useFormFieldControls';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
@@ -21,115 +22,58 @@ const choices = [
 const childrenCode = choices
   .map(({ value, label }) => `<Checkbox value="${value}" label="${label}" />`)
   .join('\n  ');
-const errorMessage = 'Select at least one update';
-const orientations = getContractVariantOptions<'vertical' | 'horizontal'>(
-  checkboxGroupContract,
-  'orientation',
-);
 
-function CheckboxExample({ theme }: { theme: ProductTheme }) {
-  const [selectedValues, setSelectedValues] = useState<string[]>([]);
-  const [orientation, setOrientation] = useState<'vertical' | 'horizontal'>(
-    'horizontal',
-  );
-  const {
-    size,
-    state,
-    required,
-    sizeControl,
-    stateControl,
-    requiredControl,
-    stateClass,
-    stateComment,
-    setState,
-  } = useFormFieldControls(checkboxGroupContract, ['checked']);
-  const handleChange = (nextValues: string[]) => {
-    setSelectedValues(nextValues);
-    setState(nextValues.length ? 'checked' : 'unchecked');
-  };
-  const previewValues =
-    state === 'checked'
-      ? selectedValues.length
-        ? selectedValues
-        : [choices[0].value]
-      : [];
-  const error = state === 'error' ? errorMessage : undefined;
-  const propsText = [
-    'legend="Project Updates"',
-    'name="project-updates"',
-    'value={selectedValues}',
-    'onChange={handleChange}',
-    `size="${size}"`,
-    `orientation="${orientation}"`,
-    ...(required ? ['required'] : []),
-    ...(state === 'disabled' ? ['disabled'] : []),
-    ...(state === 'error' ? [`error="${errorMessage}"`] : []),
-  ].join(' ');
+const playground: ContractPlaygroundOptions = {
+  values: { legend: 'Project Updates', name: 'project-updates' },
+  states: {
+    unchecked: {},
+    checked: { comment: 'Checked preview' },
+    error: {
+      props: { error: 'Select at least one update' },
+      comment: 'Error preview',
+    },
+  },
+};
+
+function CheckboxGroupExample({ theme }: { theme: ProductTheme }) {
+  const [selected, setSelected] = useState<string[]>([]);
 
   return (
-    <Playground
+    <ContractPlayground
+      contract={checkboxGroupContract}
       theme={theme}
-      preview={
+      {...playground}
+      render={(props, { state, setState }) => (
         <CheckboxGroup
-          legend="Project Updates"
-          name="project-updates"
-          value={previewValues}
-          onChange={handleChange}
-          size={size}
-          orientation={orientation}
-          required={required}
-          disabled={state === 'disabled'}
-          error={error}
-          className={stateClass}>
+          {...props}
+          // Checked shows the reader's choices, or the first one by default.
+          value={
+            state === 'checked'
+              ? selected.length
+                ? selected
+                : [choices[0].value]
+              : []
+          }
+          onChange={(next) => {
+            setSelected(next);
+            setState(next.length ? 'checked' : 'unchecked');
+          }}>
           {choices.map((choice) => (
             <Checkbox key={choice.value} {...choice} />
           ))}
         </CheckboxGroup>
-      }
-      inspector={
-        <>
-          {sizeControl}
-          {stateControl}
-          {requiredControl}
-          <SegmentedControl
-            legend="Orientation"
-            options={orientations}
-            value={orientation}
-            onChange={setOrientation}
-          />
-        </>
-      }
-      code={createCodeSample(
-        'CheckboxGroup',
-        propsText,
-        stateComment,
-        childrenCode,
-      )}
-    />
+      )}>
+      {childrenCode}
+    </ContractPlayground>
   );
 }
 
-const checkboxExample: ExampleModule = {
+const checkboxGroupExample: ExampleModule = {
   title: checkboxGroupContract.name,
   group: 'Form',
   description: checkboxGroupContract.purpose,
-  stateCoverage: {
-    controls: [
-      {
-        legend: 'State',
-        options: [
-          'unchecked',
-          'checked',
-          'hover',
-          'focusVisible',
-          'disabled',
-          'error',
-        ],
-      },
-    ],
-    interactionDrivenStates: ['unchecked', 'checked'],
-  },
-  Example: CheckboxExample,
+  stateCoverage: contractStateCoverage(checkboxGroupContract, playground),
+  Example: CheckboxGroupExample,
 };
 
-export default checkboxExample;
+export default checkboxGroupExample;

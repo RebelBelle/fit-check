@@ -1,17 +1,3 @@
-export const forcedClass: Partial<Record<string, string>> = {
-  hover: 'is-hovered',
-  focus: 'is-focused',
-  active: 'is-active',
-};
-
-export const stateComments: Partial<Record<string, string>> = {
-  hover: '{/* Hover preview */}',
-  focus: '{/* Keyboard focus preview */}',
-  active: '{/* Active preview */}',
-  disabled: '{/* Disabled preview */}',
-  error: '{/* Error preview */}',
-};
-
 export const buttonPlaygroundStates = [
   'default',
   'hover',

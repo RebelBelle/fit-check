@@ -174,6 +174,7 @@ export const contractStateCoverage = (
 const codeValue = (name: string, value: unknown) => {
   if (value === true) return name;
   if (typeof value === 'string') return `${name}="${value}"`;
+  if (typeof value === 'number') return `${name}={${value}}`;
   // Components (functions or forwardRef objects) print by their display name;
   // other data prints as a variable named after the prop, e.g. items={items}.
   const component = value as { displayName?: string; name?: string } | null;
