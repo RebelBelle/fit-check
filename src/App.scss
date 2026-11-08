@@ -64,6 +64,9 @@ $app-accent-stops: (
   --app-color-accent-soft: var(--app-color-accent-100);
   --app-color-on-accent: oklch(99% 0.003 255deg);
   --app-color-focus: var(--app-color-accent-700);
+
+  // Temporary: marks playgrounds generated from contracts during migration.
+  --app-color-review: oklch(60% 0.16 150deg);
   --app-opacity-disabled: 50%;
   --app-glass-background:
     radial-gradient(
@@ -89,6 +92,8 @@ $app-accent-stops: (
   --app-font-size-md: 0.875rem;
   --app-font-size-lg: 1rem;
   --app-font-size-3xl: 3rem;
+  --app-font-weight-regular: 400;
+  --app-font-weight-bold: 700;
   --app-space-xs: 0.25rem;
   --app-space-sm: 0.5rem;
   --app-space-md: 1rem;
@@ -128,7 +133,7 @@ $app-accent-stops: (
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-synthesis: none;
-  font-weight: 400;
+  font-weight: var(--app-font-weight-regular);
   text-rendering: optimizelegibility;
 }
 
@@ -176,7 +181,7 @@ p {
 h1 {
   color: var(--app-color-ink);
   font-size: var(--app-font-size-3xl);
-  font-weight: 600;
+  font-weight: var(--app-font-weight-bold);
   letter-spacing: -0.045em;
   line-height: 1.15;
   margin: 0 0 0.5rem;
@@ -329,7 +334,7 @@ p {
   &[aria-checked='true'] {
     background: var(--app-color-accent-soft);
     color: var(--app-color-accent-ink);
-    font-weight: 600;
+    font-weight: var(--app-font-weight-bold);
   }
 
   &:focus-visible {
@@ -422,7 +427,7 @@ p {
   &-active {
     border-bottom-color: var(--app-color-accent-ink);
     color: var(--app-color-accent-ink);
-    font-weight: 600;
+    font-weight: var(--app-font-weight-bold);
   }
 
   &:focus-visible {
@@ -575,6 +580,11 @@ p {
     color: var(--app-color-ink);
   }
 
+  &-active,
+  &-active:hover {
+    font-weight: var(--app-font-weight-bold);
+  }
+
   &-active .nav-symbol {
     opacity: 1;
   }
@@ -714,6 +724,14 @@ p {
   }
 }
 
+.playground-contract-check {
+  block-size: 1.1em;
+  color: var(--app-color-review);
+  inline-size: 1.1em;
+  margin-inline-start: var(--app-space-xs);
+  vertical-align: -0.2em;
+}
+
 .inspector-reset {
   align-items: center;
   background: transparent;
@@ -753,7 +771,7 @@ p {
     color: var(--app-color-surface-raised);
     content: attr(data-tooltip);
     font-size: var(--app-font-size-sm);
-    font-weight: 500;
+    font-weight: var(--app-font-weight-regular);
 
     // Anchored to the button's end edge so it opens inward and never widens the scroll area.
     inset-inline-end: 0;
@@ -794,7 +812,7 @@ p {
     color: var(--app-color-ink-muted);
     float: left;
     font-size: var(--app-font-size-sm);
-    font-weight: 600;
+    font-weight: var(--app-font-weight-bold);
     margin: 0 0 0.4rem;
     padding: 0;
     width: 100%;
@@ -836,7 +854,7 @@ p {
     border-color: var(--app-color-border);
     box-shadow: var(--app-shadow-low);
     color: var(--app-color-accent-ink);
-    font-weight: 600;
+    font-weight: var(--app-font-weight-bold);
 
     &:hover {
       color: var(--app-color-accent-ink);
@@ -963,7 +981,7 @@ p {
   }
 
   strong {
-    font-weight: 600;
+    font-weight: var(--app-font-weight-bold);
   }
 
   span {

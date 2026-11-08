@@ -8,6 +8,7 @@ import {
   getContractVariantOptions,
 } from './contractOptions';
 import { componentContractsByExampleSlug } from './componentContracts';
+import { getContractControls } from './ContractPlayground';
 
 const contract: ComponentContract = {
   schemaVersion: 1,
@@ -149,4 +150,92 @@ describe('component contract state demonstrations', () => {
       }
     },
   );
+});
+
+describe('contract-driven playground controls', () => {
+  const controlContract: ComponentContract = {
+    ...contract,
+    variants: [
+      { prop: 'variant', values: ['a', 'b'], default: 'a' },
+      { prop: 'size', values: ['sm', 'md'], default: 'md' },
+    ],
+    props: [
+      { name: 'busy', description: '', required: false, type: 'boolean' },
+      { name: 'invalid', description: '', required: false, type: 'boolean' },
+      { name: 'type', description: '', required: false, type: { enum: ['x'] } },
+      {
+        name: 'size',
+        description: '',
+        required: false,
+        type: { enum: ['sm', 'md'] },
+      },
+      {
+        name: 'variant',
+        description: '',
+        required: false,
+        type: { enum: ['a', 'b'] },
+      },
+    ],
+  };
+
+  it('orders variants, then other enums, then booleans not driven by a state', () => {
+    expect(
+      getContractControls(controlContract).map(({ legend }) => legend),
+    ).toEqual(['Variant', 'Size', 'Type', 'Busy']);
+  });
+
+  it('rejects props it cannot control unless excluded with a reason', () => {
+    const withLabel: ComponentContract = {
+      ...controlContract,
+      props: [
+        ...controlContract.props,
+        { name: 'label', description: '', required: true, type: 'string' },
+      ],
+    };
+    expect(() => getContractControls(withLabel)).toThrow(
+      'Example playground has no control for prop(s): label.',
+    );
+    expect(() =>
+      getContractControls(withLabel, { label: 'Set by the example' }),
+    ).not.toThrow();
+  });
+});
+
+// Examples whose playground is still hand-built. This is the migration work
+// list; remove a slug once its example uses ContractPlayground.
+const pendingContractPlayground = new Set([
+  'avatar',
+  'buttonicon',
+  'card',
+  'checkbox',
+  'checkboxgroup',
+  'dialog',
+  'dropdown',
+  'flex',
+  'form',
+  'grid',
+  'icon',
+  'input',
+  'radio',
+  'select',
+  'switch',
+  'tabs',
+  'textarea',
+  'tooltip',
+]);
+
+describe('playground migration', () => {
+  it.each(
+    Object.entries(examplesBySlug).filter(([, example]) => example.Example),
+  )('%s uses the contract-driven playground or is pending', (slug, example) => {
+    const markup = renderToStaticMarkup(
+      createElement(example.Example!, { theme: 'theme-1' }),
+    );
+    expect(
+      markup.includes('playground-contract-check'),
+      pendingContractPlayground.has(slug)
+        ? `"${slug}" now uses ContractPlayground; remove it from pendingContractPlayground`
+        : `"${slug}" must use ContractPlayground`,
+    ).toBe(!pendingContractPlayground.has(slug));
+  });
 });

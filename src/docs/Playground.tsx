@@ -2,7 +2,7 @@
 import { createContext, use, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { CircleCheck, RotateCcw } from 'lucide-react';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { ProductTheme } from '../theming/types';
 
@@ -83,6 +83,8 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
 
 type PlaygroundProps = {
   label?: string;
+  /** Temporary review marker for playgrounds generated from their contract. */
+  contractDriven?: boolean;
   /** `fill` stretches the preview to the stage width; `centered` centers intrinsically sized components. */
   layout?: 'fill' | 'centered';
   theme: ProductTheme;
@@ -93,6 +95,7 @@ type PlaygroundProps = {
 
 export function Playground({
   label,
+  contractDriven = false,
   layout = 'fill',
   theme,
   preview,
@@ -130,7 +133,16 @@ export function Playground({
 
         <div className="playground-inspector">
           <div className="inspector-heading">
-            <div className="section-kicker">Playground</div>
+            <div className="section-kicker">
+              Playground
+              {contractDriven && (
+                <CircleCheck
+                  aria-label="Generated from contract"
+                  className="playground-contract-check"
+                  role="img"
+                />
+              )}
+            </div>
             <div className="inspector-heading-actions">
               <button
                 aria-label="Reset Preview"

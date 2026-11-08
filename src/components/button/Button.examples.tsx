@@ -1,105 +1,32 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState } from 'react';
-import { Button, type ButtonSize, type ButtonVariant } from './index';
+import { Button } from './index';
 import buttonContractData from './Button.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
 import {
-  ButtonStateControl,
-  SegmentedControl,
-} from '../../docs/SegmentedControl';
-import {
-  getButtonStatePreview,
-  type ButtonPlaygroundState,
-} from '../../docs/states';
+  ContractPlayground,
+  contractStateCoverage,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const buttonContract = validateComponentContract(buttonContractData);
 
-const variants = getContractVariantOptions<ButtonVariant>(
-  buttonContract,
-  'variant',
-);
-const sizes = getContractVariantOptions<ButtonSize>(buttonContract, 'size');
-
 function ButtonExample({ theme }: { theme: ProductTheme }) {
-  const [variant, setVariant] = useState<ButtonVariant>('primary');
-  const [size, setSize] = useState<ButtonSize>('md');
-  const [state, setState] = useState<ButtonPlaygroundState>('default');
-
-  const label = 'Edit';
-  const statePreview = getButtonStatePreview(state);
-  const propsText = [
-    `variant="${variant}"`,
-    `size="${size}"`,
-    ...(statePreview.className
-      ? [`className="${statePreview.className}"`]
-      : []),
-    ...(statePreview.disabled ? ['disabled'] : []),
-    ...(statePreview.loading ? ['loading'] : []),
-  ].join(' ');
-
   return (
-    <Playground
-      layout="centered"
-      label="Interactive Button Example"
+    <ContractPlayground
+      contract={buttonContract}
       theme={theme}
-      preview={
-        <Button
-          variant={variant}
-          size={size}
-          disabled={statePreview.disabled}
-          loading={statePreview.loading}
-          className={statePreview.className}>
-          {label}
-        </Button>
-      }
-      inspector={
-        <>
-          <SegmentedControl
-            legend="Variant"
-            options={variants}
-            value={variant}
-            onChange={setVariant}
-          />
-          <SegmentedControl
-            legend="Size"
-            options={sizes}
-            value={size}
-            onChange={setSize}
-          />
-          <ButtonStateControl
-            contract={buttonContract}
-            value={state}
-            onChange={setState}
-          />
-        </>
-      }
-      code={createCodeSample('Button', propsText, statePreview.comment, label)}
-    />
+      layout="centered"
+      render={(props) => <Button {...props} />}>
+      Edit
+    </ContractPlayground>
   );
 }
 
 const buttonExample: ExampleModule = {
   title: buttonContract.name,
   description: buttonContract.purpose,
-  stateCoverage: {
-    controls: [
-      {
-        legend: 'State',
-        options: [
-          'default',
-          'hover',
-          'focusVisible',
-          'active',
-          'disabled',
-          'loading',
-        ],
-      },
-    ],
-  },
+  stateCoverage: contractStateCoverage(buttonContract),
   Example: ButtonExample,
 };
 
