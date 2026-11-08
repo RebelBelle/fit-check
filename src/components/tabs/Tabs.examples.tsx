@@ -2,13 +2,16 @@
 import { Tabs, type TabsItem } from './index';
 import tabsContractData from './Tabs.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { createCodeSample, Playground } from '../../docs/Playground';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const tabsContract = validateComponentContract(tabsContractData);
 
-const label = 'Project Sections';
 const items: TabsItem[] = [
   {
     value: 'overview',
@@ -28,21 +31,22 @@ const items: TabsItem[] = [
   },
 ];
 
+const playground: ContractPlaygroundOptions = {
+  values: { label: 'Project Sections', items, defaultValue: items[0].value },
+  exclude: {
+    value:
+      'Controlled alternative to defaultValue; selecting a tab changes it.',
+  },
+  interactionStates: ['selected', 'unselected', 'disabled', 'focusVisible'],
+};
+
 function TabsExample({ theme }: { theme: ProductTheme }) {
   return (
-    <Playground
-      label="Interactive Tabs Example"
+    <ContractPlayground
+      contract={tabsContract}
       theme={theme}
-      preview={
-        <Tabs label={label} items={items} defaultValue={items[0]?.value} />
-      }
-      inspector={
-        <p>Use the tab keys or select a section to change the content.</p>
-      }
-      code={createCodeSample(
-        'Tabs',
-        'label={label} items={items} defaultValue={items[0].value}',
-      )}
+      {...playground}
+      render={(props) => <Tabs {...props} />}
     />
   );
 }
@@ -51,15 +55,7 @@ const tabsExample: ExampleModule = {
   title: tabsContract.name,
   description: tabsContract.purpose,
   accessibility: tabsContract.a11y.join(' '),
-  stateCoverage: {
-    controls: [],
-    interactionDrivenStates: [
-      'selected',
-      'unselected',
-      'disabled',
-      'focusVisible',
-    ],
-  },
+  stateCoverage: contractStateCoverage(tabsContract, playground),
   Example: TabsExample,
 };
 

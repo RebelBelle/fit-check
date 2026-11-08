@@ -1,74 +1,36 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState } from 'react';
-import { Switch, type SwitchLabelPosition } from './index';
+import { Switch } from './index';
 import switchContractData from './Switch.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
-import { useFormFieldControls } from '../../docs/useFormFieldControls';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const switchContract = validateComponentContract(switchContractData);
 
-const switchLabel = 'Email notifications';
-const labelPositions = getContractVariantOptions<SwitchLabelPosition>(
-  switchContract,
-  'labelPosition',
-);
+const playground: ContractPlaygroundOptions = {
+  values: { label: 'Email notifications' },
+};
 
 function SwitchExample({ theme }: { theme: ProductTheme }) {
-  const {
-    size,
-    state,
-    setState,
-    sizeControl,
-    stateControl,
-    stateClass,
-    stateComment,
-  } = useFormFieldControls(switchContract, ['checked']);
-  const [labelPosition, setLabelPosition] =
-    useState<SwitchLabelPosition>('right');
-  const disabled = state === 'disabled';
-  const propsText = [
-    'label={switchLabel}',
-    `size="${size}"`,
-    ...(labelPosition === 'left' ? ['labelPosition="left"'] : []),
-    ...(disabled ? ['disabled'] : []),
-  ].join(' ');
-
   return (
-    <Playground
-      layout="centered"
-      label="Interactive Switch Example"
+    <ContractPlayground
+      contract={switchContract}
       theme={theme}
-      preview={
+      layout="centered"
+      {...playground}
+      render={(props, { setState }) => (
         <Switch
-          label={switchLabel}
-          size={size}
-          labelPosition={labelPosition}
-          checked={state === 'checked'}
-          disabled={disabled}
-          className={stateClass}
+          {...props}
           onChange={(event) => {
             setState(event.currentTarget.checked ? 'checked' : 'unchecked');
           }}
         />
-      }
-      inspector={
-        <>
-          <SegmentedControl
-            legend="Label Position"
-            options={labelPositions}
-            value={labelPosition}
-            onChange={setLabelPosition}
-          />
-          {sizeControl}
-          {stateControl}
-        </>
-      }
-      code={createCodeSample('Switch', propsText, stateComment)}
+      )}
     />
   );
 }
@@ -78,22 +40,7 @@ const switchExample: ExampleModule = {
   group: 'Form',
   description: switchContract.purpose,
   accessibility: switchContract.a11y.join(' '),
-  stateCoverage: {
-    controls: [
-      {
-        legend: 'State',
-        options: [
-          'unchecked',
-          'checked',
-          'hover',
-          'focusVisible',
-          'active',
-          'disabled',
-        ],
-      },
-    ],
-    interactionDrivenStates: ['unchecked', 'checked'],
-  },
+  stateCoverage: contractStateCoverage(switchContract, playground),
   Example: SwitchExample,
 };
 

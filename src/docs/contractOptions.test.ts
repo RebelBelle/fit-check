@@ -196,7 +196,9 @@ describe('contract-driven playground controls', () => {
       'Example playground has no control for prop(s): label.',
     );
     expect(() =>
-      getContractControls(withLabel, { label: 'Set by the example' }),
+      getContractControls(withLabel, {
+        exclude: { label: 'Set by the example' },
+      }),
     ).not.toThrow();
   });
 });
@@ -207,19 +209,15 @@ const pendingContractPlayground = new Set([
   'avatar',
   'buttonicon',
   'card',
-  'checkbox',
   'checkboxgroup',
   'dialog',
   'dropdown',
   'flex',
   'form',
   'grid',
-  'icon',
   'input',
   'radio',
   'select',
-  'switch',
-  'tabs',
   'textarea',
   'tooltip',
 ]);
