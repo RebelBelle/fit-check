@@ -38,3 +38,5 @@ coverage
 
 # Private working files
 /local/
+# Impeccable hook cache (machine-written)
+.impeccable/hook.cache.json
