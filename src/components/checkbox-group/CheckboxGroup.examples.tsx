@@ -15,8 +15,8 @@ const checkboxGroupContract = validateComponentContract(
   checkboxGroupContractData,
 );
 const choices = [
-  { value: 'summary', label: 'Project Summary' },
-  { value: 'activity', label: 'Weekly Activity' },
+  { value: 'summary', label: 'Project summary' },
+  { value: 'activity', label: 'Weekly activity' },
 ];
 const childrenCode = choices
   .map(({ value, label }) => `<Checkbox value="${value}" label="${label}" />`)

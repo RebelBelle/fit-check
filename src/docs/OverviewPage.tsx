@@ -31,7 +31,7 @@ export function OverviewPage({
       <div className="page-content">
         {sections.map(({ category, label }) => (
           <section
-            className="component-section"
+            className="page-section"
             aria-labelledby={`overview-${category}`}
             key={category}>
             <h2 className="section-kicker" id={`overview-${category}`}>

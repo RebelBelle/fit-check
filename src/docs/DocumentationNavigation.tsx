@@ -1,5 +1,4 @@
 import type { ProductTheme } from '../theming/types';
-import { getProductThemeLabel } from '../theming/types';
 import type { ExampleModule } from './types';
 
 export type RegisteredExample = ExampleModule & { slug: string };
@@ -58,7 +57,6 @@ function buildNavigationSections(
 export function DocumentationNavigation({
   examples,
   activeSlug,
-  theme,
 }: {
   examples: RegisteredExample[];
   activeSlug: string;
@@ -80,21 +78,16 @@ export function DocumentationNavigation({
 
   return (
     <aside className="sidebar" aria-label="Documentation Navigation">
-      <div className="sidebar-theme-indicator" aria-live="polite">
-        <span className="sidebar-eyebrow">Theme</span>
-        <strong>{getProductThemeLabel(theme)}</strong>
-      </div>
       <a
-        className={`nav-link overview-nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
+        className={`nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
         href="#"
         aria-current={activeSlug === '' ? 'page' : undefined}>
         Overview
       </a>
       {sections.map((section) => (
         <div className="sidebar-nav-group" key={section.label}>
-          <div
-            className={`sidebar-topline${section.label === 'Primitives' ? ' sidebar-topline-primitives' : ''}`}>
-            <span className="sidebar-eyebrow">{section.label}</span>
+          <div className="nav-item sidebar-topline">
+            {section.label}
             <span className="nav-count">
               {String(section.count).padStart(2, '0')}
             </span>

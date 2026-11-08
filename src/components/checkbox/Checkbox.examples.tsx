@@ -9,7 +9,7 @@ import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const checkboxContract = validateComponentContract(checkboxContractData);
-const label = 'Email Me Weekly Updates';
+const label = 'Email me weekly updates';
 const hint = 'A short summary of product news and improvements';
 const errorMessage = 'Select this option to continue';
 

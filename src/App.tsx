@@ -345,7 +345,7 @@ function App() {
                   <PlaygroundResetContext
                     value={() => setExampleReset((value) => value + 1)}>
                     <section
-                      className="component-section"
+                      className="page-section"
                       aria-label={`${active.title} example`}>
                       {active.Example ? (
                         <active.Example
@@ -362,7 +362,7 @@ function App() {
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
                 <section
-                  className="component-section"
+                  className="page-section"
                   aria-labelledby={`${active.slug}-accessibility`}>
                   <div
                     id={`${active.slug}-accessibility`}

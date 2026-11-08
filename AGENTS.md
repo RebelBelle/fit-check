@@ -57,9 +57,10 @@
 
 ## UI Text
 
-- Title Case for short UI names: page and section headings, breadcrumbs, dialog and card titles, form-field labels and legends, option labels, button and link text, tab, menu, and navigation labels (for example, `Project Summary`, `Save Details`, `Remove This Project?`).
+- Title Case for short UI names: page and section headings, breadcrumbs, dialog and card titles, form-field labels and legends, select and menu option labels, button and link text, tab, menu, and navigation labels (for example, `Project Summary`, `Save Details`, `Remove This Project?`).
 - Title Case capitalizes the first and last word and all major words; lowercase articles, coordinating conjunctions, and prepositions of three letters or fewer (`a`, `and`, `of`, `to`) unless first or last.
 - Sentence case for running text: descriptions, hints, placeholders, tooltips, status, and error messages.
+- Sentence case for checkbox, radio, and switch labels, which read as statements (for example, `Email me weekly updates`). Their group legends stay Title Case.
 - Error messages are concise and have no terminal period (for example, `Field is required`).
 
 ## Scope

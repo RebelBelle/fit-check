@@ -43,7 +43,7 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
             <strong>Weekly Summary</strong>
             <p>Receive a concise overview of product activity</p>
           </Flex>
-          <Switch label="Email Updates" />
+          <Switch label="Email updates" />
         </Flex>
       }
       inspector={
@@ -66,7 +66,7 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
         'Flex',
         propsText,
         undefined,
-        '<Flex direction="column" gap="sm">\n  <strong>Weekly Summary</strong>\n  <p>Receive a concise overview of product activity</p>\n</Flex>\n<Switch label="Email Updates" />',
+        '<Flex direction="column" gap="sm">\n  <strong>Weekly Summary</strong>\n  <p>Receive a concise overview of product activity</p>\n</Flex>\n<Switch label="Email updates" />',
       )}
     />
   );
