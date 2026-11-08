@@ -26,6 +26,140 @@ StyleDictionary.registerTransform({
   },
 });
 
+// Each theme file defines one seed per color scale. The build expands every
+// seed into the same even lightness steps, so themes never hand-tune a step.
+// Chroma peaks at the seed's lightness and tapers to zero at black and white.
+const scaleSteps = {
+  0: 1,
+  50: 0.97,
+  100: 0.94,
+  200: 0.88,
+  300: 0.8,
+  400: 0.72,
+  500: 0.66,
+  600: 0.58,
+  700: 0.5,
+  800: 0.42,
+  900: 0.34,
+  950: 0.26,
+};
+// Shadows are the darkest neutral step at these alphas (percent), so they
+// follow each theme's neutral seed instead of a fixed tint.
+const shadowStep = 950;
+const shadowAlphas = [4, 7, 8, 10, 14, 16];
+
+// The action step is the lightest shade of each seed that keeps white text at
+// WCAG AA, so filled buttons stay as bright as the hue allows. Blues and
+// purples land lighter than greens. Action hover sits a fixed amount darker.
+const actionContrast = 4.6;
+const actionHoverDrop = 0.06;
+
+const toLinearSrgb = ([lightness, chroma, hue]) => {
+  const radians = (hue * Math.PI) / 180;
+  const a = chroma * Math.cos(radians);
+  const b = chroma * Math.sin(radians);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+};
+
+const inSrgbGamut = (color) =>
+  toLinearSrgb(color).every(
+    (channel) => channel >= -1e-6 && channel <= 1 + 1e-6,
+  );
+
+const contrastWithWhite = (color) => {
+  const [r, g, b] = toLinearSrgb(color);
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+};
+
+const scaleStep = ([seedLightness, seedChroma, hue], lightness) => {
+  const factor =
+    lightness >= seedLightness
+      ? (1 - lightness) / (1 - seedLightness)
+      : lightness / seedLightness;
+  // Reduce chroma until the step fits sRGB, keeping lightness and hue.
+  let low = 0;
+  let high = seedChroma * factor;
+  if (!inSrgbGamut([lightness, high, hue])) {
+    for (let i = 0; i < 20; i += 1) {
+      const mid = (low + high) / 2;
+      if (inSrgbGamut([lightness, mid, hue])) low = mid;
+      else high = mid;
+    }
+    high = low;
+  }
+  return [lightness, Number(high.toFixed(4)), hue];
+};
+
+const generatedFrom = (seedPath) => ({
+  'fit-check': { generatedFrom: seedPath },
+});
+
+StyleDictionary.registerPreprocessor({
+  name: 'color-scales/from-seeds',
+  preprocessor: (tokens) => {
+    for (const [name, scale] of Object.entries(tokens.color ?? {})) {
+      const seed = scale.seed;
+      if (!seed?.$value) continue;
+      const seedPath = `color.${name}.seed`;
+      const steps = Object.entries(scaleSteps).map(([step, lightness]) => [
+        step,
+        scaleStep(seed.$value.components, lightness),
+      ]);
+      let action = scaleStep(seed.$value.components, 0);
+      for (let lightness = 0.8; lightness > 0; lightness -= 0.005) {
+        const candidate = scaleStep(seed.$value.components, lightness);
+        if (contrastWithWhite(candidate) >= actionContrast) {
+          action = candidate.with(0, Number(lightness.toFixed(3)));
+          break;
+        }
+      }
+      steps.push(
+        ['action', action],
+        [
+          'action-hover',
+          scaleStep(
+            seed.$value.components,
+            Number((action[0] - actionHoverDrop).toFixed(3)),
+          ),
+        ],
+      );
+      for (const [step, components] of steps) {
+        scale[step] = {
+          $type: 'color',
+          $value: { colorSpace: 'oklch', components },
+          $extensions: generatedFrom(seedPath),
+          filePath: seed.filePath,
+          isSource: true,
+        };
+      }
+    }
+    const neutralSeed = tokens.color?.neutral?.seed;
+    if (neutralSeed) {
+      const shadowColor = tokens.color.neutral[shadowStep].$value;
+      tokens.color.shadow = Object.fromEntries(
+        shadowAlphas.map((alpha) => [
+          alpha,
+          {
+            $type: 'color',
+            $value: { ...shadowColor, alpha: alpha / 100 },
+            $extensions: generatedFrom(`color.neutral.${shadowStep}`),
+            filePath: neutralSeed.filePath,
+            isSource: true,
+          },
+        ]),
+      );
+    }
+    return tokens;
+  },
+});
+
 // Each variable carries its source chain, so a person can search the exact
 // variable name and follow file › key path hops to the value they can edit.
 const sourceOf = (token) => `${token.filePath} › ${token.path.join(' › ')}`;
@@ -41,6 +175,11 @@ StyleDictionary.registerFormat({
       ]),
     );
     const sourceChain = (token) => {
+      const seedPath = token.$extensions?.['fit-check']?.generatedFrom;
+      if (seedPath) {
+        const seed = byPath.get(seedPath);
+        return `generated ${token.path.join(' › ')} from ${seed ? sourceChain(seed) : seedPath}`;
+      }
       const value = token.original.$value ?? token.original.value;
       const whole = typeof value === 'string' && referencePattern.exec(value);
       if (whole) {
@@ -81,6 +220,7 @@ StyleDictionary.registerTransformGroup({
 for (const theme of themes) {
   const sd = new StyleDictionary({
     usesDtcg: true,
+    preprocessors: ['color-scales/from-seeds'],
     source: [
       `tokens/themes/${theme}.json`,
       'tokens/shared.json',

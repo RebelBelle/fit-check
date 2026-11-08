@@ -3,15 +3,15 @@
     "primary": {
       "background": {
         "$type": "color",
-        "$value": "{color.brand.600}"
+        "$value": "{color.brand.action}"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.brand.700}"
+        "$value": "{color.brand.action-hover}"
       },
       "foreground": {
         "$type": "color",
-        "$value": "{color.brand.contrast}"
+        "$value": "{color.neutral.0}"
       }
     },
     "accent-ink": {
@@ -36,27 +36,27 @@
   "text": {
     "default": {
       "$type": "color",
-      "$value": "{color.neutral.900}"
+      "$value": "{color.neutral.950}"
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.neutral.500}"
+      "$value": "{color.neutral.700}"
     }
   },
   "border": {
     "default": {
       "$type": "color",
-      "$value": "{color.neutral.100}"
+      "$value": "{color.neutral.200}"
     },
     "strong": {
       "$type": "color",
-      "$value": "{color.neutral.200}"
+      "$value": "{color.neutral.300}"
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.brand.400}"
+      "$value": "{color.brand.600}"
     }
   },
   "disabled": {
@@ -66,7 +66,7 @@
     },
     "text": {
       "$type": "color",
-      "$value": "{color.neutral.500}"
+      "$value": "{color.neutral.600}"
     }
   },
   "danger": {
@@ -88,9 +88,9 @@
   "control": {
     "background": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
-    "placeholder": { "$type": "color", "$value": "{color.neutral.500}" },
-    "border": { "$type": "color", "$value": "{border.strong}" },
-    "border-hover": { "$type": "color", "$value": "{color.neutral.600}" },
+    "placeholder": { "$type": "color", "$value": "{color.neutral.700}" },
+    "border": { "$type": "color", "$value": "{color.neutral.500}" },
+    "border-hover": { "$type": "color", "$value": "{color.neutral.700}" },
     "border-invalid": { "$type": "color", "$value": "{color.danger}" },
     "border-width": {
       "$type": "dimension",
