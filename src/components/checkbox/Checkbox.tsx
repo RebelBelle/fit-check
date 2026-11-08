@@ -75,7 +75,9 @@ export function Checkbox({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
         />
-        <span>{label}</span>
+        <span data-required={(!group && props.required) || undefined}>
+          {label}
+        </span>
       </label>
       <div
         id={messageId}

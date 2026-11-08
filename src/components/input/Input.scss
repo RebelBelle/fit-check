@@ -32,7 +32,8 @@
 
   // Decorative marker: the empty alt text keeps it out of the accessible name,
   // and the control's native required state is what assistive tech announces.
-  &[data-required]::after {
+  &[data-required]::after,
+  > [data-required]::after {
     color: var(--product-form-error-foreground);
     content: ' *' / '';
   }

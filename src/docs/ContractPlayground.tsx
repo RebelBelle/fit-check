@@ -188,7 +188,7 @@ type ContractPlaygroundProps = ContractPlaygroundOptions & {
   theme: ProductTheme;
   layout?: 'fill' | 'centered';
   /** Slot content shown in both the preview and the code sample. */
-  children?: string;
+  children?: string | ((values: Readonly<Record<string, unknown>>) => string);
   render: (
     // Values come from the contract and are checked against it at runtime,
     // so they are typed loosely enough to spread onto any component.
@@ -242,6 +242,7 @@ export function ContractPlayground({
     className: preview.className,
   };
 
+  const content = typeof children === 'function' ? children(props) : children;
   const variantProps = new Set(contract.variants.map(({ prop }) => prop));
   const propsText = Object.entries({
     ...fixedValues,
@@ -277,7 +278,7 @@ export function ContractPlayground({
       label={`Interactive ${contract.name} Example`}
       layout={layout}
       theme={theme}
-      preview={render({ ...props, children }, { state, setState })}
+      preview={render({ ...props, children: content }, { state, setState })}
       inspector={
         <>
           {controls.map((control) =>
@@ -313,7 +314,7 @@ export function ContractPlayground({
         contract.name,
         propsText,
         preview.comment && `{/* ${preview.comment} */}`,
-        children,
+        content,
       )}
     />
   );
