@@ -39,7 +39,7 @@ function GridExample({ theme }: { theme: ProductTheme }) {
       label="Responsive Grid Example"
       theme={theme}
       preview={
-        <Grid className="grid-example" columns={columns} gap={gap}>
+        <Grid columns={columns} gap={gap}>
           <div aria-hidden="true" className="grid-example-cell" />
           <div aria-hidden="true" className="grid-example-cell" />
           {layout === 'equal' && (

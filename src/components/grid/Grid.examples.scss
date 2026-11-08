@@ -1,12 +1,3 @@
-// The preview stage shrinks to its content; let it fill the canvas so the grid has columns to show.
-.preview-stage:has(> .grid-example) {
-  flex: 1;
-}
-
-.grid-example {
-  width: 100%;
-}
-
 .grid-example-cell {
   background-color: var(--app-color-surface-raised);
   background-image: repeating-linear-gradient(

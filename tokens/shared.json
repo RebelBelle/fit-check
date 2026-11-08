@@ -78,22 +78,6 @@
     }
   },
   "color": {
-    "disabled": {
-      "surface": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "oklch",
-          "components": [0.91, 0.009, 62]
-        }
-      },
-      "text": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "oklch",
-          "components": [0.47, 0.016, 55]
-        }
-      }
-    },
     "danger": {
       "$type": "color",
       "$value": { "colorSpace": "oklch", "components": [0.58, 0.22, 27] }

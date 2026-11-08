@@ -71,10 +71,11 @@ Ordered so each step builds on the previous one. Documentation stays independent
 1. Implement automated checks for contract-to-playground state coverage, including explicit controls and interaction-driven demonstrations. Discover every contract with declared states automatically so no component can skip the check.
 2. Complete component examples covering declared variants and meaningful states, distinguishing component-owned states from composition states where applicable. Use the step 1 failures as the work list.
 3. Support composed playgrounds that expose relevant parent/trigger states alongside the component's own states, without misattributing those states to the child contract. Expose only states relevant to the composition.
-4. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
-5. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the step 4 audit.
-6. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 5 rules.
-7. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
+4. Generate each theme's color scales from one seed per scale in the token build, like the docs accent scale in `App.scss`: true low-chroma neutrals instead of brand-tinted ones, a full even step range, and shadows derived from the neutral seed. Done before the audit so contrast is checked on final colors.
+5. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
+6. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the step 5 audit.
+7. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 6 rules.
+8. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
 ## 6. Validation
 

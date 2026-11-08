@@ -70,6 +70,7 @@ function DialogExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       theme={theme}
       preview={
         <>

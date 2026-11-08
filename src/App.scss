@@ -689,6 +689,12 @@ p {
   z-index: 1;
 }
 
+.preview-stage-centered {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
 .preview-theme-scope {
   align-items: center;
   display: flex;
@@ -748,13 +754,15 @@ p {
     content: attr(data-tooltip);
     font-size: var(--app-font-size-sm);
     font-weight: 500;
-    left: 50%;
+
+    // Anchored to the button's end edge so it opens inward and never widens the scroll area.
+    inset-inline-end: 0;
     opacity: 0;
     padding: 0.4rem 0.55rem;
     pointer-events: none;
     position: absolute;
     top: calc(100% + 0.5rem);
-    transform: translate(-50%, -0.2rem);
+    transform: translateY(-0.2rem);
     transition:
       opacity 120ms ease,
       transform 120ms ease,
@@ -767,7 +775,7 @@ p {
   &:hover:not(:disabled)::after,
   &:focus-visible::after {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
     visibility: visible;
   }
 }

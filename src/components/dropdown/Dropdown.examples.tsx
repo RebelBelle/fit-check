@@ -70,6 +70,7 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       label="Interactive Dropdown Example"
       theme={theme}
       preview={

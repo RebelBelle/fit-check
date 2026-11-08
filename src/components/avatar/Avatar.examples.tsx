@@ -127,6 +127,7 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       label="Interactive Avatar Example"
       theme={theme}
       preview={

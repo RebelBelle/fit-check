@@ -45,6 +45,7 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       label="Interactive Icon Button Example"
       theme={theme}
       preview={

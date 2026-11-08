@@ -62,11 +62,11 @@
   "disabled": {
     "surface": {
       "$type": "color",
-      "$value": "{color.disabled.surface}"
+      "$value": "{color.neutral.50}"
     },
     "text": {
       "$type": "color",
-      "$value": "{color.disabled.text}"
+      "$value": "{color.neutral.500}"
     }
   },
   "danger": {
@@ -100,7 +100,8 @@
     "focus": { "$type": "color", "$value": "{focus.ring}" },
     "disabled": {
       "background": { "$type": "color", "$value": "{disabled.surface}" },
-      "foreground": { "$type": "color", "$value": "{disabled.text}" }
+      "foreground": { "$type": "color", "$value": "{disabled.text}" },
+      "border": { "$type": "color", "$value": "{border.default}" }
     },
     "radius": {
       "$type": "dimension",

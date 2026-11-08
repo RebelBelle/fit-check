@@ -40,6 +40,7 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       label="Interactive Switch Example"
       theme={theme}
       preview={

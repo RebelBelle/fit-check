@@ -83,6 +83,8 @@ function CodeSample({ component, props, comment, children }: CodeSampleProps) {
 
 type PlaygroundProps = {
   label?: string;
+  /** `fill` stretches the preview to the stage width; `centered` centers intrinsically sized components. */
+  layout?: 'fill' | 'centered';
   theme: ProductTheme;
   preview: ReactNode;
   inspector: ReactNode;
@@ -91,6 +93,7 @@ type PlaygroundProps = {
 
 export function Playground({
   label,
+  layout = 'fill',
   theme,
   preview,
   inspector,
@@ -114,7 +117,14 @@ export function Playground({
         <div className="playground-canvas">
           <div className="section-kicker">Preview</div>
           <ProductThemeScope className="preview-theme-scope" theme={theme}>
-            <div className="preview-stage">{preview}</div>
+            <div
+              className={
+                layout === 'centered'
+                  ? 'preview-stage preview-stage-centered'
+                  : 'preview-stage'
+              }>
+              {preview}
+            </div>
           </ProductThemeScope>
         </div>
 

@@ -114,7 +114,7 @@
 
   &-input:disabled + &-track {
     background: var(--product-control-disabled-background);
-    border-color: var(--product-control-border);
+    border-color: var(--product-control-disabled-border);
     cursor: not-allowed;
   }
 

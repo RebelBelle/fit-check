@@ -98,6 +98,8 @@
   }
 
   &:disabled {
+    --input-border: var(--product-control-disabled-border);
+
     background: var(--product-control-disabled-background);
     color: var(--product-control-disabled-foreground);
     cursor: not-allowed;

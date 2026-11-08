@@ -31,6 +31,7 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
 
   return (
     <Playground
+      layout="centered"
       label="Interactive Tooltip Example"
       theme={theme}
       preview={
