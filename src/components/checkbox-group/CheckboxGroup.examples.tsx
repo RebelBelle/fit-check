@@ -28,11 +28,16 @@ const playground: ContractPlaygroundOptions = {
   states: {
     unchecked: {},
     checked: { comment: 'Checked preview' },
-    error: {
+    invalid: {
       props: { error: 'Select at least one update' },
-      comment: 'Error preview',
+      comment: 'Invalid preview',
     },
   },
+  exclude: {
+    value: 'The State control and preview clicks set the selection.',
+    defaultValue: 'Uncontrolled alternative to value.',
+  },
+  toggleStates: ['required'],
 };
 
 function CheckboxGroupExample({ theme }: { theme: ProductTheme }) {

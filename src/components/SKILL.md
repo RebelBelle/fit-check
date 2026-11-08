@@ -155,6 +155,7 @@ Props:
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy, overlays a spinner on its icon without changing its size, and suppresses pointer events while loading.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form behavior.
+- `tooltip` (object { placement?: enum: auto | top | bottom | left | right; open?: boolean }; optional) — Configures the tooltip that shows the label on hover and keyboard focus. Pair open with an onOpenChange callback to control it.
 - `className` (string; optional) — Adds a class to the button alongside its icon-button class.
 
 Slots:
@@ -329,10 +330,14 @@ Variants:
 Props:
 
 - `name` (string; required) — Shared form name for the checkbox choices.
+- `value` (array of string; optional) — Selected option values for controlled selection.
+- `defaultValue` (array of string; optional) — Initial selected values for uncontrolled selection.
 - `disabled` (boolean; optional; default: false) — Disables the group and its checkbox choices.
 - `required` (boolean; optional; default: false) — Requires at least one checkbox choice to be selected.
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the size for the group and its checkbox choices.
 - `orientation` (enum: vertical | horizontal; optional; default: "vertical") — Arranges checkbox choices vertically or horizontally.
+- `id` (string; optional) — Sets the fieldset id; generated when omitted.
+- `className` (string; optional) — Adds a class to the fieldset.
 
 Slots:
 
@@ -352,6 +357,8 @@ Slots:
     - `label` (required; text) — Visible option label.
     - `hint` (optional; text) — Optional supporting content.
     - `error` (optional; text) — Optional error content.
+- `hint` (optional; text; multiple) — Optional supporting content shown when there is no truthy error.
+- `error` (optional; text; multiple) — Optional group error content; a truthy value takes precedence over hint.
 
 Behavior:
 
@@ -376,10 +383,10 @@ Composition:
 Rules:
 
 - This contract covers CheckboxGroup; Checkbox can also be used independently.
-- The props list is selected; legend and children are content slots, while array-valued value/defaultValue and the onChange callback are documented in behavior.
+- The props list is selected; legend, children, hint, and error are content slots, and the onChange callback is documented in behavior.
 - Every Checkbox inside the group requires a value; omitting it throws an error.
 
-States: `unchecked`, `checked`, `hover`, `focusVisible`, `disabled`, `error`
+States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
 Layout:
 

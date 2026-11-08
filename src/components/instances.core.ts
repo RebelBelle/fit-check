@@ -112,14 +112,20 @@ export type CheckboxGroupInstance = {
   component: 'checkboxGroup';
   props: {
     name: string;
+    value?: string[];
+    defaultValue?: string[];
     disabled?: boolean;
     required?: boolean;
     size?: 'sm' | 'md' | 'lg';
     orientation?: 'vertical' | 'horizontal';
+    id?: string;
+    className?: string;
   };
   slots: {
     legend: string;
     children: CheckboxGroupChildInstance | CheckboxGroupChildInstance[];
+    hint?: string;
+    error?: string;
   };
 };
 
@@ -143,6 +149,10 @@ export type IconButtonInstance = {
     disabled?: boolean;
     loading?: boolean;
     type?: 'button' | 'submit' | 'reset';
+    tooltip?: {
+      placement?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
+      open?: boolean;
+    };
     className?: string;
   };
   slots: { children: ComponentInstance };

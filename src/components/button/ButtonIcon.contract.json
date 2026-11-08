@@ -47,6 +47,30 @@
       "default": "button"
     },
     {
+      "name": "tooltip",
+      "description": "Configures the tooltip that shows the label on hover and keyboard focus. Pair open with an onOpenChange callback to control it.",
+      "required": false,
+      "type": {
+        "object": [
+          {
+            "name": "placement",
+            "description": "Selects a preferred side, or automatically chooses a side with available viewport space.",
+            "required": false,
+            "type": {
+              "enum": ["auto", "top", "bottom", "left", "right"]
+            },
+            "default": "auto"
+          },
+          {
+            "name": "open",
+            "description": "Controls whether the tooltip is shown.",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
       "name": "className",
       "description": "Adds a class to the button alongside its icon-button class.",
       "required": false,
