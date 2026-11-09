@@ -89,24 +89,39 @@ Documentation stays independent of its design source throughout.
 - Verify composed playgrounds distinguish component-owned states from parent/trigger states, expose relevant composition states, and demonstrate the intended interaction behavior.
 - Evaluate AI coding-agent performance with and without generated guidance; record results in `evals/results.md`.
 
-## 7. Future Roadmap — Not Current Scope
+## 7. Next Plan
 
-- Advanced contract-to-code conformance reporting beyond initial deterministic validation: identify drift in props, variants, states, token usage and accessibility.
-- Contract-to-design-source validation: compare design-tool components, properties, anatomy and variable bindings against platform-independent contracts.
-- Visual component contract editor with structured authoring and editing. Creating a contract here triggers scaffolding, and the same UI guides a human or agent through the authored portion scaffolding cannot generate (visual design and behavior).
-- Figma integration for generating and updating component sets, variants, properties and variable bindings from contracts.
+Work the numbered steps in order. "Later" holds longer-term and deferred ideas; don't start them unless asked.
+
+### Tokens
+
+1. Audit token files and names against the DTCG format (designtokens.org, 2025.10): confirm `$type` and `$value` shapes, group and name rules, and reference syntax; fix what the build or validators would reject, and record naming conventions in `CONTRIBUTING.md`.
+
+### Foundations Docs
+
+2. Add a Foundations group to the docs navigation with Colors, Typography, and Motion pages generated from the built tokens, so each theme's palette, type scale, and motion tokens are visible without reading JSON.
+
+### Motion
+
+3. Animation modernization pass across components, starting with Checkbox and Radio checked-state transitions: CSS only, driven by motion tokens, with `prefers-reduced-motion` honored. References: moonb.io/blog/ui-animation, uselayouts.com/browse.
+
+### Docs and Tooling
+
+4. Requirements panel: a "Show Requirements" segment beside "Show Code" opens a side panel listing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`); then cite rules in the other contracts and decide where the Accessibility notes live.
+5. Component scaffold automation, deterministic and agent-agnostic, in two steps:
+   1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
+   2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
+
+### Later
+
+- Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
+- Figma component audit and Specs CLI exploration.
+- Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
+- Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
+- Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
 - Bidirectional synchronization across design and code.
+- Visual contract editor with structured authoring; creating a contract triggers scaffolding and guides a human or agent through the authored parts (visual design and behavior).
 - Token usage analysis reports.
 - Cross-platform factories for iOS and Android.
-- ADR-style contributor skills for creating, implementing and accepting changes.
-
-## 8. Deferred
-
-- Component scaffold automation, deterministic and agent-agnostic, in two steps:
-  1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
-  2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
-- Token naming convention audit.
-- Figma component audit and Specs CLI exploration.
-- Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
-- Requirements panel: a "Show Requirements" segment beside "Show Code" opens a side panel listing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`); then cite rules in the other contracts and decide where the Accessibility notes live.
+- ADR-style contributor skills for creating, implementing, and accepting changes.

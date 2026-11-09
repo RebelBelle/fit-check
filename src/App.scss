@@ -490,6 +490,10 @@ p {
   .animate-expand {
     animation-duration: 1ms;
   }
+
+  .sidebar-menu-toggle svg {
+    transition: none;
+  }
 }
 
 @keyframes soft-expand {
@@ -530,6 +534,33 @@ p {
 
 .sidebar-nav-group {
   gap: var(--app-space-xs);
+}
+
+// Shown only on small screens, where it collapses the navigation list.
+.sidebar-menu-toggle {
+  align-items: center;
+  display: none;
+  gap: var(--app-space-sm);
+
+  svg {
+    block-size: 1rem;
+    inline-size: 1rem;
+    margin-inline-start: auto;
+    transition: transform 160ms ease;
+  }
+
+  &[aria-expanded='true'] {
+    margin-block-end: var(--app-space-sm);
+
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.sidebar-menu-current {
+  color: var(--app-color-ink);
+  font-weight: var(--app-font-weight-bold);
 }
 
 .side-nav {
@@ -1072,6 +1103,14 @@ p {
   }
 
   .sidebar-topline {
+    display: none;
+  }
+
+  .sidebar-menu-toggle {
+    display: flex;
+  }
+
+  .sidebar:not(.sidebar-open) > :not(.sidebar-menu-toggle) {
     display: none;
   }
 

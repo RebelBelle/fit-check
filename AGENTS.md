@@ -13,7 +13,7 @@
 - A side quest is an issue found outside the current task (a bug, a discrepancy, a rule violation). Do not fix it silently and do not drop it.
 - End each reply that finds one with a `Side quests` list: one line per item, what it is and where.
 - Repeat the list of open side quests at the end of every later reply until each is resolved.
-- "Tackle the side quest" means fix it now, leanly, as its own small change. "Defer the side quest" means add one line to the `PLAN.md` Deferred section and drop it from the list.
+- "Tackle the side quest" means fix it now, leanly, as its own small change. "Defer the side quest" means add one line to the `PLAN.md` Later list and drop it from the list.
 - If a side quest turns out to need more than a small change, stop and say so before going further.
 
 ## Structure (fixed)
@@ -66,7 +66,7 @@
 
 ## Scope
 
-- Scope comes from `PLAN.md`. Don't start work from the "Future Roadmap" or "Deferred" sections unless asked.
+- Scope comes from `PLAN.md`. Work the Next Plan's numbered steps in order; don't start work from its "Later" list unless asked.
 - Non-goals (do not build unless asked): polymorphic `as`/`asChild`, animation libraries, Storybook.
 
 ## Decisions

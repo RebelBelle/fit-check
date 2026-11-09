@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
 import type { ExampleModule } from './types';
 
@@ -63,6 +65,11 @@ export function DocumentationNavigation({
   theme: ProductTheme;
 }) {
   const sections = buildNavigationSections(examples);
+  // On small screens the list collapses behind a toggle so content comes first.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeTitle =
+    examples.find((example) => example.slug === activeSlug)?.title ??
+    'Overview';
   const renderNavLink = (example: RegisteredExample) => (
     <a
       key={example.slug}
@@ -77,7 +84,20 @@ export function DocumentationNavigation({
   );
 
   return (
-    <aside className="sidebar" aria-label="Documentation Navigation">
+    <aside
+      className={menuOpen ? 'sidebar sidebar-open' : 'sidebar'}
+      aria-label="Documentation Navigation"
+      onClick={(event) => {
+        if ((event.target as Element).closest('a')) setMenuOpen(false);
+      }}>
+      <button
+        aria-expanded={menuOpen}
+        className="app-button sidebar-menu-toggle"
+        onClick={() => setMenuOpen((open) => !open)}
+        type="button">
+        Browse <span className="sidebar-menu-current">{activeTitle}</span>
+        <ChevronDown aria-hidden="true" />
+      </button>
       <a
         className={`nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
         href="#"
