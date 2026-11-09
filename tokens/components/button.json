@@ -14,6 +14,14 @@
         "$value": "{action.primary.foreground}"
       }
     },
+    "danger": {
+      "background": { "$type": "color", "$value": "{danger}" },
+      "hover": { "$type": "color", "$value": "{action.danger.hover}" },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.primary.foreground}"
+      }
+    },
     "secondary": {
       "background": {
         "$type": "color",

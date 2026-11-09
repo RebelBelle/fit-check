@@ -1014,7 +1014,7 @@ describe('framework-independent instance core', () => {
         variants: [
           {
             ...buttonContractData.variants[0],
-            values: [...buttonContractData.variants[0].values, 'danger'],
+            values: [...buttonContractData.variants[0].values, 'unknown'],
           },
           ...buttonContractData.variants.slice(1),
         ],
@@ -1107,7 +1107,7 @@ describe('framework-independent instance core', () => {
         normalizeInstance(
           {
             component: 'button',
-            props: { variant: 'danger' },
+            props: { variant: 'unknown' },
             slots: { children: 'Save' },
           },
           instanceContracts,
@@ -1127,7 +1127,7 @@ describe('framework-independent instance core', () => {
                 'Read ',
                 {
                   component: 'button',
-                  props: { variant: 'danger' },
+                  props: { variant: 'unknown' },
                   slots: { children: 'this' },
                 },
               ],

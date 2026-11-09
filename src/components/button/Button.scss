@@ -57,6 +57,16 @@
     }
   }
 
+  &.button-danger {
+    background: var(--product-button-danger-background);
+    color: var(--product-button-danger-foreground);
+
+    &:hover,
+    &.is-hovered {
+      background: var(--product-button-danger-hover);
+    }
+  }
+
   &.button-secondary {
     background: var(--product-surface-hover);
     color: var(--product-button-secondary-foreground);

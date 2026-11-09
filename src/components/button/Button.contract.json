@@ -8,7 +8,7 @@
   "variants": [
     {
       "prop": "variant",
-      "values": ["primary", "secondary", "outline", "ghost"],
+      "values": ["primary", "secondary", "outline", "ghost", "danger"],
       "default": "primary"
     },
     {
@@ -31,21 +31,27 @@
       "name": "variant",
       "description": "Selects the button visual treatment and emphasis level.",
       "required": false,
-      "type": { "enum": ["primary", "secondary", "outline", "ghost"] },
+      "type": {
+        "enum": ["primary", "secondary", "outline", "ghost", "danger"]
+      },
       "default": "primary"
     },
     {
       "name": "size",
       "description": "Selects the button size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "type",
       "description": "Controls native form-submission behavior.",
       "required": false,
-      "type": { "enum": ["button", "submit", "reset"] },
+      "type": {
+        "enum": ["button", "submit", "reset"]
+      },
       "default": "button"
     },
     {
@@ -92,6 +98,9 @@
     "button.primary.background",
     "button.primary.hover",
     "button.primary.foreground",
+    "button.danger.background",
+    "button.danger.hover",
+    "button.danger.foreground",
     "button.secondary.foreground",
     "surface.hover",
     "border.default",
@@ -130,7 +139,7 @@
   "rules": [
     "This contract covers Button only; IconButton is separate.",
     "The props list is selected; standard button attributes are also forwarded.",
-    "Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, and ghost has no border.",
+    "Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, ghost has no border, and danger is a filled action for destructive or irreversible actions such as delete.",
     "Disabled styling takes precedence over hover styling; loading retains the selected variant styling.",
     "Limit high-emphasis buttons within a view."
   ]

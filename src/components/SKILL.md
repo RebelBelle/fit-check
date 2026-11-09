@@ -87,12 +87,12 @@ Props coverage: `selected`
 
 Variants:
 
-- `variant`: primary | secondary | outline | ghost (default: `primary`)
+- `variant`: primary | secondary | outline | ghost | danger (default: `primary`)
 - `size`: sm | md | lg (default: `md`)
 
 Props:
 
-- `variant` (enum: primary | secondary | outline | ghost; optional; default: "primary") — Selects the button visual treatment and emphasis level.
+- `variant` (enum: primary | secondary | outline | ghost | danger; optional; default: "primary") — Selects the button visual treatment and emphasis level.
 - `size` (enum: sm | md | lg; optional; default: "md") — Selects the button size.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form-submission behavior.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
@@ -126,7 +126,7 @@ Rules:
 
 - This contract covers Button only; IconButton is separate.
 - The props list is selected; standard button attributes are also forwarded.
-- Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, and ghost has no border.
+- Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, ghost has no border, and danger is a filled action for destructive or irreversible actions such as delete.
 - Disabled styling takes precedence over hover styling; loading retains the selected variant styling.
 - Limit high-emphasis buttons within a view.
 
@@ -137,7 +137,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`
 
 ### Button Icon
 

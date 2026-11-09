@@ -5,6 +5,12 @@
       "hover": { "$type": "color", "$value": "{color.brand.action-hover}" },
       "foreground": { "$type": "color", "$value": "{color.neutral.0}" }
     },
+    "danger": {
+      "hover": {
+        "$type": "color",
+        "$value": { "colorSpace": "oklch", "components": [0.52, 0.22, 27] }
+      }
+    },
     "accent-ink": { "$type": "color", "$value": "{color.brand.800}" }
   },
   "surface": {

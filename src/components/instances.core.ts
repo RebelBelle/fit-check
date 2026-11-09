@@ -37,7 +37,7 @@ export type ComponentContent = ComponentInstance | ComponentContent[];
 export type ButtonInstance = {
   component: 'button';
   props: {
-    variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+    variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
