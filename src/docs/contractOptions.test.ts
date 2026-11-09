@@ -203,22 +203,14 @@ describe('contract-driven playground controls', () => {
   });
 });
 
-// Examples whose playground is still hand-built. This is the migration work
-// list; remove a slug once its example uses ContractPlayground.
-const pendingContractPlayground = new Set<string>([]);
-
-describe('playground migration', () => {
+// Playground controls come from contracts, never hand-built per example.
+describe('contract-driven playgrounds', () => {
   it.each(
     Object.entries(examplesBySlug).filter(([, example]) => example.Example),
-  )('%s uses the contract-driven playground or is pending', (slug, example) => {
+  )('%s uses ContractPlayground', (_, example) => {
     const markup = renderToStaticMarkup(
       createElement(example.Example!, { theme: 'theme-1' }),
     );
-    expect(
-      markup.includes('playground-contract-check'),
-      pendingContractPlayground.has(slug)
-        ? `"${slug}" now uses ContractPlayground; remove it from pendingContractPlayground`
-        : `"${slug}" must use ContractPlayground`,
-    ).toBe(!pendingContractPlayground.has(slug));
+    expect(markup).toContain('data-contract-driven="true"');
   });
 });

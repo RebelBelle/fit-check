@@ -64,9 +64,6 @@ $app-accent-stops: (
   --app-color-accent-soft: var(--app-color-accent-100);
   --app-color-on-accent: oklch(99% 0.003 255deg);
   --app-color-focus: var(--app-color-accent-700);
-
-  // Temporary: marks playgrounds generated from contracts during migration.
-  --app-color-review: oklch(60% 0.16 150deg);
   --app-opacity-disabled: 50%;
   --app-glass-background:
     radial-gradient(
@@ -722,14 +719,6 @@ p {
     display: flex;
     gap: var(--app-space-sm);
   }
-}
-
-.playground-contract-check {
-  block-size: 1.1em;
-  color: var(--app-color-review);
-  inline-size: 1.1em;
-  margin-inline-start: var(--app-space-xs);
-  vertical-align: -0.2em;
 }
 
 .inspector-reset {
