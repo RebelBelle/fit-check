@@ -1,10 +1,20 @@
+// Opening, the panel rises, scales up with a slight pop, and comes into focus
+// from a blur while the backdrop fades in. Closing reverses it faster.
+// Browsers without @starting-style open and close instantly.
 .dialog {
+  --dialog-hidden-transform: translateY(
+      calc(var(--product-motion-enter-offset) * 2)
+    )
+    scale(0.92);
+  --dialog-hidden-filter: blur(calc(var(--product-overlay-blur) * 2));
+
   background: var(--product-dialog-background);
   border: var(--product-dialog-border-width) solid var(--product-dialog-border);
   border-radius: var(--product-dialog-radius);
   box-shadow: var(--product-dialog-shadow);
   color: var(--product-dialog-foreground);
   display: flex;
+  filter: var(--dialog-hidden-filter);
   flex-direction: column;
   inline-size: calc(
     100vw - var(--product-dialog-viewport-margin) - var(
@@ -19,9 +29,41 @@
       )
   );
   min-inline-size: 0;
+  opacity: 0;
   overflow: hidden;
   padding: 0;
   position: fixed;
+  transform: var(--dialog-hidden-transform);
+  transition:
+    display var(--product-motion-duration-fast) allow-discrete,
+    filter var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    opacity var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    overlay var(--product-motion-duration-fast) allow-discrete,
+    transform var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+
+  &[open] {
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition:
+      display var(--product-motion-duration-medium) allow-discrete,
+      filter var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring),
+      opacity var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring),
+      overlay var(--product-motion-duration-medium) allow-discrete,
+      transform var(--product-motion-duration-medium)
+        var(--product-motion-easing-overshoot);
+
+    @starting-style {
+      filter: var(--dialog-hidden-filter);
+      opacity: 0;
+      transform: var(--dialog-hidden-transform);
+    }
+  }
 
   &:not([open]) {
     display: none;
@@ -30,7 +72,21 @@
   &::backdrop {
     backdrop-filter: blur(var(--product-dialog-backdrop-blur));
     background-color: var(--product-dialog-backdrop-background);
+    opacity: 0;
+    transition:
+      display var(--product-motion-duration-fast) allow-discrete,
+      opacity var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      overlay var(--product-motion-duration-fast) allow-discrete;
+  }
+
+  &[open]::backdrop {
     opacity: var(--product-dialog-backdrop-opacity);
+    transition-duration: var(--product-motion-duration-medium);
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   &-sm {
@@ -81,4 +137,12 @@
 
 body:has(.dialog[open]) {
   overflow: hidden;
+}
+
+// Reduced motion keeps the fade and drops the movement and blur.
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    --dialog-hidden-transform: none;
+    --dialog-hidden-filter: none;
+  }
 }

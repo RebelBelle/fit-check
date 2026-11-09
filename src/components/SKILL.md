@@ -435,6 +435,7 @@ Behavior:
 - The confirm variant uses the fallback title Are You Sure? when title is omitted, has fixed small size, and does not close from a backdrop click.
 - The confirm variant provides a Cancel button that closes the dialog; optional footer content can provide the decision action.
 - Moves initial focus to Cancel when a confirm dialog opens.
+- Opening, the panel rises, scales up with a slight pop, and comes into focus from a blur while the backdrop fades in; closing reverses it faster. With reduced motion preferred, the dialog and backdrop only fade. Browsers without @starting-style support open and close instantly.
 
 Accessibility:
 
@@ -461,7 +462,7 @@ Layout:
 - Centers the dialog within viewport margins and constrains its maximum width by size.
 - Uses a header, scrollable content area, and optional footer; the document behind an open dialog cannot scroll.
 
-Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`
+Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Dropdown
 

@@ -84,8 +84,7 @@ const foundationPages: (ExampleModule & { slug: string })[] = [
   {
     slug: 'motion',
     title: 'Motion',
-    description:
-      'Durations, easing, and offsets in the selected theme. Play Motion runs each duration with the spring easing.',
+    description: 'Durations, easing, and offsets in the selected theme.',
     category: 'foundation',
     Example: MotionPage,
   },
