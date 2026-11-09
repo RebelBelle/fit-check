@@ -14,7 +14,7 @@
   ],
   "slots": [
     {
-      "name": "trigger",
+      "name": "children",
       "description": "The single component rendered as the tooltip trigger.",
       "required": true,
       "contentType": "component",
@@ -70,7 +70,7 @@
     "IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."
   ],
   "rules": [
-    "The props list is selected. content is required plain text and trigger must contain one component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.",
+    "The props list is selected. content is required plain text and children must contain one trigger component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.",
     "The contract has no Tooltip-specific component-tier token paths; the stylesheet consumes shared semantic control and motion tokens."
   ]
 }

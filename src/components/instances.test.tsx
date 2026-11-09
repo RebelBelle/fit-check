@@ -932,7 +932,7 @@ describe('framework-independent instance core', () => {
         component: 'tooltip',
         props: { content: 'More information' },
         slots: {
-          trigger: {
+          children: {
             component: 'button',
             props: {},
             slots: { children: 'Help' },
@@ -958,7 +958,7 @@ describe('framework-independent instance core', () => {
             component: 'tooltip',
             props: { content: 'Help' },
             slots: {
-              trigger: [
+              children: [
                 { component: 'button', props: {}, slots: { children: 'A' } },
               ],
             },
@@ -966,7 +966,7 @@ describe('framework-independent instance core', () => {
           instanceContracts,
         ),
       'INVALID_SLOT_CONTENT',
-      ['slots', 'trigger'],
+      ['slots', 'children'],
     );
     expectValidationError(
       () =>
@@ -979,7 +979,7 @@ describe('framework-independent instance core', () => {
           instanceContracts,
         ),
       'MISSING_REQUIRED_SLOT',
-      ['slots', 'trigger'],
+      ['slots', 'children'],
     );
   });
 

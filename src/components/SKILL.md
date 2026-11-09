@@ -1124,7 +1124,7 @@ Props:
 
 Slots:
 
-- `trigger` (required; component; single) — The single component rendered as the tooltip trigger.
+- `children` (required; component; single) — The single component rendered as the tooltip trigger.
 
 Behavior:
 
@@ -1149,7 +1149,7 @@ Composition:
 
 Rules:
 
-- The props list is selected. content is required plain text and trigger must contain one component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.
+- The props list is selected. content is required plain text and children must contain one trigger component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.
 - The contract has no Tooltip-specific component-tier token paths; the stylesheet consumes shared semantic control and motion tokens.
 
 States: `closed`, `open`

@@ -1,9 +1,4 @@
-import {
-  createElement,
-  Fragment,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { createElement, Fragment, type ReactNode } from 'react';
 import { Button, type ButtonProps } from './button';
 import { Card, type CardProps } from './card';
 import { Checkbox, type CheckboxProps } from './checkbox';
@@ -45,13 +40,8 @@ export const reactRendererRegistry = {
     createElement(Textarea, props as unknown as TextareaProps),
   iconButton: (props) =>
     createElement(IconButton, props as unknown as IconButtonProps),
-  tooltip: (props) => {
-    const { trigger, ...tooltipProps } = props;
-    return createElement(Tooltip, {
-      ...tooltipProps,
-      children: trigger as ReactElement<{ 'aria-describedby'?: string }>,
-    } as Parameters<typeof Tooltip>[0]);
-  },
+  tooltip: (props) =>
+    createElement(Tooltip, props as unknown as Parameters<typeof Tooltip>[0]),
   radioGroup: (props) =>
     createElement(RadioGroup, props as unknown as RadioGroupProps),
   radio: (props) => createElement(Radio, props as unknown as RadioProps),

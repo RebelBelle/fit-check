@@ -165,7 +165,7 @@ export type TooltipInstance = {
     placement?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
     open?: boolean;
   };
-  slots: { trigger: ComponentInstance };
+  slots: { children: ComponentInstance };
 };
 
 export type DropdownItemInstance = {
