@@ -111,6 +111,72 @@ const referencesIn = (value: unknown) =>
   [...JSON.stringify(value).matchAll(/\{([\w.-]+)\}/g)].map(([, path]) => path);
 const readTokens = (file: string) => tokenLeaves(JSON.parse(read(file)));
 
+// Token sources follow the DTCG 2025.10 format: names never start with $ or
+// contain {, }, or ., every token has a known type, and literal values use
+// the spec's object shapes (for example, a duration is { value, unit }).
+test('token sources use DTCG 2025.10 names and value shapes', () => {
+  const files = globSync(
+    'tokens/{themes/*,shared,semantic,components/*}.json',
+    {
+      cwd: projectRoot,
+    },
+  );
+  const isUnit = (value: unknown, units: string[]) =>
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as { value?: unknown }).value === 'number' &&
+    units.includes((value as { unit: string }).unit);
+  const shapes: Record<string, (value: unknown) => boolean> = {
+    color: (value) =>
+      typeof value === 'object' && value !== null && 'colorSpace' in value,
+    dimension: (value) => isUnit(value, ['px', 'rem']),
+    duration: (value) => isUnit(value, ['ms', 's']),
+    fontFamily: (value) =>
+      typeof value === 'string' ||
+      (Array.isArray(value) && value.every((part) => typeof part === 'string')),
+    fontWeight: (value) =>
+      typeof value === 'number' && value >= 1 && value <= 1000,
+    number: (value) => typeof value === 'number',
+    cubicBezier: (value) =>
+      Array.isArray(value) &&
+      value.length === 4 &&
+      value.every((part) => typeof part === 'number') &&
+      [value[0], value[2]].every((x) => x >= 0 && x <= 1),
+    shadow: (value) => Array.isArray(value) || typeof value === 'object',
+  };
+  const problems: string[] = [];
+  const walk = (
+    file: string,
+    node: TokenTree,
+    path: string[],
+    groupType?: string,
+  ) => {
+    const type = (node.$type as string | undefined) ?? groupType;
+    if ('$value' in node) {
+      const value = node.$value;
+      const isReference =
+        typeof value === 'string' && /^\{[^}]+\}$/.test(value);
+      if (!type || !(type in shapes)) {
+        problems.push(`${file} › ${path.join('.')} has type ${type}`);
+      } else if (!isReference && !shapes[type](value)) {
+        problems.push(
+          `${file} › ${path.join('.')} is not a DTCG ${type}: ${JSON.stringify(value)}`,
+        );
+      }
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (key.startsWith('$')) continue;
+      if (/[{}.]/.test(key))
+        problems.push(`${file} › ${key} is not a valid name`);
+      walk(file, child as TokenTree, [...path, key], type);
+    }
+  };
+  for (const file of files) walk(file, JSON.parse(read(file)), []);
+  expect(files.length).toBeGreaterThan(4);
+  expect(problems).toEqual([]);
+});
+
 // Foundation values, semantic roles, then component decisions: each tier may
 // only reference the tier below it (root AGENTS.md, Tokens).
 test('token tiers reference only the tier below and themes share one shape', () => {

@@ -51,9 +51,9 @@
   },
   "motion": {
     "duration": {
-      "fast": { "$type": "duration", "$value": "180ms" },
-      "slow": { "$type": "duration", "$value": "500ms" },
-      "loop": { "$type": "duration", "$value": "800ms" }
+      "fast": { "$type": "duration", "$value": { "value": 180, "unit": "ms" } },
+      "slow": { "$type": "duration", "$value": { "value": 500, "unit": "ms" } },
+      "loop": { "$type": "duration", "$value": { "value": 800, "unit": "ms" } }
     },
     "enter-offset": { "$type": "dimension", "$value": "{space.sm}" },
     "easing": {

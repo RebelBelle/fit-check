@@ -21,7 +21,6 @@ StyleDictionary.registerTransform({
   filter: (token) => token.original.$type === 'duration',
   transform: (token) => {
     const value = token.value ?? token.original.$value;
-    if (typeof value === 'string') return value;
     return `${value.value}${value.unit}`;
   },
 });

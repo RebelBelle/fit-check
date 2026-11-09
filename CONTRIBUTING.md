@@ -1,6 +1,18 @@
 # Contributing
 
-Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how changes are versioned.
+Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how tokens are named and how changes are versioned.
+
+## Token Naming
+
+Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/); a test rejects invalid names and value shapes. Names describe a role, never a brand or a raw value. These conventions apply to new tokens; existing tokens that differ are renamed only as a planned breaking change.
+
+- **Segments.** Each dot-separated segment is lowercase kebab-case. Dots only separate groups.
+- **Order.** Broad to narrow: scope (a component or semantic role), then variant or part, then size, then property, then state. For example, `button.primary.background` and `control.sm.height`.
+- **Properties.** A compound property is one segment named like its CSS property: `border-width`, `font-size`, `max-width`, `padding-inline`. Don't split it into `border.width`.
+- **Colors.** Component color properties are `background`, `foreground`, and `border`. `surface` and `text` name semantic groups only.
+- **Sizes.** `sm`, `md`, and `lg` are their own segment, never a prefix such as `sm-max-width`. A size comes last in a single-property scale (`radius.md`, `icon-size.md`) and before the property when it groups several (`control.md.height`).
+- **States.** A state follows the property it changes: `border-hover`, `background-hover`. A state alone (`button.primary.hover`) is the hovered background.
+- **Foundation.** Theme files hold seeds and bases (`color.brand.seed`, `space.unit`). Generated scales use numeric steps for colors (`0` to `950`) and size steps for dimensions.
 
 ## Component Versioning
 
