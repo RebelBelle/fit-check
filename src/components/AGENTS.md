@@ -7,9 +7,118 @@ Read the adjacent generated `SKILL.md` for the contract-driven component workflo
 
 ## Authored requirements
 
-No authored requirement documents currently exist under `requirements/`.
+### requirements/accessibility.md
 
-The repository root `AGENTS.md` remains the authored source for general working rules.
+# Accessibility Requirements
+
+These requirements apply to every shipped component in every theme. The keywords MUST, SHOULD, and COULD follow RFC 2119. Each rule names its source and what checks it today; rules marked _Manual_ are candidates for automated enforcement.
+
+Target: WCAG 2.2 AA.
+
+## MUST
+
+**A11Y-01 Native semantics.** Components MUST use the native element for a native role (`button`, `input`, `select`, `textarea`, `fieldset` with `legend`, `dialog`) and add ARIA only where no native element exists.
+Source: WCAG 4.1.2. Checked by: _Manual_.
+
+**A11Y-02 Accessible names.** Every interactive element MUST have an accessible name. Icon-only controls MUST require a text label, and form controls MUST use a visible `label` or `legend`.
+Source: WCAG 4.1.2, 2.5.3. Checked by: axe audit; contract props mark labels as required.
+
+**A11Y-03 Focus visible.** Every focusable element MUST show a `:focus-visible` indicator built from the shared focus tokens, with at least 3:1 contrast against adjacent colors.
+Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
+
+**A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt.
+Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: axe audit across themes; _Manual_ in CI.
+
+**A11Y-05 Non-text contrast.** Control boundaries and state indicators (borders, checkmarks, radio dots, focus rings, selected underlines) MUST meet 3:1 against adjacent colors. Decorative dividers are exempt.
+Source: WCAG 1.4.11. Checked by: _Manual_.
+
+**A11Y-06 Content on hover or focus.** Content that appears on hover or focus, such as a tooltip, MUST be dismissible with Escape without moving focus, MUST stay visible while the pointer is over it, and MUST stay until hover and focus end or it is dismissed.
+Source: WCAG 1.4.13; audit finding on Tooltip. Checked by: _Manual_.
+
+**A11Y-07 Target size.** Pointer targets MUST be at least 24 by 24 CSS pixels, or keep a 24px zone around each target that no other target overlaps, at every size.
+Source: WCAG 2.5.8; audit finding on small Radio targets. Checked by: axe audit; `control.min-target-size` token.
+
+**A11Y-08 Required fields.** Required state MUST use the native `required` attribute (or the group's equivalent). A visible required marker MUST be decorative and hidden from assistive technology.
+Source: WCAG 1.3.1, 3.3.2. Checked by: _Manual_.
+
+**A11Y-09 Errors.** A field with an error MUST set `aria-invalid="true"` and reference its message through `aria-describedby`; the message container MUST use a polite live region.
+Source: WCAG 3.3.1, 4.1.3. Checked by: _Manual_.
+
+**A11Y-10 Modal dialogs.** A modal dialog MUST move focus inside when it opens, keep focus inside while open, close on Escape, and return focus to the element that opened it.
+Source: WCAG 2.4.3, 2.1.2. Checked by: _Manual_ keyboard test.
+
+**A11Y-11 Composite widgets.** Tabs, menus, and other composite widgets MUST follow the WAI-ARIA Authoring Practices keyboard model: arrow keys move within the widget, Home and End jump to the ends, disabled items are skipped, and Escape closes one level at a time.
+Source: WCAG 2.1.1; WAI-ARIA APG. Checked by: _Manual_ keyboard test.
+
+**A11Y-12 One announcement.** A component MUST NOT expose the same text as both its accessible name and its description.
+Source: audit finding on Button Icon. Checked by: _Manual_.
+
+**A11Y-13 Reduced motion.** Non-essential motion MUST be removed or reduced under `prefers-reduced-motion: reduce`.
+Source: WCAG 2.3.3 (AAA, adopted). Checked by: _Manual_; every animated stylesheet currently has a reduced-motion rule.
+
+**A11Y-14 Icons.** Decorative icons MUST be hidden from assistive technology. An icon that carries meaning on its own MUST expose `role="img"` and a label.
+Source: WCAG 1.1.1. Checked by: _Manual_.
+
+## SHOULD
+
+**A11Y-15 Heading levels.** Components that render a heading SHOULD let consumers set its level so it fits the page outline without skipping levels.
+Source: WCAG 1.3.1; audit finding on Card. Checked by: axe audit on docs pages.
+
+**A11Y-16 Distinguishable repeated controls.** Controls that repeat across instances, such as a card's title actions, SHOULD have names that identify their instance.
+Source: WCAG 2.4.6; audit finding on Card. Checked by: _Manual_.
+
+**A11Y-17 Sentence-case messages.** Hints, errors, and other running text SHOULD follow the UI text rules in the root `AGENTS.md`.
+Source: project UI text rules. Checked by: _Manual_.
+
+## COULD
+
+**A11Y-18 Forced colors.** Components COULD verify their boundaries, focus rings, and selected states under `forced-colors: active`.
+Source: WCAG 1.4.11 in high-contrast modes. Checked by: not yet audited.
+
+### requirements/behavior.md
+
+# Behavior Requirements
+
+These requirements describe how shipped components behave, independent of theme. The keywords MUST, SHOULD, and COULD follow RFC 2119. Token, styling, and documentation rules live in the root `AGENTS.md`; these rules do not repeat them.
+
+## MUST
+
+**BEH-01 Busy actions.** A control in a loading or busy state MUST block every activation: pointer, Enter, Space, and form submission. It MUST stay focusable, keep its label as its accessible name, and expose `aria-busy`.
+Source: audit finding on Button and Button Icon. Checked by: _Manual_ keyboard test.
+
+**BEH-02 Disabled state.** Disabled controls MUST use the native `disabled` attribute and the shared disabled tokens. The label or legend of a disabled field MUST use the disabled text color along with the control.
+Source: audit; contract behavior lines. Checked by: _Manual_.
+
+**BEH-03 Controlled or uncontrolled.** Components with paired props (`value` and `defaultValue`, `checked` and `defaultChecked`, `open` and `onOpenChange`) MUST stay either controlled or uncontrolled for their lifetime and MUST NOT switch between the two.
+Source: React controlled-input rules; playground bug found during migration. Checked by: playground sweep for console errors, _Manual_.
+
+**BEH-04 Overlays.** Menus, tooltips, and dialogs MUST close on Escape. Menus and dialogs MUST return focus to their trigger when they close, and MUST keep their content within the viewport.
+Source: audit keyboard tests. Checked by: _Manual_.
+
+**BEH-05 Nested Escape.** When overlays nest, Escape MUST close only the innermost one.
+Source: Dropdown submenu and Tooltip in Dialog behavior. Checked by: _Manual_.
+
+**BEH-06 Theme independence.** Component behavior MUST be identical in every theme. Only token values change between themes.
+Source: product principle. Checked by: token tests (every used `--product-*` variable is defined by every theme).
+
+**BEH-07 Contract fidelity.** A component MUST do what its contract states, and its contract MUST list every token its styles read.
+Source: contracts are the source of truth. Checked by: contract validation, contract token list test, playground state coverage test.
+
+## SHOULD
+
+**BEH-08 Size scale.** Controls with sizes SHOULD offer `sm`, `md`, and `lg` from the shared control height scale, so components of the same size line up.
+Source: Tabs size audit. Checked by: _Manual_.
+
+**BEH-09 Interaction feedback.** Interactive controls SHOULD show hover, active, and focus states, using the shared motion and press-offset tokens.
+Source: docs identity and existing components. Checked by: playground state coverage test.
+
+**BEH-10 Preview fidelity.** Every contract state SHOULD be reachable in the component's playground, through a control or by interacting with the preview.
+Source: plan step 3. Checked by: playground state coverage test.
+
+## COULD
+
+**BEH-11 Touch input.** Components COULD verify hover-only behavior has a touch equivalent; Tooltip currently opens on focus but not on touch.
+Source: Tooltip behavior. Checked by: not yet audited.
 
 ## Component contract index
 
