@@ -1,0 +1,13 @@
+{
+  "component": "dialog",
+  "props": { "open": true, "variant": "confirm", "size": "sm" },
+  "slots": {
+    "title": "Delete This Project?",
+    "children": "This will permanently delete Website Redesign. This action cannot be undone.",
+    "footer": {
+      "component": "button",
+      "props": { "variant": "primary", "type": "button" },
+      "slots": { "children": "Delete Project" }
+    }
+  }
+}

@@ -78,7 +78,7 @@ Documentation stays independent of its design source throughout.
 8. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the written rules. Include token tier, theme shape, product-only token, Icon, required example, and per-option axe tests.
 9. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
-## 6. Validation
+## 6. Validation - COMPLETED
 
 - Verify token changes propagate correctly.
 - Verify hardcoded values are caught by enforcement.

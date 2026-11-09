@@ -1,0 +1,50 @@
+{
+  "component": "form",
+  "props": { "headingLevel": 2 },
+  "slots": {
+    "title": "Notification Settings",
+    "children": [
+      {
+        "component": "input",
+        "props": {
+          "type": "email",
+          "id": "notification-email",
+          "required": true
+        },
+        "slots": {
+          "label": "Email Address",
+          "hint": "We send notifications to this address"
+        }
+      },
+      {
+        "component": "radioGroup",
+        "props": { "name": "digest-frequency", "defaultValue": "daily" },
+        "slots": {
+          "legend": "Digest Frequency",
+          "children": [
+            {
+              "component": "radio",
+              "props": { "value": "daily" },
+              "slots": { "label": "Daily" }
+            },
+            {
+              "component": "radio",
+              "props": { "value": "weekly" },
+              "slots": { "label": "Weekly" }
+            }
+          ]
+        }
+      },
+      {
+        "component": "checkbox",
+        "props": { "id": "product-news", "value": "product-news" },
+        "slots": { "label": "Email me product news" }
+      }
+    ],
+    "actions": {
+      "component": "button",
+      "props": { "variant": "primary", "type": "submit" },
+      "slots": { "children": "Save Settings" }
+    }
+  }
+}
