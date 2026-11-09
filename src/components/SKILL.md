@@ -992,11 +992,12 @@ Props coverage: `selected`
 
 Variants:
 
-- None declared.
+- `size`: sm | md | lg (default: `md`)
 
 Props:
 
 - `label` (string; required) — Names the tab list for assistive technology.
+- `size` (enum: sm | md | lg; optional; default: "md") — Sets the tab height, text size, and horizontal padding.
 - `value` (string; optional) — Controls the selected tab when provided.
 - `defaultValue` (string; optional) — Sets the initial selected tab for uncontrolled use.
 
@@ -1044,7 +1045,7 @@ Layout:
 - Displays a horizontally scrollable tab list above its associated content panels.
 - Only the selected panel is displayed; each panel can receive keyboard focus.
 
-Tokens: `form.gap`
+Tokens: `control.foreground`, `control.border`, `control.border-width`, `control.gap`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`
 
 ### Textarea
 

@@ -14,9 +14,12 @@ export type TabsItem = {
   disabled?: boolean;
 };
 
+export type TabsSize = 'sm' | 'md' | 'lg';
+
 export type TabsProps = {
   items: readonly TabsItem[];
   label: string;
+  size?: TabsSize;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -25,6 +28,7 @@ export type TabsProps = {
 export function Tabs({
   items,
   label,
+  size = 'md',
   value,
   defaultValue,
   onValueChange,
@@ -75,7 +79,7 @@ export function Tabs({
   }
 
   return (
-    <div className="tabs">
+    <div className="tabs" data-size={size}>
       <div className="tabs-list" role="tablist" aria-label={label}>
         {items.map((item, index) => {
           const tabId = `${baseId}-tab-${index}`;

@@ -5,7 +5,13 @@
   "useInstead": [
     "Use navigation links when users need to move between separate pages or destinations."
   ],
-  "variants": [],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
   "slots": [
     {
       "name": "items",
@@ -57,6 +63,15 @@
       "type": "string"
     },
     {
+      "name": "size",
+      "description": "Sets the tab height, text size, and horizontal padding.",
+      "required": false,
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md"
+    },
+    {
       "name": "value",
       "description": "Controls the selected tab when provided.",
       "required": false,
@@ -88,7 +103,25 @@
     "Supports Left and Right Arrow, Home, and End navigation; arrow navigation wraps and skips disabled tabs.",
     "Uses native button keyboard activation and gives each panel tabIndex=0."
   ],
-  "tokens": ["form.gap"],
+  "tokens": [
+    "control.foreground",
+    "control.border",
+    "control.border-width",
+    "control.gap",
+    "control.focus",
+    "control.focus-width",
+    "control.disabled.foreground",
+    "typography.font-weight.strong",
+    "control.sm.font-size",
+    "control.sm.height",
+    "control.sm.padding-inline",
+    "control.md.font-size",
+    "control.md.height",
+    "control.md.padding-inline",
+    "control.lg.font-size",
+    "control.lg.height",
+    "control.lg.padding-inline"
+  ],
   "composition": [
     "Renders native buttons as tabs and div elements as tab panels; it does not compose another React component."
   ],

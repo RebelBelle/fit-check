@@ -274,7 +274,12 @@ export type TabDefinitionInstance = {
 
 export type TabsInstance = {
   component: 'tabs';
-  props: { label: string; value?: string; defaultValue?: string };
+  props: {
+    label: string;
+    size?: 'sm' | 'md' | 'lg';
+    value?: string;
+    defaultValue?: string;
+  };
   slots: { items: TabDefinitionInstance | TabDefinitionInstance[] };
 };
 

@@ -1,5 +1,21 @@
 .tabs {
+  --tabs-font-size: var(--product-control-md-font-size);
+  --tabs-height: var(--product-control-md-height);
+  --tabs-padding-inline: var(--product-control-md-padding-inline);
+
   color: var(--product-control-foreground);
+
+  &[data-size='sm'] {
+    --tabs-font-size: var(--product-control-sm-font-size);
+    --tabs-height: var(--product-control-sm-height);
+    --tabs-padding-inline: var(--product-control-sm-padding-inline);
+  }
+
+  &[data-size='lg'] {
+    --tabs-font-size: var(--product-control-lg-font-size);
+    --tabs-height: var(--product-control-lg-height);
+    --tabs-padding-inline: var(--product-control-lg-padding-inline);
+  }
 
   &-list {
     border-block-end: var(--product-control-border-width) solid
@@ -18,9 +34,9 @@
     cursor: pointer;
     flex: 0 0 auto;
     font: inherit;
-    font-size: var(--product-control-md-font-size);
-    min-block-size: var(--product-control-md-height);
-    padding-inline: var(--product-control-md-padding-inline);
+    font-size: var(--tabs-font-size);
+    min-block-size: var(--tabs-height);
+    padding-inline: var(--tabs-padding-inline);
 
     &[aria-selected='true'] {
       border-block-end-color: var(--product-control-focus);
@@ -40,7 +56,7 @@
   }
 
   &-panel {
-    padding-block-start: var(--product-form-gap);
+    padding-block-start: var(--product-control-gap);
 
     &[hidden] {
       display: none;
