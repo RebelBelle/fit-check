@@ -16,8 +16,8 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
   return (
     <ContractPlayground
       contract={flexContract}
-      // Spread the copy and switch apart, as in a settings row.
-      initial={{ justifyContent: 'between' }}
+      // A settings row: copy and switch spread apart and centered.
+      initial={{ alignItems: 'center', justifyContent: 'between' }}
       theme={theme}
       render={(props) => (
         <Flex {...props}>
