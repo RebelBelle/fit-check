@@ -22,13 +22,13 @@ typography:
   display:
     fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '3rem'
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.15
     letterSpacing: '-0.045em'
   title:
     fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '1rem'
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.4
   body:
     fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
@@ -38,12 +38,20 @@ typography:
   label:
     fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '0.8125rem'
-    fontWeight: 600
+    fontWeight: 400
+  label-strong:
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontSize: '0.8125rem'
+    fontWeight: 700
   eyebrow:
     fontFamily: 'DM Mono, monospace'
     fontSize: '0.8125rem'
     fontWeight: 400
     letterSpacing: '0.08em'
+  count:
+    fontFamily: 'DM Mono, monospace'
+    fontSize: '0.725rem'
+    fontWeight: 400
   code:
     fontFamily: 'DM Mono, monospace'
     fontSize: '0.8125rem'
@@ -74,14 +82,17 @@ components:
   segment-active:
     backgroundColor: '{colors.surface-raised}'
     textColor: '{colors.sunset-coral-ink}'
+    typography: '{typography.label-strong}'
   nav-link:
     textColor: '{colors.ink-muted}'
     typography: '{typography.label}'
     rounded: '{rounded.sm}'
-    height: '2.125rem'
+    padding: '0.5rem'
+    height: '2rem'
   nav-link-active:
     backgroundColor: '{colors.surface-hover}'
     textColor: '{colors.ink}'
+    typography: '{typography.label-strong}'
   menu-option-selected:
     backgroundColor: '{colors.sunset-coral-soft}'
     textColor: '{colors.sunset-coral-ink}'
@@ -160,20 +171,26 @@ The scale (50–950) is generated in Sass from the seed by stepping lightness an
 **Interface Font:** Inter (with -apple-system, Segoe UI, system-ui, sans-serif)
 **Mono Font:** DM Mono (with monospace)
 
+Two weights only: regular (400) and bold (700), from `--app-font-weight-regular` and `--app-font-weight-bold`.
+
 **Character:** Inter keeps the bench clean and modern; DM Mono adds a technical, labelled-drawer feel to eyebrows and code. Both are self-hosted through `@fontsource` packages imported in `src/main.tsx`.
 
 ### Hierarchy
 
-- **Display** (600, 3rem, 1.15, -0.045em): the page title, one per page.
-- **Title** (600, 1rem): panel and section titles.
+- **Display** (700, 3rem, 1.15, -0.045em): the page title, one per page.
+- **Title** (700, 1rem): panel and section titles.
 - **Body** (400, 0.875rem, 1.6): descriptions and accessibility notes; intro paragraphs are capped at 60% of the content width (`--app-prose-max-inline-size`).
-- **Label** (600, 0.8125rem): nav links, control legends, buttons, segments.
-- **Eyebrow** (DM Mono 400, 0.8125rem, 0.08em, uppercase for section kickers): sidebar group names, section kickers, counts.
+- **Label** (400, 0.8125rem): nav links, buttons and unselected segments.
+- **Label Strong** (700, 0.8125rem): control legends and whatever is selected or current: the active nav link, the selected segment, the active tab, the selected menu option.
+- **Eyebrow** (DM Mono 400, 0.8125rem, 0.08em, uppercase for section kickers): sidebar group names and section kickers.
+- **Count** (DM Mono 400, 0.725rem): the numeric badges beside sidebar groups, the only text below 0.8125rem.
 - **Code** (DM Mono, 0.8125rem, 1.8): code panels.
 
 ### Named Rules
 
-**The Comfortable Reading Rule.** Most interface text is 0.8125rem (13px), the smallest size allowed. Do not go smaller, and prefer 0.875rem for anything people read rather than scan.
+**The Comfortable Reading Rule.** Most interface text is 0.8125rem (13px), the smallest size for words. Only the numeric count badges go smaller (0.725rem). Prefer 0.875rem for anything people read rather than scan.
+
+**The Bold Means Current Rule.** Bold marks headings, legends and the current selection. Unselected navigation and options stay regular, so the active item reads at a glance.
 
 ## Layout
 
@@ -210,12 +227,12 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color 
 ### Segmented Controls
 
 - **Style:** a pale tray holding equal-width segments; labels are capitalized.
-- **Selected:** a raised white segment with the Low shadow and a Sunset Coral Ink label.
+- **Selected:** a raised white segment with the Low shadow and a bold Sunset Coral Ink label.
 
 ### Navigation
 
-- **Style:** 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges.
-- **Hover / Active:** Surface Hover background and Ink label; the active link shows a small coral dot.
+- **Style:** 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges.
+- **Hover / Active:** Surface Hover background and Ink label; the active link turns bold and shows a small Sunset Coral dot (0.35rem).
 
 ### Panels
 
@@ -246,7 +263,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color 
 ### Don't:
 
 - **Don't** use generic AI-styled light beiges and terracottas as the shell palette.
-- **Don't** set interface text below 0.8125rem or lighter than Ink Subtle.
+- **Don't** set interface text below 0.8125rem (count badges excepted) or lighter than Ink Subtle.
 - **Don't** use neon colors or glows.
 - **Don't** let docs styling leak into product previews; product theme scopes reset docs-only values.
 - **Don't** hard-code the shell as light-only; dark mode is planned.
