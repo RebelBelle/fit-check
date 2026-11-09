@@ -20,10 +20,10 @@ Source: audit keyboard tests. Checked by: _Manual_.
 Source: Dropdown submenu and Tooltip in Dialog behavior. Checked by: _Manual_.
 
 **BEH-06 Theme independence.** Component behavior MUST be identical in every theme. Only token values change between themes.
-Source: product principle. Checked by: token tests (every used `--product-*` variable is defined by every theme).
+Source: product principle. Checked by: token tests (every used `--product-*` variable is defined by every theme, themes share one shape, tiers reference only the tier below); component rules test (component styles read only `--product-*` or their own variables).
 
 **BEH-07 Contract fidelity.** A component MUST do what its contract states, and its contract MUST list every token its styles read.
-Source: contracts are the source of truth. Checked by: contract validation, contract token list test, playground state coverage test.
+Source: contracts are the source of truth. Checked by: contract validation, contract token list test, playground state coverage test, required examples test.
 
 ## SHOULD
 

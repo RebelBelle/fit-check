@@ -75,7 +75,7 @@ Ordered so each step builds on the previous one. Documentation stays independent
    - Tokens lean-down: remove unused and pass-through tokens, generate spacing, size, type, and radius scales from per-theme bases, give borrowed colors their own roles, and lint raw values and undefined variables. DONE (`1050bda`, `c7b2422`).
 5. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete. DONE (`57489b0`, `5b0ae72`, `63ff623`).
 6. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the step 5 audit. DONE (`requirements/accessibility.md`, `requirements/behavior.md`).
-7. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 6 rules.
+7. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 6 rules. DONE (token tier, theme shape, product-only token, Icon, required example, and per-option axe tests).
 8. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
 ## 6. Validation

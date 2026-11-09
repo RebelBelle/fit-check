@@ -83,3 +83,76 @@ test('contract token lists match the tokens component styles read', () => {
   }
   expect(problems).toEqual([]);
 });
+
+type TokenTree = { [key: string]: TokenTree | string | number | boolean };
+const tokenLeaves = (
+  tree: TokenTree,
+  path: string[] = [],
+): [string, unknown][] =>
+  Object.entries(tree).flatMap(([key, value]) => {
+    if (key.startsWith('$')) return [];
+    if (value && typeof value === 'object' && '$value' in value) {
+      return [[[...path, key].join('.'), (value as TokenTree).$value]];
+    }
+    return value && typeof value === 'object'
+      ? tokenLeaves(value as TokenTree, [...path, key])
+      : [];
+  });
+const referencesIn = (value: unknown) =>
+  [...JSON.stringify(value).matchAll(/\{([\w.-]+)\}/g)].map(([, path]) => path);
+const readTokens = (file: string) => tokenLeaves(JSON.parse(read(file)));
+
+// Foundation values, semantic roles, then component decisions: each tier may
+// only reference the tier below it (root AGENTS.md, Tokens).
+test('token tiers reference only the tier below and themes share one shape', () => {
+  const problems: string[] = [];
+  const themeFiles = globSync('tokens/themes/*.json', { cwd: projectRoot });
+  const themeShapes = themeFiles.map((file) =>
+    readTokens(file)
+      .map(([path]) => path)
+      .sort()
+      .join('\n'),
+  );
+  if (new Set(themeShapes).size > 1) {
+    problems.push('theme files do not define the same keys');
+  }
+  for (const file of [...themeFiles, 'tokens/shared.json']) {
+    for (const [path, value] of readTokens(file)) {
+      if (referencesIn(value).length) {
+        problems.push(
+          `${file} › ${path} references another token; foundation holds values only`,
+        );
+      }
+    }
+  }
+  const semantic = new Set(
+    readTokens('tokens/semantic.json').map(([path]) => path),
+  );
+  const componentFiles = globSync('tokens/components/*.json', {
+    cwd: projectRoot,
+  });
+  const componentPaths = new Set(
+    componentFiles.flatMap((file) => readTokens(file).map(([path]) => path)),
+  );
+  for (const [path, value] of readTokens('tokens/semantic.json')) {
+    for (const reference of referencesIn(value)) {
+      if (componentPaths.has(reference)) {
+        problems.push(
+          `semantic › ${path} references component token ${reference}`,
+        );
+      }
+    }
+  }
+  for (const file of componentFiles) {
+    for (const [path, value] of readTokens(file)) {
+      for (const reference of referencesIn(value)) {
+        if (!semantic.has(reference)) {
+          problems.push(
+            `${file} › ${path} references ${reference}, which is not a semantic token`,
+          );
+        }
+      }
+    }
+  }
+  expect(problems).toEqual([]);
+});

@@ -214,3 +214,15 @@ describe('contract-driven playgrounds', () => {
     expect(markup).toContain('data-contract-driven="true"');
   });
 });
+
+describe('required examples', () => {
+  it.each(Object.entries(componentContractsByExampleSlug))(
+    '%s contract has an example page',
+    (slug) => {
+      expect(
+        examplesBySlug[slug]?.Example,
+        `${slug} needs an example`,
+      ).toBeTypeOf('function');
+    },
+  );
+});

@@ -1,16 +1,16 @@
 # Accessibility Requirements
 
-These requirements apply to every shipped component in every theme. The keywords MUST, SHOULD, and COULD follow RFC 2119. Each rule names its source and what checks it today; rules marked _Manual_ are candidates for automated enforcement.
+These requirements apply to every shipped component in every theme. The keywords MUST, SHOULD, and COULD follow RFC 2119. Each rule names its source and what checks it today; rules marked _Manual_ are candidates for automated enforcement. The accessibility test (`src/docs/accessibility.test.tsx`) runs axe on every example in every playground option; checks that need real layout, such as contrast and target size, run in the browser audit.
 
 Target: WCAG 2.2 AA.
 
 ## MUST
 
 **A11Y-01 Native semantics.** Components MUST use the native element for a native role (`button`, `input`, `select`, `textarea`, `fieldset` with `legend`, `dialog`) and add ARIA only where no native element exists.
-Source: WCAG 4.1.2. Checked by: _Manual_.
+Source: WCAG 4.1.2. Checked by: accessibility test (valid roles and ARIA in every example option); native element choice _Manual_.
 
 **A11Y-02 Accessible names.** Every interactive element MUST have an accessible name. Icon-only controls MUST require a text label, and form controls MUST use a visible `label` or `legend`.
-Source: WCAG 4.1.2, 2.5.3. Checked by: axe audit; contract props mark labels as required.
+Source: WCAG 4.1.2, 2.5.3. Checked by: accessibility test (every example, every playground option); contract props mark labels as required.
 
 **A11Y-03 Focus visible.** Every focusable element MUST show a `:focus-visible` indicator built from the shared focus tokens, with at least 3:1 contrast against adjacent colors.
 Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
@@ -46,12 +46,12 @@ Source: audit finding on Button Icon. Checked by: _Manual_.
 Source: WCAG 2.3.3 (AAA, adopted). Checked by: _Manual_; every animated stylesheet currently has a reduced-motion rule.
 
 **A11Y-14 Icons.** Decorative icons MUST be hidden from assistive technology. An icon that carries meaning on its own MUST expose `role="img"` and a label.
-Source: WCAG 1.1.1. Checked by: _Manual_.
+Source: WCAG 1.1.1. Checked by: accessibility test (image and SVG names); component rules test (icons render only through Icon).
 
 ## SHOULD
 
 **A11Y-15 Heading levels.** Components that render a heading SHOULD let consumers set its level so it fits the page outline without skipping levels.
-Source: WCAG 1.3.1; audit finding on Card. Checked by: axe audit on docs pages.
+Source: WCAG 1.3.1; audit finding on Card. Checked by: accessibility test (heading order).
 
 **A11Y-16 Distinguishable repeated controls.** Controls that repeat across instances, such as a card's title actions, SHOULD have names that identify their instance.
 Source: WCAG 2.4.6; audit finding on Card. Checked by: _Manual_.
