@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.overflow`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.danger.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
 
 ### Button
 

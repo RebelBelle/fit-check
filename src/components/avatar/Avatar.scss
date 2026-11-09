@@ -1,7 +1,7 @@
 .avatar {
   align-items: center;
   aspect-ratio: 1;
-  background: var(--product-avatar-background-primary);
+  background: var(--product-avatar-primary-background);
   border-radius: var(--product-avatar-radius);
   color: var(--product-avatar-foreground);
   display: inline-flex;
@@ -19,25 +19,25 @@
 
   .avatar-trigger-preview-hover & {
     outline: calc(var(--product-avatar-border-width) * 4) solid
-      var(--product-avatar-border-color);
+      var(--product-avatar-border);
     outline-offset: 0;
     transform: scale(1.08);
   }
 
   &[data-tone='1'] {
-    background: var(--product-avatar-background-primary-hover);
+    background: var(--product-avatar-primary-background-hover);
   }
 
   &[data-tone='2'] {
-    background: var(--product-avatar-background-accent);
+    background: var(--product-avatar-accent-background);
   }
 
   &[data-tone='3'] {
-    background: var(--product-avatar-background-danger);
+    background: var(--product-avatar-danger-background);
   }
 
   &[data-placeholder] {
-    background: var(--product-avatar-background-placeholder);
+    background: var(--product-avatar-placeholder-background);
     color: var(--product-avatar-foreground);
   }
 
@@ -92,14 +92,14 @@
 
   .avatar {
     outline: var(--product-avatar-border-width) solid
-      var(--product-avatar-border-color);
+      var(--product-avatar-border);
   }
 }
 
 .avatar-group-overflow {
   align-items: center;
   aspect-ratio: 1;
-  background: var(--product-avatar-background-overflow);
+  background: var(--product-avatar-overflow-background);
   border-radius: var(--product-avatar-radius);
   color: var(--product-avatar-foreground);
   display: inline-flex;
@@ -111,8 +111,7 @@
   justify-content: center;
   line-height: 1;
   margin-inline-start: calc(var(--avatar-group-size) * -0.35);
-  outline: var(--product-avatar-border-width) solid
-    var(--product-avatar-border-color);
+  outline: var(--product-avatar-border-width) solid var(--product-avatar-border);
   position: relative;
   transition: transform var(--product-motion-duration-slow)
     var(--product-motion-easing-spring);

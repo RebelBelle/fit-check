@@ -1,27 +1,54 @@
 {
   "avatar": {
-    "radius": { "$type": "dimension", "$value": "{radius.full}" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
     "foreground": {
       "$type": "color",
       "$value": "{action.primary.foreground}"
     },
-    "background": {
-      "primary": {
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}"
+    },
+    "primary": {
+      "background": {
         "$type": "color",
         "$value": "{action.primary.background}"
       },
-      "primary-hover": {
+      "background-hover": {
         "$type": "color",
         "$value": "{action.primary.hover}"
-      },
-      "placeholder": { "$type": "color", "$value": "{surface.strong}" },
-      "overflow": { "$type": "color", "$value": "{surface.emphasis}" },
-      "accent": { "$type": "color", "$value": "{surface.accent-strong}" },
-      "danger": { "$type": "color", "$value": "{danger}" }
+      }
     },
-    "border": {
-      "width": { "$type": "dimension", "$value": "{control.border-width}" },
-      "color": { "$type": "color", "$value": "{border.default}" }
+    "placeholder": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.strong}"
+      }
+    },
+    "overflow": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.emphasis}"
+      }
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-strong}"
+      }
+    },
+    "danger": {
+      "background": {
+        "$type": "color",
+        "$value": "{danger}"
+      }
     }
   }
 }
