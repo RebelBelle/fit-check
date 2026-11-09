@@ -33,7 +33,7 @@
   },
   "disabled": {
     "surface": { "$type": "color", "$value": "{color.neutral.50}" },
-    "text": { "$type": "color", "$value": "{color.neutral.600}" }
+    "text": { "$type": "color", "$value": "{color.neutral.400}" }
   },
   "danger": { "$type": "color", "$value": "{color.danger}" },
   "radius": {

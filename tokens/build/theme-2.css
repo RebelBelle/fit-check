@@ -19,7 +19,7 @@
   --product-focus-ring: oklch(0.5800 0.1125 172.00); /* tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-2.json › color › brand › seed */
   --product-selection-indicator-width: 2px; /* tokens/semantic.json › selection › indicator-width */
   --product-disabled-surface: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-disabled-text: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-disabled-text: oklch(0.7200 0.0019 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger → tokens/shared.json › color › danger */
   --product-radius-sm: 0.25rem; /* tokens/semantic.json › radius › sm → generated border-radius › sm from tokens/themes/theme-2.json › border-radius › base */
   --product-radius-md: 0.5rem; /* tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
@@ -42,7 +42,7 @@
   --product-control-focus-offset: 3px; /* tokens/semantic.json › control › focus-offset */
   --product-control-focus: oklch(0.5800 0.1125 172.00); /* tokens/semantic.json › control › focus → tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-2.json › color › brand › seed */
   --product-control-disabled-background: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › control › disabled › background → tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-control-disabled-foreground: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-control-disabled-foreground: oklch(0.7200 0.0019 260.00); /* tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-disabled-border: oklch(0.8800 0.0008 260.00); /* tokens/semantic.json › control › disabled › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-radius: 0.5rem; /* tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
   --product-control-gap: 0.5rem; /* tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-2.json › space › unit */

@@ -37,6 +37,13 @@
     color: var(--product-form-error-foreground);
     content: ' *' / '';
   }
+
+  // A disabled field's label or legend uses disabled text too, matching
+  // Checkbox, Radio, and Switch labels.
+  .form-group:has(> .form-input:disabled, > .form-select-wrap > :disabled) > &,
+  fieldset.form-group:disabled > & {
+    color: var(--product-control-disabled-foreground);
+  }
 }
 
 .form-message {
