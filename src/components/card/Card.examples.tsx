@@ -41,6 +41,8 @@ const isHorizontal = (values: Readonly<Record<string, unknown>>) =>
   values.layout === 'horizontal';
 
 const playground: ContractPlaygroundOptions = {
+  // The docs page heading is an h1, so the card title sits at h2.
+  values: { headingLevel: 2 },
   contentStates: {
     withMedia: {
       legend: 'Image',
@@ -60,9 +62,16 @@ const playground: ContractPlaygroundOptions = {
     },
     titleActionsOnly: {
       legend: 'Title Actions',
-      props: {
-        titleActions: <Dropdown items={titleActionItems} trigger="icon" />,
-      },
+      // Naming the menu after the card keeps repeated cards distinguishable.
+      props: (values) => ({
+        titleActions: (
+          <Dropdown
+            items={titleActionItems}
+            label={`${isHorizontal(values) ? profileName : 'Title'} Actions`}
+            trigger="icon"
+          />
+        ),
+      }),
     },
     withFooterActions: {
       legend: 'Footer Actions',

@@ -123,5 +123,6 @@
 }
 
 .form-check-group .form-check-label {
-  min-block-size: 0;
+  // Each option row keeps a 24px target zone (WCAG 2.5.8), even at sm.
+  min-block-size: var(--product-control-min-target-size);
 }

@@ -74,7 +74,7 @@
   "behaviour": [
     "Uses standard button activation and form behavior.",
     "Disabled buttons cannot be activated.",
-    "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events without applying disabled styling.",
+    "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.",
     "Disables transitions when reduced motion is preferred."
   ],
   "layout": [

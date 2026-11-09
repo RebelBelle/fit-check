@@ -28,6 +28,7 @@ const childrenCode = [
 
 const playground: ContractPlaygroundOptions = {
   values: { onSubmit: (event: FormEvent) => event.preventDefault() },
+  exclude: { headingLevel: 'The default h2 already fits the docs page.' },
   contentStates: {
     withTitle: { legend: 'Title', props: { title: 'Project Details' } },
     withDescription: {

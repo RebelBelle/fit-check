@@ -7,6 +7,8 @@ export interface CardProps extends Omit<
   'title'
 > {
   layout?: 'vertical' | 'horizontal';
+  /** Heading level of the title, to fit the page outline. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   image?: ReactNode;
   title?: ReactNode;
   titleActions?: ReactNode;
@@ -111,6 +113,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     {
       image,
       layout = 'vertical',
+      headingLevel = 3,
       title,
       titleActions,
       onCancel,
@@ -120,40 +123,44 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       ...props
     },
     ref,
-  ) => (
-    <div
-      ref={ref}
-      className={
-        className
-          ? `card card-${layout}${titleActions ? ' card-has-title-actions' : ''} ${className}`
-          : `card card-${layout}${titleActions ? ' card-has-title-actions' : ''}`
-      }
-      {...props}>
-      {image}
-      <div className="card-body">
-        {(title || titleActions) && (
-          <div
-            className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}`}>
-            {title && <h3 className="card-title">{title}</h3>}
-            {titleActions && (
-              <div className="card-heading-actions">{titleActions}</div>
-            )}
+  ) => {
+    const Heading = `h${headingLevel}` as const;
+
+    return (
+      <div
+        ref={ref}
+        className={
+          className
+            ? `card card-${layout}${titleActions ? ' card-has-title-actions' : ''} ${className}`
+            : `card card-${layout}${titleActions ? ' card-has-title-actions' : ''}`
+        }
+        {...props}>
+        {image}
+        <div className="card-body">
+          {(title || titleActions) && (
+            <div
+              className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}`}>
+              {title && <Heading className="card-title">{title}</Heading>}
+              {titleActions && (
+                <div className="card-heading-actions">{titleActions}</div>
+              )}
+            </div>
+          )}
+          {children}
+        </div>
+        {(onCancel || onSave) && (
+          <div className="card-footer">
+            <Button variant="secondary" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button variant="primary" onClick={onSave}>
+              Save
+            </Button>
           </div>
         )}
-        {children}
       </div>
-      {(onCancel || onSave) && (
-        <div className="card-footer">
-          <Button variant="secondary" onClick={onCancel}>
-            Cancel
-          </Button>
-          <Button variant="primary" onClick={onSave}>
-            Save
-          </Button>
-        </div>
-      )}
-    </div>
-  ),
+    );
+  },
 );
 
 Card.displayName = 'Card';

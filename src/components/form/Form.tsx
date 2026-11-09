@@ -11,13 +11,27 @@ export interface FormProps extends Omit<
   'title'
 > {
   title?: ReactNode;
+  /** Heading level of the title, to fit the page outline. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   description?: ReactNode;
   actions?: ReactNode;
 }
 
 export const Form = forwardRef<HTMLFormElement, FormProps>(
-  ({ title, description, actions, className, children, ...props }, ref) => {
+  (
+    {
+      title,
+      headingLevel = 2,
+      description,
+      actions,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     const id = useId();
+    const Heading = `h${headingLevel}` as const;
     const titleId = `${id}-title`;
     const descriptionId = `${id}-description`;
 
@@ -31,9 +45,9 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(
         {(title || description) && (
           <div className="form-header">
             {title && (
-              <h2 className="form-title" id={titleId}>
+              <Heading className="form-title" id={titleId}>
                 {title}
-              </h2>
+              </Heading>
             )}
             {description && (
               <p className="form-description" id={descriptionId}>

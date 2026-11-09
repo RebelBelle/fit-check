@@ -212,7 +212,8 @@
     "The required legend prop supplies the fieldset label; provide meaningful visible text.",
     "Child Checkbox items require labels associated with their native checkbox inputs.",
     "Uses native checkbox inputs for required, disabled, and checked states; exposes group errors with aria-invalid.",
-    "Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region."
+    "Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region.",
+    "Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size."
   ],
   "tokens": [
     "control.sm.indicator-size",

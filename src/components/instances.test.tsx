@@ -1047,7 +1047,7 @@ describe('framework-independent instance core', () => {
     expect(markup).toContain('>Nested action</button>');
     expect(
       (normalized.slots.children as { props: Record<string, unknown> }).props,
-    ).toEqual({ layout: 'vertical' });
+    ).toEqual({ layout: 'vertical', headingLevel: 3 });
   });
 
   it('enforces required component and text slots for new instances', () => {

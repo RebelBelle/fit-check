@@ -106,7 +106,7 @@ Behavior:
 
 - Uses standard button activation and form behavior.
 - Disabled buttons cannot be activated.
-- Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events without applying disabled styling.
+- Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.
 - Disables transitions when reduced motion is preferred.
 
 Accessibility:
@@ -167,7 +167,7 @@ Behavior:
 - Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.
 - Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.
 - The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.
-- Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events without applying disabled styling.
+- Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events and keyboard activation without applying disabled styling.
 - Forwards supported native button attributes such as name, value, form, and onClick.
 
 Accessibility:
@@ -175,7 +175,7 @@ Accessibility:
 - Uses a native button with aria-label set from the required label prop.
 - Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.
 - Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.
-- Tooltip content supplements the button name through aria-describedby; it does not replace the required accessible name.
+- The tooltip repeats the label visually and is not added as a description, so screen readers announce the name once.
 - Pass a decorative Icon without a label; the button's required label provides the accessible name.
 
 Composition:
@@ -210,6 +210,7 @@ Variants:
 Props:
 
 - `layout` (enum: vertical | horizontal; optional; default: "vertical") — Selects the card arrangement.
+- `headingLevel` (number (integer; range 2–6); optional; default: 3) — Heading level of the title (h2 to h6), chosen to fit the page outline.
 
 Slots:
 
@@ -231,6 +232,8 @@ Accessibility:
 - Card is a non-interactive container and does not add an interactive role or landmark.
 - A provided title is rendered as a level-three heading.
 - CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology.
+- Renders the title as an h3 by default; set headingLevel so the title fits the page's heading outline without skipping levels.
+- Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable.
 
 Composition:
 
@@ -314,7 +317,7 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`
 
 ### Checkbox Group
 
@@ -375,6 +378,7 @@ Accessibility:
 - Child Checkbox items require labels associated with their native checkbox inputs.
 - Uses native checkbox inputs for required, disabled, and checked states; exposes group errors with aria-invalid.
 - Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region.
+- Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size.
 
 Composition:
 
@@ -577,7 +581,7 @@ Variants:
 
 Props:
 
-- None declared.
+- `headingLevel` (number (integer; range 2–6); optional; default: 2) — Heading level of the title (h2 to h6), chosen to fit the page outline.
 
 Slots:
 
@@ -597,6 +601,7 @@ Accessibility:
 - A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.
 - A provided description is associated with the form through aria-describedby.
 - Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component.
+- Renders the title as an h2 by default; set headingLevel so the title fits the page's heading outline without skipping levels.
 
 Composition:
 
@@ -831,6 +836,7 @@ Accessibility:
 - Applies native disabled and required states to the radio controls; the required marker beside the legend is hidden from assistive technology.
 - Associates a truthy hint or error with the fieldset through aria-describedby; the message container uses aria-live=polite.
 - A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling.
+- Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size.
 
 Composition:
 
@@ -1143,6 +1149,7 @@ Accessibility:
 - Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.
 - Meets WCAG 1.4.13: the tooltip is dismissible with Escape and stays visible while the pointer is over it.
 - The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently.
+- When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is not announced twice.
 
 Composition:
 

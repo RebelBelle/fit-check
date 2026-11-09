@@ -22,7 +22,10 @@ type TooltipPosition = {
 
 type TooltipProps = {
   content: string;
-  children: ReactElement<{ 'aria-describedby'?: string }>;
+  children: ReactElement<{
+    'aria-describedby'?: string;
+    'aria-label'?: string;
+  }>;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   placement?: TooltipPlacement;
@@ -192,7 +195,10 @@ export function Tooltip({
     };
   }, [open, content, placement, theme]);
 
-  const describedBy = [children.props['aria-describedby'], id]
+  // A tooltip that repeats the trigger's name, as in IconButton, would be read
+  // twice, so it only describes the trigger when it adds something.
+  const repeatsName = children.props['aria-label'] === content;
+  const describedBy = [children.props['aria-describedby'], !repeatsName && id]
     .filter(Boolean)
     .join(' ');
 
@@ -221,7 +227,9 @@ export function Tooltip({
         }}
         onPointerLeave={pointerLeave}
         ref={rootRef}>
-        {cloneElement(children, { 'aria-describedby': describedBy })}
+        {cloneElement(children, {
+          'aria-describedby': describedBy || undefined,
+        })}
       </span>
       {isClient &&
         createPortal(

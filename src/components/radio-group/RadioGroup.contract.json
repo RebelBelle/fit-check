@@ -171,7 +171,8 @@
     "Child radios share the required group name, preserving native radio selection and keyboard behavior.",
     "Applies native disabled and required states to the radio controls; the required marker beside the legend is hidden from assistive technology.",
     "Associates a truthy hint or error with the fieldset through aria-describedby; the message container uses aria-live=polite.",
-    "A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling."
+    "A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling.",
+    "Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size."
   ],
   "tokens": [
     "form.gap",

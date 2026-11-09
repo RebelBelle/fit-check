@@ -69,6 +69,10 @@
       "$type": "dimension",
       "$value": { "value": 2, "unit": "px" }
     },
+    "min-target-size": {
+      "$type": "dimension",
+      "$value": { "value": 1.5, "unit": "rem" }
+    },
     "press-offset": {
       "$type": "dimension",
       "$value": { "value": 1, "unit": "px" }

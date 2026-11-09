@@ -63,7 +63,10 @@ export type CheckboxInstance = {
 
 export type CardInstance = {
   component: 'card';
-  props: { layout?: 'vertical' | 'horizontal' };
+  props: {
+    layout?: 'vertical' | 'horizontal';
+    headingLevel?: 2 | 3 | 4 | 5 | 6;
+  };
   slots: {
     image?: InstanceContent;
     title?: InstanceContent;
@@ -298,7 +301,7 @@ export type FlexInstance = {
 
 export type FormInstance = {
   component: 'form';
-  props: { className?: string };
+  props: { className?: string; headingLevel?: 2 | 3 | 4 | 5 | 6 };
   slots: {
     title?: InstanceContent;
     description?: InstanceContent;

@@ -134,7 +134,8 @@
     "action.primary.background",
     "control.disabled.background",
     "control.disabled.border",
-    "control.disabled.foreground"
+    "control.disabled.foreground",
+    "control.min-target-size"
   ],
   "composition": [
     "Can be used on its own or rendered as an option inside Checkbox Group."

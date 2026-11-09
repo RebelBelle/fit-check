@@ -32,7 +32,15 @@
     }
   ],
   "propsCoverage": "selected",
-  "props": [],
+  "props": [
+    {
+      "name": "headingLevel",
+      "description": "Heading level of the title (h2 to h6), chosen to fit the page outline.",
+      "required": false,
+      "type": { "number": { "minimum": 2, "maximum": 6, "integer": true } },
+      "default": 2
+    }
+  ],
   "states": ["withTitle", "withDescription", "withActions"],
   "behaviour": [
     "Renders a native form element and forwards native form attributes such as onSubmit, noValidate, and action.",
@@ -47,7 +55,8 @@
   "a11y": [
     "A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.",
     "A provided description is associated with the form through aria-describedby.",
-    "Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component."
+    "Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component.",
+    "Renders the title as an h2 by default; set headingLevel so the title fits the page's heading outline without skipping levels."
   ],
   "tokens": [
     "form.field-gap",

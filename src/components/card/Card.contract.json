@@ -42,6 +42,13 @@
       "required": false,
       "type": { "enum": ["vertical", "horizontal"] },
       "default": "vertical"
+    },
+    {
+      "name": "headingLevel",
+      "description": "Heading level of the title (h2 to h6), chosen to fit the page outline.",
+      "required": false,
+      "type": { "number": { "minimum": 2, "maximum": 6, "integer": true } },
+      "default": 3
     }
   ],
   "states": ["withMedia", "withTitle", "titleActionsOnly", "withFooterActions"],
@@ -60,7 +67,9 @@
   "a11y": [
     "Card is a non-interactive container and does not add an interactive role or landmark.",
     "A provided title is rendered as a level-three heading.",
-    "CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology."
+    "CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology.",
+    "Renders the title as an h3 by default; set headingLevel so the title fits the page's heading outline without skipping levels.",
+    "Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable."
   ],
   "tokens": [
     "card.shadow",

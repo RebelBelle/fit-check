@@ -36,6 +36,7 @@ export function Button({
   loading = false,
   children,
   ref,
+  onClick,
   ...props
 }: ButtonProps) {
   return (
@@ -45,7 +46,16 @@ export function Button({
       type={type}
       {...props}
       aria-busy={loading || undefined}
-      disabled={disabled}>
+      disabled={disabled}
+      // Loading blocks pointer events in CSS; this also blocks Enter and
+      // Space, and a form submit, so a busy action can't run twice.
+      onClick={(event) => {
+        if (loading) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}>
       {loading ? (
         <>
           <span className="button-loading-content">{children}</span>
