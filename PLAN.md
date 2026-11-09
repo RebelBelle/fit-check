@@ -15,7 +15,7 @@ Maintain a platform-independent, machine-readable design-system specification th
 ## 1. Foundation — COMPLETED
 
 - Vite, React, TypeScript, repository structure and development tooling.
-- ESLint, Prettier, strict-value enforcement and Git hooks.
+- ESLint, Prettier, token-only style linting and Git hooks.
 - CI for formatting, linting, typechecking and builds.
 - Three-tier token architecture and token build pipeline.
 - Dynamic theme discovery and theme switching.
@@ -64,19 +64,19 @@ Continue refining components as needed, following established token, accessibili
 - Define contracts and examples for shipped primitives
 - Validate composition with existing components
 
-## 5. Documentation and Reference Page
+## 5. Documentation and Reference Page - COMPLETED
 
-Ordered so each step builds on the previous one. Documentation stays independent of its design source throughout.
+Documentation stays independent of its design source throughout.
 
 1. Implement automated checks for contract-to-playground state coverage, including explicit controls and interaction-driven demonstrations. Discover every contract with declared states automatically so no component can skip the check.
 2. Complete component examples covering declared variants and meaningful states, distinguishing component-owned states from composition states where applicable. Use the step 1 failures as the work list.
-3. Generate playground controls from contracts instead of hand-writing them per example: one control per contract prop and state in a fixed order, one config driving both the preview and the code sample, and a test that fails when a prop or state has no control. Migrate Button first, then the rest in small batches; composed playgrounds (parent/trigger states shown alongside, never credited to the child contract) come last. Flag props or states missing from contracts along the way. DONE (`f57d1a6` through `b1332fd`).
-4. Generate each theme's color scales from one seed per scale in the token build, like the docs accent scale in `App.scss`: true low-chroma neutrals instead of brand-tinted ones, a full even step range, and shadows derived from the neutral seed. Done before the audit so contrast is checked on final colors. DONE (`fdc778a`).
-   - Tokens lean-down: remove unused and pass-through tokens, generate spacing, size, type, and radius scales from per-theme bases, give borrowed colors their own roles, and lint raw values and undefined variables. DONE (`1050bda`, `c7b2422`).
-5. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete. DONE (`57489b0`, `5b0ae72`, `63ff623`).
-6. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the step 5 audit. DONE (`requirements/accessibility.md`, `requirements/behavior.md`).
-7. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the step 6 rules. DONE (token tier, theme shape, product-only token, Icon, required example, and per-option axe tests).
-8. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch. DONE.
+3. Generate playground controls from contracts instead of hand-writing them per example: one control per contract prop and state in a fixed order, one config driving both the preview and the code sample, and a test that fails when a prop or state has no control. Migrate Button first, then the rest in small batches; composed playgrounds (parent/trigger states shown alongside, never credited to the child contract) come last. Flag props or states missing from contracts along the way.
+4. Generate each theme's color scales from one seed per scale in the token build, like the docs accent scale in `App.scss`: true low-chroma neutrals instead of brand-tinted ones, a full even step range, and shadows derived from the neutral seed. Done before the audit so contrast is checked on final colors.
+5. Tokens lean-down: remove unused and pass-through tokens, generate spacing, size, type, and radius scales from per-theme bases, give borrowed colors their own roles, and lint raw values and undefined variables.
+6. Audit accessibility and behavioral requirements for shipped components; verify existing requirements remain accurate and complete.
+7. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the completed audit. Files: `requirements/accessibility.md`, `requirements/behavior.md`.
+8. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the written rules. Include token tier, theme shape, product-only token, Icon, required example, and per-option axe tests.
+9. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
 ## 6. Validation
 

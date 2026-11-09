@@ -63,7 +63,7 @@ export function Avatar({ name, size = 'md', initials, src }: AvatarProps) {
       ) : displayName ? (
         (initials ?? getInitials(displayName))
       ) : (
-        <Icon icon={UserRound} />
+        <Icon icon={UserRound} size={size} />
       )}
     </span>
   );

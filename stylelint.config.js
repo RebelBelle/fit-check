@@ -1,7 +1,12 @@
+// Component styles take values from tokens: raw units, colors, and easing
+// curves are banned on every property, and the few unitless typography and
+// stacking properties must read a token.
+const useToken = 'Use a design token (var(--product-*)).';
+
 export default {
   extends: ['stylelint-config-standard-scss'],
   ignoreFiles: ['dist/**', 'node_modules/**', 'tokens/build/**'],
-  plugins: ['stylelint-declaration-strict-value', 'stylelint-order'],
+  plugins: ['stylelint-order'],
   rules: {
     'max-nesting-depth': 3,
     'order/properties-alphabetical-order': true,
@@ -10,33 +15,37 @@ export default {
     {
       files: ['src/components/**/*.scss'],
       rules: {
-        'scale-unlimited/declaration-strict-value': [
-          [
-            '/color$/',
-            '/^border(-.+)?-width$/',
-            'border-radius',
-            'box-shadow',
-            'font-size',
-            'font-weight',
-            'outline-offset',
-            'outline-width',
-            'padding',
-          ],
-          {
-            expandShorthand: true,
-            ignoreKeywords: ['transparent', 'currentColor', 'inherit', 'none'],
-            ignoreValues: [0],
-            ignoreVariables: true,
-            message: 'Use a design token (var(--product-*)).',
-          },
+        // Media queries cannot read custom properties.
+        'unit-disallowed-list': [
+          ['px', 'rem', 'em', 'ms', 's'],
+          { ignoreMediaFeatureNames: { rem: ['width'] }, message: useToken },
         ],
-        // Shorthands the strict-value plugin cannot expand.
-        'declaration-property-value-disallowed-list': [
+        'color-no-hex': [true, { message: useToken }],
+        'color-named': ['never', { message: useToken }],
+        'function-disallowed-list': [
+          [
+            'rgb',
+            'rgba',
+            'hsl',
+            'hsla',
+            'hwb',
+            'lab',
+            'lch',
+            'oklab',
+            'oklch',
+            'color',
+            'cubic-bezier',
+          ],
+          { message: useToken },
+        ],
+        'declaration-property-value-allowed-list': [
           {
-            '/^(animation|transition)/': ['/\\d(ms|s)\\b/', '/cubic-bezier/'],
-            '/^(border|outline|transform)$/': ['/\\d+(px|rem|em)/'],
+            '/^(font|font-family|font-weight|z-index)$/': [
+              '/^var\\(--product-/',
+              'inherit',
+            ],
           },
-          { message: 'Use a design token (var(--product-*)).' },
+          { message: useToken },
         ],
       },
     },

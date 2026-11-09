@@ -69,6 +69,10 @@
   --product-overlay-backdrop: oklch(0.2600 0.0014 260.00); /* tokens/semantic.json › overlay › backdrop → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-overlay-blur: 0.25rem; /* tokens/semantic.json › overlay › blur */
   --product-overlay-opacity: 0.5; /* tokens/semantic.json › overlay › opacity */
+  --product-menu-min-width: 10rem; /* tokens/semantic.json › menu › min-width */
+  --product-z-index-raised: 1; /* tokens/semantic.json › z-index › raised */
+  --product-z-index-dropdown: 1000; /* tokens/semantic.json › z-index › dropdown */
+  --product-z-index-tooltip: 1080; /* tokens/semantic.json › z-index › tooltip */
   --product-icon-size-sm: 1rem; /* tokens/semantic.json › icon-size › sm → generated font-size › md from tokens/themes/theme-1.json › font-size › base */
   --product-icon-size-md: 1.25rem; /* tokens/semantic.json › icon-size › md → generated font-size › lg from tokens/themes/theme-1.json › font-size › base */
   --product-icon-size-lg: 1.5rem; /* tokens/semantic.json › icon-size › lg → generated font-size › xl from tokens/themes/theme-1.json › font-size › base */
@@ -77,6 +81,7 @@
   --product-layout-gap-lg: 1rem; /* tokens/semantic.json › layout › gap › lg → generated space › lg from tokens/themes/theme-1.json › space › unit */
   --product-elevation-md: 0px 4px 10px 0px oklch(0.2600 0.0014 260.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0014 260.00 / 0.08); /* tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
   --product-elevation-lg: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
+  --product-typography-font-family-base: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-1.json › font-family › sans */
   --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
   --product-typography-title-font-size: 1.25rem; /* tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-1.json › font-size › base */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */

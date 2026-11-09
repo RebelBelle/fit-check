@@ -48,12 +48,8 @@
     object-fit: cover;
   }
 
-  // Sized from the avatar's font size so the placeholder icon matches the
-  // footprint of initials at every avatar size.
   svg {
-    height: 1.25em;
     stroke-width: 1.8;
-    width: 1.25em;
   }
 
   &-sm {

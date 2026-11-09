@@ -1,4 +1,13 @@
-import { globSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import {
+  cpSync,
+  globSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 
@@ -156,3 +165,73 @@ test('token tiers reference only the tier below and themes share one shape', () 
   }
   expect(problems).toEqual([]);
 });
+
+// Rebuild a copy of tokens/ with one foundation value changed. Exactly the
+// variables whose source chain names that value must change, in that theme
+// only, through semantic and component tiers alike.
+test('foundation changes propagate to every dependent variable and nothing else', () => {
+  const buildIn = (dir: string) => {
+    execFileSync('node', [resolve(projectRoot, 'scripts/build-tokens.mjs')], {
+      cwd: dir,
+      stdio: 'pipe',
+    });
+    return Object.fromEntries(
+      globSync('tokens/build/*.css', { cwd: dir }).map((file) => [
+        file,
+        new Map(
+          [
+            ...readFileSync(resolve(dir, file), 'utf8').matchAll(
+              /^ {2}(--[\w-]+): (.*?); \/\* (.*) \*\/$/gm,
+            ),
+          ].map(([, name, value, source]) => [name, { value, source }]),
+        ),
+      ]),
+    );
+  };
+  const mutations = [
+    { path: ['space', 'unit', '$value', 'value'], value: 0.3 },
+    {
+      path: ['color', 'brand', 'seed', '$value', 'components'],
+      value: [0.58, 0.24, 150],
+    },
+  ];
+
+  for (const { path, value } of mutations) {
+    const dir = mkdtempSync(resolve(tmpdir(), 'fit-check-tokens-'));
+    try {
+      cpSync(resolve(projectRoot, 'tokens'), resolve(dir, 'tokens'), {
+        recursive: true,
+        filter: (source) => !source.includes('/tokens/build'),
+      });
+      const before = buildIn(dir);
+      const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
+      const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
+      const parent = path.slice(0, -1).reduce((node, key) => node[key], theme);
+      parent[path.at(-1)!] = value;
+      writeFileSync(themeFile, JSON.stringify(theme));
+      const after = buildIn(dir);
+
+      const marker = `tokens/themes/theme-1.json › ${path.slice(0, -2).join(' › ')}`;
+      const changed = [...after['tokens/build/theme-1.css']]
+        .filter(
+          ([name, { value }]) =>
+            before['tokens/build/theme-1.css'].get(name)?.value !== value,
+        )
+        .map(([name]) => name);
+      const dependent = [...after['tokens/build/theme-1.css']]
+        .filter(([, { source }]) => source.includes(marker))
+        .map(([name]) => name);
+
+      expect(
+        dependent.some((name) => /^--product-(button|form)-/.test(name)),
+        marker,
+      ).toBe(true);
+      expect(changed, marker).toEqual(dependent);
+      expect(after['tokens/build/theme-2.css'], marker).toEqual(
+        before['tokens/build/theme-2.css'],
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+}, 60_000);

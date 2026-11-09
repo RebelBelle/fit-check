@@ -520,7 +520,7 @@ Layout:
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
 
-Tokens: `elevation.lg`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`
 
 ### Flex
 
@@ -996,7 +996,7 @@ Layout:
 - The labelPosition variant reverses their visual order when set to left.
 - The size variant scales the label text and switch track and thumb dimensions.
 
-Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `control.border-width`, `control.border`, `motion.duration.fast`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.border-hover`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `control.border-width`, `control.border`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.border-hover`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
 
 ### Tabs
 
@@ -1178,4 +1178,4 @@ Layout:
 
 Requirements: `A11Y-06`, `A11Y-12`, `A11Y-13`, `BEH-03`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `motion.duration.fast`, `motion.easing.spring`, `control.foreground`, `control.radius`, `control.background`, `control.sm.font-size`, `control.md.height`, `control.gap`, `control.sm.padding-inline`, `control.border-width`
+Tokens: `motion.duration.fast`, `motion.easing.spring`, `control.foreground`, `control.radius`, `control.background`, `control.sm.font-size`, `control.md.height`, `control.gap`, `control.sm.padding-inline`, `control.border-width`, `z-index.tooltip`

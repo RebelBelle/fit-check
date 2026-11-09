@@ -151,6 +151,8 @@
   ],
   "tokens": [
     "elevation.lg",
+    "menu.min-width",
+    "z-index.dropdown",
     "radius.full",
     "control.border-width",
     "action.primary.background",

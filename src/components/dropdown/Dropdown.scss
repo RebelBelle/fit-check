@@ -18,7 +18,7 @@
   }
 
   &-trigger {
-    gap: 0.6em;
+    gap: var(--product-control-gap);
   }
 
   &-chevron {
@@ -31,12 +31,12 @@
     background: var(--product-surface-default);
     border-radius: var(--product-radius-lg);
     box-shadow: var(--product-elevation-lg);
-    max-height: calc(100vh - 1rem);
-    min-width: 12rem;
+    max-height: calc(100vh - var(--product-control-gap) * 2);
+    min-width: var(--product-menu-min-width);
     overflow-y: auto;
     padding: var(--product-control-gap);
     position: fixed;
-    z-index: 1000;
+    z-index: var(--product-z-index-dropdown);
   }
 
   &-submenu {

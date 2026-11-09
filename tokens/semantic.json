@@ -134,6 +134,17 @@
     },
     "opacity": { "$type": "number", "$value": 0.5 }
   },
+  "menu": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": { "value": 10, "unit": "rem" }
+    }
+  },
+  "z-index": {
+    "raised": { "$type": "number", "$value": 1 },
+    "dropdown": { "$type": "number", "$value": 1000 },
+    "tooltip": { "$type": "number", "$value": 1080 }
+  },
   "icon-size": {
     "sm": { "$type": "dimension", "$value": "{font-size.md}" },
     "md": { "$type": "dimension", "$value": "{font-size.lg}" },
@@ -187,6 +198,9 @@
     }
   },
   "typography": {
+    "font-family": {
+      "base": { "$type": "fontFamily", "$value": "{font-family.sans}" }
+    },
     "font-weight": {
       "strong": { "$type": "fontWeight", "$value": 600 }
     },

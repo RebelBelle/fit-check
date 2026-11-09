@@ -84,7 +84,8 @@
     "control.md.height",
     "control.gap",
     "control.sm.padding-inline",
-    "control.border-width"
+    "control.border-width",
+    "z-index.tooltip"
   ],
   "composition": [
     "Wraps and clones its trigger element, then renders tooltip content through a body portal.",

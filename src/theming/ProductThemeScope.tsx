@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import type { ProductTheme } from './types';
+import './ProductThemeScope.scss';
 
 type ProductThemeScopeProps = HTMLAttributes<HTMLDivElement> & {
   theme: ProductTheme;

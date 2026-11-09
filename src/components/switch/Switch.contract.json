@@ -99,6 +99,7 @@
     "control.border-width",
     "control.border",
     "motion.duration.fast",
+    "z-index.raised",
     "action.primary.background",
     "control.focus-width",
     "control.focus",

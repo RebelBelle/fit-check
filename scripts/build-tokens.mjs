@@ -260,6 +260,7 @@ StyleDictionary.registerTransformGroup({
     'size/rem',
     'duration/css',
     'cubicBezier/css',
+    'fontFamily/css',
     'shadow/css/shorthand',
     'border/css/shorthand',
   ],

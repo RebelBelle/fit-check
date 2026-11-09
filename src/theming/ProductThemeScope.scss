@@ -1,0 +1,5 @@
+// Like Bootstrap's body font, the scope sets the theme font once and
+// components inherit it (controls use `font: inherit`).
+.product-theme-scope {
+  font-family: var(--product-typography-font-family-base);
+}
