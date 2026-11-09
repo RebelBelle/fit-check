@@ -168,7 +168,8 @@
     "Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.",
     "Applies standard native select attributes such as name, value, defaultValue, onChange, and autoComplete to the select.",
     "Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
-    "Uses native select behavior, including browser validation and platform keyboard and option selection behavior."
+    "Uses native select behavior, including browser validation and platform keyboard and option selection behavior.",
+    "When disabled, the label uses the disabled text color along with the control."
   ],
   "layout": [
     "Places the label, full-width native select, and optional message in a vertical form-group grid.",

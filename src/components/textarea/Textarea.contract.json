@@ -87,7 +87,8 @@
     "Displays a truthy error instead of hint; a truthy error also sets aria-invalid and gives the message error styling.",
     "Applies standard native textarea attributes such as name, value, defaultValue, onChange, placeholder, rows, and cols to the textarea.",
     "Forwards required to the native textarea and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
-    "Uses native textarea behavior, including browser validation and text editing."
+    "Uses native textarea behavior, including browser validation and text editing.",
+    "When disabled, the label uses the disabled text color along with the control."
   ],
   "layout": [
     "Places the label, full-width textarea, and optional message in a vertical form-group grid.",

@@ -202,7 +202,9 @@
     "When required, applies native required to each child while the group's current selected value is empty, then removes it from every child once that value is non-empty; this implements an at-least-one requirement.",
     "The group size overrides the size on its child Checkbox items.",
     "Displays error instead of hint when both are provided; associates the message with the fieldset and announces it politely.",
-    "Uses native checkbox inputs and form behavior."
+    "Uses native checkbox inputs and form behavior.",
+    "When required, shows a decorative asterisk beside the legend, hidden from assistive technology.",
+    "When disabled, the legend and every option label use the disabled text color."
   ],
   "layout": [
     "Uses a fieldset and legend to group the choices.",

@@ -292,6 +292,8 @@ Behavior:
 - A truthy error sets aria-invalid=true on the native checkbox.
 - When used inside Checkbox Group, the group controls name, checked state, size, and required behavior; group disabled combines with the checkbox disabled prop.
 - A Checkbox inside Checkbox Group must have a value; omitting it throws an error.
+- When required on its own, shows a decorative asterisk after the label text, hidden from assistive technology; inside Checkbox Group the group legend carries the marker instead.
+- When disabled, the label uses the disabled text color along with the control.
 
 Accessibility:
 
@@ -371,6 +373,8 @@ Behavior:
 - The group size overrides the size on its child Checkbox items.
 - Displays error instead of hint when both are provided; associates the message with the fieldset and announces it politely.
 - Uses native checkbox inputs and form behavior.
+- When required, shows a decorative asterisk beside the legend, hidden from assistive technology.
+- When disabled, the legend and every option label use the disabled text color.
 
 Accessibility:
 
@@ -756,6 +760,7 @@ Behavior:
 - Applies native input attributes such as name, value, defaultValue, onChange, placeholder, and type to the input.
 - Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses standard native input behavior, including browser validation.
+- When disabled, the label uses the disabled text color along with the control.
 
 Accessibility:
 
@@ -828,6 +833,7 @@ Behavior:
 - The group size sets indicator size for every child Radio; Radio does not accept its own size prop.
 - Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.
 - Uses native radio form behavior and validation.
+- When disabled, the legend and every option label use the disabled text color.
 
 Accessibility:
 
@@ -906,6 +912,7 @@ Behavior:
 - Applies standard native select attributes such as name, value, defaultValue, onChange, and autoComplete to the select.
 - Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native select behavior, including browser validation and platform keyboard and option selection behavior.
+- When disabled, the label uses the disabled text color along with the control.
 
 Accessibility:
 
@@ -962,6 +969,7 @@ Behavior:
 - Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.
 - The switch thumb and track reflect the native checked state.
 - Disables track and thumb transitions when reduced motion is preferred.
+- When disabled, the label uses the disabled text color along with the control.
 
 Accessibility:
 
@@ -1085,6 +1093,7 @@ Behavior:
 - Applies standard native textarea attributes such as name, value, defaultValue, onChange, placeholder, rows, and cols to the textarea.
 - Forwards required to the native textarea and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native textarea behavior, including browser validation and text editing.
+- When disabled, the label uses the disabled text color along with the control.
 
 Accessibility:
 

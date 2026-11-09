@@ -71,7 +71,8 @@
   "behaviour": [
     "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.",
     "The switch thumb and track reflect the native checked state.",
-    "Disables track and thumb transitions when reduced motion is preferred."
+    "Disables track and thumb transitions when reduced motion is preferred.",
+    "When disabled, the label uses the disabled text color along with the control."
   ],
   "layout": [
     "Places the switch control and visible label side by side in an inline-flex label.",
