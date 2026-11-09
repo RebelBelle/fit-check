@@ -63,9 +63,16 @@
   "a11y": [
     "Gives the tooltip role=tooltip and associates its generated id with the trigger through aria-describedby, preserving any existing described-by ids.",
     "Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.",
-    "Meets WCAG 1.4.13: the tooltip is dismissible with Escape and stays visible while the pointer is over it.",
     "The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently.",
     "When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is not announced twice."
+  ],
+  "requirements": [
+    "A11Y-06",
+    "A11Y-12",
+    "A11Y-13",
+    "BEH-03",
+    "BEH-04",
+    "BEH-05"
   ],
   "tokens": [
     "motion.duration.fast",

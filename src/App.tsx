@@ -4,6 +4,7 @@ import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { OverviewPage } from './docs/OverviewPage';
+import { requirementsById } from './docs/requirements';
 import type { ExampleModule } from './docs/types';
 import {
   PlaygroundResetContext,
@@ -211,6 +212,12 @@ function AppDropdown<Value extends string>({
   );
 }
 
+// Requirement text is Markdown; render its `code` spans as code.
+const withInlineCode = (text: string) =>
+  text
+    .split('`')
+    .map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
+
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
@@ -370,6 +377,34 @@ function App() {
                     Accessibility
                   </div>
                   <p>{accessibilityNotes.join(' ')}</p>
+                  {activeContract?.requirements?.length ? (
+                    <div className="requirements">
+                      <h2
+                        className="requirements-title"
+                        id={`${active.slug}-requirements`}>
+                        Requirements
+                      </h2>
+                      <ul
+                        aria-labelledby={`${active.slug}-requirements`}
+                        className="requirements-list">
+                        {activeContract.requirements.map((id) => {
+                          const rule = requirementsById.get(id);
+                          return rule ? (
+                            <li className="requirement" key={id}>
+                              <span className="requirement-meta">
+                                {rule.id} · {rule.level}
+                              </span>
+                              <strong>{rule.title}</strong>
+                              <span>{withInlineCode(rule.statement)}</span>
+                              <span className="requirement-check">
+                                Checked by: {withInlineCode(rule.checkedBy)}
+                              </span>
+                            </li>
+                          ) : null;
+                        })}
+                      </ul>
+                    </div>
+                  ) : null}
                 </section>
               </div>
             </>

@@ -165,6 +165,12 @@ function renderContract(contract, source) {
   if (contract.layout.length) {
     sections.push('', 'Layout:', ...contract.layout.map((item) => `- ${item}`));
   }
+  if (contract.requirements?.length) {
+    sections.push(
+      '',
+      `Requirements: ${contract.requirements.map((id) => `\`${id}\``).join(', ')} (see Authored requirements in \`src/components/AGENTS.md\`)`,
+    );
+  }
   if (contract.tokens.length) {
     sections.push(
       '',

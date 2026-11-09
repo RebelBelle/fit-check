@@ -65,6 +65,8 @@ export type ComponentContract = {
   behaviour: readonly string[];
   layout: readonly string[];
   a11y: readonly string[];
+  /** IDs of shared rules in requirements/*.md that this component must meet. */
+  requirements?: readonly string[];
   tokens: readonly string[];
   composition: readonly string[];
   rules: readonly string[];
@@ -273,6 +275,7 @@ export function validateComponentContract(value: unknown): ComponentContract {
     !isStringArray(value.behaviour) ||
     !isStringArray(value.layout) ||
     !isStringArray(value.a11y) ||
+    (value.requirements !== undefined && !isStringArray(value.requirements)) ||
     !isStringArray(value.tokens) ||
     !isStringArray(value.composition) ||
     !isStringArray(value.rules)
