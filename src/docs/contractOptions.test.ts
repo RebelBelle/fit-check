@@ -208,12 +208,8 @@ describe('contract-driven playground controls', () => {
 const pendingContractPlayground = new Set([
   'avatar',
   'buttonicon',
-  'card',
   'dialog',
   'dropdown',
-  'flex',
-  'form',
-  'grid',
   'tooltip',
 ]);
 

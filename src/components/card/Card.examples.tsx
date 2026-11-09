@@ -1,5 +1,4 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState } from 'react';
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Icon } from '../icon';
 import { Avatar } from '../avatar';
@@ -7,24 +6,17 @@ import cardContractData from './Card.contract.json';
 import { Card, CardImage } from './index';
 import { Dropdown, type DropdownItem } from '../dropdown';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const cardContract = validateComponentContract(cardContractData);
 
-type Toggle = 'no' | 'yes';
-type CardLayout = 'vertical' | 'horizontal';
-type HorizontalMedia = 'avatar' | 'image';
-const cardLayouts = getContractVariantOptions<CardLayout>(
-  cardContract,
-  'layout',
-);
-const toggleOptions: Toggle[] = ['no', 'yes'];
 const noop = () => {};
-const titleText = 'Title';
 const titleActionItems: DropdownItem[] = [
   {
     label: 'Edit',
@@ -43,145 +35,70 @@ const body =
   'A card description is a concise overview of the functionality or context referenced in the title.';
 const profileName = 'Darth Vader';
 const profileEmail = 'blackturtleneck.boss@sith.org';
-const profileEmailContent = `<p className="card-email">${profileEmail}</p>`;
+
+// A horizontal card shows a profile: an avatar as media and a name as title.
+const isHorizontal = (values: Readonly<Record<string, unknown>>) =>
+  values.layout === 'horizontal';
+
+const playground: ContractPlaygroundOptions = {
+  contentStates: {
+    withMedia: {
+      legend: 'Image',
+      props: (values) => ({
+        image: isHorizontal(values) ? (
+          <Avatar name={profileName} size="lg" />
+        ) : (
+          <CardImage />
+        ),
+      }),
+    },
+    withTitle: {
+      legend: 'Title',
+      props: (values) => ({
+        title: isHorizontal(values) ? profileName : 'Title',
+      }),
+    },
+    titleActionsOnly: {
+      legend: 'Title Actions',
+      props: {
+        titleActions: <Dropdown items={titleActionItems} trigger="icon" />,
+      },
+    },
+    withFooterActions: {
+      legend: 'Footer Actions',
+      props: { onCancel: noop, onSave: noop },
+    },
+  },
+};
 
 function CardExample({ theme }: { theme: ProductTheme }) {
-  const [layout, setLayout] = useState<CardLayout>('vertical');
-  const [horizontalMedia, setHorizontalMedia] =
-    useState<HorizontalMedia>('avatar');
-  const [image, setImage] = useState<Toggle>('yes');
-  const [title, setTitle] = useState<Toggle>('yes');
-  const [titleActions, setTitleActions] = useState<Toggle>('yes');
-  const [footerActions, setFooterActions] = useState<Toggle>('yes');
-
-  const isHorizontal = layout === 'horizontal';
-  const propsText = [
-    isHorizontal && 'layout="horizontal"',
-    isHorizontal
-      ? horizontalMedia === 'avatar'
-        ? `image={<Avatar name="${profileName}" size="md" />}`
-        : 'image={<CardImage />}'
-      : image === 'yes' && 'image={<CardImage />}',
-    isHorizontal
-      ? `title="${profileName}"`
-      : title === 'yes' && `title="${titleText}"`,
-    titleActions === 'yes' &&
-      'titleActions={<Dropdown items={titleActionItems} trigger="icon" />}',
-    !isHorizontal &&
-      footerActions === 'yes' &&
-      'onCancel={handleCancel} onSave={handleSave}',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <Playground
-      label="Interactive Card Example"
+    <ContractPlayground
+      contract={cardContract}
       theme={theme}
-      preview={
-        <Card
-          layout={layout}
-          image={
-            isHorizontal ? (
-              horizontalMedia === 'avatar' ? (
-                <Avatar name={profileName} size="lg" />
-              ) : (
-                <CardImage />
-              )
-            ) : image === 'yes' ? (
-              <CardImage />
-            ) : undefined
-          }
-          title={
-            isHorizontal ? profileName : title === 'yes' ? titleText : undefined
-          }
-          titleActions={
-            titleActions === 'yes' ? (
-              <Dropdown trigger="icon" items={titleActionItems} />
-            ) : undefined
-          }
-          onCancel={!isHorizontal && footerActions === 'yes' ? noop : undefined}
-          onSave={!isHorizontal && footerActions === 'yes' ? noop : undefined}>
-          {isHorizontal ? <p className="card-email">{profileEmail}</p> : body}
+      {...playground}
+      render={(props) => (
+        <Card {...props}>
+          {isHorizontal(props) ? (
+            <p className="card-email">{profileEmail}</p>
+          ) : (
+            body
+          )}
         </Card>
+      )}>
+      {(values) =>
+        isHorizontal(values)
+          ? `<p className="card-email">${profileEmail}</p>`
+          : body
       }
-      inspector={
-        <>
-          <SegmentedControl
-            legend="Layout"
-            options={cardLayouts}
-            value={layout}
-            onChange={setLayout}
-          />
-          {!isHorizontal && (
-            <>
-              <SegmentedControl
-                legend="Image"
-                options={toggleOptions}
-                value={image}
-                onChange={setImage}
-              />
-              <SegmentedControl
-                legend="Title"
-                options={toggleOptions}
-                value={title}
-                onChange={setTitle}
-              />
-            </>
-          )}
-          {isHorizontal && (
-            <SegmentedControl
-              legend="Media"
-              options={['avatar', 'image'] as const}
-              value={horizontalMedia}
-              onChange={setHorizontalMedia}
-            />
-          )}
-          <SegmentedControl
-            legend="Title Actions"
-            options={toggleOptions}
-            value={titleActions}
-            onChange={setTitleActions}
-          />
-          {!isHorizontal && (
-            <SegmentedControl
-              legend="Footer Actions"
-              options={toggleOptions}
-              value={footerActions}
-              onChange={setFooterActions}
-            />
-          )}
-        </>
-      }
-      code={createCodeSample(
-        'Card',
-        propsText,
-        undefined,
-        isHorizontal ? profileEmailContent : body,
-      )}
-    />
+    </ContractPlayground>
   );
 }
 
 const cardExample: ExampleModule = {
   title: cardContract.name,
   description: cardContract.purpose,
-  stateCoverage: {
-    controls: [
-      { legend: 'Image', options: ['no', 'yes'], states: ['withMedia'] },
-      { legend: 'Title', options: ['no', 'yes'], states: ['withTitle'] },
-      {
-        legend: 'Title Actions',
-        options: ['no', 'yes'],
-        states: ['titleActionsOnly'],
-      },
-      {
-        legend: 'Footer Actions',
-        options: ['no', 'yes'],
-        states: ['withFooterActions'],
-      },
-    ],
-  },
+  stateCoverage: contractStateCoverage(cardContract, playground),
   Example: CardExample,
 };
 
