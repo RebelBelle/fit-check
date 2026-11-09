@@ -1,22 +1,44 @@
 {
   "card": {
-    "shadow": { "$type": "shadow", "$value": "{elevation.md}" },
-    "radius": { "$type": "dimension", "$value": "{radius.lg}" },
-    "padding": { "$type": "dimension", "$value": "{container.padding}" },
-    "image-aspect-ratio": {
-      "$type": "number",
-      "$value": "{media.aspect-ratio}"
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.md}"
     },
-    "image-color-1": {
-      "$type": "color",
-      "$value": "{action.primary.background}"
-    },
-    "image-color-2": { "$type": "color", "$value": "{surface.accent-strong}" },
-    "image-color-3": { "$type": "color", "$value": "{surface.accent-subtle}" },
-    "title-font-size": {
+    "radius": {
       "$type": "dimension",
-      "$value": "{typography.title.font-size}"
+      "$value": "{radius.lg}"
     },
-    "title-color": { "$type": "color", "$value": "{text.default}" }
+    "padding": {
+      "$type": "dimension",
+      "$value": "{container.padding}"
+    },
+    "title": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{typography.title.font-size}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
+    },
+    "image": {
+      "aspect-ratio": {
+        "$type": "number",
+        "$value": "{media.aspect-ratio}"
+      },
+      "background-1": {
+        "$type": "color",
+        "$value": "{action.primary.background}"
+      },
+      "background-2": {
+        "$type": "color",
+        "$value": "{surface.accent-strong}"
+      },
+      "background-3": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      }
+    }
   }
 }

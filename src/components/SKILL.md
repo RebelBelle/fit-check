@@ -255,7 +255,7 @@ Layout:
 - Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
 
-Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`, `control.md.height`, `text.muted`
+Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 
 ### Checkbox
 

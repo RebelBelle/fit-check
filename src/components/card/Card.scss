@@ -14,19 +14,19 @@
   }
 
   &-image-art {
-    background: var(--product-card-image-color-3);
+    background: var(--product-card-image-background-3);
   }
 
   &-art-primary {
-    fill: var(--product-card-image-color-1);
+    fill: var(--product-card-image-background-1);
   }
 
   &-art-ink {
-    fill: var(--product-card-image-color-2);
+    fill: var(--product-card-image-background-2);
   }
 
   &-title {
-    color: var(--product-card-title-color);
+    color: var(--product-card-title-foreground);
     font-size: var(--product-card-title-font-size);
     margin: 0 0 calc(var(--product-card-padding) * 0.5);
   }
