@@ -109,3 +109,4 @@ Ordered so each step builds on the previous one. Documentation stays independent
 - Token naming convention audit.
 - Figma component audit and Specs CLI exploration.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
+- Requirements panel: a "Show Requirements" segment beside "Show Code" opens a side panel listing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`); then cite rules in the other contracts and decide where the Accessibility notes live.
