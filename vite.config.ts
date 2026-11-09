@@ -36,6 +36,7 @@ function rebuildTokensOnChange(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), rebuildTokensOnChange()],
+  server: { port: 5177, strictPort: true },
   build: {
     // Component and docs SCSS imports are combined into this stable app stylesheet.
     rollupOptions: {

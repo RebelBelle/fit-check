@@ -89,6 +89,12 @@ components:
     rounded: '{rounded.sm}'
     padding: '0.5rem'
     height: '2rem'
+  toggle:
+    rounded: '{rounded.sm}'
+    padding: '0.2rem'
+    width: '3rem'
+  toggle-on:
+    backgroundColor: '{colors.sunset-coral-soft}'
   nav-link-active:
     backgroundColor: '{colors.surface-hover}'
     textColor: '{colors.ink}'
@@ -194,7 +200,7 @@ Two weights only: regular (400) and bold (700), from `--app-font-weight-regular`
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks. Spacing follows a 0.25 / 0.5 / 1 / 1.5rem rhythm. Example pages and the Overview share the same structure: breadcrumb, page heading, then sections led by mono eyebrows.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks and the navigation collapses behind a full-width Browse toggle that names the current page, so content leads the screen. Spacing follows a 0.25 / 0.5 / 1 / 1.5rem rhythm. Example pages and the Overview share the same structure: breadcrumb, page heading, then sections led by mono eyebrows.
 
 ## Elevation & Depth
 
@@ -216,7 +222,7 @@ Generous, friendly corners: 1rem on panels and code blocks, 0.5rem on buttons, s
 
 ## Components
 
-Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens with 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press, and toggle thumbs sliding on the same bounce. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens with 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 
 ### Buttons
 
@@ -229,10 +235,17 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color 
 - **Style:** a pale tray holding equal-width segments; labels are capitalized.
 - **Selected:** a raised white segment with the Low shadow and a bold Sunset Coral Ink label.
 
+### Toggle Switches
+
+- **Style:** the segmented control's pale tray as a 3rem track holding one raised, square-ish white thumb (1.35rem, 0.35rem corners, Low shadow); no On/Off text. The bold legend sits on the left of the same row.
+- **On:** the thumb slides right, its border turns Sunset Coral Ink, and the track fills with Sunset Coral Soft.
+- **Use:** every on/off playground setting (boolean props, optional content, compositions); multi-option choices stay segmented.
+
 ### Navigation
 
 - **Style:** 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges.
 - **Hover / Active:** Surface Hover background and Ink label; the active link turns bold and shows a small Sunset Coral dot (0.35rem).
+- **Mobile (below 640px):** the list hides behind a full-width bordered button reading "Browse" plus the bold current page title, with a chevron that flips when open; picking a page closes it.
 
 ### Panels
 

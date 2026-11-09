@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-08T12:00:00Z",
+  "generatedAt": "2026-11-09T16:44:30Z",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -200,6 +200,14 @@
       "description": "Inspector control for choosing a variant, size or state.",
       "html": "<fieldset class=\"ds-control\"><legend>Size</legend><div class=\"ds-segments\"><button class=\"ds-segment\" type=\"button\">sm</button><button class=\"ds-segment ds-segment-active\" type=\"button\" aria-pressed=\"true\">md</button><button class=\"ds-segment\" type=\"button\">lg</button></div></fieldset>",
       "css": ".ds-control { border: 0; margin: 0; padding: 0; min-width: 16rem; } .ds-control legend { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 700 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; margin-bottom: 0.4rem; padding: 0; } .ds-segments { background: oklch(96% 0.006 255deg); border-radius: var(--app-radius-sm, 0.5rem); display: flex; gap: 0.15rem; padding: 0.35rem; } .ds-segment { background: transparent; border: 1px solid transparent; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; flex: 1; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; min-height: 1.75rem; text-transform: capitalize; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; } .ds-segment:hover { color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-segment-active { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); border-color: var(--app-color-border, oklch(90% 0.009 255deg)); box-shadow: var(--app-shadow-low, 0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font-weight: 700; } .ds-segment:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Toggle Switch",
+      "kind": "custom",
+      "refersTo": "toggle-on",
+      "description": "Inspector on/off control: the segmented tray as a track with a raised square-ish thumb.",
+      "html": "<label class=\"ds-toggle-control\">Show Icons<button class=\"ds-toggle\" type=\"button\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-toggle-thumb\"></span></button></label>",
+      "css": ".ds-toggle-control { align-items: center; color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); display: flex; font: 700 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; justify-content: space-between; min-width: 16rem; } .ds-toggle { background: oklch(96% 0.006 255deg); border: 0; border-radius: var(--app-radius-sm, 0.5rem); cursor: pointer; inline-size: 3rem; padding: 0.2rem; } .ds-toggle-thumb { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); block-size: 1.35rem; border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: 0.35rem; box-shadow: var(--app-shadow-low, 0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)); display: block; inline-size: 1.35rem; transition: border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-toggle[aria-checked=\"true\"] { background: var(--app-color-accent-soft, oklch(93.5% 0.033 34deg)); } .ds-toggle[aria-checked=\"true\"] .ds-toggle-thumb { border-color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); transform: translateX(1.25rem); } .ds-toggle:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
     },
     {
       "name": "Sidebar Navigation",
