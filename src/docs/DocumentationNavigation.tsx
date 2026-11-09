@@ -41,7 +41,7 @@ function buildNavigationSections(
   return (
     [
       { category: 'foundation', label: 'Foundations' },
-      { category: 'primitive', label: 'Primitives' },
+      { category: 'layout', label: 'Layout' },
       { category: 'component', label: 'Components' },
     ] as const
   ).map(({ category, label }) => {

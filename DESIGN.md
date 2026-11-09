@@ -243,7 +243,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color 
 
 ### Navigation
 
-- **Style:** 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges, in the order Foundations, Primitives, Components.
+- **Style:** 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with coral count badges, in the order Foundations, Layout, Components.
 - **Hover / Active:** Surface Hover background and Ink label; the active link turns bold and shows a small Sunset Coral dot (0.35rem).
 - **Mobile (below 640px):** the list hides behind a full-width bordered button reading "Browse" plus the bold current page title, with a chevron that flips when open; picking a page closes it.
 

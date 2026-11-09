@@ -4,7 +4,7 @@ import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { RegisteredExample } from './DocumentationNavigation';
 
 const sections = [
-  { category: 'primitive', label: 'Primitives' },
+  { category: 'layout', label: 'Layout' },
   { category: 'component', label: 'Components' },
 ] as const;
 
@@ -25,7 +25,7 @@ export function OverviewPage({
       <section className="page-heading">
         <h1>Overview</h1>
         <p className="component-purpose">
-          Explore the components and layout primitives used across the system.
+          Explore the layout and UI components used across the system.
         </p>
       </section>
       <div className="page-content">

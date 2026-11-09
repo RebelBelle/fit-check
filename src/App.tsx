@@ -272,7 +272,7 @@ function App() {
     examples.find((example) => example.slug === slug) ?? examples[0];
   const activeNavigationSection = {
     foundation: 'Foundations',
-    primitive: 'Primitives',
+    layout: 'Layout',
     component: 'Components',
   }[active.category ?? 'component'];
   const isOverview = slug === '';

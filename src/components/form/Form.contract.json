@@ -20,7 +20,7 @@
     },
     {
       "name": "children",
-      "description": "Form fields and layout primitives in source order.",
+      "description": "Form fields and layout components in source order.",
       "contentType": "mixed",
       "multiple": true
     },

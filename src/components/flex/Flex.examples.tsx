@@ -34,7 +34,7 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
 }
 
 const flexExample: ExampleModule = {
-  category: 'primitive',
+  category: 'layout',
   title: flexContract.name,
   description: flexContract.purpose,
   accessibility: flexContract.a11y.join(' '),

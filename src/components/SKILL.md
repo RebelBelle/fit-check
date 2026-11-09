@@ -591,7 +591,7 @@ Slots:
 
 - `title` (optional; mixed; multiple) — Optional heading that names the form.
 - `description` (optional; mixed; multiple) — Optional supporting text below the title.
-- `children` (optional; mixed; multiple) — Form fields and layout primitives in source order.
+- `children` (optional; mixed; multiple) — Form fields and layout components in source order.
 - `actions` (optional; component; multiple) — Optional buttons, such as Cancel and Save, rendered after the fields.
 
 Behavior:

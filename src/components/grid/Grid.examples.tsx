@@ -44,7 +44,7 @@ function GridExample({ theme }: { theme: ProductTheme }) {
 }
 
 const gridExample: ExampleModule = {
-  category: 'primitive',
+  category: 'layout',
   title: gridContract.name,
   description: gridContract.purpose,
   accessibility: gridContract.a11y.join(' '),
