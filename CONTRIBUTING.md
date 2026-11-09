@@ -4,7 +4,7 @@ Working rules for this repository live in `AGENTS.md`, and component specificati
 
 ## Token Naming
 
-Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/); a test rejects invalid names and value shapes. Names describe a role, never a brand or a raw value. These conventions apply to new tokens; existing tokens that differ are renamed only as a planned breaking change.
+Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/); a test rejects invalid names and value shapes. Names describe a role, never a brand or a raw value.
 
 - **Segments.** Each dot-separated segment is lowercase kebab-case. Dots only separate groups.
 - **Order.** Broad to narrow: scope (a component or semantic role), then variant or part, then size, then property, then state. For example, `button.primary.background` and `control.sm.height`.

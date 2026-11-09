@@ -11,13 +11,13 @@
   }
 
   &-title {
-    color: var(--product-form-title-color);
+    color: var(--product-form-title-foreground);
     font-size: var(--product-form-title-font-size);
     margin: 0;
   }
 
   &-description {
-    color: var(--product-form-description-color);
+    color: var(--product-form-description-foreground);
     margin: 0;
   }
 

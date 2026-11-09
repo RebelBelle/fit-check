@@ -59,12 +59,12 @@
     "Renders the title as an h2 by default; set headingLevel so the title fits the page's heading outline without skipping levels."
   ],
   "tokens": [
-    "form.field-gap",
-    "form.header-gap",
-    "form.actions-gap",
-    "form.title-font-size",
-    "form.title-color",
-    "form.description-color"
+    "form.field.gap",
+    "form.header.gap",
+    "form.actions.gap",
+    "form.title.font-size",
+    "form.title.foreground",
+    "form.description.foreground"
   ],
   "composition": [
     "Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.",

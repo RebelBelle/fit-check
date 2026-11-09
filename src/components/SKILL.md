@@ -626,7 +626,7 @@ Layout:
 - Actions align to the end edge and wrap when space is limited.
 - Use Grid or Flex inside children to place fields side by side.
 
-Tokens: `form.field-gap`, `form.header-gap`, `form.actions-gap`, `form.title-font-size`, `form.title-color`, `form.description-color`
+Tokens: `form.field.gap`, `form.header.gap`, `form.actions.gap`, `form.title.font-size`, `form.title.foreground`, `form.description.foreground`
 
 ### Grid
 
