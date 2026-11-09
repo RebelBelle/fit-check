@@ -26,7 +26,7 @@
   }
 
   &-menu {
-    animation: overlay-enter var(--product-motion-duration-fast)
+    animation: dropdown-open var(--product-motion-duration-medium)
       var(--product-motion-easing-spring) both;
     background: var(--product-surface-default);
     border-radius: var(--product-radius-lg);
@@ -98,21 +98,56 @@
   }
 }
 
-@keyframes overlay-enter {
+// The surface grows out of its trigger and overshoots slightly, then the
+// items settle in as a second beat.
+@keyframes dropdown-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.8, 0.5);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.02, 1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dropdown-items-in {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--product-motion-enter-offset) * -1))
-      scale(0.96);
+    transform: translateY(calc(var(--product-motion-enter-offset) * -0.5));
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
+@keyframes dropdown-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.dropdown-menu > * {
+  animation: dropdown-items-in var(--product-motion-duration-medium)
+    var(--product-motion-easing-spring)
+    calc(var(--product-motion-duration-fast) / 3) both;
+}
+
+// Reduced motion fades the menu in place.
 @media (prefers-reduced-motion: reduce) {
   .dropdown-menu {
+    animation-name: dropdown-fade;
+  }
+
+  .dropdown-menu > * {
     animation: none;
   }
 }

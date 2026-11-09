@@ -9,7 +9,7 @@
   &-sm {
     --switch-track-height: calc(var(--product-control-sm-height) * 0.6875);
     --switch-track-width: calc(var(--product-control-sm-height) * 1.25);
-    --switch-inset: calc(var(--product-control-sm-height) * 0.0625);
+    --switch-inset: calc(var(--product-control-sm-height) * 0.085);
 
     font-size: var(--product-control-sm-font-size);
   }
@@ -17,7 +17,7 @@
   &-md {
     --switch-track-height: calc(var(--product-control-md-height) * 0.6875);
     --switch-track-width: calc(var(--product-control-md-height) * 1.25);
-    --switch-inset: calc(var(--product-control-md-height) * 0.0625);
+    --switch-inset: calc(var(--product-control-md-height) * 0.085);
 
     font-size: var(--product-control-md-font-size);
   }
@@ -25,7 +25,7 @@
   &-lg {
     --switch-track-height: calc(var(--product-control-lg-height) * 0.6875);
     --switch-track-width: calc(var(--product-control-lg-height) * 1.25);
-    --switch-inset: calc(var(--product-control-lg-height) * 0.0625);
+    --switch-inset: calc(var(--product-control-lg-height) * 0.085);
 
     font-size: var(--product-control-lg-font-size);
   }
@@ -52,42 +52,49 @@
     z-index: var(--product-z-index-raised);
   }
 
+  // The track is filled, never outlined: gray when off, brand when on.
   &-track {
+    --switch-thumb: calc(var(--switch-track-height) - var(--switch-inset) * 2);
+    --switch-stretch: calc(var(--switch-thumb) * 0.25);
+    --switch-travel: calc(
+      var(--switch-track-width) - var(--switch-track-height)
+    );
+
     align-items: center;
-    background: var(--product-control-background);
-    border: var(--product-control-border-width) solid
-      var(--product-control-border);
+    background: var(--product-control-track-background);
     border-radius: var(--product-control-lg-height);
     display: flex;
     inset: 0;
     padding: var(--switch-inset);
     position: absolute;
     transition:
-      background-color var(--product-motion-duration-fast) ease,
-      border-color var(--product-motion-duration-fast) ease,
-      transform var(--product-motion-duration-fast) ease;
+      background-color var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      transform var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring);
   }
 
+  // The thumb slides with a slight overshoot and stretches while pressed.
   &-thumb {
     background: var(--product-control-background);
-    block-size: calc(var(--switch-track-height) - var(--switch-inset) * 2);
-    border: var(--product-control-border-width) solid
-      var(--product-control-border);
+    block-size: var(--switch-thumb);
     border-radius: var(--product-control-lg-height);
-    inline-size: calc(var(--switch-track-height) - var(--switch-inset) * 2);
-    transition: transform var(--product-motion-duration-fast) ease;
+    inline-size: var(--switch-thumb);
+    transition:
+      background-color var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      inline-size var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      transform var(--product-motion-duration-medium)
+        var(--product-motion-easing-overshoot);
   }
 
   &-input:checked + &-track {
     background: var(--product-action-primary-background);
-    border-color: var(--product-action-primary-background);
   }
 
   &-input:checked + &-track &-thumb {
-    border-color: var(--product-control-background);
-    transform: translateX(
-      calc(var(--switch-track-width) - var(--switch-track-height))
-    );
+    transform: translateX(var(--switch-travel));
   }
 
   &-input:focus-visible + &-track,
@@ -97,9 +104,14 @@
     outline-offset: var(--product-control-focus-width);
   }
 
-  &:hover &-track,
+  &:hover &-input:not(:disabled) + &-track,
   &.is-hovered &-track {
-    border-color: var(--product-control-border-hover);
+    background: var(--product-control-track-background-hover);
+  }
+
+  &-input:checked:not(:disabled):hover + &-track,
+  &.is-hovered &-input:checked + &-track {
+    background: var(--product-action-primary-hover);
   }
 
   &-input:active:not(:disabled) + &-track,
@@ -107,20 +119,33 @@
     transform: translateY(var(--product-control-press-offset));
   }
 
-  &-input:checked:hover + &-track,
-  &.is-hovered &-input:checked + &-track {
-    border-color: var(--product-action-primary-hover);
+  &-input:active:not(:disabled) + &-track &-thumb,
+  &.is-active &-thumb {
+    inline-size: calc(var(--switch-thumb) + var(--switch-stretch));
   }
 
+  &-input:checked:active:not(:disabled) + &-track &-thumb,
+  &.is-active &-input:checked + &-track &-thumb {
+    transform: translateX(calc(var(--switch-travel) - var(--switch-stretch)));
+  }
+
+  // Disabled inverts the off look (pale track, gray thumb) so it never reads
+  // as an enabled switch that is off.
   &-input:disabled + &-track {
     background: var(--product-control-disabled-background);
-    border-color: var(--product-control-disabled-border);
     cursor: not-allowed;
+  }
+
+  &-input:disabled + &-track &-thumb {
+    background: var(--product-control-disabled-foreground);
   }
 
   &-input:checked:disabled + &-track {
     background: var(--product-control-disabled-foreground);
-    border-color: var(--product-control-disabled-foreground);
+  }
+
+  &-input:checked:disabled + &-track &-thumb {
+    background: var(--product-control-background);
   }
 
   &:has(&-input:disabled) {
@@ -129,9 +154,10 @@
   }
 }
 
+// Reduced motion keeps the color change but moves the thumb without easing.
 @media (prefers-reduced-motion: reduce) {
   .switch-track,
   .switch-thumb {
-    transition: none;
+    transition-property: background-color;
   }
 }

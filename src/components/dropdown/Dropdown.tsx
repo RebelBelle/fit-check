@@ -52,8 +52,20 @@ export function Dropdown({
   const firstItemRef = useRef<HTMLButtonElement>(null);
   const firstSubmenuItemRef = useRef<HTMLButtonElement>(null);
   const submenuTriggerRef = useRef<HTMLButtonElement>(null);
-  const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
-  const [submenuPosition, setSubmenuPosition] = useState({ top: 0, left: 0 });
+  // Each menu grows out of its trigger, so the origin is the trigger's corner.
+  const [menuPosition, setMenuPosition] = useState({
+    top: 0,
+    left: 0,
+    transformOrigin: '',
+  });
+  const [submenuPosition, setSubmenuPosition] = useState({
+    top: 0,
+    left: 0,
+    transformOrigin: '',
+  });
+  // Untransformed size, so a menu mid-animation still positions correctly.
+  const sizeOf = (element: HTMLElement | null) =>
+    element && { width: element.offsetWidth, height: element.offsetHeight };
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const shouldFocusSubmenu = useRef(false);
   const [theme, setTheme] = useState<string>();
@@ -62,7 +74,7 @@ export function Dropdown({
 
     const positionMenu = () => {
       const triggerRect = triggerRef.current?.getBoundingClientRect();
-      const menuRect = menuRef.current?.getBoundingClientRect();
+      const menuRect = sizeOf(menuRef.current);
       if (!triggerRect || !menuRect) return;
 
       const gap = 8;
@@ -75,7 +87,11 @@ export function Dropdown({
         window.innerWidth - menuRect.width - gap,
         Math.max(gap, triggerRect.right - menuRect.width),
       );
-      setMenuPosition({ top, left });
+      setMenuPosition({
+        top,
+        left,
+        transformOrigin: `${triggerRect.right - left}px ${top >= triggerRect.bottom ? '0' : '100%'}`,
+      });
     };
 
     positionMenu();
@@ -93,7 +109,7 @@ export function Dropdown({
 
     const positionSubmenu = () => {
       const triggerRect = submenuTriggerRef.current?.getBoundingClientRect();
-      const submenuRect = submenuRef.current?.getBoundingClientRect();
+      const submenuRect = sizeOf(submenuRef.current);
       if (!triggerRect || !submenuRect) return;
 
       const gap = 8;
@@ -105,7 +121,11 @@ export function Dropdown({
         Math.max(gap, triggerRect.top),
         window.innerHeight - submenuRect.height - gap,
       );
-      setSubmenuPosition({ top, left });
+      setSubmenuPosition({
+        top,
+        left,
+        transformOrigin: `${left >= triggerRect.right ? '0' : '100%'} ${triggerRect.top - top + triggerRect.height / 2}px`,
+      });
     };
 
     positionSubmenu();

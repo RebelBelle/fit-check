@@ -31,14 +31,18 @@
       "name": "size",
       "description": "Sets the switch and label size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "labelPosition",
       "description": "Places the visible label to the left or right of the switch.",
       "required": false,
-      "type": { "enum": ["left", "right"] },
+      "type": {
+        "enum": ["left", "right"]
+      },
       "default": "right"
     },
     {
@@ -71,8 +75,9 @@
   "behaviour": [
     "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.",
     "The switch thumb and track reflect the native checked state.",
-    "Disables track and thumb transitions when reduced motion is preferred.",
-    "When disabled, the label uses the disabled text color along with the control."
+    "The thumb slides with a slight overshoot and stretches toward its destination while pressed; with reduced motion preferred, only the track and thumb colors transition.",
+    "When disabled, the label uses the disabled text color along with the control.",
+    "The track is filled gray when off and brand-colored when on; disabled switches use a pale track and gray thumb so they never read as an enabled switch that is off."
   ],
   "layout": [
     "Places the switch control and visible label side by side in an inline-flex label.",
@@ -96,19 +101,20 @@
     "control.lg.height",
     "control.lg.font-size",
     "control.background",
-    "control.border-width",
-    "control.border",
     "motion.duration.fast",
     "z-index.raised",
     "action.primary.background",
     "control.focus-width",
     "control.focus",
-    "control.border-hover",
     "control.press-offset",
     "action.primary.hover",
     "control.disabled.background",
-    "control.disabled.border",
-    "control.disabled.foreground"
+    "control.disabled.foreground",
+    "control.track.background",
+    "control.track.background-hover",
+    "motion.duration.medium",
+    "motion.easing.spring",
+    "motion.easing.overshoot"
   ],
   "composition": [
     "Composes a native checkbox input, decorative track and thumb, and visible label; it does not compose another React component."

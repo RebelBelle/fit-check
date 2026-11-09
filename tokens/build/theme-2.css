@@ -40,6 +40,8 @@
   --product-control-border: oklch(0.6600 0.0023 260.00); /* tokens/semantic.json › control › border → generated color › neutral › 500 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border-hover: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › control › border-hover → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border-invalid: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › control › border-invalid → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-control-track-background: oklch(0.6600 0.0023 260.00); /* tokens/semantic.json › control › track › background → generated color › neutral › 500 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-control-track-background-hover: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › control › track › background-hover → generated color › neutral › 600 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border-width: 1px; /* tokens/semantic.json › control › border-width */
   --product-control-focus-width: 2px; /* tokens/semantic.json › control › focus-width */
   --product-control-min-target-size: 1.5rem; /* tokens/semantic.json › control › min-target-size */

@@ -494,7 +494,7 @@ Behavior:
 - Closes on outside pointer interaction. closeOnBlur controls focus leaving the main menu, while leaving an open submenu closes the dropdown regardless of this prop.
 - Positions menus within the viewport, opening above or to the left when needed, and repositions them on scroll and resize.
 - Adds a separator before each top-level item with the danger variant.
-- Disables menu animation when reduced motion is preferred.
+- Menus grow out of their trigger with a slight overshoot, then their items settle in; with reduced motion preferred, menus fade in place.
 
 Accessibility:
 
@@ -521,7 +521,7 @@ Layout:
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`
 
 ### Flex
 
@@ -970,8 +970,9 @@ Behavior:
 
 - Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.
 - The switch thumb and track reflect the native checked state.
-- Disables track and thumb transitions when reduced motion is preferred.
+- The thumb slides with a slight overshoot and stretches toward its destination while pressed; with reduced motion preferred, only the track and thumb colors transition.
 - When disabled, the label uses the disabled text color along with the control.
+- The track is filled gray when off and brand-colored when on; disabled switches use a pale track and gray thumb so they never read as an enabled switch that is off.
 
 Accessibility:
 
@@ -998,7 +999,7 @@ Layout:
 - The labelPosition variant reverses their visual order when set to left.
 - The size variant scales the label text and switch track and thumb dimensions.
 
-Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `control.border-width`, `control.border`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.border-hover`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Tabs
 

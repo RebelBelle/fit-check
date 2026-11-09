@@ -75,6 +75,13 @@
     "border": { "$type": "color", "$value": "{color.neutral.500}" },
     "border-hover": { "$type": "color", "$value": "{color.neutral.700}" },
     "border-invalid": { "$type": "color", "$value": "{danger}" },
+    "track": {
+      "background": { "$type": "color", "$value": "{color.neutral.500}" },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.600}"
+      }
+    },
     "border-width": {
       "$type": "dimension",
       "$value": { "value": 1, "unit": "px" }
