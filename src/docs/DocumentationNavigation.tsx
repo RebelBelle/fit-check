@@ -40,6 +40,7 @@ function buildNavigationSections(
 
   return (
     [
+      { category: 'foundation', label: 'Foundations' },
       { category: 'primitive', label: 'Primitives' },
       { category: 'component', label: 'Components' },
     ] as const

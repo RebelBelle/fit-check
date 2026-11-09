@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T16:44:30Z",
+  "generatedAt": "2026-11-09T18:40:52Z",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -256,6 +256,13 @@
       "description": "Dark code sample with a header and soft syntax colors.",
       "html": "<div class=\"ds-code\"><div class=\"ds-code-head\"><span><span class=\"ds-code-mark\">⌘</span> Example</span><span class=\"ds-code-lang\">TSX</span></div><pre><code><span class=\"ds-muted\">&lt;</span><span class=\"ds-comp\">Button</span> <span class=\"ds-attr\">variant=</span><span class=\"ds-str\">\"primary\"</span><span class=\"ds-muted\">&gt;</span>Save<span class=\"ds-muted\">&lt;/</span><span class=\"ds-comp\">Button</span><span class=\"ds-muted\">&gt;</span></code></pre></div>",
       "css": ".ds-code { background: oklch(25% 0.022 260deg); border: 1px solid oklch(35% 0.02 260deg); border-radius: var(--app-radius-md, 1rem); color: oklch(92% 0.01 255deg); overflow: hidden; width: 22rem; } .ds-code-head { border-bottom: 1px solid oklch(37% 0.02 260deg); color: oklch(89% 0.01 255deg); display: flex; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; justify-content: space-between; padding: 0.65rem 0.85rem; } .ds-code-mark { color: oklch(76% 0.12 275deg); } .ds-code-lang { color: oklch(68% 0.015 255deg); font-family: 'DM Mono', monospace; } .ds-code pre { margin: 0; padding: 0.9rem; } .ds-code code { font: 400 0.8125rem/1.8 'DM Mono', monospace; white-space: pre; } .ds-muted { color: oklch(67% 0.015 255deg); } .ds-comp { color: oklch(78% 0.11 275deg); } .ds-attr { color: oklch(79% 0.08 210deg); } .ds-str { color: oklch(82% 0.1 150deg); }"
+    },
+    {
+      "name": "Token Swatch",
+      "kind": "card",
+      "description": "Foundations tile showing a token's live color with its path and resolved value.",
+      "html": "<div class=\"ds-swatch\"><span class=\"ds-swatch-color\"></span><span class=\"ds-swatch-name\"><strong>action.primary.background</strong><code>oklch(0.5850 0.2371 295.00)</code></span></div>",
+      "css": ".ds-swatch { background: var(--app-color-surface, oklch(99.5% 0.003 255deg)); border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); overflow: hidden; width: 12rem; } .ds-swatch-color { background: oklch(58.5% 0.237 295deg); block-size: 3.5rem; border-block-end: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); display: block; } .ds-swatch-name { display: grid; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; gap: 0.15rem; padding: 0.5rem; } .ds-swatch-name code { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.725rem \"DM Mono\", monospace; }"
     }
   ],
   "narrative": {

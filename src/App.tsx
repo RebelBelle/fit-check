@@ -3,6 +3,7 @@ import { Check, ChevronDown } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
+import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
 import { OverviewPage } from './docs/OverviewPage';
 import type { ExampleModule } from './docs/types';
 import {
@@ -64,17 +65,44 @@ function highlightJsonLine(line: string) {
   });
 }
 
-const examples = Object.entries(
-  import.meta.glob<ExampleModule>('./components/**/*.examples.tsx', {
-    eager: true,
-    import: 'default',
-  }),
-)
-  .map(([path, example]) => ({
+const foundationPages: (ExampleModule & { slug: string })[] = [
+  {
+    slug: 'colors',
+    title: 'Colors',
+    description: 'Semantic color roles in the selected theme, grouped by role.',
+    category: 'foundation',
+    Example: ColorsPage,
+  },
+  {
+    slug: 'typography',
+    title: 'Typography',
+    description:
+      'The font family, weights, and type sizes in the selected theme.',
+    category: 'foundation',
+    Example: TypographyPage,
+  },
+  {
+    slug: 'motion',
+    title: 'Motion',
+    description:
+      'Durations, easing, and offsets in the selected theme. Play Motion runs each duration with the spring easing.',
+    category: 'foundation',
+    Example: MotionPage,
+  },
+];
+
+const examples = [
+  ...foundationPages,
+  ...Object.entries(
+    import.meta.glob<ExampleModule>('./components/**/*.examples.tsx', {
+      eager: true,
+      import: 'default',
+    }),
+  ).map(([path, example]) => ({
     ...example,
     slug: path.split('/').pop()!.replace('.examples.tsx', '').toLowerCase(),
-  }))
-  .sort((a, b) => a.title.localeCompare(b.title));
+  })),
+].sort((a, b) => a.title.localeCompare(b.title));
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
 type CodePanelTab = 'json' | 'usage';
@@ -242,8 +270,11 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
-  const activeNavigationSection =
-    active.category === 'primitive' ? 'Primitives' : 'Components';
+  const activeNavigationSection = {
+    foundation: 'Foundations',
+    primitive: 'Primitives',
+    component: 'Components',
+  }[active.category ?? 'component'];
   const isOverview = slug === '';
   const activeContract = isOverview
     ? null
@@ -361,16 +392,18 @@ function App() {
                     </section>
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
-                <section
-                  className="page-section"
-                  aria-labelledby={`${active.slug}-accessibility`}>
-                  <div
-                    id={`${active.slug}-accessibility`}
-                    className="section-kicker">
-                    Accessibility
-                  </div>
-                  <p>{accessibilityNotes.join(' ')}</p>
-                </section>
+                {accessibilityNotes.length > 0 && (
+                  <section
+                    className="page-section"
+                    aria-labelledby={`${active.slug}-accessibility`}>
+                    <div
+                      id={`${active.slug}-accessibility`}
+                      className="section-kicker">
+                      Accessibility
+                    </div>
+                    <p>{accessibilityNotes.join(' ')}</p>
+                  </section>
+                )}
               </div>
             </>
           )}

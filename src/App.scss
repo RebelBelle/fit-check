@@ -1185,6 +1185,93 @@ p {
   }
 }
 
+// Foundations pages: token swatches, specimens, and motion tracks.
+.token-grid,
+.token-list {
+  display: grid;
+  gap: var(--app-space-sm);
+  list-style: none;
+  margin: var(--app-space-sm) 0 var(--app-space-lg);
+  padding: 0;
+}
+
+.token-grid {
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+
+.token-swatch {
+  background: var(--app-color-surface);
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
+  overflow: hidden;
+}
+
+.token-swatch-color {
+  block-size: 3.5rem;
+  border-block-end: 1px solid var(--app-color-border);
+  display: block;
+}
+
+.token-swatch .token-name {
+  padding: var(--app-space-sm);
+}
+
+.token-name {
+  display: grid;
+  font-size: var(--app-font-size-sm);
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.token-value {
+  color: var(--app-color-ink-muted);
+  font-family: 'DM Mono', monospace;
+  font-size: var(--app-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.token-row {
+  align-items: center;
+  border-block-end: 1px solid var(--app-color-border);
+  display: grid;
+  gap: var(--app-space-md);
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  padding-block: var(--app-space-sm);
+}
+
+.token-specimen {
+  color: var(--app-color-ink);
+  overflow-wrap: anywhere;
+}
+
+.token-track {
+  background: var(--app-color-surface-hover);
+  block-size: 0.75rem;
+  border-radius: var(--app-radius-full);
+  display: block;
+  position: relative;
+}
+
+.token-dot {
+  background: var(--app-color-accent-500);
+  block-size: 0.75rem;
+  border-radius: var(--app-radius-full);
+  display: block;
+  inline-size: 0.75rem;
+  inset-inline-start: 0;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .token-dot {
+    transition-property: inset-inline-start;
+  }
+}
+
+.token-dot-end {
+  inset-inline-start: calc(100% - 0.75rem);
+}
+
 // Lift on interaction: only genuinely interactive surfaces rise on hover.
 .overview-component-link:hover {
   box-shadow: var(--app-shadow-lift);

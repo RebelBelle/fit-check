@@ -27,7 +27,7 @@ export type StateCoverage = {
 
 export type ExampleModule = {
   title: string;
-  category?: 'component' | 'primitive';
+  category?: 'component' | 'primitive' | 'foundation';
   group?: string;
   description: string;
   accessibility?: string;

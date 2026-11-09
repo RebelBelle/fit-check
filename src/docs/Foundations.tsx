@@ -1,0 +1,190 @@
+import { useState, type CSSProperties } from 'react';
+import semanticTokens from '../../tokens/semantic.json';
+import type { ProductTheme } from '../theming/types';
+import { ProductThemeScope } from '../theming/ProductThemeScope';
+
+// Foundations pages list the semantic tokens and render each one through its
+// live --product-* variable, so they follow the selected theme.
+type Token = { path: string; type: string; variable: string };
+
+type TokenTree = { [key: string]: TokenTree | unknown };
+const collect = (
+  node: TokenTree,
+  path: string[] = [],
+  groupType?: string,
+): Token[] => {
+  const type = (node.$type as string | undefined) ?? groupType;
+  if ('$value' in node) {
+    return [
+      {
+        path: path.join('.'),
+        type: type ?? '',
+        variable: `--product-${path.join('-')}`,
+      },
+    ];
+  }
+  return Object.entries(node)
+    .filter(([key]) => !key.startsWith('$'))
+    .flatMap(([key, child]) =>
+      collect(child as TokenTree, [...path, key], type),
+    );
+};
+const tokens = collect(semanticTokens as TokenTree);
+const ofType = (type: string) => tokens.filter((token) => token.type === type);
+const toTitle = (name: string) =>
+  name.replace(
+    /(^|-)(\w)/g,
+    (_, dash, letter) => `${dash && ' '}${letter.toUpperCase()}`,
+  );
+
+/** Shows a variable's resolved value in the current theme. */
+function TokenValue({ variable }: { variable: string }) {
+  return (
+    <code
+      className="token-value"
+      ref={(element) => {
+        if (element) {
+          element.textContent = getComputedStyle(element)
+            .getPropertyValue(variable)
+            .trim();
+        }
+      }}
+    />
+  );
+}
+
+function TokenName({ token }: { token: Token }) {
+  return (
+    <span className="token-name">
+      <strong>{token.path}</strong>
+      <TokenValue variable={token.variable} />
+    </span>
+  );
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="page-section" aria-label={title}>
+      <h2 className="section-kicker">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export function ColorsPage({ theme }: { theme: ProductTheme }) {
+  const groups = new Map<string, Token[]>();
+  for (const token of ofType('color')) {
+    const group = token.path.split('.')[0];
+    groups.set(group, [...(groups.get(group) ?? []), token]);
+  }
+  return (
+    <ProductThemeScope theme={theme} key={theme}>
+      {[...groups].map(([group, groupTokens]) => (
+        <Section key={group} title={toTitle(group)}>
+          <ul className="token-grid">
+            {groupTokens.map((token) => (
+              <li className="token-swatch" key={token.path}>
+                <span
+                  className="token-swatch-color"
+                  style={{ background: `var(${token.variable})` }}
+                />
+                <TokenName token={token} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+    </ProductThemeScope>
+  );
+}
+
+const specimen = 'The quick brown fox jumps over the lazy dog';
+
+export function TypographyPage({ theme }: { theme: ProductTheme }) {
+  const family = 'var(--product-typography-font-family-base)';
+  const rows: [string, Token[], (token: Token) => CSSProperties][] = [
+    ['Font Family', ofType('fontFamily'), () => ({ fontFamily: family })],
+    [
+      'Font Weight',
+      ofType('fontWeight'),
+      (token) => ({ fontFamily: family, fontWeight: `var(${token.variable})` }),
+    ],
+    [
+      'Font Size',
+      ofType('dimension').filter((token) => token.path.endsWith('font-size')),
+      (token) => ({ fontFamily: family, fontSize: `var(${token.variable})` }),
+    ],
+  ];
+  return (
+    <ProductThemeScope theme={theme} key={theme}>
+      {rows.map(([title, rowTokens, style]) => (
+        <Section key={title} title={title}>
+          <ul className="token-list">
+            {rowTokens.map((token) => (
+              <li className="token-row" key={token.path}>
+                <TokenName token={token} />
+                <span className="token-specimen" style={style(token)}>
+                  {specimen}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+    </ProductThemeScope>
+  );
+}
+
+export function MotionPage({ theme }: { theme: ProductTheme }) {
+  const [playing, setPlaying] = useState(false);
+  const easing = 'var(--product-motion-easing-spring)';
+  return (
+    <ProductThemeScope theme={theme} key={theme}>
+      <Section title="Duration">
+        <button
+          className="app-button"
+          onClick={() => setPlaying((value) => !value)}
+          type="button">
+          Play Motion
+        </button>
+        <ul className="token-list">
+          {ofType('duration').map((token) => (
+            <li className="token-row" key={token.path}>
+              <TokenName token={token} />
+              <span className="token-track">
+                <span
+                  className={`token-dot${playing ? ' token-dot-end' : ''}`}
+                  style={{
+                    transitionDuration: `var(${token.variable})`,
+                    transitionTimingFunction: easing,
+                  }}
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="Easing and Offset">
+        <ul className="token-list">
+          {[
+            ...ofType('cubicBezier'),
+            ...tokens.filter(
+              (token) =>
+                token.path.startsWith('motion.') && token.type === 'dimension',
+            ),
+          ].map((token) => (
+            <li className="token-row" key={token.path}>
+              <TokenName token={token} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </ProductThemeScope>
+  );
+}
