@@ -17,33 +17,92 @@
     --tabs-padding-inline: var(--product-control-lg-padding-inline);
   }
 
+  // The divider is an inset shadow, not a border: the scrolling list clips
+  // anything drawn over its border, which would thin the underline.
   &-list {
-    border-block-end: var(--product-control-border-width) solid
+    box-shadow: inset 0 calc(var(--product-control-border-width) * -1) 0
       var(--product-border-default);
     display: flex;
     gap: var(--product-control-gap);
     overflow-x: auto;
+    position: relative;
+  }
+
+  // Slide: one underline glides to the selected tab.
+  &-indicator {
+    background: var(--product-control-focus);
+    block-size: var(--product-selection-indicator-width);
+    inline-size: var(--tabs-indicator-width, 0);
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(var(--tabs-indicator-x, 0));
+  }
+
+  &-list[data-indicator-ready] &-indicator {
+    transition:
+      inline-size var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring),
+      transform var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring);
   }
 
   &-tab {
     appearance: none;
     background: transparent;
     border: 0;
-    border-block-end: var(--product-selection-indicator-width) solid transparent;
     color: inherit;
     cursor: pointer;
     flex: 0 0 auto;
     font: inherit;
     font-size: var(--tabs-font-size);
-
-    // Overlap the list divider so the selected underline sits on the line.
-    margin-block-end: calc(var(--product-control-border-width) * -1);
     min-block-size: var(--tabs-height);
     padding-inline: var(--tabs-padding-inline);
+    position: relative;
+
+    // Hover reuses the ghost button's surface as a rounded shape that floats
+    // clear of the divider instead of touching it.
+    &::before {
+      border-radius: var(--product-control-radius);
+      content: '';
+      inset: calc(var(--product-control-gap) / 2) 0;
+      position: absolute;
+      transition: background-color var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring);
+    }
+
+    &:hover:not(:disabled, [aria-selected='true'])::before,
+    &.is-hovered:not(:disabled, [aria-selected='true'])::before {
+      background: var(--product-surface-hover);
+    }
+
+    // Positioned so it paints above the hover shape, which comes first.
+    &-label {
+      position: relative;
+    }
 
     &[aria-selected='true'] {
-      border-block-end-color: var(--product-control-focus);
       font-weight: var(--product-typography-font-weight-strong);
+    }
+
+    // Grow: each tab's underline grows from its center to full width.
+    .tabs[data-indicator='grow'] &::after {
+      background: var(--product-control-focus);
+      block-size: var(--product-selection-indicator-width);
+      content: '';
+      inset-block-end: 0;
+      inset-inline: 0;
+      position: absolute;
+      transform: scaleX(0);
+      transition: transform var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring);
+    }
+
+    .tabs[data-indicator='grow'] &[aria-selected='true']::after {
+      transform: none;
+      transition: transform var(--product-motion-duration-medium)
+        var(--product-motion-easing-overshoot);
     }
 
     &:focus-visible {
@@ -70,5 +129,13 @@
         var(--product-control-focus);
       outline-offset: var(--product-control-focus-width);
     }
+  }
+}
+
+// Reduced motion moves the underline without animating it.
+@media (prefers-reduced-motion: reduce) {
+  .tabs-list[data-indicator-ready] .tabs-indicator,
+  .tabs-tab::after {
+    transition: none;
   }
 }

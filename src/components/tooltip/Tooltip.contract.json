@@ -54,7 +54,8 @@
     "Merges the generated tooltip id into the trigger's existing aria-describedby value.",
     "Renders tooltip content in a portal attached to document.body.",
     "Auto placement prefers top, then bottom, right, or left when there is enough room; otherwise it chooses the roomier vertical side and clamps the tooltip within viewport gaps.",
-    "Recalculates placement on window resize and scroll, including scroll events from nested containers."
+    "Recalculates placement on window resize and scroll, including scroll events from nested containers.",
+    "Appears by growing out of the side facing its trigger with a slight overshoot; with reduced motion preferred, it fades in place."
   ],
   "layout": [
     "Positions the tooltip with fixed viewport coordinates and places a decorative arrow on the selected side.",
@@ -76,7 +77,6 @@
   ],
   "tokens": [
     "motion.duration.fast",
-    "motion.easing.spring",
     "control.foreground",
     "control.radius",
     "control.background",
@@ -85,7 +85,9 @@
     "control.gap",
     "control.sm.padding-inline",
     "control.border-width",
-    "z-index.tooltip"
+    "z-index.tooltip",
+    "motion.easing.overshoot",
+    "motion.enter-offset"
   ],
   "composition": [
     "Wraps and clones its trigger element, then renders tooltip content through a body portal.",

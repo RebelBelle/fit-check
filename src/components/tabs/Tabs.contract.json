@@ -10,6 +10,11 @@
       "prop": "size",
       "values": ["sm", "md", "lg"],
       "default": "md"
+    },
+    {
+      "prop": "indicator",
+      "values": ["slide", "grow"],
+      "default": "slide"
     }
   ],
   "slots": [
@@ -72,6 +77,15 @@
       "default": "md"
     },
     {
+      "name": "indicator",
+      "description": "Selects how the selected-tab underline moves: slide glides one underline to the selected tab; grow grows each tab's underline from its center to full width.",
+      "required": false,
+      "type": {
+        "enum": ["slide", "grow"]
+      },
+      "default": "slide"
+    },
+    {
       "name": "value",
       "description": "Controls the selected tab when provided.",
       "required": false,
@@ -84,13 +98,15 @@
       "type": "string"
     }
   ],
-  "states": ["selected", "unselected", "disabled", "focusVisible"],
+  "states": ["selected", "unselected", "hover", "disabled", "focusVisible"],
   "behaviour": [
     "Uses value for controlled selection; otherwise initializes from defaultValue or the first enabled item and updates selection internally.",
     "Calls the optional onValueChange(value: string) callback when an enabled tab is activated by click or keyboard.",
     "Left and Right Arrow keys move focus and activate the previous or next enabled tab, wrapping at either end; Home and End focus and activate the first and last enabled tabs.",
     "Disabled items cannot be activated and are skipped during keyboard navigation.",
-    "If the requested selected value is missing or disabled, displays the first enabled item."
+    "If the requested selected value is missing or disabled, displays the first enabled item.",
+    "With indicator slide, one underline glides to the selected tab and follows its width; with grow, the selected tab's underline grows from its center with a slight overshoot and the previous one shrinks away. With reduced motion preferred, the underline moves without animating.",
+    "Hovering an enabled, unselected tab shows the shared hover surface as a rounded shape that stays clear of the divider."
   ],
   "layout": [
     "Displays a horizontally scrollable tab list above its associated content panels.",
@@ -122,7 +138,13 @@
     "control.md.padding-inline",
     "control.lg.font-size",
     "control.lg.height",
-    "control.lg.padding-inline"
+    "control.lg.padding-inline",
+    "motion.duration.fast",
+    "motion.duration.medium",
+    "motion.easing.spring",
+    "motion.easing.overshoot",
+    "surface.hover",
+    "control.radius"
   ],
   "composition": [
     "Renders native buttons as tabs and div elements as tab panels; it does not compose another React component."

@@ -117,7 +117,12 @@ export function Tooltip({
 
     const placeTooltip = () => {
       const triggerRect = rootRef.current?.getBoundingClientRect();
-      const tooltipRect = tooltipRef.current?.getBoundingClientRect();
+      // Untransformed size, so the grow-in animation never skews placement.
+      const tooltip = tooltipRef.current;
+      const tooltipRect = tooltip && {
+        width: tooltip.offsetWidth,
+        height: tooltip.offsetHeight,
+      };
       if (!triggerRect || !tooltipRect) return;
 
       const gap = 8;

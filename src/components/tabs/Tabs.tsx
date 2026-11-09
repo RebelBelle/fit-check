@@ -1,5 +1,6 @@
 import {
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -15,11 +16,13 @@ export type TabsItem = {
 };
 
 export type TabsSize = 'sm' | 'md' | 'lg';
+export type TabsIndicator = 'slide' | 'grow';
 
 export type TabsProps = {
   items: readonly TabsItem[];
   label: string;
   size?: TabsSize;
+  indicator?: TabsIndicator;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -29,6 +32,7 @@ export function Tabs({
   items,
   label,
   size = 'md',
+  indicator = 'slide',
   value,
   defaultValue,
   onValueChange,
@@ -39,10 +43,33 @@ export function Tabs({
     defaultValue ?? enabledItems[0]?.value,
   );
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
   const selectedItem =
     items.find(
       (item) => item.value === (value ?? uncontrolledValue) && !item.disabled,
     ) ?? enabledItems[0];
+
+  // The slide indicator is one shared underline, measured to the selected tab.
+  const selectedIndex = selectedItem ? items.indexOf(selectedItem) : -1;
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (indicator !== 'slide' || !list) return;
+    const place = () => {
+      const tab = tabRefs.current[selectedIndex];
+      if (!tab) return;
+      list.style.setProperty('--tabs-indicator-x', `${tab.offsetLeft}px`);
+      list.style.setProperty('--tabs-indicator-width', `${tab.offsetWidth}px`);
+      // Glide only after the first placement, so it never slides in from 0.
+      requestAnimationFrame(() =>
+        list.setAttribute('data-indicator-ready', ''),
+      );
+    };
+    place();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [indicator, selectedIndex, size]);
 
   function activate(item: TabsItem) {
     if (item.disabled) return;
@@ -79,8 +106,12 @@ export function Tabs({
   }
 
   return (
-    <div className="tabs" data-size={size}>
-      <div className="tabs-list" role="tablist" aria-label={label}>
+    <div className="tabs" data-size={size} data-indicator={indicator}>
+      <div
+        className="tabs-list"
+        role="tablist"
+        aria-label={label}
+        ref={listRef}>
         {items.map((item, index) => {
           const tabId = `${baseId}-tab-${index}`;
           const panelId = `${baseId}-panel-${index}`;
@@ -102,10 +133,13 @@ export function Tabs({
               disabled={item.disabled}
               onClick={() => activate(item)}
               onKeyDown={(event) => handleKeyDown(event, item)}>
-              {item.label}
+              <span className="tabs-tab-label">{item.label}</span>
             </button>
           );
         })}
+        {indicator === 'slide' && (
+          <span className="tabs-indicator" aria-hidden="true" />
+        )}
       </div>
       {items.map((item, index) => {
         const selected = selectedItem?.value === item.value;

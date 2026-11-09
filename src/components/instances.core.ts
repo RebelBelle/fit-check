@@ -280,6 +280,7 @@ export type TabsInstance = {
   props: {
     label: string;
     size?: 'sm' | 'md' | 'lg';
+    indicator?: 'slide' | 'grow';
     value?: string;
     defaultValue?: string;
   };

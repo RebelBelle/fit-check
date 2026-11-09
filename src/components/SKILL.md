@@ -1010,11 +1010,13 @@ Props coverage: `selected`
 Variants:
 
 - `size`: sm | md | lg (default: `md`)
+- `indicator`: slide | grow (default: `slide`)
 
 Props:
 
 - `label` (string; required) — Names the tab list for assistive technology.
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the tab height, text size, and horizontal padding.
+- `indicator` (enum: slide | grow; optional; default: "slide") — Selects how the selected-tab underline moves: slide glides one underline to the selected tab; grow grows each tab's underline from its center to full width.
 - `value` (string; optional) — Controls the selected tab when provided.
 - `defaultValue` (string; optional) — Sets the initial selected tab for uncontrolled use.
 
@@ -1036,6 +1038,8 @@ Behavior:
 - Left and Right Arrow keys move focus and activate the previous or next enabled tab, wrapping at either end; Home and End focus and activate the first and last enabled tabs.
 - Disabled items cannot be activated and are skipped during keyboard navigation.
 - If the requested selected value is missing or disabled, displays the first enabled item.
+- With indicator slide, one underline glides to the selected tab and follows its width; with grow, the selected tab's underline grows from its center with a slight overshoot and the previous one shrinks away. With reduced motion preferred, the underline moves without animating.
+- Hovering an enabled, unselected tab shows the shared hover surface as a rounded shape that stays clear of the divider.
 
 Accessibility:
 
@@ -1055,14 +1059,14 @@ Rules:
 - The label prop is a required string. The React API accepts ReactNode labels and panel content; the JSON instance format supports text and registered nested component instances.
 - The contract does not define a tab orientation option; the implementation provides a horizontal tab list.
 
-States: `selected`, `unselected`, `disabled`, `focusVisible`
+States: `selected`, `unselected`, `hover`, `disabled`, `focusVisible`
 
 Layout:
 
 - Displays a horizontally scrollable tab list above its associated content panels.
 - Only the selected panel is displayed; each panel can receive keyboard focus.
 
-Tokens: `control.foreground`, `border.default`, `control.border-width`, `control.gap`, `layout.gap.lg`, `selection.indicator-width`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`
+Tokens: `control.foreground`, `border.default`, `control.border-width`, `control.gap`, `layout.gap.lg`, `selection.indicator-width`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `surface.hover`, `control.radius`
 
 ### Textarea
 
@@ -1154,6 +1158,7 @@ Behavior:
 - Renders tooltip content in a portal attached to document.body.
 - Auto placement prefers top, then bottom, right, or left when there is enough room; otherwise it chooses the roomier vertical side and clamps the tooltip within viewport gaps.
 - Recalculates placement on window resize and scroll, including scroll events from nested containers.
+- Appears by growing out of the side facing its trigger with a slight overshoot; with reduced motion preferred, it fades in place.
 
 Accessibility:
 
@@ -1181,4 +1186,4 @@ Layout:
 
 Requirements: `A11Y-06`, `A11Y-12`, `A11Y-13`, `BEH-03`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `motion.duration.fast`, `motion.easing.spring`, `control.foreground`, `control.radius`, `control.background`, `control.sm.font-size`, `control.md.height`, `control.gap`, `control.sm.padding-inline`, `control.border-width`, `z-index.tooltip`
+Tokens: `motion.duration.fast`, `control.foreground`, `control.radius`, `control.background`, `control.sm.font-size`, `control.md.height`, `control.gap`, `control.sm.padding-inline`, `control.border-width`, `z-index.tooltip`, `motion.easing.overshoot`, `motion.enter-offset`

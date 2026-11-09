@@ -37,7 +37,13 @@ const playground: ContractPlaygroundOptions = {
     value:
       'Controlled alternative to defaultValue; selecting a tab changes it.',
   },
-  interactionStates: ['selected', 'unselected', 'disabled', 'focusVisible'],
+  interactionStates: [
+    'selected',
+    'unselected',
+    'hover',
+    'disabled',
+    'focusVisible',
+  ],
 };
 
 function TabsExample({ theme }: { theme: ProductTheme }) {
