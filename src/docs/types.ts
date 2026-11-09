@@ -27,10 +27,19 @@ export type StateCoverage = {
 
 export type ExampleModule = {
   title: string;
-  category?: 'component' | 'layout' | 'foundation';
+  category?: ExampleCategory;
   group?: string;
   description: string;
   accessibility?: string;
   stateCoverage?: StateCoverage;
   Example?: (props: { theme: ProductTheme }) => React.JSX.Element;
 };
+
+/** Docs page groups in navigation and Overview order; add a group here once. */
+export const exampleCategories = [
+  { category: 'foundation', label: 'Foundations' },
+  { category: 'layout', label: 'Layout' },
+  { category: 'component', label: 'Components' },
+] as const;
+
+export type ExampleCategory = (typeof exampleCategories)[number]['category'];

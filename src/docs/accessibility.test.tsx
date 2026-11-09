@@ -3,6 +3,7 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
+import { ColorsPage, MotionPage, TypographyPage } from './Foundations';
 import type { ExampleModule } from './types';
 
 // Automates the structural accessibility requirements (names, roles, ARIA
@@ -17,10 +18,19 @@ const examples = Object.entries(
     eager: true,
     import: 'default',
   }),
-).map(([path, example]) => ({
-  slug: path.slice(path.lastIndexOf('/') + 1, -'.examples.tsx'.length),
-  example,
-}));
+)
+  .map(([path, example]) => ({
+    slug: path.slice(path.lastIndexOf('/') + 1, -'.examples.tsx'.length),
+    example,
+  }))
+  // Foundations pages are docs pages, not component examples, but get the
+  // same structural checks.
+  .concat(
+    [ColorsPage, TypographyPage, MotionPage].map((Example) => ({
+      slug: Example.name,
+      example: { title: Example.name, description: '', Example },
+    })),
+  );
 
 const layoutRules = ['color-contrast', 'target-size'];
 // A single example is not a whole page, so page-level rules do not apply.

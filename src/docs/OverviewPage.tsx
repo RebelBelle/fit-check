@@ -2,11 +2,7 @@ import { Grid } from '../components/grid';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { RegisteredExample } from './DocumentationNavigation';
-
-const sections = [
-  { category: 'layout', label: 'Layout' },
-  { category: 'component', label: 'Components' },
-] as const;
+import { exampleCategories } from './types';
 
 export function OverviewPage({
   examples,
@@ -25,11 +21,12 @@ export function OverviewPage({
       <section className="page-heading">
         <h1>Overview</h1>
         <p className="component-purpose">
-          Explore the layout and UI components used across the system.
+          Explore the foundations, layout, and UI components used across the
+          system.
         </p>
       </section>
       <div className="page-content">
-        {sections.map(({ category, label }) => (
+        {exampleCategories.map(({ category, label }) => (
           <section
             className="page-section"
             aria-labelledby={`overview-${category}`}

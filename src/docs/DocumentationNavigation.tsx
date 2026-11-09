@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
-import type { ExampleModule } from './types';
+import { exampleCategories, type ExampleModule } from './types';
 
 export type RegisteredExample = ExampleModule & { slug: string };
 
@@ -38,13 +38,7 @@ function buildNavigationSections(
     }))
     .toSorted((a, b) => a.label.localeCompare(b.label));
 
-  return (
-    [
-      { category: 'foundation', label: 'Foundations' },
-      { category: 'layout', label: 'Layout' },
-      { category: 'component', label: 'Components' },
-    ] as const
-  ).map(({ category, label }) => {
+  return exampleCategories.map(({ category, label }) => {
     const entries = navigationEntries.filter(
       (entry) => (entry.examples[0]?.category ?? 'component') === category,
     );

@@ -5,7 +5,7 @@ import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
 import { OverviewPage } from './docs/OverviewPage';
-import type { ExampleModule } from './docs/types';
+import { exampleCategories, type ExampleModule } from './docs/types';
 import {
   PlaygroundResetContext,
   PlaygroundUsageTargetContext,
@@ -270,11 +270,9 @@ function App() {
 
   const active =
     examples.find((example) => example.slug === slug) ?? examples[0];
-  const activeNavigationSection = {
-    foundation: 'Foundations',
-    layout: 'Layout',
-    component: 'Components',
-  }[active.category ?? 'component'];
+  const activeNavigationSection = exampleCategories.find(
+    ({ category }) => category === (active.category ?? 'component'),
+  )!.label;
   const isOverview = slug === '';
   const activeContract = isOverview
     ? null
