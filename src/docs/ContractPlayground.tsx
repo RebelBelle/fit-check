@@ -207,7 +207,7 @@ export function ContractPlayground({
   render,
   ...options
 }: ContractPlaygroundProps) {
-  const { values: fixedValues = {}, interactionStates = [] } = options;
+  const { values: fixedValues = {} } = options;
   const controls = getContractControls(contract, options);
   const stateOptions = selectableStates(contract, options);
   const propsByName = new Map(contract.props.map((prop) => [prop.name, prop]));
@@ -302,12 +302,6 @@ export function ContractPlayground({
               value={state}
               onChange={setState}
             />
-          )}
-          {interactionStates.length > 0 && (
-            <p>
-              Interact with the preview to see{' '}
-              {interactionStates.map(toLegend).join(', ').toLowerCase()} states.
-            </p>
           )}
         </>
       }
