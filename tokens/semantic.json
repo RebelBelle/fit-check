@@ -25,6 +25,12 @@
   "focus": {
     "ring": { "$type": "color", "$value": "{color.brand.600}" }
   },
+  "selection": {
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" }
+    }
+  },
   "disabled": {
     "surface": { "$type": "color", "$value": "{color.neutral.50}" },
     "text": { "$type": "color", "$value": "{color.neutral.600}" }

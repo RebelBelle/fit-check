@@ -17,6 +17,7 @@
   --product-border-default: oklch(0.8800 0.0008 260.00); /* tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-border-strong: oklch(0.8000 0.0013 260.00); /* tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-focus-ring: oklch(0.5800 0.2400 295.00); /* tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-selection-indicator-width: 2px; /* tokens/semantic.json › selection › indicator-width */
   --product-disabled-surface: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-disabled-text: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 600 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger → tokens/shared.json › color › danger */

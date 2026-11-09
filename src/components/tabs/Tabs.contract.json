@@ -109,6 +109,7 @@
     "control.border-width",
     "control.gap",
     "layout.gap.lg",
+    "selection.indicator-width",
     "control.focus",
     "control.focus-width",
     "control.disabled.foreground",

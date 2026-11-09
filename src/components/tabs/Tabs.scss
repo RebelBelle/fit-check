@@ -29,12 +29,15 @@
     appearance: none;
     background: transparent;
     border: 0;
-    border-block-end: var(--product-control-border-width) solid transparent;
+    border-block-end: var(--product-selection-indicator-width) solid transparent;
     color: inherit;
     cursor: pointer;
     flex: 0 0 auto;
     font: inherit;
     font-size: var(--tabs-font-size);
+
+    // Overlap the list divider so the selected underline sits on the line.
+    margin-block-end: calc(var(--product-control-border-width) * -1);
     min-block-size: var(--tabs-height);
     padding-inline: var(--tabs-padding-inline);
 
