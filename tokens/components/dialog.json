@@ -1,35 +1,74 @@
 {
   "dialog": {
-    "sm-max-width": {
+    "viewport-margin": {
       "$type": "dimension",
-      "$value": "{container.max-width.sm}"
+      "$value": "{container.margin}"
     },
-    "md-max-width": {
+    "padding": {
       "$type": "dimension",
-      "$value": "{container.max-width.md}"
+      "$value": "{container.padding}"
     },
-    "lg-max-width": {
+    "gap": {
       "$type": "dimension",
-      "$value": "{container.max-width.lg}"
+      "$value": "{layout.gap.sm}"
     },
-    "viewport-margin": { "$type": "dimension", "$value": "{container.margin}" },
-    "padding": { "$type": "dimension", "$value": "{container.padding}" },
-    "gap": { "$type": "dimension", "$value": "{layout.gap.sm}" },
-    "radius": { "$type": "dimension", "$value": "{radius.lg}" },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
     "border-width": {
       "$type": "dimension",
       "$value": "{control.border-width}"
     },
-    "border-color": { "$type": "color", "$value": "{border.default}" },
-    "surface": { "$type": "color", "$value": "{surface.default}" },
-    "foreground": { "$type": "color", "$value": "{text.default}" },
-    "backdrop-color": { "$type": "color", "$value": "{overlay.backdrop}" },
-    "backdrop-blur": { "$type": "dimension", "$value": "{overlay.blur}" },
-    "backdrop-opacity": { "$type": "number", "$value": "{overlay.opacity}" },
-    "shadow": { "$type": "shadow", "$value": "{elevation.lg}" },
-    "title-font-size": {
-      "$type": "dimension",
-      "$value": "{typography.title.font-size}"
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.lg}"
+    },
+    "max-width": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{container.max-width.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{container.max-width.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{container.max-width.lg}"
+      }
+    },
+    "backdrop": {
+      "background": {
+        "$type": "color",
+        "$value": "{overlay.backdrop}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{overlay.blur}"
+      },
+      "opacity": {
+        "$type": "number",
+        "$value": "{overlay.opacity}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
+    "title": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{typography.title.font-size}"
+      }
     }
   }
 }

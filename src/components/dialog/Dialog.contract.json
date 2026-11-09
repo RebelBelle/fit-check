@@ -91,22 +91,22 @@
     "The default close control has the accessible name Close Dialog; Escape closes either variant and triggers onClose."
   ],
   "tokens": [
-    "dialog.sm-max-width",
-    "dialog.md-max-width",
-    "dialog.lg-max-width",
+    "dialog.max-width.sm",
+    "dialog.max-width.md",
+    "dialog.max-width.lg",
     "dialog.viewport-margin",
     "dialog.padding",
     "dialog.gap",
     "dialog.radius",
     "dialog.border-width",
-    "dialog.border-color",
-    "dialog.surface",
+    "dialog.border",
+    "dialog.background",
     "dialog.foreground",
-    "dialog.backdrop-color",
-    "dialog.backdrop-blur",
-    "dialog.backdrop-opacity",
+    "dialog.backdrop.background",
+    "dialog.backdrop.blur",
+    "dialog.backdrop.opacity",
     "dialog.shadow",
-    "dialog.title-font-size"
+    "dialog.title.font-size"
   ],
   "composition": [
     "Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.",

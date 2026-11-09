@@ -1,7 +1,6 @@
 .dialog {
-  background: var(--product-dialog-surface);
-  border: var(--product-dialog-border-width) solid
-    var(--product-dialog-border-color);
+  background: var(--product-dialog-background);
+  border: var(--product-dialog-border-width) solid var(--product-dialog-border);
   border-radius: var(--product-dialog-radius);
   box-shadow: var(--product-dialog-shadow);
   color: var(--product-dialog-foreground);
@@ -30,20 +29,20 @@
 
   &::backdrop {
     backdrop-filter: blur(var(--product-dialog-backdrop-blur));
-    background-color: var(--product-dialog-backdrop-color);
+    background-color: var(--product-dialog-backdrop-background);
     opacity: var(--product-dialog-backdrop-opacity);
   }
 
   &-sm {
-    max-inline-size: var(--product-dialog-sm-max-width);
+    max-inline-size: var(--product-dialog-max-width-sm);
   }
 
   &-md {
-    max-inline-size: var(--product-dialog-md-max-width);
+    max-inline-size: var(--product-dialog-max-width-md);
   }
 
   &-lg {
-    max-inline-size: var(--product-dialog-lg-max-width);
+    max-inline-size: var(--product-dialog-max-width-lg);
   }
 
   &-header {

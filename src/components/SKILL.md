@@ -460,7 +460,7 @@ Layout:
 - Centers the dialog within viewport margins and constrains its maximum width by size.
 - Uses a header, scrollable content area, and optional footer; the document behind an open dialog cannot scroll.
 
-Tokens: `dialog.sm-max-width`, `dialog.md-max-width`, `dialog.lg-max-width`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border-color`, `dialog.surface`, `dialog.foreground`, `dialog.backdrop-color`, `dialog.backdrop-blur`, `dialog.backdrop-opacity`, `dialog.shadow`, `dialog.title-font-size`
+Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`
 
 ### Dropdown
 
