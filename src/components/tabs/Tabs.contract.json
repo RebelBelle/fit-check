@@ -105,9 +105,10 @@
   ],
   "tokens": [
     "control.foreground",
-    "control.border",
+    "border.default",
     "control.border-width",
     "control.gap",
+    "layout.gap.lg",
     "control.focus",
     "control.focus-width",
     "control.disabled.foreground",

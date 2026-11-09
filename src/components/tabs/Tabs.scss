@@ -19,7 +19,7 @@
 
   &-list {
     border-block-end: var(--product-control-border-width) solid
-      var(--product-control-border);
+      var(--product-border-default);
     display: flex;
     gap: var(--product-control-gap);
     overflow-x: auto;
@@ -56,7 +56,7 @@
   }
 
   &-panel {
-    padding-block-start: var(--product-control-gap);
+    padding-block-start: var(--product-layout-gap-lg);
 
     &[hidden] {
       display: none;
