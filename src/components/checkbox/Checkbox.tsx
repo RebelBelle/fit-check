@@ -57,24 +57,35 @@ export function Checkbox({
       }
       data-size={effectiveSize}>
       <label className="form-label form-check-label" htmlFor={checkboxId}>
-        <input
-          {...props}
-          id={checkboxId}
-          className="form-check-input"
-          type="checkbox"
-          name={group?.name ?? props.name}
-          value={value}
-          checked={group ? group.value.includes(value!) : checked}
-          defaultChecked={group ? undefined : defaultChecked}
-          disabled={disabled || group?.disabled}
-          required={
-            group ? group.required && group.value.length === 0 : props.required
-          }
-          onChange={handleChange}
-          data-size={effectiveSize}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
-        />
+        <span className="form-check-control" data-size={effectiveSize}>
+          <input
+            {...props}
+            id={checkboxId}
+            className="form-check-input"
+            type="checkbox"
+            name={group?.name ?? props.name}
+            value={value}
+            checked={group ? group.value.includes(value!) : checked}
+            defaultChecked={group ? undefined : defaultChecked}
+            disabled={disabled || group?.disabled}
+            required={
+              group
+                ? group.required && group.value.length === 0
+                : props.required
+            }
+            onChange={handleChange}
+            data-size={effectiveSize}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={message ? messageId : undefined}
+          />
+          {/* Decorative checkmark that draws its stroke when checked. */}
+          <svg
+            aria-hidden="true"
+            className="form-check-mark"
+            viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" pathLength={1} />
+          </svg>
+        </span>
         <span data-required={(!group && props.required) || undefined}>
           {label}
         </span>

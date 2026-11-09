@@ -222,7 +222,7 @@ Generous, friendly corners: 1rem on panels and code blocks, 0.5rem on buttons, s
 
 ## Components
 
-Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press, and toggle thumbs sliding on the same bounce. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens with 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion is layered and tactile: a state change builds in two beats, a fill or surface that grows from the center first, then a mark that draws its stroke into place, rather than everything popping at once. Fills and surfaces decelerate to rest; only small marks, dots and thumbs may overshoot slightly. Strokes draw instead of fading, entrances take their time while exits clear at once, and every movement stays inside the control's own footprint. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press, and toggle thumbs sliding on the same bounce. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens with 220ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 
 ### Buttons
 
@@ -275,7 +275,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Color 
 - **Do** reserve Sunset Coral for selection, activity, focus and the logo.
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element a visible `:focus-visible` ring (2px Focus Coral, 2px offset).
-- **Do** make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`.
+- **Do** make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.
 - **Do** use `--app-*` tokens for anything in the docs shell, and keep product components on `--product-*` tokens.
 - **Do** allow soft gradient fills when they add warmth.
 

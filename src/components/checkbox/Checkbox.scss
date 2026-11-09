@@ -12,22 +12,13 @@
   font-size: var(--form-label-font-size);
 }
 
-.form-check-input {
+// The input and its checkmark share one grid cell.
+.form-check-control {
   --form-check-size: var(--product-control-md-indicator-size);
 
-  appearance: none;
-  background-color: var(--product-control-background);
-  block-size: var(--form-check-size);
-  border: var(--product-control-border-width) solid
-    var(--product-control-border);
-  border-radius: var(--product-radius-sm);
-  box-sizing: border-box;
-  color: var(--product-action-primary-foreground);
-  cursor: pointer;
+  display: inline-grid;
   flex: none;
-  inline-size: var(--form-check-size);
-  margin: 0;
-  position: relative;
+  place-items: center;
 
   &[data-size='sm'] {
     --form-check-size: var(--product-control-sm-indicator-size);
@@ -35,6 +26,45 @@
 
   &[data-size='lg'] {
     --form-check-size: var(--product-control-lg-indicator-size);
+  }
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.form-check-input {
+  appearance: none;
+  background-color: var(--product-control-background);
+  block-size: var(--form-check-size);
+  border: var(--product-control-border-width) solid
+    var(--product-control-border);
+  border-radius: var(--product-radius-sm);
+  box-sizing: border-box;
+  cursor: pointer;
+  inline-size: var(--form-check-size);
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  transition:
+    border-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    transform var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+
+  // The fill scales up from the center when checked.
+  &::after {
+    background-color: var(--product-action-primary-background);
+    content: '';
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+    transform: scale(0);
+    transition:
+      opacity var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      transform var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring);
   }
 
   &:hover:not(:disabled) {
@@ -54,20 +84,12 @@
   }
 
   &:checked {
-    background-color: var(--product-action-primary-background);
     border-color: var(--product-action-primary-background);
   }
 
   &:checked::after {
-    block-size: 45%;
-    border-block-end: var(--product-control-border-width) solid currentcolor;
-    border-inline-end: var(--product-control-border-width) solid currentcolor;
-    content: '';
-    inline-size: 24%;
-    inset-block-start: 18%;
-    inset-inline-start: 34%;
-    position: absolute;
-    transform: rotate(45deg);
+    opacity: 1;
+    transform: none;
   }
 
   &:disabled {
@@ -76,8 +98,46 @@
     cursor: not-allowed;
   }
 
-  &:disabled:checked {
+  &:disabled::after {
+    background-color: var(--product-control-disabled-background);
+  }
+}
+
+// The checkmark draws its stroke after the fill; unchecking clears it at once.
+.form-check-mark {
+  block-size: calc(var(--form-check-size) * 0.75);
+  color: var(--product-action-primary-foreground);
+  fill: none;
+  inline-size: calc(var(--form-check-size) * 0.75);
+  pointer-events: none;
+  position: relative;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: transform var(--product-motion-duration-fast)
+    var(--product-motion-easing-spring);
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .form-check-input:checked + & path {
+    stroke-dashoffset: 0;
+
+    // Starts once the fill is underway, so the check reads as a second beat.
+    transition: stroke-dashoffset var(--product-motion-duration-medium) ease-out
+      calc(var(--product-motion-duration-fast) / 3);
+  }
+
+  .form-check-input:disabled + & {
     color: var(--product-control-disabled-foreground);
+  }
+
+  .form-check-input:active:not(:disabled) + &,
+  .is-active .form-check-input:not(:disabled) + & {
+    transform: translateY(var(--product-control-press-offset));
   }
 }
 
@@ -125,4 +185,28 @@
 .form-check-group .form-check-label {
   // Each option row keeps a 24px target zone (WCAG 2.5.8), even at sm.
   min-block-size: var(--product-control-min-target-size);
+}
+
+// Reduced motion fades the fill and checkmark in place instead of moving them.
+@media (prefers-reduced-motion: reduce) {
+  .form-check-input,
+  .form-check-mark {
+    transition-property: border-color, opacity;
+  }
+
+  .form-check-input::after {
+    transform: none;
+  }
+
+  .form-check-mark {
+    opacity: 0;
+
+    path {
+      stroke-dashoffset: 0;
+    }
+
+    .form-check-input:checked + & {
+      opacity: 1;
+    }
+  }
 }

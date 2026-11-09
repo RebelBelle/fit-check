@@ -62,6 +62,11 @@ const dimensionScales = [
     steps: { sm: 8, md: 10, lg: 12 },
   },
   {
+    base: 'space.unit',
+    target: 'size.indicator',
+    steps: { sm: 4, md: 4.5, lg: 5.5 },
+  },
+  {
     base: 'font-size.base',
     target: 'font-size',
     steps: { xs: 0.75, sm: 0.875, md: 1, lg: 1.25, xl: 1.5 },

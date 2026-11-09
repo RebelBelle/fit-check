@@ -161,7 +161,8 @@
     "The group size sets indicator size for every child Radio; Radio does not accept its own size prop.",
     "Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.",
     "Uses native radio form behavior and validation.",
-    "When disabled, the legend and every option label use the disabled text color."
+    "When disabled, the legend and every option label use the disabled text color.",
+    "Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement."
   ],
   "layout": [
     "Uses a fieldset and legend to group the options.",

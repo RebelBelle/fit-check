@@ -52,12 +52,20 @@
   "motion": {
     "duration": {
       "fast": { "$type": "duration", "$value": { "value": 180, "unit": "ms" } },
+      "medium": {
+        "$type": "duration",
+        "$value": { "value": 300, "unit": "ms" }
+      },
       "slow": { "$type": "duration", "$value": { "value": 500, "unit": "ms" } },
       "loop": { "$type": "duration", "$value": { "value": 800, "unit": "ms" } }
     },
     "enter-offset": { "$type": "dimension", "$value": "{space.sm}" },
     "easing": {
-      "spring": { "$type": "cubicBezier", "$value": [0.16, 1, 0.3, 1] }
+      "spring": { "$type": "cubicBezier", "$value": [0.16, 1, 0.3, 1] },
+      "overshoot": {
+        "$type": "cubicBezier",
+        "$value": [0.34, 1.56, 0.64, 1]
+      }
     }
   },
   "control": {
@@ -99,19 +107,28 @@
       "font-size": { "$type": "dimension", "$value": "{font-size.xs}" },
       "height": { "$type": "dimension", "$value": "{size.control.sm}" },
       "padding-inline": { "$type": "dimension", "$value": "{space.md}" },
-      "indicator-size": { "$type": "dimension", "$value": "{font-size.sm}" }
+      "indicator-size": {
+        "$type": "dimension",
+        "$value": "{size.indicator.sm}"
+      }
     },
     "md": {
       "font-size": { "$type": "dimension", "$value": "{font-size.sm}" },
       "height": { "$type": "dimension", "$value": "{size.control.md}" },
       "padding-inline": { "$type": "dimension", "$value": "{space.lg}" },
-      "indicator-size": { "$type": "dimension", "$value": "{font-size.md}" }
+      "indicator-size": {
+        "$type": "dimension",
+        "$value": "{size.indicator.md}"
+      }
     },
     "lg": {
       "font-size": { "$type": "dimension", "$value": "{font-size.md}" },
       "height": { "$type": "dimension", "$value": "{size.control.lg}" },
       "padding-inline": { "$type": "dimension", "$value": "{space.xl}" },
-      "indicator-size": { "$type": "dimension", "$value": "{font-size.lg}" }
+      "indicator-size": {
+        "$type": "dimension",
+        "$value": "{size.indicator.lg}"
+      }
     }
   },
   "container": {

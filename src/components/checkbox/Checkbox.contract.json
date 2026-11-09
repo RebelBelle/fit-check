@@ -36,7 +36,9 @@
       "name": "size",
       "description": "Sets the checkbox indicator, label, and message size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
@@ -100,7 +102,8 @@
     "When used inside Checkbox Group, the group controls name, checked state, size, and required behavior; group disabled combines with the checkbox disabled prop.",
     "A Checkbox inside Checkbox Group must have a value; omitting it throws an error.",
     "When required on its own, shows a decorative asterisk after the label text, hidden from assistive technology; inside Checkbox Group the group legend carries the marker instead.",
-    "When disabled, the label uses the disabled text color along with the control."
+    "When disabled, the label uses the disabled text color along with the control.",
+    "Checking scales the fill up from the center, then draws the checkmark stroke; unchecking clears the checkmark at once. With reduced motion preferred, the fill and checkmark fade in place."
   ],
   "layout": [
     "Places the native checkbox and visible label together in a form-group row, with an optional message below.",
@@ -137,7 +140,10 @@
     "control.disabled.background",
     "control.disabled.border",
     "control.disabled.foreground",
-    "control.min-target-size"
+    "control.min-target-size",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "motion.duration.medium"
   ],
   "composition": [
     "Can be used on its own or rendered as an option inside Checkbox Group."

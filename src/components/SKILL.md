@@ -294,6 +294,7 @@ Behavior:
 - A Checkbox inside Checkbox Group must have a value; omitting it throws an error.
 - When required on its own, shows a decorative asterisk after the label text, hidden from assistive technology; inside Checkbox Group the group legend carries the marker instead.
 - When disabled, the label uses the disabled text color along with the control.
+- Checking scales the fill up from the center, then draws the checkmark stroke; unchecking clears the checkmark at once. With reduced motion preferred, the fill and checkmark fade in place.
 
 Accessibility:
 
@@ -319,7 +320,7 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`
 
 ### Checkbox Group
 
@@ -834,6 +835,7 @@ Behavior:
 - Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.
 - Uses native radio form behavior and validation.
 - When disabled, the legend and every option label use the disabled text color.
+- Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.
 
 Accessibility:
 

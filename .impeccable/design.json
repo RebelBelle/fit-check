@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T18:40:52Z",
+  "generatedAt": "2026-11-09T19:39:10Z",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -171,6 +171,11 @@
         "name": "soft-expand",
         "value": "220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
         "purpose": "Code panel opening and closing."
+      },
+      {
+        "name": "layered-state",
+        "value": "fill 180ms decelerate, then stroke draw 300ms; small marks overshoot",
+        "purpose": "Two-beat state changes: a fill grows from the center, then a mark draws its stroke; exits clear at once."
       }
     ],
     "breakpoints": [
@@ -306,7 +311,7 @@
       "Do reserve Sunset Coral for selection, activity, focus and the logo.",
       "Do keep every text color at 4.5:1 or better against its background.",
       "Do give every interactive element a visible `:focus-visible` ring (2px Focus Coral, 2px offset).",
-      "Do make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`.",
+      "Do make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.",
       "Do use `--app-*` tokens for anything in the docs shell, and keep product components on `--product-*` tokens.",
       "Do allow soft gradient fills when they add warmth."
     ],
