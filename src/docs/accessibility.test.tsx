@@ -105,6 +105,18 @@ describe('accessibility of every example', () => {
           )),
         );
       }
+      // On/off switches: check each one in its flipped state, then restore it.
+      const toggles = () => [...container.querySelectorAll('.toggle')];
+      for (let index = 0; index < toggles().length; index += 1) {
+        const toggle = toggles()[index] as HTMLButtonElement;
+        const label = toggle.closest('label')?.textContent;
+        const checked = toggle.getAttribute('aria-checked') === 'true';
+        await act(async () => toggle.click());
+        problems.push(
+          ...(await violationsIn(`${slug} ${label}=${checked ? 'No' : 'Yes'}`)),
+        );
+        await act(async () => (toggles()[index] as HTMLButtonElement).click());
+      }
       await act(async () => root.unmount());
       expect([...new Set(problems)]).toEqual([]);
     },
