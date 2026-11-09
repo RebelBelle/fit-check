@@ -26,12 +26,35 @@ export type StatePreview = {
   comment?: string;
 };
 
+/**
+ * A composition the contract describes, such as Avatar used as a Dropdown
+ * trigger. It shows as a Yes/No control; when on, the example wraps the
+ * preview and the code sample in the composing component.
+ */
+export type Composition = {
+  key: string;
+  legend: string;
+  /** Parent states shown in their own control, never credited to the child. */
+  parent?: {
+    contract: ComponentContract;
+    legend: string;
+    states: readonly string[];
+  };
+  /** Wraps the inner code sample, e.g. in <Dropdown triggerContent={…} />. */
+  code: (
+    inner: string,
+    props: Values,
+  ) => { component: string; props: string; children?: string };
+};
+
 /** How an example adapts the generated playground; share it with stateCoverage. */
 export type ContractPlaygroundOptions = {
   /** Props or slots the example fills, shown in the code sample. A function receives the current control values. */
   values?: ValuesFrom;
   /** Named choices for props too complex for a generated control, e.g. Grid columns. */
   choices?: Readonly<Record<string, Values>>;
+  /** Compositions from the contract, each a Yes/No control, in order. */
+  compositions?: readonly Composition[];
   /** Content states shown as Yes/No controls that add optional content, e.g. a card image. */
   contentStates?: Readonly<
     Record<string, { legend: string; props: ValuesFrom }>
@@ -172,7 +195,23 @@ export function getContractControls(
         .join(', ')}. Fill them in the example or exclude them with a reason.`,
     );
   }
-  return [...controls, ...contentControls];
+  // Named choices can also fill slots, e.g. Dropdown triggerContent.
+  const slotChoices = contract.slots
+    .filter((slot) => slot.name in choices)
+    .map((slot): ContractControl => ({
+      kind: 'choice',
+      prop: slot.name,
+      legend: toLegend(slot.name),
+      options: Object.keys(choices[slot.name]),
+    }));
+  const firstBoolean = controls.findIndex(({ kind }) => kind === 'boolean');
+  const split = firstBoolean === -1 ? controls.length : firstBoolean;
+  return [
+    ...controls.slice(0, split),
+    ...slotChoices,
+    ...controls.slice(split),
+    ...contentControls,
+  ];
 }
 
 export function getStatePreview(
@@ -208,6 +247,7 @@ export const contractStateCoverage = (
     contentStates = {},
   } = options;
   const stateOptions = selectableStates(contract, options);
+  const composed = options.compositions?.find(({ parent }) => parent);
   return {
     controls: [
       ...toggleStates.map((state) => ({
@@ -226,6 +266,14 @@ export const contractStateCoverage = (
     ],
     ...(interactionStates.length
       ? { interactionDrivenStates: interactionStates }
+      : {}),
+    ...(composed?.parent
+      ? {
+          composition: {
+            contract: composed.parent.contract,
+            states: composed.parent.states,
+          },
+        }
       : {}),
   };
 };
@@ -304,6 +352,8 @@ type ContractPlaygroundProps = ContractPlaygroundOptions & {
   contract: ComponentContract;
   theme: ProductTheme;
   layout?: 'fill' | 'centered';
+  /** Component name in the code sample when it differs from the contract name without spaces. */
+  component?: string;
   /** Slot content shown in both the preview and the code sample. */
   children?: string | ((values: Readonly<Record<string, unknown>>) => string);
   render: (
@@ -311,7 +361,13 @@ type ContractPlaygroundProps = ContractPlaygroundOptions & {
     // so they are typed loosely enough to spread onto any component.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     props: any,
-    playground: { state: string; setState: (state: string) => void },
+    playground: {
+      state: string;
+      setState: (state: string) => void;
+      /** Which compositions are on, and each parent's previewed state. */
+      compositions: Readonly<Record<string, boolean>>;
+      parentStates: Readonly<Record<string, string>>;
+    },
   ) => ReactNode;
 };
 
@@ -319,11 +375,12 @@ export function ContractPlayground({
   contract,
   theme,
   layout,
+  component = contract.name.replace(/\s+/g, ''),
   children,
   render,
   ...options
 }: ContractPlaygroundProps) {
-  const { choices = {}, contentStates = {} } = options;
+  const { choices = {}, contentStates = {}, compositions = [] } = options;
   const controls = getContractControls(contract, options);
   const stateOptions = selectableStates(contract, options);
   const propsByName = new Map(contract.props.map((prop) => [prop.name, prop]));
@@ -342,16 +399,40 @@ export function ContractPlayground({
       ]),
     ),
   );
-  // Prop values from enum, choice, and boolean controls.
-  const controlValues: Values = Object.fromEntries(
-    controls
-      .filter((control) => control.kind !== 'content')
-      .map((control) => [
-        control.prop,
-        control.kind === 'choice'
-          ? choices[control.prop][values[control.prop] as string]
-          : values[control.prop],
-      ]),
+  // Options an enum offers right now: a contract `when` rule can narrow
+  // them, e.g. a confirm Dialog only comes in sm.
+  const optionsFor = (control: ContractControl, current: Values) => {
+    const when = propsByName.get(control.prop)?.when;
+    const all = control.kind === 'enum' ? control.options : [];
+    return when?.values && current[when.prop] === when.equals
+      ? when.values
+      : all;
+  };
+  // Prop values from enum, choice, and boolean controls, in control order so
+  // a `when` rule sees the value it depends on.
+  const controlValues: Values = controls
+    .filter((control) => control.kind !== 'content')
+    .reduce<Record<string, unknown>>((current, control) => {
+      let value: unknown = values[control.prop];
+      if (control.kind === 'choice') {
+        value = choices[control.prop][value as string];
+      } else if (control.kind === 'enum') {
+        const allowed = optionsFor(control, current);
+        if (!allowed.includes(value as string)) {
+          value = propsByName.get(control.prop)?.when?.default ?? allowed[0];
+        }
+      }
+      return { ...current, [control.prop]: value };
+    }, {});
+  const [compositionsOn, setCompositionsOn] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [parentStates, setParentStates] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      compositions
+        .filter(({ parent }) => parent)
+        .map(({ key, parent }) => [key, parent!.states[0]]),
+    ),
   );
   const fixedValues = resolve(options.values, controlValues);
   const contentValues: Values = Object.assign(
@@ -405,6 +486,32 @@ export function ContractPlayground({
     .concat(preview.className ? [`className="${preview.className}"`] : [])
     .join(' ');
 
+  // The component's own element, then each active composition wrapping it.
+  type CodeParts = { component: string; props: string; children?: string };
+  const ownCode: CodeParts = {
+    component,
+    props: propsText,
+    children: content,
+  };
+  const elementSource = ({
+    component,
+    props: text,
+    children: inner,
+  }: CodeParts) =>
+    `<${component}${text ? ` ${text}` : ''}${inner ? `>${inner}</${component}>` : ' />'}`;
+  const wrapped = compositions
+    .filter(({ key }) => compositionsOn[key])
+    .reduce(
+      (current, { code }) => code(elementSource(current), props),
+      ownCode,
+    );
+  const composedCode = createCodeSample(
+    wrapped.component,
+    wrapped.props,
+    preview.comment && `{/* ${preview.comment} */}`,
+    wrapped.children,
+  );
+
   const setValue = (prop: string, value: PropValue) =>
     setValues((current) => ({ ...current, [prop]: value }));
   const booleanControl = (prop: string, legend: string) => (
@@ -423,11 +530,35 @@ export function ContractPlayground({
       label={`Interactive ${contract.name} Example`}
       layout={layout}
       theme={theme}
-      preview={render({ ...props, children: content }, { state, setState })}
+      preview={render(
+        { ...props, children: content },
+        {
+          state,
+          setState,
+          compositions: compositionsOn,
+          parentStates,
+        },
+      )}
       inspector={
-        <>
-          {controls.map((control) =>
-            control.kind === 'enum' || control.kind === 'choice' ? (
+        // Pointer presses in the controls never reach outside-click handlers,
+        // so an open preview menu stays open while it is adjusted.
+        <div
+          style={{ display: 'contents' }}
+          onPointerDown={(event) => event.stopPropagation()}>
+          {controls.map((control) => {
+            if (control.kind === 'enum') {
+              const allowed = optionsFor(control, controlValues);
+              return allowed.length > 1 ? (
+                <SegmentedControl
+                  key={control.prop}
+                  legend={control.legend}
+                  options={allowed}
+                  value={controlValues[control.prop] as string}
+                  onChange={(value) => setValue(control.prop, value)}
+                />
+              ) : null;
+            }
+            return control.kind === 'choice' ? (
               <SegmentedControl
                 key={control.prop}
                 legend={control.legend}
@@ -437,8 +568,22 @@ export function ContractPlayground({
               />
             ) : (
               booleanControl(control.prop, control.legend)
-            ),
-          )}
+            );
+          })}
+          {compositions.map(({ key, legend }) => (
+            <SegmentedControl
+              key={key}
+              legend={legend}
+              options={['No', 'Yes']}
+              value={compositionsOn[key] ? 'Yes' : 'No'}
+              onChange={(value) =>
+                setCompositionsOn((current) => ({
+                  ...current,
+                  [key]: value === 'Yes',
+                }))
+              }
+            />
+          ))}
           {stateOptions.length > 0 && (
             <SegmentedControl
               legend="State"
@@ -447,14 +592,22 @@ export function ContractPlayground({
               onChange={setState}
             />
           )}
-        </>
+          {compositions
+            .filter(({ key, parent }) => parent && compositionsOn[key])
+            .map(({ key, parent }) => (
+              <SegmentedControl
+                key={`${key}-state`}
+                legend={parent!.legend}
+                options={parent!.states}
+                value={parentStates[key]}
+                onChange={(value) =>
+                  setParentStates((current) => ({ ...current, [key]: value }))
+                }
+              />
+            ))}
+        </div>
       }
-      code={createCodeSample(
-        contract.name,
-        propsText,
-        preview.comment && `{/* ${preview.comment} */}`,
-        content,
-      )}
+      code={composedCode}
     />
   );
 }

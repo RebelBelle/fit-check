@@ -1,103 +1,62 @@
-/* eslint-disable react-refresh/only-export-components -- Example modules export metadata for the Vite glob registry. */
-import { useState } from 'react';
+/* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { Button } from '../button';
-import { Dialog, type DialogProps, type DialogSize } from './index';
+import { Dialog } from './index';
 import dialogContractData from './Dialog.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
-type DialogVariant = Extract<DialogProps['variant'], 'default' | 'confirm'>;
-
 const dialogContract = validateComponentContract(dialogContractData);
-const sizes = getContractVariantOptions<DialogSize>(dialogContract, 'size');
-const variants = getContractVariantOptions<DialogVariant>(
-  dialogContract,
-  'variant',
-);
+const noop = () => {};
+
+// A confirm dialog asks one question with a single destructive action and no
+// title; a default dialog has a title and a neutral action.
+const isConfirm = (values: Readonly<Record<string, unknown>>) =>
+  values.variant === 'confirm';
+
+const playground: ContractPlaygroundOptions = {
+  values: (values) => ({
+    onClose: noop,
+    ...(isConfirm(values) ? {} : { title: 'Dialog Preview' }),
+    footer: (
+      <Button onClick={noop}>{isConfirm(values) ? 'Delete' : 'Done'}</Button>
+    ),
+  }),
+  states: { closed: { props: { open: false } } },
+};
 
 function DialogExample({ theme }: { theme: ProductTheme }) {
-  const [size, setSize] = useState<DialogSize>('md');
-  const [variant, setVariant] = useState<DialogVariant>('default');
-  const [open, setOpen] = useState(false);
-  const title = 'Dialog Preview';
-  const actionLabel = variant === 'confirm' ? 'Delete' : 'Done';
-  const resolvedSize = variant === 'confirm' ? 'sm' : size;
-  const handleClose = () => setOpen(false);
-  const handleAction = () => setOpen(false);
-  const codeProps = [
-    'open',
-    'onClose={handleClose}',
-    ...(variant === 'confirm' ? [] : ['title={title}']),
-    `size="${resolvedSize}"`,
-    ...(variant === 'confirm' ? ['variant="confirm"'] : []),
-    'footer={<Button onClick={handleAction}>{actionLabel}</Button>}',
-  ].join(' ');
-  const codeChildren =
-    variant === 'confirm'
-      ? "Once you delete a project, it can't be recovered."
-      : 'Dialog content goes here.';
-  const dialogProps: DialogProps =
-    variant === 'confirm'
-      ? {
-          open,
-          onClose: handleClose,
-          size: 'sm',
-          variant,
-          children: codeChildren,
-          footer: (
-            <Button onClick={handleAction} size="md">
-              {actionLabel}
-            </Button>
-          ),
-        }
-      : {
-          open,
-          onClose: handleClose,
-          title,
-          size,
-          variant,
-          children: codeChildren,
-          footer: (
-            <Button onClick={handleAction} size="md">
-              {actionLabel}
-            </Button>
-          ),
-        };
-
   return (
-    <Playground
-      layout="centered"
+    <ContractPlayground
+      contract={dialogContract}
       theme={theme}
-      preview={
+      layout="centered"
+      {...playground}
+      render={(props, { setState }) => (
         <>
-          <Button onClick={() => setOpen(true)}>Open Dialog</Button>
-          <Dialog {...dialogProps} />
-        </>
-      }
-      inspector={
-        <>
-          <SegmentedControl
-            legend="Variant"
-            options={variants}
-            value={variant}
-            onChange={setVariant}
+          <Button onClick={() => setState('open')}>Open Dialog</Button>
+          <Dialog
+            {...props}
+            footer={
+              <Button onClick={() => setState('closed')}>
+                {isConfirm(props) ? 'Delete' : 'Done'}
+              </Button>
+            }
+            onClose={() => setState('closed')}
           />
-          {variant === 'default' && (
-            <SegmentedControl
-              legend="Size"
-              options={sizes}
-              value={resolvedSize}
-              onChange={setSize}
-            />
-          )}
         </>
+      )}>
+      {(values) =>
+        isConfirm(values)
+          ? "Once you delete a project, it can't be recovered."
+          : 'Dialog content goes here.'
       }
-      code={createCodeSample('Dialog', codeProps, undefined, codeChildren)}
-    />
+    </ContractPlayground>
   );
 }
 
@@ -105,7 +64,7 @@ const dialogExample: ExampleModule = {
   title: dialogContract.name,
   description: dialogContract.purpose,
   accessibility: dialogContract.a11y.join(' '),
-  stateCoverage: { controls: [], interactionDrivenStates: ['closed', 'open'] },
+  stateCoverage: contractStateCoverage(dialogContract, playground),
   Example: DialogExample,
 };
 

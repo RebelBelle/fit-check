@@ -1,64 +1,41 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState } from 'react';
-import { Pencil } from 'lucide-react';
-import { Icon } from '../icon';
-import { IconButton } from '../button';
-import type { TooltipPlacement } from './index';
+import { Button } from '../button';
+import { Tooltip } from './index';
 import tooltipContractData from './Tooltip.contract.json';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const tooltipContract = validateComponentContract(tooltipContractData);
-const tooltipPlacements = getContractVariantOptions<TooltipPlacement>(
-  tooltipContract,
-  'placement',
-);
+const triggerLabel = 'Edit';
+
+const playground: ContractPlaygroundOptions = {
+  values: { content: 'Edit project details' },
+  states: { closed: { props: { open: false } } },
+};
 
 function TooltipExample({ theme }: { theme: ProductTheme }) {
-  const label = 'Edit';
-  const [placement, setPlacement] = useState<TooltipPlacement>('auto');
-  const [open, setOpen] = useState(false);
-  const tooltipProps = [
-    ...(placement === 'auto' ? [] : [`placement: "${placement}"`]),
-    'open',
-    'onOpenChange: setOpen',
-  ].join(', ');
-  const propsText = `label="${label}" tooltip={{ ${tooltipProps} }}`;
-
   return (
-    <Playground
-      layout="centered"
-      label="Interactive Tooltip Example"
+    <ContractPlayground
+      contract={tooltipContract}
       theme={theme}
-      preview={
-        <IconButton
-          label={label}
-          tooltip={{ placement, open, onOpenChange: setOpen }}>
-          <Icon icon={Pencil} />
-        </IconButton>
-      }
-      inspector={
-        <SegmentedControl
-          legend="Placement"
-          options={tooltipPlacements}
-          value={placement}
-          onChange={(nextPlacement) => {
-            setPlacement(nextPlacement);
-            setOpen(true);
-          }}
-        />
-      }
-      code={createCodeSample(
-        'IconButton',
-        propsText,
-        undefined,
-        `<Icon icon={Pencil} />`,
-      )}
-    />
+      layout="centered"
+      {...playground}
+      render={(props, { setState }) => (
+        // Hovering or focusing the trigger also moves the State control.
+        <Tooltip
+          {...props}
+          onOpenChange={(open) => setState(open ? 'open' : 'closed')}>
+          <Button variant="secondary">{triggerLabel}</Button>
+        </Tooltip>
+      )}>
+      {`<Button variant="secondary">${triggerLabel}</Button>`}
+    </ContractPlayground>
   );
 }
 
@@ -66,7 +43,7 @@ const tooltipExample: ExampleModule = {
   title: tooltipContract.name,
   description: tooltipContract.purpose,
   accessibility: tooltipContract.a11y.join(' '),
-  stateCoverage: { controls: [], interactionDrivenStates: ['closed', 'open'] },
+  stateCoverage: contractStateCoverage(tooltipContract, playground),
   Example: TooltipExample,
 };
 

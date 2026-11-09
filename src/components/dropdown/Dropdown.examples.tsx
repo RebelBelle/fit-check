@@ -1,5 +1,4 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import { useState } from 'react';
 import { Avatar } from '../avatar';
 import dropdownContractData from './Dropdown.contract.json';
 import {
@@ -13,18 +12,16 @@ import {
 import { Icon } from '../icon';
 import { Dropdown, type DropdownItem } from './index';
 import { validateComponentContract } from '../contracts.types';
-import { getContractVariantOptions } from '../../docs/contractOptions';
-import { createCodeSample, Playground } from '../../docs/Playground';
-import { SegmentedControl } from '../../docs/SegmentedControl';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
 const noop = () => {};
 const dropdownContract = validateComponentContract(dropdownContractData);
-const triggers = getContractVariantOptions<'button' | 'icon'>(
-  dropdownContract,
-  'trigger',
-);
 const items: DropdownItem[] = [
   {
     label: 'Edit',
@@ -60,63 +57,33 @@ const items: DropdownItem[] = [
   },
 ];
 
-function DropdownExample({ theme }: { theme: ProductTheme }) {
-  const [trigger, setTrigger] = useState<'button' | 'icon'>('button');
-  const [avatarTrigger, setAvatarTrigger] = useState(false);
-  const [submenu, setSubmenu] = useState<'no' | 'yes'>('yes');
-  const [icons, setIcons] = useState<'no' | 'yes'>('yes');
-  const visibleItems =
-    submenu === 'yes' ? items : items.filter((item) => !item.submenu);
+// Choices for the items prop and the trigger content slot.
+const itemChoices = {
+  'with submenu': items,
+  'without submenu': items.filter((item) => !item.submenu),
+};
+const triggerContentChoices = {
+  text: undefined,
+  avatar: <Avatar name="Darth Vader" size="md" />,
+};
 
+const playground: ContractPlaygroundOptions = {
+  values: (values) => ({
+    label: values.triggerContent ? 'Darth Vader Profile' : 'Actions',
+    closeOnBlur: false,
+  }),
+  choices: { items: itemChoices, triggerContent: triggerContentChoices },
+  interactionStates: ['closed', 'open', 'submenuOpen'],
+};
+
+function DropdownExample({ theme }: { theme: ProductTheme }) {
   return (
-    <Playground
-      layout="centered"
-      label="Interactive Dropdown Example"
+    <ContractPlayground
+      contract={dropdownContract}
       theme={theme}
-      preview={
-        <Dropdown
-          items={visibleItems}
-          trigger={trigger}
-          showIcons={icons === 'yes'}
-          triggerContent={
-            avatarTrigger ? <Avatar name="Darth Vader" size="md" /> : undefined
-          }
-          label={avatarTrigger ? 'Darth Vader Profile' : 'Actions'}
-          closeOnBlur={false}
-        />
-      }
-      inspector={
-        <div onPointerDown={(event) => event.stopPropagation()}>
-          <SegmentedControl
-            legend="Trigger"
-            options={triggers}
-            value={trigger}
-            onChange={setTrigger}
-          />
-          <SegmentedControl
-            legend="Avatar Trigger"
-            options={['no', 'yes'] as const}
-            value={avatarTrigger ? 'yes' : 'no'}
-            onChange={(value) => setAvatarTrigger(value === 'yes')}
-          />
-          <SegmentedControl
-            legend="Submenu"
-            options={['no', 'yes'] as const}
-            value={submenu}
-            onChange={setSubmenu}
-          />
-          <SegmentedControl
-            legend="Show Icons"
-            options={['no', 'yes'] as const}
-            value={icons}
-            onChange={setIcons}
-          />
-        </div>
-      }
-      code={createCodeSample(
-        'Dropdown',
-        `items={items}${trigger === 'icon' ? ' trigger="icon"' : ''}${avatarTrigger ? ' label="Darth Vader Profile" triggerContent={<Avatar name="Darth Vader" />}' : ''}${icons === 'no' ? ' showIcons={false}' : ''} closeOnBlur={false}`,
-      )}
+      layout="centered"
+      {...playground}
+      render={(props) => <Dropdown {...props} />}
     />
   );
 }
@@ -125,10 +92,7 @@ const dropdownExample: ExampleModule = {
   title: dropdownContract.name,
   description: dropdownContract.purpose,
   accessibility: dropdownContract.a11y.join(' '),
-  stateCoverage: {
-    controls: [],
-    interactionDrivenStates: ['closed', 'open', 'submenuOpen'],
-  },
+  stateCoverage: contractStateCoverage(dropdownContract, playground),
   Example: DropdownExample,
 };
 

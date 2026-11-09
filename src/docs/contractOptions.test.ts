@@ -205,13 +205,7 @@ describe('contract-driven playground controls', () => {
 
 // Examples whose playground is still hand-built. This is the migration work
 // list; remove a slug once its example uses ContractPlayground.
-const pendingContractPlayground = new Set([
-  'avatar',
-  'buttonicon',
-  'dialog',
-  'dropdown',
-  'tooltip',
-]);
+const pendingContractPlayground = new Set<string>([]);
 
 describe('playground migration', () => {
   it.each(
