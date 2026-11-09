@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.overflow`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
 
 ### Button
 
@@ -1128,7 +1128,8 @@ Slots:
 
 Behavior:
 
-- Without open, shows on non-touch pointer hover or trigger focus and hides after both hover and focus have ended.
+- Without open, shows on non-touch pointer hover or trigger focus and hides after both hover and focus have ended; hover includes the tooltip itself, and closing waits briefly so the pointer can move from the trigger onto the tooltip.
+- Escape hides an open tooltip without moving focus, and requests closing through onOpenChange(false) when visibility is controlled; it shows again once hover and focus have ended and restarted.
 - Supports controlled visibility with open and the optional onOpenChange(open: boolean) callback.
 - When visibility is controlled and open, trigger click or pointerdown outside requests closing through onOpenChange(false).
 - Merges the generated tooltip id into the trigger's existing aria-describedby value.
@@ -1140,6 +1141,7 @@ Accessibility:
 
 - Gives the tooltip role=tooltip and associates its generated id with the trigger through aria-describedby, preserving any existing described-by ids.
 - Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.
+- Meets WCAG 1.4.13: the tooltip is dismissible with Escape and stays visible while the pointer is over it.
 - The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently.
 
 Composition:

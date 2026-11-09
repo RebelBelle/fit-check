@@ -48,10 +48,12 @@
     object-fit: cover;
   }
 
+  // Sized from the avatar's font size so the placeholder icon matches the
+  // footprint of initials at every avatar size.
   svg {
-    height: 62%;
+    height: 1.25em;
     stroke-width: 1.8;
-    width: 62%;
+    width: 1.25em;
   }
 
   &-sm {
@@ -101,7 +103,7 @@
 .avatar-group-overflow {
   align-items: center;
   aspect-ratio: 1;
-  background: var(--product-avatar-background-placeholder);
+  background: var(--product-avatar-background-overflow);
   border-radius: var(--product-avatar-radius);
   color: var(--product-avatar-foreground);
   display: inline-flex;

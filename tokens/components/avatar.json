@@ -15,6 +15,7 @@
         "$value": "{action.primary.hover}"
       },
       "placeholder": { "$type": "color", "$value": "{surface.strong}" },
+      "overflow": { "$type": "color", "$value": "{surface.emphasis}" },
       "accent": { "$type": "color", "$value": "{surface.accent-strong}" },
       "danger": { "$type": "color", "$value": "{danger}" }
     },

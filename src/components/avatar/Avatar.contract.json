@@ -72,6 +72,7 @@
     "avatar.background.primary",
     "avatar.background.primary-hover",
     "avatar.background.placeholder",
+    "avatar.background.overflow",
     "avatar.background.accent",
     "avatar.background.danger",
     "avatar.border.width",

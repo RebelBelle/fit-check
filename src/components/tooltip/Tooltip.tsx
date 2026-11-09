@@ -46,13 +46,53 @@ export function Tooltip({
   );
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  // Escape hides the tooltip until hover and focus both end (WCAG 1.4.13).
+  const [dismissed, setDismissed] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [theme, setTheme] = useState<string>();
   const [position, setPosition] = useState<TooltipPosition>({
     top: 0,
     left: 0,
     side: 'top',
   });
-  const open = openProp ?? (hovered || focused);
+  const open = openProp ?? ((hovered || focused) && !dismissed);
+
+  // Leaving the trigger or the tooltip closes after a short delay, so the
+  // pointer can cross the gap between them and rest on the tooltip.
+  const pointerEnter = () => {
+    clearTimeout(closeTimer.current);
+    setHovered(true);
+    onOpenChange?.(true);
+  };
+  const pointerLeave = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
+      setHovered(false);
+      if (!focused) {
+        setDismissed(false);
+        onOpenChange?.(false);
+      }
+    }, 100);
+  };
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    // Captured first, so Escape closes the tooltip before an enclosing dialog.
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      setDismissed(true);
+      onOpenChange?.(false);
+    };
+
+    document.addEventListener('keydown', dismissOnEscape, true);
+    return () => {
+      document.removeEventListener('keydown', dismissOnEscape, true);
+    };
+  }, [open, onOpenChange]);
 
   useEffect(() => {
     if (!open || openProp === undefined) return;
@@ -163,7 +203,10 @@ export function Tooltip({
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node)) {
             setFocused(false);
-            if (!hovered) onOpenChange?.(false);
+            if (!hovered) {
+              setDismissed(false);
+              onOpenChange?.(false);
+            }
           }
         }}
         onFocus={() => {
@@ -174,15 +217,9 @@ export function Tooltip({
           if (open && openProp !== undefined) onOpenChange?.(false);
         }}
         onPointerEnter={(event) => {
-          if (event.pointerType !== 'touch') {
-            setHovered(true);
-            onOpenChange?.(true);
-          }
+          if (event.pointerType !== 'touch') pointerEnter();
         }}
-        onPointerLeave={() => {
-          setHovered(false);
-          if (!focused) onOpenChange?.(false);
-        }}
+        onPointerLeave={pointerLeave}
         ref={rootRef}>
         {cloneElement(children, { 'aria-describedby': describedBy })}
       </span>
@@ -193,6 +230,8 @@ export function Tooltip({
             data-product-theme={theme}
             hidden={!open}
             id={id}
+            onPointerEnter={pointerEnter}
+            onPointerLeave={pointerLeave}
             ref={tooltipRef}
             role="tooltip"
             style={position}>
