@@ -39,6 +39,14 @@ const choose = (legend: string, option: string) =>
       .click();
   });
 
+const toggle = (label: string) =>
+  act(() => {
+    [...document.querySelectorAll('label')]
+      .find((element) => element.textContent === label)!
+      .querySelector<HTMLElement>('[role="switch"]')!
+      .click();
+  });
+
 afterEach(() => {
   document.body.innerHTML = '';
 });
@@ -62,7 +70,7 @@ describe('composed playgrounds', () => {
       const canvas = container.querySelector('.playground-canvas')!;
 
       expect(control(composition.stateLegend)).toBeUndefined();
-      choose(composition.legend, 'Yes');
+      toggle(composition.legend);
       expect(options(composition.stateLegend)).toEqual([...composition.states]);
       expect(
         options('State').filter((state) => composition.states.includes(state!)),

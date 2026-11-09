@@ -120,6 +120,13 @@ describe('component contract state demonstrations', () => {
       );
 
       for (const { legend, options } of controls) {
+        // On/off states render as a switch labelled by the legend.
+        if (options.join() === 'No,Yes') {
+          expect(markup).toContain(
+            `<label class="control-group toggle-control">${legend}<button aria-checked=`,
+          );
+          continue;
+        }
         const legendIndex = markup.indexOf(`<legend>${legend}</legend>`);
         expect(legendIndex).toBeGreaterThanOrEqual(0);
         const controlMarkup = markup.slice(

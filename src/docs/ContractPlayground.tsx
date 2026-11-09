@@ -6,7 +6,7 @@ import type {
   ContractProp,
 } from '../components/contracts.types';
 import { createCodeSample, Playground } from './Playground';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl, ToggleControl } from './SegmentedControl';
 import type { StateCoverage } from './types';
 import type { ProductTheme } from '../theming/types';
 
@@ -520,12 +520,11 @@ export function ContractPlayground({
   const setValue = (prop: string, value: PropValue) =>
     setValues((current) => ({ ...current, [prop]: value }));
   const booleanControl = (prop: string, legend: string) => (
-    <SegmentedControl
+    <ToggleControl
       key={prop}
       legend={legend}
-      options={['No', 'Yes']}
-      value={values[prop] ? 'Yes' : 'No'}
-      onChange={(value) => setValue(prop, value === 'Yes')}
+      value={Boolean(values[prop])}
+      onChange={(value) => setValue(prop, value)}
     />
   );
 
@@ -576,16 +575,12 @@ export function ContractPlayground({
             );
           })}
           {compositions.map(({ key, legend }) => (
-            <SegmentedControl
+            <ToggleControl
               key={key}
               legend={legend}
-              options={['No', 'Yes']}
-              value={compositionsOn[key] ? 'Yes' : 'No'}
+              value={compositionsOn[key]}
               onChange={(value) =>
-                setCompositionsOn((current) => ({
-                  ...current,
-                  [key]: value === 'Yes',
-                }))
+                setCompositionsOn((current) => ({ ...current, [key]: value }))
               }
             />
           ))}

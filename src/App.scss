@@ -839,6 +839,49 @@ p {
   }
 }
 
+// An on/off control: the segmented control's track with a raised thumb.
+.toggle-control {
+  align-items: center;
+  color: var(--app-color-ink-muted);
+  display: flex;
+  font-size: var(--app-font-size-sm);
+  font-weight: var(--app-font-weight-bold);
+  justify-content: space-between;
+}
+
+.toggle {
+  background: oklch(96% 0.006 255deg);
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  cursor: pointer;
+  inline-size: 3rem;
+  padding: 0.2rem;
+
+  &[aria-checked='true'] {
+    background: var(--app-color-accent-soft);
+
+    .toggle-thumb {
+      border-color: var(--app-color-accent-ink);
+      transform: translateX(1.25rem);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.toggle-thumb {
+  background: var(--app-color-surface-raised);
+  block-size: 1.35rem;
+  border: 1px solid var(--app-color-border);
+  border-radius: 0.35rem;
+  box-shadow: var(--app-shadow-low);
+  display: block;
+  inline-size: 1.35rem;
+}
+
 .segmented-control {
   background: oklch(96% 0.006 255deg);
   border-radius: var(--app-radius-sm);
@@ -1159,6 +1202,12 @@ p {
       border-color var(--app-duration-fast) ease,
       box-shadow var(--app-duration-fast) ease,
       color var(--app-duration-fast) ease,
+      transform var(--app-duration-fast) var(--app-ease-bounce);
+  }
+
+  .toggle-thumb {
+    transition:
+      border-color var(--app-duration-fast) ease,
       transform var(--app-duration-fast) var(--app-ease-bounce);
   }
 
