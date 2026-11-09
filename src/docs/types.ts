@@ -18,6 +18,10 @@ export type StateCoverage = {
   composition?: {
     contract: ComponentContract;
     states: readonly string[];
+    /** The Yes/No control that turns the composition on. */
+    legend: string;
+    /** The control for the parent's states, shown only while it is on. */
+    stateLegend: string;
   };
 };
 

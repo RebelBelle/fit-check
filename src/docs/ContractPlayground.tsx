@@ -274,6 +274,8 @@ export const contractStateCoverage = (
           composition: {
             contract: composed.parent.contract,
             states: composed.parent.states,
+            legend: composed.legend,
+            stateLegend: composed.parent.legend,
           },
         }
       : {}),

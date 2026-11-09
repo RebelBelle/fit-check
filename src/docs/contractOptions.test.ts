@@ -144,9 +144,9 @@ describe('component contract state demonstrations', () => {
         expect(
           getContractStateOptions(composition.contract, composition.states),
         ).toEqual(composition.states);
-        expect(contract.states).not.toContain('default');
-        expect(contract.states).not.toContain('focusVisible');
-        expect(contract.states).not.toContain('active');
+        expect(
+          contract.states.filter((state) => composition.states.includes(state)),
+        ).toEqual([]);
       }
     },
   );

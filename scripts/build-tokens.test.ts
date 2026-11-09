@@ -291,3 +291,17 @@ test('a new theme file builds every variable without component changes', () => {
   }).filter((file) => themeNames.some((name) => read(file).includes(name)));
   expect(mentions).toEqual([]);
 }, 60_000);
+
+// Two builds of the same sources must match byte for byte, so committed output
+// only changes when a token source changes (tokens:check fails on stale output).
+test('token build output is reproducible', () => {
+  const dir = copyTokens();
+  try {
+    const first = buildIn(dir);
+    const second = buildIn(dir);
+    expect(Object.keys(first).length).toBeGreaterThan(0);
+    expect(second).toEqual(first);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 60_000);
