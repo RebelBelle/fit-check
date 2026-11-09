@@ -1,0 +1,65 @@
+// @vitest-environment jsdom
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, describe, expect, it } from 'vitest';
+import { Input, type InputProps } from './Input';
+
+// Input conforms to its contract and to A11Y-02, A11Y-08, A11Y-09, BEH-02.
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+const render = (props: InputProps) => {
+  const container = document.body.appendChild(document.createElement('div'));
+  act(() => createRoot(container).render(<Input {...props} />));
+  const input = container.querySelector('input')!;
+  const label = container.querySelector('label')!;
+  const message = document.getElementById(`${input.id}-message`)!;
+  return { input, label, message };
+};
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('Input conformance', () => {
+  it('names the input with its visible label', () => {
+    const { input, label } = render({ label: 'Email' });
+    expect(label.htmlFor).toBe(input.id);
+    expect(input.labels?.[0]?.textContent).toBe('Email');
+  });
+
+  it('uses native required and flags the label for its marker', () => {
+    const { input, label } = render({ label: 'Email', required: true });
+    expect(input.required).toBe(true);
+    expect(label.dataset.required).toBe('true');
+  });
+
+  it('marks errors invalid and links them in a polite live region', () => {
+    const { input, message } = render({
+      label: 'Email',
+      hint: 'We never share it',
+      error: 'Field is required',
+    });
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(message.textContent).toBe('Field is required');
+    expect(message.getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('links a hint without marking the input invalid', () => {
+    const { input, message } = render({
+      label: 'Email',
+      hint: 'We never share it',
+    });
+    expect(input.hasAttribute('aria-invalid')).toBe(false);
+    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(message.textContent).toBe('We never share it');
+  });
+
+  it('uses the native disabled attribute', () => {
+    expect(render({ label: 'Email', disabled: true }).input.disabled).toBe(
+      true,
+    );
+  });
+});

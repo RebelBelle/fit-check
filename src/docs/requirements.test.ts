@@ -5,9 +5,9 @@ import { parseRequirements, requirementsById } from './requirements';
 describe('requirements', () => {
   it('parses every authored rule with its level and check', () => {
     expect(requirementsById.size).toBe(29);
-    expect(requirementsById.get('A11Y-06')).toMatchObject({
+    expect(requirementsById.get('A11Y-05')).toMatchObject({
       level: 'MUST',
-      title: 'Content on hover or focus',
+      title: 'Non-text contrast',
       checkedBy: 'Manual',
     });
   });

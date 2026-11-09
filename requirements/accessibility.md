@@ -22,22 +22,22 @@ Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: axe 
 Source: WCAG 1.4.11. Checked by: _Manual_.
 
 **A11Y-06 Content on hover or focus.** Content that appears on hover or focus, such as a tooltip, MUST be dismissible with Escape without moving focus, MUST stay visible while the pointer is over it, and MUST stay until hover and focus end or it is dismissed.
-Source: WCAG 1.4.13; audit finding on Tooltip. Checked by: _Manual_.
+Source: WCAG 1.4.13; audit finding on Tooltip. Checked by: Tooltip test (focus, Escape, reopen); hover persistence _Manual_.
 
 **A11Y-07 Target size.** Pointer targets MUST be at least 24 by 24 CSS pixels, or keep a 24px zone around each target that no other target overlaps, at every size.
 Source: WCAG 2.5.8; audit finding on small Radio targets. Checked by: axe audit; `control.min-target-size` token.
 
 **A11Y-08 Required fields.** Required state MUST use the native `required` attribute (or the group's equivalent). A visible required marker MUST be decorative and hidden from assistive technology.
-Source: WCAG 1.3.1, 3.3.2. Checked by: _Manual_.
+Source: WCAG 1.3.1, 3.3.2. Checked by: Input test (native required); component rules test (decorative marker).
 
 **A11Y-09 Errors.** A field with an error MUST set `aria-invalid="true"` and reference its message through `aria-describedby`; the message container MUST use a polite live region.
-Source: WCAG 3.3.1, 4.1.3. Checked by: _Manual_.
+Source: WCAG 3.3.1, 4.1.3. Checked by: Input test (aria-invalid, aria-describedby, polite live region).
 
 **A11Y-10 Modal dialogs.** A modal dialog MUST move focus inside when it opens, keep focus inside while open, close on Escape, and return focus to the element that opened it.
 Source: WCAG 2.4.3, 2.1.2. Checked by: _Manual_ keyboard test.
 
 **A11Y-11 Composite widgets.** Tabs, menus, and other composite widgets MUST follow the WAI-ARIA Authoring Practices keyboard model: arrow keys move within the widget, Home and End jump to the ends, disabled items are skipped, and Escape closes one level at a time.
-Source: WCAG 2.1.1; WAI-ARIA APG. Checked by: _Manual_ keyboard test.
+Source: WCAG 2.1.1; WAI-ARIA APG. Checked by: Tabs test (arrows, wrap, Home, End, disabled skip); menus _Manual_.
 
 **A11Y-12 One announcement.** A component MUST NOT expose the same text as both its accessible name and its description.
 Source: audit finding on Button Icon. Checked by: _Manual_.

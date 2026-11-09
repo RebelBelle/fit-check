@@ -118,3 +118,17 @@ test('stylelint flags hardcoded values in component styles', async () => {
   }
   expect(problems).toEqual([]);
 });
+
+// A visible required marker is decorative (A11Y-08): generated content gives
+// it an empty alternative so screen readers rely on the native required state.
+test('required markers are hidden from assistive technology', () => {
+  const markers = componentFiles('src/components/**/*.scss').flatMap((file) =>
+    [...read(file).matchAll(/\[data-required\][^{]*\{([^}]*)\}/g)].map(
+      ([, block]) => ({ file, block }),
+    ),
+  );
+  expect(markers.length).toBeGreaterThan(0);
+  for (const { file, block } of markers) {
+    expect(block, file).toMatch(/content: '[^']*' \/ '';/);
+  }
+});

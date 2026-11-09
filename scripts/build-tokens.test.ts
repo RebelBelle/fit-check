@@ -166,28 +166,38 @@ test('token tiers reference only the tier below and themes share one shape', () 
   expect(problems).toEqual([]);
 });
 
+// Builds a temporary copy of tokens/ and returns each theme's variables.
+const copyTokens = () => {
+  const dir = mkdtempSync(resolve(tmpdir(), 'fit-check-tokens-'));
+  cpSync(resolve(projectRoot, 'tokens'), resolve(dir, 'tokens'), {
+    recursive: true,
+    filter: (source) => !source.includes('/tokens/build'),
+  });
+  return dir;
+};
+const buildIn = (dir: string) => {
+  execFileSync('node', [resolve(projectRoot, 'scripts/build-tokens.mjs')], {
+    cwd: dir,
+    stdio: 'pipe',
+  });
+  return Object.fromEntries(
+    globSync('tokens/build/*.css', { cwd: dir }).map((file) => [
+      file,
+      new Map(
+        [
+          ...readFileSync(resolve(dir, file), 'utf8').matchAll(
+            /^ {2}(--[\w-]+): (.*?); \/\* (.*) \*\/$/gm,
+          ),
+        ].map(([, name, value, source]) => [name, { value, source }]),
+      ),
+    ]),
+  );
+};
+
 // Rebuild a copy of tokens/ with one foundation value changed. Exactly the
 // variables whose source chain names that value must change, in that theme
 // only, through semantic and component tiers alike.
 test('foundation changes propagate to every dependent variable and nothing else', () => {
-  const buildIn = (dir: string) => {
-    execFileSync('node', [resolve(projectRoot, 'scripts/build-tokens.mjs')], {
-      cwd: dir,
-      stdio: 'pipe',
-    });
-    return Object.fromEntries(
-      globSync('tokens/build/*.css', { cwd: dir }).map((file) => [
-        file,
-        new Map(
-          [
-            ...readFileSync(resolve(dir, file), 'utf8').matchAll(
-              /^ {2}(--[\w-]+): (.*?); \/\* (.*) \*\/$/gm,
-            ),
-          ].map(([, name, value, source]) => [name, { value, source }]),
-        ),
-      ]),
-    );
-  };
   const mutations = [
     { path: ['space', 'unit', '$value', 'value'], value: 0.3 },
     {
@@ -197,12 +207,8 @@ test('foundation changes propagate to every dependent variable and nothing else'
   ];
 
   for (const { path, value } of mutations) {
-    const dir = mkdtempSync(resolve(tmpdir(), 'fit-check-tokens-'));
+    const dir = copyTokens();
     try {
-      cpSync(resolve(projectRoot, 'tokens'), resolve(dir, 'tokens'), {
-        recursive: true,
-        filter: (source) => !source.includes('/tokens/build'),
-      });
       const before = buildIn(dir);
       const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
       const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
@@ -234,4 +240,54 @@ test('foundation changes propagate to every dependent variable and nothing else'
       rmSync(dir, { recursive: true, force: true });
     }
   }
+}, 60_000);
+
+// A new theme is one values file: it builds to the same variables under its
+// own scope selector, and no component names a theme, so switching the scope's
+// data-product-theme restyles every component with no component changes.
+test('a new theme file builds every variable without component changes', () => {
+  const dir = copyTokens();
+  try {
+    const theme = JSON.parse(
+      readFileSync(resolve(dir, 'tokens/themes/theme-1.json'), 'utf8'),
+    );
+    theme.color.brand.seed.$value.components = [0.6, 0.18, 30];
+    theme['border-radius'].base.$value.value = 0;
+    writeFileSync(
+      resolve(dir, 'tokens/themes/theme-new.json'),
+      JSON.stringify(theme),
+    );
+    const themes = buildIn(dir);
+    const names = (file: string) => [...themes[file].keys()].sort();
+    const reference = names('tokens/build/theme-1.css');
+
+    expect(Object.keys(themes).sort()).toEqual([
+      'tokens/build/theme-1.css',
+      'tokens/build/theme-2.css',
+      'tokens/build/theme-new.css',
+    ]);
+    for (const file of Object.keys(themes)) {
+      expect(names(file), file).toEqual(reference);
+    }
+    const changed = reference.filter(
+      (name) =>
+        themes['tokens/build/theme-new.css'].get(name)?.value !==
+        themes['tokens/build/theme-1.css'].get(name)?.value,
+    );
+    expect(changed).toContain('--product-button-primary-background');
+    expect(changed).toContain('--product-radius-md');
+    expect(
+      readFileSync(resolve(dir, 'tokens/build/theme-new.css'), 'utf8'),
+    ).toContain(".product-theme-scope[data-product-theme='theme-new'] {");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+
+  const themeNames = globSync('tokens/themes/*.json', { cwd: projectRoot }).map(
+    (file) => file.slice(file.lastIndexOf('/') + 1, -'.json'.length),
+  );
+  const mentions = globSync('src/components/**/*.{ts,tsx,scss}', {
+    cwd: projectRoot,
+  }).filter((file) => themeNames.some((name) => read(file).includes(name)));
+  expect(mentions).toEqual([]);
 }, 60_000);
