@@ -53,6 +53,8 @@ export type ContractPlaygroundOptions = {
   values?: ValuesFrom;
   /** Named choices for props too complex for a generated control, e.g. Grid columns. */
   choices?: Readonly<Record<string, Values>>;
+  /** Starting control values when the contract default makes a poor demo; the code sample shows them. */
+  initial?: Readonly<Record<string, PropValue>>;
   /** Compositions from the contract, each a Yes/No control, in order. */
   compositions?: readonly Composition[];
   /** Content states shown as Yes/No controls that add optional content, e.g. a card image. */
@@ -388,14 +390,15 @@ export function ContractPlayground({
     Object.fromEntries(
       controls.map((control) => [
         control.prop,
-        control.kind === 'boolean'
-          ? Boolean(propsByName.get(control.prop)?.default)
-          : control.kind === 'content'
-            ? true
-            : control.kind === 'choice'
-              ? control.options[0]
-              : ((propsByName.get(control.prop)?.default as string) ??
-                control.options[0]),
+        options.initial?.[control.prop] ??
+          (control.kind === 'boolean'
+            ? Boolean(propsByName.get(control.prop)?.default)
+            : control.kind === 'content'
+              ? true
+              : control.kind === 'choice'
+                ? control.options[0]
+                : ((propsByName.get(control.prop)?.default as string) ??
+                  control.options[0])),
       ]),
     ),
   );
