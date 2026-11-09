@@ -114,7 +114,14 @@
     "control.md.padding-inline",
     "control.lg.font-size",
     "control.lg.height",
-    "control.lg.padding-inline"
+    "control.lg.padding-inline",
+    "control.border-width",
+    "typography.font-weight.strong",
+    "motion.duration.fast",
+    "control.focus-width",
+    "control.focus-offset",
+    "control.press-offset",
+    "motion.duration.loop"
   ],
   "composition": [
     "IconButton composes Button with an icon and an accessible label.",

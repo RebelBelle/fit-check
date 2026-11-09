@@ -120,7 +120,21 @@
     "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
-    "form.error.foreground"
+    "form.error.foreground",
+    "control.gap",
+    "control.background",
+    "control.border-width",
+    "control.border",
+    "radius.sm",
+    "action.primary.foreground",
+    "control.border-hover",
+    "control.press-offset",
+    "control.focus-width",
+    "control.focus",
+    "action.primary.background",
+    "control.disabled.background",
+    "control.disabled.border",
+    "control.disabled.foreground"
   ],
   "composition": [
     "Can be used on its own or rendered as an option inside Checkbox Group."

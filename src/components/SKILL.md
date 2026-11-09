@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.background.primary`, `avatar.background.primary-hover`, `avatar.background.placeholder`, `avatar.background.accent`, `avatar.background.danger`, `avatar.border.width`, `avatar.border.color`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
 
 ### Button
 
@@ -137,7 +137,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`
 
 ### Button Icon
 
@@ -252,7 +252,7 @@ Layout:
 - Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
 
-Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`
+Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image-aspect-ratio`, `card.image-color-1`, `card.image-color-2`, `card.image-color-3`, `card.title-font-size`, `card.title-color`, `control.md.height`, `text.muted`
 
 ### Checkbox
 
@@ -314,7 +314,7 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
 
 ### Checkbox Group
 
@@ -512,7 +512,7 @@ Layout:
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
 
-Tokens: `elevation.lg`
+Tokens: `elevation.lg`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`
 
 ### Flex
 
@@ -775,7 +775,7 @@ Layout:
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.press-offset`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`
 
 ### Radio Group
 
@@ -926,7 +926,7 @@ Layout:
 - Displays a decorative downward caret over the select; the native control remains responsible for selection behavior.
 - The selected size sets the label and message font sizes and the select text size, padding, and minimum height.
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`
 
 ### Switch
 
@@ -982,7 +982,7 @@ Layout:
 - The labelPosition variant reverses their visual order when set to left.
 - The size variant scales the label text and switch track and thumb dimensions.
 
-Tokens: `form.label.foreground`, `button.primary.background`, `button.primary.hover`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `control.border-width`, `control.border`, `motion.duration.fast`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.border-hover`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`
 
 ### Tabs
 
@@ -1158,3 +1158,5 @@ Layout:
 
 - Positions the tooltip with fixed viewport coordinates and places a decorative arrow on the selected side.
 - Disables the entrance animation when reduced motion is preferred.
+
+Tokens: `motion.duration.fast`, `motion.easing.spring`, `control.foreground`, `control.radius`, `control.background`, `control.sm.font-size`, `control.md.height`, `control.gap`, `control.sm.padding-inline`, `control.border-width`

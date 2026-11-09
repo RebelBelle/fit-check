@@ -189,7 +189,9 @@
     "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
-    "form.error.foreground"
+    "form.error.foreground",
+    "control.foreground",
+    "control.disabled.foreground"
   ],
   "composition": [
     "Wraps a native select in the shared form-group pattern and places a decorative small Icon caret beside it."

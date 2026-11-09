@@ -64,7 +64,18 @@
     "Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.",
     "The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently."
   ],
-  "tokens": [],
+  "tokens": [
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "control.foreground",
+    "control.radius",
+    "control.background",
+    "control.sm.font-size",
+    "control.md.height",
+    "control.gap",
+    "control.sm.padding-inline",
+    "control.border-width"
+  ],
   "composition": [
     "Wraps and clones its trigger element, then renders tooltip content through a body portal.",
     "IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."

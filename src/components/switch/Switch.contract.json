@@ -87,8 +87,26 @@
   ],
   "tokens": [
     "form.label.foreground",
-    "button.primary.background",
-    "button.primary.hover"
+    "control.gap",
+    "control.sm.height",
+    "control.sm.font-size",
+    "control.md.height",
+    "control.md.font-size",
+    "control.lg.height",
+    "control.lg.font-size",
+    "control.background",
+    "control.border-width",
+    "control.border",
+    "motion.duration.fast",
+    "action.primary.background",
+    "control.focus-width",
+    "control.focus",
+    "control.border-hover",
+    "control.press-offset",
+    "action.primary.hover",
+    "control.disabled.background",
+    "control.disabled.border",
+    "control.disabled.foreground"
   ],
   "composition": [
     "Composes a native checkbox input, decorative track and thumb, and visible label; it does not compose another React component."

@@ -71,7 +71,9 @@
     "card.image-color-2",
     "card.image-color-3",
     "card.title-font-size",
-    "card.title-color"
+    "card.title-color",
+    "control.md.height",
+    "text.muted"
   ],
   "composition": [
     "Card can compose with Avatar or CardImage in its image slot.",

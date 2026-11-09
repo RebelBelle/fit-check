@@ -75,7 +75,15 @@
     "avatar.background.accent",
     "avatar.background.danger",
     "avatar.border.width",
-    "avatar.border.color"
+    "avatar.border.color",
+    "typography.font-weight.strong",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "motion.duration.slow",
+    "control.border-width",
+    "action.primary.background",
+    "control.gap",
+    "control.press-offset"
   ],
   "composition": [
     "AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.",

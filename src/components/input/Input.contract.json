@@ -105,7 +105,27 @@
     "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
-    "form.error.foreground"
+    "form.error.foreground",
+    "control.md.height",
+    "control.md.padding-inline",
+    "control.sm.height",
+    "control.sm.padding-inline",
+    "control.lg.height",
+    "control.lg.padding-inline",
+    "control.disabled.foreground",
+    "control.border",
+    "control.background",
+    "control.border-width",
+    "control.radius",
+    "control.foreground",
+    "control.placeholder",
+    "control.border-hover",
+    "control.focus",
+    "control.focus-width",
+    "control.press-offset",
+    "control.disabled.border",
+    "control.disabled.background",
+    "control.border-invalid"
   ],
   "composition": [
     "Wraps a native input in the shared form-group pattern; it does not compose another React component."

@@ -149,7 +149,26 @@
     "Supports ArrowUp and ArrowDown to move among enabled items, Home and End to move to the first and last enabled items, and ArrowRight to open a submenu.",
     "In a submenu, ArrowLeft or Escape returns focus to its parent item; Escape from the main menu closes it and returns focus to the trigger."
   ],
-  "tokens": ["elevation.lg"],
+  "tokens": [
+    "elevation.lg",
+    "radius.full",
+    "control.border-width",
+    "action.primary.background",
+    "control.gap",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "surface.default",
+    "radius.lg",
+    "border.default",
+    "control.md.padding-inline",
+    "control.radius",
+    "text.default",
+    "surface.hover",
+    "control.disabled.foreground",
+    "danger",
+    "icon-size.sm",
+    "motion.enter-offset"
+  ],
   "composition": [
     "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar.",
     "Trigger chevron, icon trigger, and submenu arrow render through decorative Icons; pass small Icons as item icons."
