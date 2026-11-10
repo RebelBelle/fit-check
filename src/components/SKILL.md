@@ -77,6 +77,8 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.danger.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
 ### Button
@@ -200,6 +202,8 @@ Layout:
 - Uses the ghost button visual treatment; the Icon child sets the icon size.
 - The Tooltip wrapper positions its content relative to the button and viewport.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `button.radius`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `control.md.height`
 
 ### Card
@@ -259,6 +263,8 @@ Layout:
 - Vertical orientation stacks media, body, and footer; horizontal orientation arranges content side by side.
 - Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
+
+Requirements: `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 

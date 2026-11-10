@@ -845,6 +845,9 @@ p {
 }
 
 .main-content {
+  // Lets the playground respond to its own width, which shrinks when a side
+  // panel opens, not just to the viewport.
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   max-width: 77rem;
@@ -899,7 +902,7 @@ p {
 
 .playground {
   display: grid;
-  gap: 0.875rem;
+  gap: var(--app-space-lg);
   grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.85fr);
 
   &-canvas {
@@ -917,6 +920,23 @@ p {
     border-radius: var(--app-radius-md);
     box-shadow: var(--app-shadow-panel);
     padding: 1rem;
+  }
+}
+
+// Stacks preview above controls when main column is too narrow
+// for both, at any viewport width or with a side panel open.
+@container (width <= 44rem) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .playground-canvas {
+    border-radius: var(--app-radius-md);
+    min-height: 16rem;
+  }
+
+  .playground-inspector {
+    border-radius: var(--app-radius-md);
   }
 }
 
@@ -1283,19 +1303,6 @@ p {
 
   .sidebar {
     padding-inline: 0.5rem;
-  }
-
-  .playground {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .playground-canvas {
-    border-radius: var(--app-radius-md);
-    min-height: 16rem;
-  }
-
-  .playground-inspector {
-    border-radius: var(--app-radius-md);
   }
 
   .code-panel {

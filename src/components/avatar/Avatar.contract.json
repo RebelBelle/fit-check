@@ -62,6 +62,15 @@
     "Marks the root as an image and treats the nested profile image as decorative to avoid duplicate announcements.",
     "When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-04",
+    "A11Y-12",
+    "A11Y-13",
+    "A11Y-14",
+    "BEH-08"
+  ],
   "tokens": [
     "control.sm.height",
     "control.md.height",

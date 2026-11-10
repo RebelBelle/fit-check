@@ -104,6 +104,19 @@
     "The tooltip repeats the label visually and is not added as a description, so screen readers announce the name once.",
     "Pass a decorative Icon without a label; the button's required label provides the accessible name."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-07",
+    "A11Y-12",
+    "A11Y-13",
+    "A11Y-14",
+    "BEH-01",
+    "BEH-02",
+    "BEH-09",
+    "BEH-11"
+  ],
   "tokens": [
     "button.radius",
     "control.focus",
