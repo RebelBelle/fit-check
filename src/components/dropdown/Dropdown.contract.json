@@ -149,6 +149,19 @@
     "Supports ArrowUp and ArrowDown to move among enabled items, Home and End to move to the first and last enabled items, and ArrowRight to open a submenu.",
     "In a submenu, ArrowLeft or Escape returns focus to its parent item; Escape from the main menu closes it and returns focus to the trigger."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-07",
+    "A11Y-11",
+    "A11Y-13",
+    "A11Y-14",
+    "BEH-02",
+    "BEH-04",
+    "BEH-05",
+    "BEH-09"
+  ],
   "tokens": [
     "elevation.lg",
     "menu.min-width",

@@ -91,6 +91,16 @@
     "Confirm dialogs move initial focus to Cancel; native modal behavior contains focus and returns it to the invoking element when closed.",
     "The default close control has the accessible name Close Dialog; Escape closes either variant and triggers onClose."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-10",
+    "A11Y-13",
+    "A11Y-14",
+    "A11Y-15",
+    "BEH-04",
+    "BEH-05"
+  ],
   "tokens": [
     "dialog.max-width.sm",
     "dialog.max-width.md",

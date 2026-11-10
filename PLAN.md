@@ -59,12 +59,17 @@ Continue refining components as needed, following established token, accessibili
 
 ## 4. Primitives — COMPLETED
 
-- Assess and define a minimal, token-driven layout system
-- Establish grid, column sizing, responsive behavior, and spacing
-- Define contracts and examples for shipped primitives
-- Validate composition with existing components
+- Assess and define a minimal, token-driven layout system.
+- Establish grid, column sizing, responsive behavior, and spacing.
+- Define contracts and examples for shipped primitives.
+- Validate composition with existing components.
 
-## 5. Documentation and Reference Page - COMPLETED
+## 5. Foundations - COMPLETED
+
+- Add a Foundations group to the docs navigation with Colors, Typography, and Motion pages generated from the built tokens.
+- Each theme's palette, type scale, and motion tokens are visible without reading JSON.
+
+## 6. Documentation and Reference Page - COMPLETED
 
 Documentation stays independent of its design source throughout.
 
@@ -78,7 +83,7 @@ Documentation stays independent of its design source throughout.
 8. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the written rules. Include token tier, theme shape, product-only token, Icon, required example, and per-option axe tests.
 9. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
 
-## 6. Validation - COMPLETED
+## 7. Validation - COMPLETED
 
 - Verify token changes propagate correctly.
 - Verify hardcoded values are caught by enforcement.
@@ -89,30 +94,31 @@ Documentation stays independent of its design source throughout.
 - Verify composed playgrounds distinguish component-owned states from parent/trigger states, expose relevant composition states, and demonstrate the intended interaction behavior.
 - Evaluate AI coding-agent performance with and without generated guidance; record results in `evals/results.md`.
 
-## 7. Next Plan
+## 8. Motions - COMPLETED
 
-Work the numbered steps in order. "Later" holds longer-term and deferred ideas; don't start them unless asked.
+- Perform UI animation modernization pass across components: CSS only, driven by motion tokens, with `prefers-reduced-motion` honored.
 
-### Tokens
+## 9. Tokens Audit - COMPLETED
 
-1. Audit token files and names against the DTCG format (designtokens.org, 2025.10): confirm `$type` and `$value` shapes, group and name rules, and reference syntax; fix what the build or validators would reject, and record naming conventions in `CONTRIBUTING.md`.
+- Audit token files and names against the DTCG format (designtokens.org, 2025.10): confirm `$type` and `$value` shapes, group and name rules, and reference syntax.
+- Fix what the build or validators would reject.
+- Record naming conventions in `CONTRIBUTING.md`.
 
-### Foundations Docs
+## 10. Requirements Panel - IN PROGRESS
 
-2. Add a Foundations group to the docs navigation with Colors, Typography, and Motion pages generated from the built tokens, so each theme's palette, type scale, and motion tokens are visible without reading JSON.
+- Add a requirements side panel containing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`)
+- Cite rules in the other contracts.
+- Decide where the Accessibility notes live (should they live near Requirements?).
 
-### Motion
+## 11. Component Scaffold Automation
 
-3. Animation modernization pass across components, starting with Checkbox and Radio checked-state transitions: CSS only, driven by motion tokens, with `prefers-reduced-motion` honored. References: moonb.io/blog/ui-animation, uselayouts.com/browse.
+Deterministic and agent-agnostic, in two steps:
 
-### Docs and Tooling
+1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
 
-4. Requirements panel: a "Show Requirements" segment beside "Show Code" opens a side panel listing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`); then cite rules in the other contracts and decide where the Accessibility notes live.
-5. Component scaffold automation, deterministic and agent-agnostic, in two steps:
-   1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
-   2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
+2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
 
-### Later
+## Later
 
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Figma component audit and Specs CLI exploration.

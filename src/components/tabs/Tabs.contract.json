@@ -119,6 +119,18 @@
     "Supports Left and Right Arrow, Home, and End navigation; arrow navigation wraps and skips disabled tabs.",
     "Uses native button keyboard activation and gives each panel tabIndex=0."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-11",
+    "A11Y-13",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
+  ],
   "tokens": [
     "control.foreground",
     "border.default",

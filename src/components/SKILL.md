@@ -140,6 +140,8 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
 
 ### Button Icon
@@ -323,6 +325,8 @@ Layout:
 - Places the native checkbox and visible label together in a form-group row, with an optional message below.
 - The selected size changes the indicator size and the shared form label and message sizing.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`
 
 ### Checkbox Group
@@ -465,6 +469,8 @@ Layout:
 - Centers the dialog within viewport margins and constrains its maximum width by size.
 - Uses a header, scrollable content area, and optional footer; the document behind an open dialog cannot scroll.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.padding`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Dropdown
@@ -524,6 +530,8 @@ Layout:
 
 - Renders the menu in a document-level portal with fixed positioning.
 - Submenus open beside the main menu and move to the opposite side when viewport space requires it.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`
 
@@ -790,6 +798,8 @@ Layout:
 
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.press-offset`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
 
@@ -1070,6 +1080,8 @@ Layout:
 
 - Displays a horizontally scrollable tab list above its associated content panels.
 - Only the selected panel is displayed; each panel can receive keyboard focus.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-11`, `A11Y-13`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `control.foreground`, `border.default`, `control.border-width`, `control.gap`, `layout.gap.lg`, `selection.indicator-width`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `surface.hover`, `control.radius`
 

@@ -87,7 +87,7 @@ export function DocumentationNavigation({
       }}>
       <button
         aria-expanded={menuOpen}
-        className="app-button sidebar-menu-toggle"
+        className="btn sidebar-menu-toggle"
         onClick={() => setMenuOpen((open) => !open)}
         type="button">
         Browse <span className="sidebar-menu-current">{activeTitle}</span>

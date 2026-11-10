@@ -115,6 +115,22 @@
     "Shows a visible focus ring for keyboard focus-visible.",
     "A truthy hint or error is connected through aria-describedby and announced by a polite live region; a truthy error also exposes aria-invalid=true."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-07",
+    "A11Y-08",
+    "A11Y-09",
+    "A11Y-13",
+    "A11Y-17",
+    "A11Y-18",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
+  ],
   "tokens": [
     "control.sm.indicator-size",
     "control.md.indicator-size",

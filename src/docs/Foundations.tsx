@@ -148,7 +148,7 @@ export function MotionPage({ theme }: { theme: ProductTheme }) {
     <ProductThemeScope theme={theme} key={theme}>
       <Section title="Duration">
         <button
-          className="app-button"
+          className="btn"
           onClick={() => setPlaying((value) => !value)}
           type="button">
           Play Motion

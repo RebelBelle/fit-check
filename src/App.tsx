@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
 import { OverviewPage } from './docs/OverviewPage';
+import { requirementsById } from './docs/requirements';
+import { RequirementsPanel } from './docs/RequirementsPanel';
 import { exampleCategories, type ExampleModule } from './docs/types';
 import {
   PlaygroundResetContext,
@@ -192,7 +194,7 @@ function AppDropdown<Value extends string>({
         aria-haspopup="menu"
         aria-label={`${ariaLabel}: ${selectedOption?.label ?? ''}`}
         aria-controls={open ? 'theme-picker-options' : undefined}
-        className="app-button app-dropdown-trigger"
+        className="btn app-dropdown-trigger"
         onClick={() => (open ? setOpen(false) : openAtSelectedOption())}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -238,6 +240,8 @@ function AppDropdown<Value extends string>({
   );
 }
 
+type SidePanelView = 'code' | 'requirements';
+
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
@@ -246,6 +250,10 @@ function App() {
   const [contractPanelMounted, setContractPanelMounted] = useState(false);
   const [contractPanelRendered, setContractPanelRendered] = useState(false);
   const [codePanelTab, setCodePanelTab] = useState<CodePanelTab>('json');
+  const [sidePanelView, setSidePanelView] = useState<SidePanelView>('code');
+  const sidePanelToggleRefs = useRef<
+    Record<SidePanelView, HTMLButtonElement | null>
+  >({ code: null, requirements: null });
   const [usagePanelTarget, setUsagePanelTarget] =
     useState<HTMLDivElement | null>(null);
   const codeTabRefs = useRef<Record<CodePanelTab, HTMLButtonElement | null>>({
@@ -291,6 +299,35 @@ function App() {
     : active.accessibility
       ? [active.accessibility]
       : [];
+  const citedRequirements = (activeContract?.requirements ?? []).flatMap(
+    (id) => requirementsById.get(id) ?? [],
+  );
+  // Leaving for a page that cites no rules closes the Requirements panel
+  // during render, so it never paints empty there.
+  if (
+    contractPanelRendered &&
+    sidePanelView === 'requirements' &&
+    citedRequirements.length === 0
+  ) {
+    setContractPanelOpen(false);
+    setContractPanelMounted(false);
+    setContractPanelRendered(false);
+  }
+  const closeSidePanel = () => {
+    setContractPanelOpen(false);
+    sidePanelToggleRefs.current[sidePanelView]?.focus();
+  };
+  const toggleSidePanel = (view: SidePanelView) => {
+    if (contractPanelOpen && sidePanelView === view) {
+      setContractPanelOpen(false);
+      return;
+    }
+    if (!contractPanelOpen && view === 'code') setCodePanelTab('json');
+    setSidePanelView(view);
+    setContractPanelMounted(true);
+    setContractPanelRendered(true);
+    setContractPanelOpen(true);
+  };
   const handleCodeTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
     currentTab: CodePanelTab,
@@ -345,23 +382,40 @@ function App() {
                   {active.title}
                 </div>
                 {isContractPage && (
-                  <button
-                    aria-controls="component-code-panel"
-                    aria-expanded={contractPanelOpen}
-                    className="app-button contract-toggle"
-                    onClick={() => {
-                      if (contractPanelOpen) {
-                        setContractPanelOpen(false);
-                      } else {
-                        setCodePanelTab('json');
-                        setContractPanelMounted(true);
-                        setContractPanelRendered(true);
-                        setContractPanelOpen(true);
+                  <div className="side-panel-toggles">
+                    {citedRequirements.length > 0 && (
+                      <button
+                        aria-controls="component-side-panel"
+                        aria-expanded={
+                          contractPanelOpen && sidePanelView === 'requirements'
+                        }
+                        className="btn"
+                        onClick={() => toggleSidePanel('requirements')}
+                        ref={(element) => {
+                          sidePanelToggleRefs.current.requirements = element;
+                        }}
+                        type="button">
+                        {contractPanelOpen && sidePanelView === 'requirements'
+                          ? 'Hide Requirements'
+                          : 'Show Requirements'}
+                      </button>
+                    )}
+                    <button
+                      aria-controls="component-side-panel"
+                      aria-expanded={
+                        contractPanelOpen && sidePanelView === 'code'
                       }
-                    }}
-                    type="button">
-                    {contractPanelOpen ? 'Hide Code' : 'Show Code'}
-                  </button>
+                      className="btn"
+                      onClick={() => toggleSidePanel('code')}
+                      ref={(element) => {
+                        sidePanelToggleRefs.current.code = element;
+                      }}
+                      type="button">
+                      {contractPanelOpen && sidePanelView === 'code'
+                        ? 'Hide Code'
+                        : 'Show Code'}
+                    </button>
+                  </div>
                 )}
               </div>
               <section id={active.slug} className="page-heading">
@@ -407,11 +461,20 @@ function App() {
         </main>
         {activeContract && contractPanelRendered && (
           <aside
-            aria-label="Component Code"
+            aria-label={
+              sidePanelView === 'code'
+                ? 'Component Code'
+                : 'Component Requirements'
+            }
             aria-hidden={!contractPanelOpen}
             className={`contract-panel ${contractPanelOpen ? 'animate-expand' : 'animate-expand animate-expand-reverse'}`}
-            id="component-code-panel"
+            id="component-side-panel"
             inert={!contractPanelOpen}
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || event.defaultPrevented) return;
+              event.preventDefault();
+              closeSidePanel();
+            }}
             onAnimationEnd={(event) => {
               if (
                 event.target === event.currentTarget &&
@@ -421,92 +484,108 @@ function App() {
                 setContractPanelRendered(false);
               }
             }}>
-            <div
-              aria-label="Component Code Views"
-              className="contract-tabs"
-              role="tablist">
-              <button
-                aria-controls="component-json-panel"
-                aria-selected={codePanelTab === 'json'}
-                className={
-                  codePanelTab === 'json'
-                    ? 'contract-tab contract-tab-active'
-                    : 'contract-tab'
-                }
-                id="component-json-tab"
-                onClick={() => setCodePanelTab('json')}
-                onKeyDown={(event) => handleCodeTabKeyDown(event, 'json')}
-                ref={(element) => {
-                  codeTabRefs.current.json = element;
-                }}
-                role="tab"
-                tabIndex={codePanelTab === 'json' ? 0 : -1}
-                type="button">
-                JSON
-              </button>
-              <button
-                aria-controls="component-usage-panel"
-                aria-selected={codePanelTab === 'usage'}
-                className={
-                  codePanelTab === 'usage'
-                    ? 'contract-tab contract-tab-active'
-                    : 'contract-tab'
-                }
-                id="component-usage-tab"
-                onClick={() => setCodePanelTab('usage')}
-                onKeyDown={(event) => handleCodeTabKeyDown(event, 'usage')}
-                ref={(element) => {
-                  codeTabRefs.current.usage = element;
-                }}
-                role="tab"
-                tabIndex={codePanelTab === 'usage' ? 0 : -1}
-                type="button">
-                Usage
-              </button>
-            </div>
-            <div
-              aria-labelledby="component-json-tab"
-              className="contract-tab-panel"
-              hidden={codePanelTab !== 'json'}
-              id="component-json-panel"
-              role="tabpanel"
-              tabIndex={0}>
-              <div className="code-panel contract-json-card">
-                <div className="code-heading">
-                  <span>
-                    <span className="code-mark" aria-hidden="true">
-                      ⌘
-                    </span>{' '}
-                    Contract
-                  </span>
-                  <span className="code-language">JSON</span>
+            <button
+              aria-label="Close"
+              className="btn-close"
+              onClick={closeSidePanel}
+              type="button">
+              <X aria-hidden="true" strokeWidth={1.5} />
+              <span aria-hidden="true" className="side-panel-close-tip">
+                Close
+              </span>
+            </button>
+            {sidePanelView === 'requirements' ? (
+              <RequirementsPanel key={active.slug} rules={citedRequirements} />
+            ) : (
+              <>
+                <div
+                  aria-label="Component Code Views"
+                  className="contract-tabs"
+                  role="tablist">
+                  <button
+                    aria-controls="component-json-panel"
+                    aria-selected={codePanelTab === 'json'}
+                    className={
+                      codePanelTab === 'json'
+                        ? 'contract-tab contract-tab-active'
+                        : 'contract-tab'
+                    }
+                    id="component-json-tab"
+                    onClick={() => setCodePanelTab('json')}
+                    onKeyDown={(event) => handleCodeTabKeyDown(event, 'json')}
+                    ref={(element) => {
+                      codeTabRefs.current.json = element;
+                    }}
+                    role="tab"
+                    tabIndex={codePanelTab === 'json' ? 0 : -1}
+                    type="button">
+                    JSON
+                  </button>
+                  <button
+                    aria-controls="component-usage-panel"
+                    aria-selected={codePanelTab === 'usage'}
+                    className={
+                      codePanelTab === 'usage'
+                        ? 'contract-tab contract-tab-active'
+                        : 'contract-tab'
+                    }
+                    id="component-usage-tab"
+                    onClick={() => setCodePanelTab('usage')}
+                    onKeyDown={(event) => handleCodeTabKeyDown(event, 'usage')}
+                    ref={(element) => {
+                      codeTabRefs.current.usage = element;
+                    }}
+                    role="tab"
+                    tabIndex={codePanelTab === 'usage' ? 0 : -1}
+                    type="button">
+                    Usage
+                  </button>
                 </div>
-                <pre>
-                  <code>
-                    {activeContractJson
-                      .split('\n')
-                      .map((line, index, lines) => (
-                        <span key={index}>
-                          {highlightJsonLine(line)}
-                          {index < lines.length - 1 ? '\n' : ''}
-                        </span>
-                      ))}
-                  </code>
-                </pre>
-              </div>
-            </div>
-            <div
-              aria-labelledby="component-usage-tab"
-              className="contract-tab-panel"
-              hidden={codePanelTab !== 'usage'}
-              id="component-usage-panel"
-              role="tabpanel"
-              tabIndex={0}>
-              <div
-                className="contract-usage-target"
-                ref={setUsagePanelTarget}
-              />
-            </div>
+                <div
+                  aria-labelledby="component-json-tab"
+                  className="contract-tab-panel"
+                  hidden={codePanelTab !== 'json'}
+                  id="component-json-panel"
+                  role="tabpanel"
+                  tabIndex={0}>
+                  <div className="code-panel contract-json-card">
+                    <div className="code-heading">
+                      <span>
+                        <span className="code-mark" aria-hidden="true">
+                          ⌘
+                        </span>{' '}
+                        Contract
+                      </span>
+                      <span className="code-language">JSON</span>
+                    </div>
+                    <pre>
+                      <code>
+                        {activeContractJson
+                          .split('\n')
+                          .map((line, index, lines) => (
+                            <span key={index}>
+                              {highlightJsonLine(line)}
+                              {index < lines.length - 1 ? '\n' : ''}
+                            </span>
+                          ))}
+                      </code>
+                    </pre>
+                  </div>
+                </div>
+                <div
+                  aria-labelledby="component-usage-tab"
+                  className="contract-tab-panel"
+                  hidden={codePanelTab !== 'usage'}
+                  id="component-usage-panel"
+                  role="tabpanel"
+                  tabIndex={0}>
+                  <div
+                    className="contract-usage-target"
+                    ref={setUsagePanelTarget}
+                  />
+                </div>
+              </>
+            )}
           </aside>
         )}
       </div>
