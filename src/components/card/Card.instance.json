@@ -1,7 +1,7 @@
 {
   "component": "card",
   "props": {
-    "layout": "vertical"
+    "orientation": "vertical"
   },
   "slots": {
     "title": "Release notes",

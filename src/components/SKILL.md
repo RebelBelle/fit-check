@@ -208,11 +208,11 @@ Props coverage: `selected`
 
 Variants:
 
-- `layout`: vertical | horizontal (default: `vertical`)
+- `orientation`: vertical | horizontal (default: `vertical`)
 
 Props:
 
-- `layout` (enum: vertical | horizontal; optional; default: "vertical") — Selects the card arrangement.
+- `orientation` (enum: vertical | horizontal; optional; default: "vertical") — Selects the card arrangement.
 - `headingLevel` (number (integer; range 2–6); optional; default: 3) — Heading level of the title (h2 to h6), chosen to fit the page outline.
 
 Slots:
@@ -247,14 +247,14 @@ Rules:
 
 - This contract covers Card and its CardImage helper.
 - The props list is selected; content slots, callbacks, className, and standard div attributes are documented separately or forwarded by the implementation.
-- States describe supported content configurations; layout choices are documented as variants.
+- States describe supported content configurations; orientation choices are documented as variants.
 - Card has no size prop or size variants.
 
 States: `withMedia`, `withTitle`, `titleActionsOnly`, `withFooterActions`
 
 Layout:
 
-- Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.
+- Vertical orientation stacks media, body, and footer; horizontal orientation arranges content side by side.
 - Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
 
@@ -957,12 +957,12 @@ Props coverage: `selected`
 Variants:
 
 - `size`: sm | md | lg (default: `md`)
-- `labelPosition`: left | right (default: `right`)
+- `labelPosition`: start | end (default: `end`)
 
 Props:
 
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the switch and label size.
-- `labelPosition` (enum: left | right; optional; default: "right") — Places the visible label to the left or right of the switch.
+- `labelPosition` (enum: start | end; optional; default: "end") — Places the visible label before or after the switch, following the reading direction.
 - `checked` (boolean; optional) — Controls whether the switch is on when used as a controlled input.
 - `disabled` (boolean; optional) — Disables the native checkbox input.
 - `className` (string; optional) — Adds a class to the wrapping label element.
@@ -1001,7 +1001,7 @@ States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`
 Layout:
 
 - Places the switch control and visible label side by side in an inline-flex label.
-- The labelPosition variant reverses their visual order when set to left.
+- The labelPosition variant reverses their visual order when set to start.
 - The size variant scales the label text and switch track and thumb dimensions.
 
 Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`

@@ -7,7 +7,7 @@
   ],
   "variants": [
     {
-      "prop": "layout",
+      "prop": "orientation",
       "values": ["vertical", "horizontal"],
       "default": "vertical"
     }
@@ -37,17 +37,25 @@
   "propsCoverage": "selected",
   "props": [
     {
-      "name": "layout",
+      "name": "orientation",
       "description": "Selects the card arrangement.",
       "required": false,
-      "type": { "enum": ["vertical", "horizontal"] },
+      "type": {
+        "enum": ["vertical", "horizontal"]
+      },
       "default": "vertical"
     },
     {
       "name": "headingLevel",
       "description": "Heading level of the title (h2 to h6), chosen to fit the page outline.",
       "required": false,
-      "type": { "number": { "minimum": 2, "maximum": 6, "integer": true } },
+      "type": {
+        "number": {
+          "minimum": 2,
+          "maximum": 6,
+          "integer": true
+        }
+      },
       "default": 3
     }
   ],
@@ -60,7 +68,7 @@
     "CardImage renders generated decorative artwork when src is omitted or empty."
   ],
   "layout": [
-    "Vertical layout stacks media, body, and footer; horizontal layout arranges content side by side.",
+    "Vertical orientation stacks media, body, and footer; horizontal orientation arranges content side by side.",
     "Text content aligns to the start edge of the card.",
     "Provided images fill and crop to the media area."
   ],
@@ -91,7 +99,7 @@
   "rules": [
     "This contract covers Card and its CardImage helper.",
     "The props list is selected; content slots, callbacks, className, and standard div attributes are documented separately or forwarded by the implementation.",
-    "States describe supported content configurations; layout choices are documented as variants.",
+    "States describe supported content configurations; orientation choices are documented as variants.",
     "Card has no size prop or size variants."
   ]
 }

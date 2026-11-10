@@ -13,8 +13,8 @@
     },
     {
       "prop": "labelPosition",
-      "values": ["left", "right"],
-      "default": "right"
+      "values": ["start", "end"],
+      "default": "end"
     }
   ],
   "slots": [
@@ -38,12 +38,12 @@
     },
     {
       "name": "labelPosition",
-      "description": "Places the visible label to the left or right of the switch.",
+      "description": "Places the visible label before or after the switch, following the reading direction.",
       "required": false,
       "type": {
-        "enum": ["left", "right"]
+        "enum": ["start", "end"]
       },
-      "default": "right"
+      "default": "end"
     },
     {
       "name": "checked",
@@ -81,7 +81,7 @@
   ],
   "layout": [
     "Places the switch control and visible label side by side in an inline-flex label.",
-    "The labelPosition variant reverses their visual order when set to left.",
+    "The labelPosition variant reverses their visual order when set to start.",
     "The size variant scales the label text and switch track and thumb dimensions."
   ],
   "a11y": [

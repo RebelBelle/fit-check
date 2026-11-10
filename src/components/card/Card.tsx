@@ -6,7 +6,7 @@ export interface CardProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'title'
 > {
-  layout?: 'vertical' | 'horizontal';
+  orientation?: 'vertical' | 'horizontal';
   /** Heading level of the title, to fit the page outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   image?: ReactNode;
@@ -112,7 +112,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
   (
     {
       image,
-      layout = 'vertical',
+      orientation = 'vertical',
       headingLevel = 3,
       title,
       titleActions,
@@ -131,8 +131,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={
           className
-            ? `card card-${layout}${titleActions ? ' card-has-title-actions' : ''} ${className}`
-            : `card card-${layout}${titleActions ? ' card-has-title-actions' : ''}`
+            ? `card card-${orientation}${titleActions ? ' card-has-title-actions' : ''} ${className}`
+            : `card card-${orientation}${titleActions ? ' card-has-title-actions' : ''}`
         }
         {...props}>
         {image}

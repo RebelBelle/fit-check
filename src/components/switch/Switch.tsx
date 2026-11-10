@@ -2,7 +2,7 @@ import { type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import './Switch.scss';
 
 export type SwitchSize = 'sm' | 'md' | 'lg';
-export type SwitchLabelPosition = 'left' | 'right';
+export type SwitchLabelPosition = 'start' | 'end';
 
 export type SwitchProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -16,7 +16,7 @@ export type SwitchProps = Omit<
 
 export function Switch({
   label,
-  labelPosition = 'right',
+  labelPosition = 'end',
   size = 'md',
   className = '',
   ref,

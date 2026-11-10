@@ -38,7 +38,7 @@ const profileEmail = 'blackturtleneck.boss@sith.org';
 
 // A horizontal card shows a profile: an avatar as media and a name as title.
 const isHorizontal = (values: Readonly<Record<string, unknown>>) =>
-  values.layout === 'horizontal';
+  values.orientation === 'horizontal';
 
 const playground: ContractPlaygroundOptions = {
   // The docs page heading is an h1, so the card title sits at h2.

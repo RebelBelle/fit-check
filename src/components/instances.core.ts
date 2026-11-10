@@ -68,7 +68,7 @@ export type CheckboxInstance = {
 export type CardInstance = {
   component: 'card';
   props: {
-    layout?: 'vertical' | 'horizontal';
+    orientation?: 'vertical' | 'horizontal';
     headingLevel?: 2 | 3 | 4 | 5 | 6;
   };
   slots: {
@@ -107,7 +107,7 @@ export type SwitchInstance = {
   component: 'switch';
   props: {
     size?: 'sm' | 'md' | 'lg';
-    labelPosition?: 'left' | 'right';
+    labelPosition?: 'start' | 'end';
     checked?: boolean;
     disabled?: boolean;
     className?: string;

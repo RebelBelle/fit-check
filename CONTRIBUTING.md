@@ -16,8 +16,11 @@ Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/202
 
 ## Props and Slots
 
-These rules decide whether a contract entry with a shared name is a prop or a slot.
+These rules keep prop names consistent and decide whether an entry with a shared name is a prop or a slot.
 
+- **`placement`.** Where a floating layer sits against its trigger, such as a tooltip: `auto`, `top`, `bottom`, `left`, `right`. Physical sides, because the screen edge is what matters.
+- **`<part>Position`.** Where a part sits inside a component, such as `iconPosition` or `labelPosition`: `start` or `end`, so it follows the reading direction.
+- **`orientation`.** Which way a component's contents run: `vertical` or `horizontal`. Flex keeps `direction` because it mirrors the CSS property.
 - **`label`.** A `label` prop is a string used as an accessible name, such as a tab list's or an icon's name; it may also appear in supporting UI like a tooltip. A `label` slot is the visible label of a form field. Use the prop when no visible label is rendered, and the slot when one is.
 - **Lists.** A list of plain data, such as menu items with a string label, an icon, and callbacks, is an array prop. A list whose entries hold mixed content, such as tabs whose labels and panels can contain other components, is a slot with child definitions, since prop types cannot describe mixed content. Either way the React API takes an `items` prop.
 
