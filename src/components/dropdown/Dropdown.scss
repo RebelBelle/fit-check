@@ -61,6 +61,8 @@
     gap: var(--product-control-gap);
     padding: var(--product-control-gap) var(--product-control-md-padding-inline);
     text-align: left;
+    transition: background-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
     width: 100%;
 
     &:hover,

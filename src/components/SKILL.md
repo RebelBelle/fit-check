@@ -766,6 +766,7 @@ Behavior:
 - Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses standard native input behavior, including browser validation.
 - When disabled, the label uses the disabled text color along with the control.
+- Border color eases between rest, hover, and focus; with reduced motion preferred, only the color transitions.
 
 Accessibility:
 
@@ -790,7 +791,7 @@ Layout:
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.press-offset`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.press-offset`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
 
 ### Radio Group
 

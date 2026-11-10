@@ -87,7 +87,8 @@
     "Applies native input attributes such as name, value, defaultValue, onChange, placeholder, and type to the input.",
     "Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
     "Uses standard native input behavior, including browser validation.",
-    "When disabled, the label uses the disabled text color along with the control."
+    "When disabled, the label uses the disabled text color along with the control.",
+    "Border color eases between rest, hover, and focus; with reduced motion preferred, only the color transitions."
   ],
   "layout": [
     "Places the label, full-width input, and optional message in a vertical form-group grid.",
@@ -126,7 +127,9 @@
     "control.press-offset",
     "control.disabled.border",
     "control.disabled.background",
-    "control.border-invalid"
+    "control.border-invalid",
+    "motion.duration.fast",
+    "motion.easing.spring"
   ],
   "composition": [
     "Wraps a native input in the shared form-group pattern; it does not compose another React component."
