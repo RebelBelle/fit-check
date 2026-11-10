@@ -30,28 +30,36 @@
       "name": "direction",
       "description": "Arranges children in a row or column.",
       "required": false,
-      "type": { "enum": ["row", "column"] },
+      "type": {
+        "enum": ["row", "column"]
+      },
       "default": "row"
     },
     {
       "name": "gap",
       "description": "Sets the token-backed space between children.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "alignItems",
       "description": "Aligns children on the cross axis.",
       "required": false,
-      "type": { "enum": ["start", "center", "end", "stretch"] },
+      "type": {
+        "enum": ["start", "center", "end", "stretch"]
+      },
       "default": "stretch"
     },
     {
       "name": "justifyContent",
       "description": "Distributes children along the main axis.",
       "required": false,
-      "type": { "enum": ["start", "center", "end", "between"] },
+      "type": {
+        "enum": ["start", "center", "end", "between"]
+      },
       "default": "start"
     },
     {
@@ -81,6 +89,7 @@
   "a11y": [
     "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
   ],
+  "requirements": ["A11Y-01", "A11Y-19"],
   "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],
   "composition": [
     "Use a row to align related controls, or a column to group content vertically.",

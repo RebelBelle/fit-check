@@ -264,7 +264,7 @@ Layout:
 - Text content aligns to the start edge of the card.
 - Provided images fill and crop to the media area.
 
-Requirements: `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 
@@ -594,6 +594,8 @@ Layout:
 - Arranges children along one axis and preserves their intrinsic sizing.
 - Uses semantic layout gap tokens.
 
+Requirements: `A11Y-01`, `A11Y-19` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 
 ### Form
@@ -698,6 +700,8 @@ Layout:
 
 - Uses CSS Grid with equal-width columns or relative weighted tracks and token-backed gaps.
 - Uses viewport breakpoints at 48rem and 64rem.
+
+Requirements: `A11Y-01`, `A11Y-19` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 

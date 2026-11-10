@@ -28,11 +28,19 @@
             "type": {
               "oneOf": [
                 {
-                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  "number": {
+                    "minimum": 1,
+                    "maximum": 4,
+                    "integer": true
+                  }
                 },
                 {
                   "array": {
-                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                    "number": {
+                      "minimum": 1,
+                      "maximum": 4,
+                      "integer": true
+                    }
                   },
                   "minItems": 2,
                   "maxItems": 4
@@ -47,11 +55,19 @@
             "type": {
               "oneOf": [
                 {
-                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  "number": {
+                    "minimum": 1,
+                    "maximum": 4,
+                    "integer": true
+                  }
                 },
                 {
                   "array": {
-                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                    "number": {
+                      "minimum": 1,
+                      "maximum": 4,
+                      "integer": true
+                    }
                   },
                   "minItems": 2,
                   "maxItems": 4
@@ -66,11 +82,19 @@
             "type": {
               "oneOf": [
                 {
-                  "number": { "minimum": 1, "maximum": 4, "integer": true }
+                  "number": {
+                    "minimum": 1,
+                    "maximum": 4,
+                    "integer": true
+                  }
                 },
                 {
                   "array": {
-                    "number": { "minimum": 1, "maximum": 4, "integer": true }
+                    "number": {
+                      "minimum": 1,
+                      "maximum": 4,
+                      "integer": true
+                    }
                   },
                   "minItems": 2,
                   "maxItems": 4
@@ -85,14 +109,18 @@
       "name": "gap",
       "description": "Selects the spacing between grid items.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
       "name": "alignItems",
       "description": "Aligns grid items within each row.",
       "required": false,
-      "type": { "enum": ["start", "center", "end", "stretch"] },
+      "type": {
+        "enum": ["start", "center", "end", "stretch"]
+      },
       "default": "stretch"
     },
     {
@@ -116,6 +144,7 @@
   "a11y": [
     "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
   ],
+  "requirements": ["A11Y-01", "A11Y-19"],
   "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],
   "composition": [
     "Place components such as form fields or Cards as direct children to arrange them in responsive columns."

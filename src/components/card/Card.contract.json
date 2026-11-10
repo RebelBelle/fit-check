@@ -79,7 +79,7 @@
     "Renders the title as an h3 by default; set headingLevel so the title fits the page's heading outline without skipping levels.",
     "Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable."
   ],
-  "requirements": ["A11Y-15", "A11Y-16"],
+  "requirements": ["A11Y-14", "A11Y-15", "A11Y-16"],
   "tokens": [
     "card.shadow",
     "card.radius",

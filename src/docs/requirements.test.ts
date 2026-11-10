@@ -4,7 +4,7 @@ import { parseRequirements, requirementsById } from './requirements';
 
 describe('requirements', () => {
   it('parses every authored rule with its level and check', () => {
-    expect(requirementsById.size).toBe(29);
+    expect(requirementsById.size).toBe(30);
     expect(requirementsById.get('A11Y-05')).toMatchObject({
       level: 'MUST',
       title: 'Non-text contrast',
