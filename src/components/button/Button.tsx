@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactElement, Ref } from 'react';
+import type { ButtonHTMLAttributes, ReactElement, ReactNode, Ref } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { Icon } from '../icon';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
@@ -13,6 +13,10 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  /** One decorative icon beside the label, normally an Icon; sized by the button. */
+  icon?: ReactNode;
+  /** Places the icon before or after the label. */
+  iconPosition?: 'start' | 'end';
 };
 
 export type IconButtonProps = Omit<
@@ -35,6 +39,8 @@ export function Button({
   type = 'button',
   disabled = false,
   loading = false,
+  icon,
+  iconPosition = 'start',
   children,
   ref,
   onClick,
@@ -59,7 +65,11 @@ export function Button({
       }}>
       {loading ? (
         <>
-          <span className="button-loading-content">{children}</span>
+          <span className="button-loading-content">
+            {iconPosition === 'start' && icon}
+            {children}
+            {iconPosition === 'end' && icon}
+          </span>
           <Icon
             className="button-loading-icon"
             icon={LoaderCircle}
@@ -67,7 +77,11 @@ export function Button({
           />
         </>
       ) : (
-        children
+        <>
+          {iconPosition === 'start' && icon}
+          {children}
+          {iconPosition === 'end' && icon}
+        </>
       )}
     </button>
   );

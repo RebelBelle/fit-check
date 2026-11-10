@@ -42,8 +42,12 @@ export type ButtonInstance = {
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     loading?: boolean;
+    iconPosition?: 'start' | 'end';
   };
-  slots: { children: string };
+  slots: {
+    children: string;
+    icon?: ComponentInstance;
+  };
 };
 
 export type CheckboxInstance = {

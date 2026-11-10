@@ -6,15 +6,23 @@
   display: inline-flex;
   font: inherit;
   font-weight: var(--product-typography-font-weight-strong);
+  gap: var(--product-control-gap);
   justify-content: center;
   line-height: 1;
   position: relative;
+
+  // Releasing a press springs back with a slight overshoot.
   transition:
-    background-color var(--product-motion-duration-fast) ease,
-    border-color var(--product-motion-duration-fast) ease,
-    color var(--product-motion-duration-fast) ease,
-    box-shadow var(--product-motion-duration-fast) ease,
-    transform var(--product-motion-duration-fast) ease;
+    background-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    border-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    box-shadow var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    transform var(--product-motion-duration-medium)
+      var(--product-motion-easing-overshoot);
   white-space: nowrap;
 
   &:focus-visible,
@@ -24,9 +32,12 @@
     outline-offset: var(--product-control-focus-offset);
   }
 
+  // Pressing sinks quickly, without overshoot.
   &:active:not(:disabled),
   &.is-active:not(:disabled) {
     transform: translateY(var(--product-control-press-offset));
+    transition-duration: var(--product-motion-duration-fast);
+    transition-timing-function: var(--product-motion-easing-spring);
   }
 
   &.button-sm {
@@ -120,17 +131,47 @@
     pointer-events: none;
   }
 
+  // Entering loading, the label fades out as the spinner fades in.
+  // The icon follows the button size, like the loading spinner: small for
+  // sm and md, medium for lg.
+  &:not(.button-icon) .icon {
+    --icon-size: var(--product-icon-size-sm);
+  }
+
+  &.button-lg:not(.button-icon) .icon {
+    --icon-size: var(--product-icon-size-md);
+  }
+
   &-loading-content {
+    align-items: center;
+    animation: button-fade-out var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+    display: inline-flex;
+    gap: inherit;
     opacity: 0;
   }
 
   &-loading-icon {
-    animation: button-spinner var(--product-motion-duration-loop) linear
-      infinite;
+    animation:
+      button-spinner var(--product-motion-duration-loop) linear infinite,
+      button-fade-in var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring);
     inset-block-start: 50%;
     inset-inline-start: 50%;
     position: absolute;
     transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes button-fade-out {
+  0% {
+    opacity: 1;
+  }
+}
+
+@keyframes button-fade-in {
+  0% {
+    opacity: 0;
   }
 }
 
@@ -145,6 +186,7 @@
     transition: none;
   }
 
+  .button-loading-content,
   .button-loading-icon {
     animation: none;
   }

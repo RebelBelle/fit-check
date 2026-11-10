@@ -81,6 +81,7 @@ function formatProp(prop) {
   if (Object.hasOwn(prop, 'default')) {
     attributes.push(`default: ${JSON.stringify(prop.default)}`);
   }
+  if (prop.requires) attributes.push(`requires \`${prop.requires}\``);
   return `- \`${prop.name}\` (${attributes.join('; ')}) — ${prop.description}`;
 }
 

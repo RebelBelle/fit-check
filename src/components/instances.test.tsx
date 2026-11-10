@@ -263,6 +263,7 @@ describe('framework-independent instance core', () => {
         size: 'md',
         type: 'button',
         loading: false,
+        iconPosition: 'start',
       },
       slots: { children: 'Save' },
     });
@@ -1005,6 +1006,19 @@ describe('framework-independent instance core', () => {
         ],
       }),
     ).toThrow('Variant references undeclared prop "tone".');
+  });
+
+  it('rejects a prop that requires an undeclared prop or slot', () => {
+    expect(() =>
+      validateComponentContract({
+        ...buttonContractData,
+        props: buttonContractData.props.map((prop) =>
+          prop.name === 'iconPosition' ? { ...prop, requires: 'badge' } : prop,
+        ),
+      }),
+    ).toThrow(
+      'Contract prop "iconPosition" requires an undeclared prop or slot.',
+    );
   });
 
   it('rejects variant values outside the associated prop enum', () => {

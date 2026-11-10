@@ -20,9 +20,16 @@
   "slots": [
     {
       "name": "children",
-      "description": "Button content. Requires a visible text label; icons may accompany it.",
+      "description": "Button label. Requires visible text; put an icon in the icon slot.",
       "required": true,
       "contentType": "text"
+    },
+    {
+      "name": "icon",
+      "description": "Optional decorative icon beside the label, normally an Icon; a button has at most one.",
+      "required": false,
+      "contentType": "component",
+      "multiple": false
     }
   ],
   "propsCoverage": "selected",
@@ -67,6 +74,16 @@
       "required": false,
       "type": "boolean",
       "default": false
+    },
+    {
+      "name": "iconPosition",
+      "description": "Places the icon before or after the label.",
+      "required": false,
+      "type": {
+        "enum": ["start", "end"]
+      },
+      "default": "start",
+      "requires": "icon"
     }
   ],
   "states": [
@@ -81,7 +98,7 @@
     "Uses standard button activation and form behavior.",
     "Disabled buttons cannot be activated.",
     "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.",
-    "Disables transitions when reduced motion is preferred."
+    "Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled."
   ],
   "layout": [
     "Presents content as one compact action.",
@@ -130,11 +147,18 @@
     "control.focus-width",
     "control.focus-offset",
     "control.press-offset",
-    "motion.duration.loop"
+    "motion.duration.loop",
+    "motion.easing.spring",
+    "motion.duration.medium",
+    "motion.easing.overshoot",
+    "control.gap",
+    "icon-size.sm",
+    "icon-size.md"
   ],
   "composition": [
     "IconButton composes Button with an icon and an accessible label.",
-    "The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg."
+    "The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.",
+    "The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading."
   ],
   "rules": [
     "This contract covers Button only; IconButton is separate.",

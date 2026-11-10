@@ -53,6 +53,8 @@ export type ContractPlaygroundOptions = {
   values?: ValuesFrom;
   /** Named choices for props too complex for a generated control, e.g. Grid columns. */
   choices?: Readonly<Record<string, Values>>;
+  /** Legends for named choices whose prop name alone is unclear, e.g. Tooltip Placement. */
+  choiceLegends?: Readonly<Record<string, string>>;
   /** Starting control values when the contract default makes a poor demo; the code sample shows them. */
   initial?: Readonly<Record<string, PropValue>>;
   /** Compositions from the contract, each a Yes/No control, in order. */
@@ -130,8 +132,10 @@ export function getContractControls(
     exclude = {},
     states = {},
     choices = {},
+    choiceLegends = {},
     contentStates = {},
   } = options;
+  const choiceLegend = (name: string) => choiceLegends[name] ?? toLegend(name);
   const stateDriven = selectableStates(contract, options);
   const variantProps = contract.variants.map(({ prop }) => prop);
   const ordered = [
@@ -159,7 +163,7 @@ export function getContractControls(
         return {
           kind: 'choice',
           prop: prop.name,
-          legend: toLegend(prop.name),
+          legend: choiceLegend(prop.name),
           options: Object.keys(choices[prop.name]),
         };
       }
@@ -203,17 +207,26 @@ export function getContractControls(
     .map((slot): ContractControl => ({
       kind: 'choice',
       prop: slot.name,
-      legend: toLegend(slot.name),
+      legend: choiceLegend(slot.name),
       options: Object.keys(choices[slot.name]),
     }));
   const firstBoolean = controls.findIndex(({ kind }) => kind === 'boolean');
   const split = firstBoolean === -1 ? controls.length : firstBoolean;
-  return [
+  const all = [
     ...controls.slice(0, split),
     ...slotChoices,
     ...controls.slice(split),
     ...contentControls,
   ];
+  // A control for a prop that requires another sits directly below it.
+  const requiresOf = (control: ContractControl) =>
+    contract.props.find(({ name }) => name === control.prop)?.requires;
+  return all
+    .filter((control) => !requiresOf(control))
+    .flatMap((control) => [
+      control,
+      ...all.filter((dependent) => requiresOf(dependent) === control.prop),
+    ]);
 }
 
 export function getStatePreview(
@@ -289,6 +302,10 @@ const isPlainData = (value: unknown): boolean =>
     typeof value === 'object' &&
     Object.getPrototypeOf(value) === Object.prototype &&
     Object.values(value).every(isPlainData));
+
+// No value to depend on: unset, off, or empty text.
+const isEmpty = (value: unknown) =>
+  value === undefined || value === false || value === '';
 
 // Prints a value as JSX source: elements as tags, data as object literals.
 const literal = (value: unknown): string => {
@@ -419,6 +436,11 @@ export function ContractPlayground({
     .filter((control) => control.kind !== 'content')
     .reduce<Record<string, unknown>>((current, control) => {
       let value: unknown = values[control.prop];
+      // A prop whose required prop or slot is empty takes no value.
+      const requires = propsByName.get(control.prop)?.requires;
+      if (requires && isEmpty(current[requires])) {
+        return { ...current, [control.prop]: undefined };
+      }
       if (control.kind === 'choice') {
         value = choices[control.prop][value as string];
       } else if (control.kind === 'enum') {
@@ -550,6 +572,8 @@ export function ContractPlayground({
           style={{ display: 'contents' }}
           onPointerDown={(event) => event.stopPropagation()}>
           {controls.map((control) => {
+            const requires = propsByName.get(control.prop)?.requires;
+            if (requires && isEmpty(controlValues[requires])) return null;
             if (control.kind === 'enum') {
               const allowed = optionsFor(control, controlValues);
               return allowed.length > 1 ? (

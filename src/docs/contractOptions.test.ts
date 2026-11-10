@@ -191,6 +191,31 @@ describe('contract-driven playground controls', () => {
     ).toEqual(['Variant', 'Size', 'Type', 'Busy']);
   });
 
+  it('places a control directly below the prop or slot it requires', () => {
+    const withIcon: ComponentContract = {
+      ...controlContract,
+      props: [
+        ...controlContract.props,
+        {
+          name: 'iconPosition',
+          description: '',
+          required: false,
+          type: { enum: ['start', 'end'] },
+          requires: 'icon',
+        },
+      ],
+      slots: [
+        ...controlContract.slots,
+        { name: 'icon', description: '', contentType: 'component' },
+      ],
+    };
+    expect(
+      getContractControls(withIcon, {
+        choices: { icon: { none: undefined, plus: 'plus' } },
+      }).map(({ legend }) => legend),
+    ).toEqual(['Variant', 'Size', 'Type', 'Icon', 'Icon Position', 'Busy']);
+  });
+
   it('rejects props it cannot control unless excluded with a reason', () => {
     const withLabel: ComponentContract = {
       ...controlContract,

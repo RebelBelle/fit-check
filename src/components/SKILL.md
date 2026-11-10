@@ -97,17 +97,19 @@ Props:
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form-submission behavior.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy and overlays a spinner on its label without changing its width or variant styling.
+- `iconPosition` (enum: start | end; optional; default: "start"; requires `icon`) — Places the icon before or after the label.
 
 Slots:
 
-- `children` (required; text; multiple) — Button content. Requires a visible text label; icons may accompany it.
+- `children` (required; text; multiple) — Button label. Requires visible text; put an icon in the icon slot.
+- `icon` (optional; component; single) — Optional decorative icon beside the label, normally an Icon; a button has at most one.
 
 Behavior:
 
 - Uses standard button activation and form behavior.
 - Disabled buttons cannot be activated.
 - Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.
-- Disables transitions when reduced motion is preferred.
+- Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled.
 
 Accessibility:
 
@@ -121,6 +123,7 @@ Composition:
 
 - IconButton composes Button with an icon and an accessible label.
 - The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.
+- The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading.
 
 Rules:
 
@@ -137,7 +140,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
 
 ### Button Icon
 

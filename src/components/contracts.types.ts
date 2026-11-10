@@ -27,6 +27,8 @@ export type ContractProp = {
     values?: readonly string[];
     default?: string | number | boolean;
   };
+  /** A prop or slot this prop only applies with, e.g. iconPosition needs icon. */
+  requires?: string;
 };
 
 export type ContractCondition = { prop: string; equals: string };
@@ -222,7 +224,8 @@ const isContractProp = (value: unknown): value is ContractProp => {
     typeof value.description !== 'string' ||
     typeof value.required !== 'boolean' ||
     !isPropType(value.type) ||
-    ('when' in value && !isPropCondition(value.when))
+    ('when' in value && !isPropCondition(value.when)) ||
+    ('requires' in value && typeof value.requires !== 'string')
   ) {
     return false;
   }
@@ -291,6 +294,18 @@ export function validateComponentContract(value: unknown): ComponentContract {
       !matchesContractPropType(prop.type, prop.default)
     ) {
       throw new TypeError(`Invalid default for contract prop "${prop.name}".`);
+    }
+  }
+
+  for (const prop of contract.props) {
+    if (prop.requires === undefined) continue;
+    const names = [...contract.props, ...contract.slots].map(
+      (item) => item.name,
+    );
+    if (prop.requires === prop.name || !names.includes(prop.requires)) {
+      throw new TypeError(
+        `Contract prop "${prop.name}" requires an undeclared prop or slot.`,
+      );
     }
   }
 
