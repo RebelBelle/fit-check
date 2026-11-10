@@ -88,7 +88,8 @@
     "Applies standard native textarea attributes such as name, value, defaultValue, onChange, placeholder, rows, and cols to the textarea.",
     "Forwards required to the native textarea and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
     "Uses native textarea behavior, including browser validation and text editing.",
-    "When disabled, the label uses the disabled text color along with the control."
+    "When disabled, the label uses the disabled text color along with the control.",
+    "Border color eases between rest, hover, and focus."
   ],
   "layout": [
     "Places the label, full-width textarea, and optional message in a vertical form-group grid.",
@@ -100,6 +101,19 @@
     "Links a truthy hint or error message to the textarea with aria-describedby; the message container uses aria-live=polite.",
     "A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.",
     "Shows a visible focus ring for keyboard focus-visible and preserves native textarea keyboard and form behavior."
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-08",
+    "A11Y-09",
+    "A11Y-17",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
   ],
   "tokens": [
     "form.gap",

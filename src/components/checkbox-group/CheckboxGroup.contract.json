@@ -217,6 +217,17 @@
     "Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region.",
     "Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-07",
+    "A11Y-08",
+    "A11Y-09",
+    "A11Y-17",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08"
+  ],
   "tokens": [
     "control.sm.indicator-size",
     "control.md.indicator-size",

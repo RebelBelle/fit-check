@@ -6,6 +6,9 @@
   font: inherit;
   gap: var(--product-control-gap);
 
+  // Stays content-sized inside the full-width form-group grid.
+  justify-self: start;
+
   &-sm {
     --switch-track-height: calc(var(--product-control-sm-height) * 0.6875);
     --switch-track-width: calc(var(--product-control-sm-height) * 1.25);

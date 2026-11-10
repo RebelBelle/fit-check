@@ -23,6 +23,11 @@
       "description": "Required visible content that labels the switch.",
       "required": true,
       "contentType": "text"
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown below the switch, such as when a change takes effect.",
+      "contentType": "text"
     }
   ],
   "propsCoverage": "selected",
@@ -59,7 +64,7 @@
     },
     {
       "name": "className",
-      "description": "Adds a class to the wrapping label element.",
+      "description": "Adds a class to the wrapping form-group element.",
       "required": false,
       "type": "string"
     }
@@ -73,14 +78,15 @@
     "disabled"
   ],
   "behaviour": [
-    "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.",
+    "Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, and onChange are forwarded.",
     "The switch thumb and track reflect the native checked state.",
     "The thumb slides with a slight overshoot and stretches toward its destination while pressed; with reduced motion preferred, only the track and thumb colors transition.",
+    "Pressing sinks the track slightly; with reduced motion preferred, it moves without animating.",
     "When disabled, the label uses the disabled text color along with the control.",
     "The track is filled gray when off and brand-colored when on; disabled switches use a pale track and gray thumb so they never read as an enabled switch that is off."
   ],
   "layout": [
-    "Places the switch control and visible label side by side in an inline-flex label.",
+    "Places the switch control and visible label side by side in a form-group, with an optional hint below.",
     "The labelPosition variant reverses their visual order when set to start.",
     "The size variant scales the label text and switch track and thumb dimensions."
   ],
@@ -89,7 +95,22 @@
     "Exposes switch semantics and checked state through role=switch on the native checkbox.",
     "Supports native checkbox keyboard interaction, including toggling with Space.",
     "Keeps the native checkbox focusable and shows a visible focus indicator on the track for focus-visible.",
-    "The decorative track and thumb are hidden from assistive technology."
+    "The decorative track and thumb are hidden from assistive technology.",
+    "A hint is linked to the switch with aria-describedby; the message container uses aria-live=polite."
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-07",
+    "A11Y-13",
+    "A11Y-17",
+    "A11Y-18",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
   ],
   "tokens": [
     "form.label.foreground",
@@ -121,6 +142,7 @@
   ],
   "rules": [
     "The props list is selected. label is required and accepts ReactNode content.",
-    "The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping label."
+    "The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping form-group.",
+    "Switch does not accept required; use Checkbox when people must turn on a choice before submitting, such as accepting terms."
   ]
 }

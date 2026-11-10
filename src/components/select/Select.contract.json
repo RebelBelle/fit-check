@@ -169,7 +169,8 @@
     "Applies standard native select attributes such as name, value, defaultValue, onChange, and autoComplete to the select.",
     "Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
     "Uses native select behavior, including browser validation and platform keyboard and option selection behavior.",
-    "When disabled, the label uses the disabled text color along with the control."
+    "When disabled, the label uses the disabled text color along with the control.",
+    "Border color eases between rest, hover, and focus."
   ],
   "layout": [
     "Places the label, full-width native select, and optional message in a vertical form-group grid.",
@@ -182,6 +183,20 @@
     "A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.",
     "Shows a visible focus ring for keyboard focus-visible and preserves native select keyboard and form behavior.",
     "The decorative caret is hidden from assistive technology."
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-08",
+    "A11Y-09",
+    "A11Y-14",
+    "A11Y-17",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
   ],
   "tokens": [
     "form.gap",

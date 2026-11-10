@@ -81,7 +81,7 @@ const standardAttributes: Record<string, string> = {
 
 // States every interactive component previews the same way: a class that
 // forces the visual state without real pointer or keyboard input.
-const forcedStates: Record<string, StatePreview> = {
+export const forcedStates: Record<string, StatePreview> = {
   default: {},
   hover: { className: 'is-hovered', comment: 'Hover preview' },
   focusVisible: { className: 'is-focused', comment: 'Keyboard focus preview' },

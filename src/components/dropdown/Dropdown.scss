@@ -10,10 +10,23 @@
     display: inline-flex;
     padding: 0;
 
-    &:focus-visible {
+    // Like Button: releasing a press springs back with a slight overshoot.
+    transition: transform var(--product-motion-duration-medium)
+      var(--product-motion-easing-overshoot);
+
+    &:focus-visible,
+    .is-focused & {
       outline: var(--product-control-border-width) solid
         var(--product-action-primary-background);
       outline-offset: var(--product-control-gap);
+    }
+
+    // Pressing sinks quickly, without overshoot.
+    &:active,
+    .is-active & {
+      transform: translateY(var(--product-control-press-offset));
+      transition-duration: var(--product-motion-duration-fast);
+      transition-timing-function: var(--product-motion-easing-spring);
     }
   }
 
@@ -145,6 +158,10 @@
 
 // Reduced motion fades the menu in place.
 @media (prefers-reduced-motion: reduce) {
+  .dropdown-custom-trigger {
+    transition: none;
+  }
+
   .dropdown-menu {
     animation-name: dropdown-fade;
   }

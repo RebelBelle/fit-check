@@ -664,11 +664,6 @@ p {
   .code-heading {
     flex: 0 0 auto;
   }
-
-  pre {
-    flex: 1 1 auto;
-    overflow: auto;
-  }
 }
 
 .contract-usage-target {
@@ -685,12 +680,6 @@ p {
 
   .code-heading {
     flex: 0 0 auto;
-  }
-
-  pre {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: auto;
   }
 }
 
@@ -1145,17 +1134,20 @@ p {
   grid-column: 1 / -1;
   overflow: hidden;
 
-  code {
-    font-family: 'DM Mono', monospace;
-    font-size: var(--app-font-size-sm);
-    line-height: 1.8;
-    white-space: pre;
-  }
-
   pre {
+    flex: 1 1 auto;
     margin: 0;
-    overflow-x: auto;
+    min-height: 0;
+    overflow: auto;
+    overflow-wrap: break-word;
     padding: 0.9rem;
+    white-space: pre-wrap;
+
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: var(--app-font-size-sm);
+      line-height: 1.8;
+    }
   }
 }
 

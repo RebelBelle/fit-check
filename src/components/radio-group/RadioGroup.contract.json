@@ -162,7 +162,8 @@
     "Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.",
     "Uses native radio form behavior and validation.",
     "When disabled, the legend and every option label use the disabled text color.",
-    "Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement."
+    "Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.",
+    "Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating."
   ],
   "layout": [
     "Uses a fieldset and legend to group the options.",
@@ -176,6 +177,22 @@
     "A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling.",
     "Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size."
   ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-07",
+    "A11Y-08",
+    "A11Y-09",
+    "A11Y-13",
+    "A11Y-17",
+    "A11Y-18",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
+  ],
   "tokens": [
     "form.gap",
     "control.sm.font-size",
@@ -187,7 +204,8 @@
     "form.choice.radius",
     "control.sm.indicator-size",
     "control.md.indicator-size",
-    "control.lg.indicator-size"
+    "control.lg.indicator-size",
+    "control.press-offset"
   ],
   "composition": [
     "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."

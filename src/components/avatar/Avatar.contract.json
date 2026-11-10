@@ -37,7 +37,9 @@
       "name": "size",
       "description": "Selects the avatar size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     }
   ],
@@ -78,13 +80,8 @@
     "avatar.border-width",
     "avatar.border",
     "typography.font-weight.strong",
-    "motion.duration.fast",
     "motion.easing.spring",
-    "motion.duration.slow",
-    "control.border-width",
-    "action.primary.background",
-    "control.gap",
-    "control.press-offset"
+    "motion.duration.slow"
   ],
   "composition": [
     "AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.",

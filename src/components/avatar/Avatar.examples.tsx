@@ -9,6 +9,7 @@ import { validateComponentContract } from '../contracts.types';
 import {
   ContractPlayground,
   contractStateCoverage,
+  forcedStates,
   type ContractPlaygroundOptions,
 } from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
@@ -43,14 +44,6 @@ const groupAvatars: Record<string, AvatarGroupItem[]> = {
   imageErrorFallback: [{ name: 'Jordan Lee', src: brokenPortrait }],
 };
 
-// Interaction comes from the Dropdown trigger button around the avatar, so
-// its states belong to Button and preview on the wrapper.
-const triggerStateClasses: Record<string, string | undefined> = {
-  default: undefined,
-  hover: 'avatar-trigger-preview-hover',
-  focusVisible: 'avatar-trigger-preview-focus-visible',
-  active: 'avatar-trigger-preview-active',
-};
 const menuLabel = (group: boolean, name: unknown) =>
   group ? 'Team Profiles' : `${String(name ?? 'Unknown person')} Profile`;
 const profileActions = (group: boolean): DropdownItem[] => [
@@ -86,7 +79,7 @@ const playground: ContractPlaygroundOptions = {
       parent: {
         contract: buttonContract,
         legend: 'Trigger State',
-        states: ['default', 'hover', 'focusVisible', 'active'],
+        states: ['default', 'focusVisible', 'active'],
       },
       code: (inner) => ({
         component: 'Dropdown',
@@ -114,7 +107,9 @@ function AvatarExample({ theme }: { theme: ProductTheme }) {
           <Avatar {...props} />
         );
         return compositions.interactive ? (
-          <div className={triggerStateClasses[parentStates.interactive]}>
+          // The Dropdown trigger button holds the interaction states, so the shared
+          // forced-state class goes on a wrapper around it.
+          <div className={forcedStates[parentStates.interactive]?.className}>
             <Dropdown
               closeOnBlur={false}
               items={profileActions(compositions.group)}

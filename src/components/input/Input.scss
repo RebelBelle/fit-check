@@ -74,11 +74,8 @@
   inline-size: 100%;
   min-block-size: var(--form-control-height);
   padding-inline: var(--input-padding-inline);
-  transition:
-    border-color var(--product-motion-duration-fast)
-      var(--product-motion-easing-spring),
-    transform var(--product-motion-duration-fast)
-      var(--product-motion-easing-spring);
+  transition: border-color var(--product-motion-duration-fast)
+    var(--product-motion-easing-spring);
 
   &[data-size='sm'] {
     --input-font-size: var(--product-control-sm-font-size);
@@ -113,8 +110,6 @@
   &.is-active:not(:disabled),
   .is-active &:not(:disabled) {
     --input-border: var(--product-control-border-hover);
-
-    transform: translateY(var(--product-control-press-offset));
   }
 
   &:disabled {
@@ -127,12 +122,5 @@
 
   &[aria-invalid='true'] {
     --input-border: var(--product-control-border-invalid);
-  }
-}
-
-// Reduced motion keeps the border color change without the press movement.
-@media (prefers-reduced-motion: reduce) {
-  .form-input {
-    transition-property: border-color;
   }
 }

@@ -137,7 +137,8 @@
     "Closes on outside pointer interaction. closeOnBlur controls focus leaving the main menu, while leaving an open submenu closes the dropdown regardless of this prop.",
     "Positions menus within the viewport, opening above or to the left when needed, and repositions them on scroll and resize.",
     "Adds a separator before each top-level item with the danger variant.",
-    "Menus grow out of their trigger with a slight overshoot, then their items settle in; with reduced motion preferred, menus fade in place."
+    "Menus grow out of their trigger with a slight overshoot, then their items settle in; with reduced motion preferred, menus fade in place.",
+    "A custom-content trigger, such as an Avatar, sinks slightly when pressed and springs back with a slight overshoot on release, like Button; with reduced motion preferred, it moves without animating."
   ],
   "layout": [
     "Renders the menu in a document-level portal with fixed positioning.",
@@ -183,7 +184,9 @@
     "danger",
     "icon-size.sm",
     "motion.enter-offset",
-    "motion.duration.medium"
+    "motion.duration.medium",
+    "control.press-offset",
+    "motion.easing.overshoot"
   ],
   "composition": [
     "Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar.",

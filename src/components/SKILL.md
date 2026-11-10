@@ -77,7 +77,7 @@ Layout:
 - Presents content in a compact circular shape.
 - Crops profile images to fill the avatar bounds.
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.danger.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.slow`, `control.border-width`, `action.primary.background`, `control.gap`, `control.press-offset`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.danger.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
 ### Button
 
@@ -300,6 +300,7 @@ Behavior:
 - When required on its own, shows a decorative asterisk after the label text, hidden from assistive technology; inside Checkbox Group the group legend carries the marker instead.
 - When disabled, the label uses the disabled text color along with the control.
 - Checking scales the fill up from the center, then draws the checkmark stroke; unchecking clears the checkmark at once. With reduced motion preferred, the fill and checkmark fade in place.
+- Pressing sinks the box slightly; with reduced motion preferred, it moves without animating.
 
 Accessibility:
 
@@ -409,6 +410,8 @@ Layout:
 - Uses a fieldset and legend to group the choices.
 - Vertical orientation stacks choices; horizontal orientation wraps them in a row.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
 ### Dialog
@@ -505,6 +508,7 @@ Behavior:
 - Positions menus within the viewport, opening above or to the left when needed, and repositions them on scroll and resize.
 - Adds a separator before each top-level item with the danger variant.
 - Menus grow out of their trigger with a slight overshoot, then their items settle in; with reduced motion preferred, menus fade in place.
+- A custom-content trigger, such as an Avatar, sinks slightly when pressed and springs back with a slight overshoot on release, like Button; with reduced motion preferred, it moves without animating.
 
 Accessibility:
 
@@ -533,7 +537,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
 
 ### Flex
 
@@ -774,7 +778,7 @@ Behavior:
 - Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses standard native input behavior, including browser validation.
 - When disabled, the label uses the disabled text color along with the control.
-- Border color eases between rest, hover, and focus; with reduced motion preferred, only the color transitions.
+- Border color eases between rest, hover, and focus.
 
 Accessibility:
 
@@ -799,9 +803,9 @@ Layout:
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
 
-Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.press-offset`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
 
 ### Radio Group
 
@@ -851,6 +855,7 @@ Behavior:
 - Uses native radio form behavior and validation.
 - When disabled, the legend and every option label use the disabled text color.
 - Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.
+- Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating.
 
 Accessibility:
 
@@ -877,7 +882,9 @@ Layout:
 - Uses a fieldset and legend to group the options.
 - Vertical orientation stacks options; horizontal orientation places them in a wrapping row.
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`
 
 ### Select
 
@@ -930,6 +937,7 @@ Behavior:
 - Forwards required to the native select and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native select behavior, including browser validation and platform keyboard and option selection behavior.
 - When disabled, the label uses the disabled text color along with the control.
+- Border color eases between rest, hover, and focus.
 
 Accessibility:
 
@@ -956,6 +964,8 @@ Layout:
 - Displays a decorative downward caret over the select; the native control remains responsible for selection behavior.
 - The selected size sets the label and message font sizes and the select text size, padding, and minimum height.
 
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`
 
 ### Switch
@@ -975,17 +985,19 @@ Props:
 - `labelPosition` (enum: start | end; optional; default: "end") — Places the visible label before or after the switch, following the reading direction.
 - `checked` (boolean; optional) — Controls whether the switch is on when used as a controlled input.
 - `disabled` (boolean; optional) — Disables the native checkbox input.
-- `className` (string; optional) — Adds a class to the wrapping label element.
+- `className` (string; optional) — Adds a class to the wrapping form-group element.
 
 Slots:
 
 - `label` (required; text; multiple) — Required visible content that labels the switch.
+- `hint` (optional; text; multiple) — Optional supporting content shown below the switch, such as when a change takes effect.
 
 Behavior:
 
-- Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, required, and onChange are forwarded.
+- Renders a native checkbox input with role=switch; checked and defaultChecked provide controlled and uncontrolled selection, and native input attributes such as name, value, and onChange are forwarded.
 - The switch thumb and track reflect the native checked state.
 - The thumb slides with a slight overshoot and stretches toward its destination while pressed; with reduced motion preferred, only the track and thumb colors transition.
+- Pressing sinks the track slightly; with reduced motion preferred, it moves without animating.
 - When disabled, the label uses the disabled text color along with the control.
 - The track is filled gray when off and brand-colored when on; disabled switches use a pale track and gray thumb so they never read as an enabled switch that is off.
 
@@ -996,6 +1008,7 @@ Accessibility:
 - Supports native checkbox keyboard interaction, including toggling with Space.
 - Keeps the native checkbox focusable and shows a visible focus indicator on the track for focus-visible.
 - The decorative track and thumb are hidden from assistive technology.
+- A hint is linked to the switch with aria-describedby; the message container uses aria-live=polite.
 
 Composition:
 
@@ -1004,15 +1017,18 @@ Composition:
 Rules:
 
 - The props list is selected. label is required and accepts ReactNode content.
-- The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping label.
+- The component controls the native input type and size prop; other standard checkbox input attributes are forwarded to the input, while className applies to the wrapping form-group.
+- Switch does not accept required; use Checkbox when people must turn on a choice before submitting, such as accepting terms.
 
 States: `unchecked`, `checked`, `hover`, `focusVisible`, `active`, `disabled`
 
 Layout:
 
-- Places the switch control and visible label side by side in an inline-flex label.
+- Places the switch control and visible label side by side in a form-group, with an optional hint below.
 - The labelPosition variant reverses their visual order when set to start.
 - The size variant scales the label text and switch track and thumb dimensions.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
@@ -1118,6 +1134,7 @@ Behavior:
 - Forwards required to the native textarea and shows a decorative asterisk, hidden from assistive technology, beside the label when required.
 - Uses native textarea behavior, including browser validation and text editing.
 - When disabled, the label uses the disabled text color along with the control.
+- Border color eases between rest, hover, and focus.
 
 Accessibility:
 
@@ -1142,6 +1159,8 @@ Layout:
 - Places the label, full-width textarea, and optional message in a vertical form-group grid.
 - The selected size sets label and message font sizes and the textarea text size and padding.
 - Has a minimum height of three times the size-specific form control height and allows vertical resizing.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 

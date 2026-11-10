@@ -112,7 +112,7 @@ export type SwitchInstance = {
     disabled?: boolean;
     className?: string;
   };
-  slots: { label: string };
+  slots: { label: string; hint?: string };
 };
 
 export type CheckboxGroupInstance = {

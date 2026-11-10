@@ -88,7 +88,7 @@
     "Forwards required to the native input and shows a decorative asterisk, hidden from assistive technology, beside the label when required.",
     "Uses standard native input behavior, including browser validation.",
     "When disabled, the label uses the disabled text color along with the control.",
-    "Border color eases between rest, hover, and focus; with reduced motion preferred, only the color transitions."
+    "Border color eases between rest, hover, and focus."
   ],
   "layout": [
     "Places the label, full-width input, and optional message in a vertical form-group grid.",
@@ -107,7 +107,6 @@
     "A11Y-05",
     "A11Y-08",
     "A11Y-09",
-    "A11Y-13",
     "A11Y-17",
     "BEH-02",
     "BEH-03",
@@ -138,7 +137,6 @@
     "control.border-hover",
     "control.focus",
     "control.focus-width",
-    "control.press-offset",
     "control.disabled.border",
     "control.disabled.background",
     "control.border-invalid",

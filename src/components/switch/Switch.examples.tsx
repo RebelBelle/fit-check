@@ -13,7 +13,10 @@ import type { ExampleModule } from '../../docs/types';
 const switchContract = validateComponentContract(switchContractData);
 
 const playground: ContractPlaygroundOptions = {
-  values: { label: 'Email notifications' },
+  values: {
+    label: 'Email notifications',
+    hint: 'Changes apply right away',
+  },
 };
 
 function SwitchExample({ theme }: { theme: ProductTheme }) {

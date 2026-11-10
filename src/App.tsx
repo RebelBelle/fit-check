@@ -106,7 +106,12 @@ const examples = [
 ].sort((a, b) => a.title.localeCompare(b.title));
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
-type CodePanelTab = 'json' | 'usage';
+// Code panel tabs in display order; the first one opens selected.
+const codePanelTabs = [
+  { id: 'usage', label: 'Usage' },
+  { id: 'json', label: 'JSON' },
+] as const;
+type CodePanelTab = (typeof codePanelTabs)[number]['id'];
 
 type AppDropdownOption<Value extends string> = {
   label: string;
@@ -249,17 +254,18 @@ function App() {
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
   const [contractPanelMounted, setContractPanelMounted] = useState(false);
   const [contractPanelRendered, setContractPanelRendered] = useState(false);
-  const [codePanelTab, setCodePanelTab] = useState<CodePanelTab>('json');
+  const [codePanelTab, setCodePanelTab] = useState<CodePanelTab>(
+    codePanelTabs[0].id,
+  );
   const [sidePanelView, setSidePanelView] = useState<SidePanelView>('code');
   const sidePanelToggleRefs = useRef<
     Record<SidePanelView, HTMLButtonElement | null>
   >({ code: null, requirements: null });
   const [usagePanelTarget, setUsagePanelTarget] =
     useState<HTMLDivElement | null>(null);
-  const codeTabRefs = useRef<Record<CodePanelTab, HTMLButtonElement | null>>({
-    json: null,
-    usage: null,
-  });
+  const codeTabRefs = useRef<
+    Partial<Record<CodePanelTab, HTMLButtonElement | null>>
+  >({});
 
   useEffect(() => {
     document.title = `${brandName} · Component Workbench`;
@@ -322,7 +328,8 @@ function App() {
       setContractPanelOpen(false);
       return;
     }
-    if (!contractPanelOpen && view === 'code') setCodePanelTab('json');
+    if (!contractPanelOpen && view === 'code')
+      setCodePanelTab(codePanelTabs[0].id);
     setSidePanelView(view);
     setContractPanelMounted(true);
     setContractPanelRendered(true);
@@ -335,7 +342,12 @@ function App() {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
     event.preventDefault();
-    const nextTab = currentTab === 'json' ? 'usage' : 'json';
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const index = codePanelTabs.findIndex((tab) => tab.id === currentTab);
+    const nextTab =
+      codePanelTabs[
+        (index + step + codePanelTabs.length) % codePanelTabs.length
+      ].id;
     setCodePanelTab(nextTab);
     codeTabRefs.current[nextTab]?.focus();
   };
@@ -502,44 +514,41 @@ function App() {
                   aria-label="Component Code Views"
                   className="contract-tabs"
                   role="tablist">
-                  <button
-                    aria-controls="component-json-panel"
-                    aria-selected={codePanelTab === 'json'}
-                    className={
-                      codePanelTab === 'json'
-                        ? 'contract-tab contract-tab-active'
-                        : 'contract-tab'
-                    }
-                    id="component-json-tab"
-                    onClick={() => setCodePanelTab('json')}
-                    onKeyDown={(event) => handleCodeTabKeyDown(event, 'json')}
-                    ref={(element) => {
-                      codeTabRefs.current.json = element;
-                    }}
-                    role="tab"
-                    tabIndex={codePanelTab === 'json' ? 0 : -1}
-                    type="button">
-                    JSON
-                  </button>
-                  <button
-                    aria-controls="component-usage-panel"
-                    aria-selected={codePanelTab === 'usage'}
-                    className={
-                      codePanelTab === 'usage'
-                        ? 'contract-tab contract-tab-active'
-                        : 'contract-tab'
-                    }
-                    id="component-usage-tab"
-                    onClick={() => setCodePanelTab('usage')}
-                    onKeyDown={(event) => handleCodeTabKeyDown(event, 'usage')}
-                    ref={(element) => {
-                      codeTabRefs.current.usage = element;
-                    }}
-                    role="tab"
-                    tabIndex={codePanelTab === 'usage' ? 0 : -1}
-                    type="button">
-                    Usage
-                  </button>
+                  {codePanelTabs.map(({ id, label }) => (
+                    <button
+                      aria-controls={`component-${id}-panel`}
+                      aria-selected={codePanelTab === id}
+                      className={
+                        codePanelTab === id
+                          ? 'contract-tab contract-tab-active'
+                          : 'contract-tab'
+                      }
+                      id={`component-${id}-tab`}
+                      key={id}
+                      onClick={() => setCodePanelTab(id)}
+                      onKeyDown={(event) => handleCodeTabKeyDown(event, id)}
+                      ref={(element) => {
+                        codeTabRefs.current[id] = element;
+                      }}
+                      role="tab"
+                      tabIndex={codePanelTab === id ? 0 : -1}
+                      type="button">
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {/* Contract Tab Content */}
+                <div
+                  aria-labelledby="component-usage-tab"
+                  className="contract-tab-panel"
+                  hidden={codePanelTab !== 'usage'}
+                  id="component-usage-panel"
+                  role="tabpanel"
+                  tabIndex={0}>
+                  <div
+                    className="contract-usage-target"
+                    ref={setUsagePanelTarget}
+                  />
                 </div>
                 <div
                   aria-labelledby="component-json-tab"
@@ -571,18 +580,6 @@ function App() {
                       </code>
                     </pre>
                   </div>
-                </div>
-                <div
-                  aria-labelledby="component-usage-tab"
-                  className="contract-tab-panel"
-                  hidden={codePanelTab !== 'usage'}
-                  id="component-usage-panel"
-                  role="tabpanel"
-                  tabIndex={0}>
-                  <div
-                    className="contract-usage-target"
-                    ref={setUsagePanelTarget}
-                  />
                 </div>
               </>
             )}
