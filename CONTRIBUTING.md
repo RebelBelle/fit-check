@@ -1,6 +1,6 @@
 # Contributing
 
-Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how tokens are named and how changes are versioned.
+Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how tokens, props, and slots are named and how changes are versioned.
 
 ## Token Naming
 
@@ -13,6 +13,13 @@ Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/202
 - **Sizes.** `sm`, `md`, and `lg` are their own segment, never a prefix such as `sm-max-width`. A size comes last in a single-property scale (`radius.md`, `icon-size.md`) and before the property when it groups several (`control.md.height`).
 - **States.** A state follows the property it changes: `border-hover`, `background-hover`. A state alone (`button.primary.hover`) is the hovered background.
 - **Foundation.** Theme files hold seeds and bases (`color.brand.seed`, `space.unit`). Generated scales use numeric steps for colors (`0` to `950`) and size steps for dimensions.
+
+## Props and Slots
+
+These rules decide whether a contract entry with a shared name is a prop or a slot.
+
+- **`label`.** A `label` prop is a string used as an accessible name, such as a tab list's or an icon's name; it may also appear in supporting UI like a tooltip. A `label` slot is the visible label of a form field. Use the prop when no visible label is rendered, and the slot when one is.
+- **Lists.** A list of plain data, such as menu items with a string label, an icon, and callbacks, is an array prop. A list whose entries hold mixed content, such as tabs whose labels and panels can contain other components, is a slot with child definitions, since prop types cannot describe mixed content. Either way the React API takes an `items` prop.
 
 ## Component Versioning
 
