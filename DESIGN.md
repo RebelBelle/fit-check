@@ -35,6 +35,10 @@ typography:
     fontSize: '0.875rem'
     fontWeight: 400
     lineHeight: 1.6
+  body-strong:
+    fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontSize: '0.875rem'
+    fontWeight: 600
   label:
     fontFamily: 'Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '0.8125rem'
@@ -61,10 +65,11 @@ rounded:
   md: '1rem'
   full: '9999px'
 spacing:
-  xs: '0.25rem'
-  sm: '0.5rem'
-  md: '1rem'
-  lg: '1.5rem'
+  '1': '0.25rem'
+  '2': '0.5rem'
+  '3': '0.75rem'
+  '4': '1rem'
+  '6': '1.5rem'
 components:
   button:
     backgroundColor: '{colors.surface}'
@@ -105,6 +110,23 @@ components:
   tab-active:
     textColor: '{colors.sunset-coral-ink}'
     height: '2.5rem'
+  chip:
+    textColor: '{colors.ink-muted}'
+    typography: '{typography.label}'
+    rounded: '{rounded.sm}'
+    padding: '0.5rem 1rem'
+  chip-selected:
+    backgroundColor: '{colors.surface-hover}'
+    textColor: '{colors.ink}'
+    typography: '{typography.label-strong}'
+  side-panel-title:
+    typography: '{typography.title}'
+  list-group:
+    backgroundColor: '{colors.surface}'
+    rounded: '{rounded.sm}'
+  list-group-row:
+    textColor: '{colors.ink}'
+    padding: '0.75rem 1rem'
   panel:
     backgroundColor: '{colors.surface-raised}'
     rounded: '{rounded.md}'
@@ -175,9 +197,9 @@ The scale (50–950) is generated in Sass from the seed by stepping lightness an
 ## Typography
 
 **Interface Font:** Inter (with -apple-system, Segoe UI, system-ui, sans-serif)
-**Mono Font:** DM Mono (with monospace)
+**Mono Font:** DM Mono (with monospace), from `--app-font-family-code`
 
-Two weights only: regular (400) and bold (700), from `--app-font-weight-regular` and `--app-font-weight-bold`.
+Three weights: regular (400), semibold (600) and bold (700), from `--app-font-weight-regular`, `--app-font-weight-semibold` and `--app-font-weight-bold`. Semibold is only for list-row titles that sit beside regular meta text.
 
 **Character:** Inter keeps the bench clean and modern; DM Mono adds a technical, labelled-drawer feel to eyebrows and code. Both are self-hosted through `@fontsource` packages imported in `src/main.tsx`.
 
@@ -186,10 +208,11 @@ Two weights only: regular (400) and bold (700), from `--app-font-weight-regular`
 - **Display** (700, 3rem, 1.15, -0.045em): the page title, one per page.
 - **Title** (700, 1rem): panel and section titles.
 - **Body** (400, 0.875rem, 1.6): descriptions and accessibility notes; intro paragraphs are capped at 60% of the content width (`--app-prose-max-inline-size`).
-- **Label** (400, 0.8125rem): nav links, buttons and unselected segments.
+- **Body Strong** (600, 0.875rem): list-row titles, such as rule titles in the Requirements panel.
+- **Label** (400, 0.8125rem): nav links, buttons, unselected segments and chips, and muted meta lines.
 - **Label Strong** (700, 0.8125rem): control legends and whatever is selected or current: the active nav link, the selected segment, the active tab, the selected menu option.
 - **Eyebrow** (DM Mono 400, 0.8125rem, 0.08em, uppercase for section kickers): sidebar group names and section kickers.
-- **Count** (DM Mono 400, 0.725rem): the numeric badges beside sidebar groups, the only text below 0.8125rem.
+- **Count** (DM Mono 400, 0.725rem): the numeric badges beside sidebar groups, the only text below 0.8125rem. Inline counts and IDs inside chips and list rows use DM Mono at the surrounding label size.
 - **Code** (DM Mono, 0.8125rem, 1.8): code panels.
 
 ### Named Rules
@@ -200,7 +223,7 @@ Two weights only: regular (400) and bold (700), from `--app-font-weight-regular`
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks and the navigation collapses behind a full-width Browse toggle that names the current page, so content leads the screen. Spacing follows a 0.25 / 0.5 / 1 / 1.5rem rhythm. Example pages, Foundations pages, and the Overview share the same structure: breadcrumb, page heading, then sections led by mono eyebrows.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks and the navigation collapses behind a full-width Browse toggle that names the current page, so content leads the screen. Spacing follows a numbered 0.25rem scale: `--app-space-1` (0.25rem), `-2` (0.5rem), `-3` (0.75rem), `-4` (1rem) and `-6` (1.5rem); the number is the multiple of 0.25rem, so new steps slot in without renaming. Use 0.75rem for list-row and compact-container padding, where 0.5rem is cramped and 1rem is loose. Example pages, Foundations pages, and the Overview share the same structure: breadcrumb, page heading, then sections led by mono eyebrows.
 
 ## Elevation & Depth
 
@@ -252,6 +275,18 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 - **Swatches:** a grid of bordered tiles (12rem minimum, 0.5rem corners), each a 3.5rem block of the token's live color over its bold path and DM Mono value in Ink Muted. Groups are separated by 1.5rem.
 - **Rows:** hairline-divided rows pairing the token name and value (10 to 14rem) with a live specimen: a sample sentence in the token's font, weight, or size, or a pill track whose Sunset Coral dot slides at the token's duration on Play Motion.
 - **Theme:** every swatch, specimen, and value renders through the selected product theme; the frame stays in the docs identity.
+
+### Chips
+
+- **Style:** quiet filter chips with no border and no fill at rest: Ink Muted label (0.8125rem) followed by a DM Mono count, 0.5rem corners, 0.5rem × 1rem padding.
+- **Selected:** Surface Hover fill, Ink label, bold. No accent color; chips are filters, not state signals.
+- **Behavior:** a `role="group"` of `aria-pressed` buttons; levels with no items are hidden rather than disabled.
+
+### Side Panels
+
+- **Style:** a 25rem right-hand column with a Title heading (Requirements, Code) and a top-right icon close button.
+- **Requirements header:** the title over a muted summary line, closed by a hairline; the header sticks while the list scrolls, and the filter chips scroll with the list.
+- **Grouped list:** one Surface container per group with 1px Border and 0.5rem corners, under a muted label such as "Must · 9". Rows are hairline-divided full-width buttons (0.75rem × 1rem padding): a semibold title over a muted method line, a DM Mono ID, and a chevron that flips when open. One row is open at a time; its text is a single muted paragraph.
 
 ### Panels
 

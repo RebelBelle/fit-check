@@ -84,17 +84,20 @@ $app-accent-stops: (
   --app-radius-sm: 0.5rem;
   --app-radius-md: 1rem;
   --app-radius-full: 9999px;
+  --app-font-family-code: 'DM Mono', monospace;
   --app-font-size-xs: 0.725rem;
   --app-font-size-sm: 0.8125rem;
   --app-font-size-md: 0.875rem;
   --app-font-size-lg: 1rem;
   --app-font-size-3xl: 3rem;
   --app-font-weight-regular: 400;
+  --app-font-weight-semibold: 600;
   --app-font-weight-bold: 700;
-  --app-space-xs: 0.25rem;
-  --app-space-sm: 0.5rem;
-  --app-space-md: 1rem;
-  --app-space-lg: 1.5rem;
+  --app-space-1: 0.25rem;
+  --app-space-2: 0.5rem;
+  --app-space-3: 0.75rem;
+  --app-space-4: 1rem;
+  --app-space-6: 1.5rem;
   --app-preview-max-inline-size: 40rem;
   --app-prose-max-inline-size: 60%;
   --app-shadow-low:
@@ -210,7 +213,7 @@ p {
   border-bottom: 1px solid var(--app-color-border);
   display: flex;
   justify-content: space-between;
-  padding: 0.75rem 1.5rem;
+  padding: var(--app-space-3) var(--app-space-6);
   position: sticky;
   top: 0;
   z-index: 5;
@@ -240,7 +243,7 @@ p {
 .theme-control {
   align-items: center;
   display: flex;
-  gap: 0.75rem;
+  gap: var(--app-space-3);
 
   &-label {
     color: var(--app-color-ink-subtle);
@@ -283,7 +286,7 @@ p {
 .app-dropdown-trigger {
   align-items: center;
   display: inline-flex;
-  gap: 0.75rem;
+  gap: var(--app-space-3);
   justify-content: space-between;
   min-width: 7rem;
   text-align: left;
@@ -384,17 +387,17 @@ p {
 .side-panel-toggles {
   display: flex;
   flex: 0 0 auto;
-  gap: var(--app-space-sm);
+  gap: var(--app-space-2);
 }
 
 .contract-panel {
   border-left: 1px solid var(--app-color-border);
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-lg);
+  gap: var(--app-space-6);
   min-height: 0;
   min-width: 0;
-  padding: var(--app-space-lg);
+  padding: var(--app-space-6);
   position: sticky;
   top: 0;
 }
@@ -423,7 +426,7 @@ p {
   font-size: var(--app-font-size-sm);
   margin-bottom: -1px;
   min-height: 2.5rem;
-  padding: 0.5rem 0.75rem;
+  padding: var(--app-space-2) var(--app-space-3);
 
   &:hover {
     color: var(--app-color-ink);
@@ -453,8 +456,8 @@ p {
   justify-content: center;
   padding: 0;
   position: absolute;
-  right: var(--app-space-md);
-  top: var(--app-space-md);
+  right: var(--app-space-4);
+  top: var(--app-space-4);
   width: 2rem;
   z-index: 1;
 
@@ -479,10 +482,10 @@ p {
   border-radius: var(--app-radius-sm);
   color: var(--app-color-surface);
   font-size: var(--app-font-size-sm);
-  padding: var(--app-space-xs) var(--app-space-sm);
+  padding: var(--app-space-1) var(--app-space-2);
   position: absolute;
   right: 0;
-  top: calc(100% + var(--app-space-xs));
+  top: calc(100% + var(--app-space-1));
   visibility: hidden;
   white-space: nowrap;
 
@@ -496,158 +499,179 @@ p {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--app-space-lg);
+  gap: var(--app-space-4);
   min-height: 0;
   overflow-y: auto;
 }
 
-.requirements-title {
+// Clears the panel's absolute close button. Stays in view while the list
+// scrolls.
+.requirements-header {
+  background: var(--app-color-page);
+  border-bottom: 1px solid var(--app-color-border);
+  display: grid;
+  gap: var(--app-space-1);
+  padding-block-end: var(--app-space-4);
+  padding-inline-end: var(--app-space-6);
+  position: sticky;
+  top: 0;
+}
+
+// Shared by the Requirements and Code side panels.
+.side-panel-title {
   font-size: var(--app-font-size-lg);
   font-weight: var(--app-font-weight-bold);
   margin: 0;
 }
 
-// Multi-select level filter: Button at rest, the segmented control's
-// selected treatment when pressed. Stays in view while the list scrolls.
-.requirements-filter {
-  background: var(--app-color-page);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--app-space-sm);
-  padding-block: var(--app-space-xs);
-  position: sticky;
-  top: 0;
-  z-index: 1;
+.requirements-summary {
+  color: var(--app-color-ink-muted);
+  font-size: var(--app-font-size-sm);
+  max-inline-size: none;
 }
 
-.filter-chip {
-  align-items: center;
-  display: inline-flex;
-  gap: var(--app-space-xs);
+.requirements-mono {
+  font-family: var(--app-font-family-code);
+}
 
-  svg {
-    height: 0.875rem;
-    width: 0.875rem;
+.requirements-filter {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+// Quiet toggle chip: no fill at rest, a muted fill when pressed. The button is
+// the hit area; the face is the visible chip.
+.app-chip {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--app-color-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: var(--app-font-size-sm);
+  padding: 0;
+
+  &:hover {
+    color: var(--app-color-ink);
   }
 
   &[aria-pressed='true'] {
-    border-color: var(--app-color-accent-ink);
-    color: var(--app-color-accent-ink);
+    color: var(--app-color-ink);
     font-weight: var(--app-font-weight-bold);
+  }
+
+  &:focus-visible {
+    outline: none;
   }
 }
 
-// Reusable empty state: a heading-sized message and an optional action,
-// centred in whatever space its container gives it.
-.empty-state {
+.app-chip-face {
   align-items: center;
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: var(--app-space-md);
-  justify-content: center;
-  text-align: center;
+  border-radius: var(--app-radius-sm);
+  display: inline-flex;
+  gap: var(--app-space-1);
+  padding: var(--app-space-2) var(--app-space-4);
+
+  .app-chip[aria-pressed='true'] & {
+    background: var(--app-color-surface-hover);
+  }
+
+  .app-chip:focus-visible & {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: 2px;
+  }
 }
 
-.empty-state-title {
-  color: var(--app-color-ink);
-  font-size: var(--app-font-size-lg);
-  font-weight: var(--app-font-weight-bold);
+.app-chip-count {
+  font-family: var(--app-font-family-code);
 }
 
-.requirements-level {
-  align-items: center;
-  color: var(--app-color-ink);
-  display: flex;
-  font-family: 'DM Mono', monospace;
+.requirements-group-label {
+  color: var(--app-color-ink-muted);
   font-size: var(--app-font-size-sm);
   font-weight: var(--app-font-weight-regular);
-  gap: var(--app-space-sm);
-  letter-spacing: 0.08em;
-  margin: 0 0 var(--app-space-sm);
-}
-
-// Matches the sidebar count badges.
-.requirements-count {
-  background: color-mix(
-    in oklab,
-    var(--app-color-accent-soft) 55%,
-    var(--app-color-surface)
-  );
-  border-radius: var(--app-radius-sm);
-  color: var(--app-color-accent-ink);
-  font-size: var(--app-font-size-xs);
-  letter-spacing: normal;
-  margin-left: auto;
-  padding: var(--app-space-xs);
+  margin: 0 0 var(--app-space-2);
 }
 
 .requirements-list {
-  display: grid;
-  gap: var(--app-space-sm);
+  background: var(--app-color-surface);
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
   list-style: none;
   margin: 0;
+  overflow: hidden;
   padding: 0;
 }
 
-.requirement {
-  background: var(--app-color-surface-raised);
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
-  box-shadow: var(--app-shadow-low);
+.requirement + .requirement {
+  border-top: 1px solid var(--app-color-border);
+}
+
+// Row spacing matches the sidebar navigation items.
+.requirement-row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--app-color-ink);
+  cursor: pointer;
   display: grid;
-  gap: var(--app-space-sm);
-  padding: var(--app-space-md);
-}
+  font: inherit;
+  gap: var(--app-space-2);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: var(--app-space-3) var(--app-space-4);
+  text-align: left;
+  width: 100%;
 
-.requirement:focus-visible {
-  outline: 2px solid var(--app-color-focus);
-  outline-offset: 2px;
-}
+  &:hover {
+    background: var(--app-color-surface-hover);
+  }
 
-.requirement-heading {
-  align-items: baseline;
-  display: flex;
-  gap: var(--app-space-sm);
-  justify-content: space-between;
+  &:focus-visible {
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: -2px;
+  }
 
-  strong {
-    color: var(--app-color-ink);
-    font-size: var(--app-font-size-md);
+  svg {
+    block-size: var(--app-space-4);
+    color: var(--app-color-ink-muted);
+    inline-size: var(--app-space-4);
+    transition: transform var(--app-duration-fast) ease;
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(180deg);
   }
 }
 
-.requirement-id {
-  color: var(--app-color-ink-subtle);
-  flex: 0 0 auto;
-  font-family: 'DM Mono', monospace;
-  font-size: var(--app-font-size-sm);
-}
-
-.requirement-statement {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-md);
-  line-height: 1.55;
-  margin: 0;
-  max-inline-size: none;
-}
-
-.requirement-check {
-  border-top: 1px solid var(--app-color-border);
-  color: var(--app-color-ink-muted);
+.requirement-text {
   display: grid;
-  font-size: var(--app-font-size-sm);
-  gap: var(--app-space-xs);
-  margin: 0;
-  max-inline-size: none;
-  padding-top: var(--app-space-sm);
+  gap: var(--app-space-1);
 }
 
-.requirement-check-label {
-  color: var(--app-color-ink-subtle);
-  font-family: 'DM Mono', monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.requirement-title {
+  font-size: var(--app-font-size-md);
+  font-weight: var(--app-font-weight-semibold);
+}
+
+.requirement-method {
+  color: var(--app-color-ink-muted);
+  font-size: var(--app-font-size-sm);
+}
+
+.requirement-id {
+  color: var(--app-color-ink-muted);
+  font-size: var(--app-font-size-sm);
+}
+
+.requirement-body {
+  padding: 0 var(--app-space-4) var(--app-space-2);
+
+  p {
+    color: var(--app-color-ink-muted);
+    font-size: var(--app-font-size-sm);
+    max-inline-size: none;
+  }
 }
 
 .contract-tab-panel {
@@ -697,7 +721,8 @@ p {
     animation-duration: 1ms;
   }
 
-  .sidebar-menu-toggle svg {
+  .sidebar-menu-toggle svg,
+  .requirement-row svg {
     transition: none;
   }
 }
@@ -733,20 +758,20 @@ p {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: var(--app-space-md);
+  padding: var(--app-space-4);
   position: sticky;
   top: 0;
 }
 
 .sidebar-nav-group {
-  gap: var(--app-space-xs);
+  gap: var(--app-space-1);
 }
 
 // Shown only on small screens, where it collapses the navigation list.
 .sidebar-menu-toggle {
   align-items: center;
   display: none;
-  gap: var(--app-space-sm);
+  gap: var(--app-space-2);
 
   svg {
     block-size: 1rem;
@@ -756,7 +781,7 @@ p {
   }
 
   &[aria-expanded='true'] {
-    margin-block-end: var(--app-space-sm);
+    margin-block-end: var(--app-space-2);
 
     svg {
       transform: rotate(180deg);
@@ -783,11 +808,11 @@ p {
 .side-nav-list {
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-xs);
+  gap: var(--app-space-1);
 }
 
 .nav-sublist {
-  padding-inline-start: var(--app-space-md);
+  padding-inline-start: var(--app-space-4);
 }
 
 .nav-item,
@@ -797,9 +822,9 @@ p {
   color: var(--app-color-ink-muted);
   display: flex;
   font-size: var(--app-font-size-sm);
-  gap: var(--app-space-sm);
+  gap: var(--app-space-2);
   min-height: 2rem;
-  padding: var(--app-space-sm);
+  padding: var(--app-space-2);
   text-decoration: none;
   transition:
     background-color 150ms ease,
@@ -843,10 +868,10 @@ p {
   );
   border-radius: var(--app-radius-sm);
   color: var(--app-color-accent-ink);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-xs);
   margin-left: auto;
-  padding: var(--app-space-xs);
+  padding: var(--app-space-1);
 }
 
 .main-content {
@@ -860,7 +885,7 @@ p {
   min-width: 0;
   outline: none;
   overflow: hidden;
-  padding: var(--app-space-lg);
+  padding: var(--app-space-6);
 }
 
 .breadcrumbs {
@@ -869,7 +894,7 @@ p {
   color: var(--app-color-ink-subtle);
   display: flex;
   font-size: var(--app-font-size-sm);
-  gap: var(--app-space-sm);
+  gap: var(--app-space-2);
 }
 
 .page-intro {
@@ -882,8 +907,8 @@ p {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--app-space-lg);
-  margin-top: var(--app-space-lg);
+  gap: var(--app-space-6);
+  margin-top: var(--app-space-6);
   min-height: 0;
   min-width: 0;
   overflow-y: auto;
@@ -907,7 +932,7 @@ p {
 
 .playground {
   display: grid;
-  gap: var(--app-space-lg);
+  gap: var(--app-space-6);
   grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.85fr);
 
   &-canvas {
@@ -974,7 +999,7 @@ p {
   &-actions {
     align-items: center;
     display: flex;
-    gap: var(--app-space-sm);
+    gap: var(--app-space-2);
   }
 }
 
@@ -1051,7 +1076,7 @@ p {
   padding: 0;
 
   + .control-group {
-    padding-top: var(--app-space-md);
+    padding-top: var(--app-space-4);
   }
 
   legend {
@@ -1169,7 +1194,7 @@ p {
     white-space: pre-wrap;
 
     code {
-      font-family: 'DM Mono', monospace;
+      font-family: var(--app-font-family-code);
       font-size: var(--app-font-size-sm);
       line-height: 1.8;
     }
@@ -1194,7 +1219,7 @@ p {
 
 .code-language {
   color: oklch(68% 0.015 255deg);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
 }
 
@@ -1231,11 +1256,11 @@ p {
 .section-kicker {
   color: var(--app-color-ink-subtle);
   display: block;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
   font-weight: unset;
   letter-spacing: 0.08em;
-  margin-bottom: var(--app-space-md);
+  margin-bottom: var(--app-space-4);
   text-transform: uppercase;
 }
 
@@ -1243,7 +1268,7 @@ p {
 // dividers between rows, no surface.
 .spec-intro {
   color: var(--app-color-ink-muted);
-  margin: 0 0 var(--app-space-sm);
+  margin: 0 0 var(--app-space-2);
 }
 
 .spec-sheet {
@@ -1253,9 +1278,9 @@ p {
 .spec-row {
   border-top: 1px solid var(--app-color-border);
   display: grid;
-  gap: var(--app-space-xs) var(--app-space-lg);
+  gap: var(--app-space-1) var(--app-space-6);
   grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
-  padding: var(--app-space-md) 0;
+  padding: var(--app-space-4) 0;
 
   &:last-child {
     border-bottom: 1px solid var(--app-color-border);
@@ -1270,7 +1295,7 @@ p {
 
 .spec-label {
   color: var(--app-color-ink-subtle);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1289,10 +1314,10 @@ p {
   color: var(--app-color-ink-subtle);
   display: flex;
   flex-wrap: wrap;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
-  gap: var(--app-space-xs) var(--app-space-md);
-  margin-top: var(--app-space-xs);
+  gap: var(--app-space-1) var(--app-space-4);
+  margin-top: var(--app-space-1);
 }
 
 .spec-tag {
@@ -1321,14 +1346,14 @@ p {
 }
 
 .overview-nav-link {
-  margin-bottom: var(--app-space-md);
+  margin-bottom: var(--app-space-4);
 }
 
 .overview-panel {
   background: var(--app-color-surface-raised);
   border-radius: var(--app-radius-md);
   box-shadow: var(--app-shadow-panel);
-  padding: var(--app-space-md);
+  padding: var(--app-space-4);
 }
 
 .overview-component-link {
@@ -1336,8 +1361,8 @@ p {
   border-radius: var(--app-radius-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-xs);
-  padding: var(--app-space-md);
+  gap: var(--app-space-1);
+  padding: var(--app-space-4);
   text-decoration: none;
   transition:
     background-color 150ms ease,
@@ -1372,7 +1397,7 @@ p {
 
   .contract-panel {
     grid-column: 2;
-    margin: 0.75rem 0.75rem 0.75rem 0;
+    margin: var(--app-space-3) var(--app-space-3) var(--app-space-3) 0;
     position: static;
   }
 }
@@ -1405,7 +1430,7 @@ p {
   }
 
   .topbar-actions {
-    gap: var(--app-space-sm);
+    gap: var(--app-space-2);
   }
 
   .theme-control-label {
@@ -1424,7 +1449,7 @@ p {
 
   .contract-panel {
     height: min(36rem, 70vh);
-    margin: 0.75rem;
+    margin: var(--app-space-3);
   }
 
   .workbench-contract-closing .contract-panel {
@@ -1466,11 +1491,11 @@ p {
   }
 
   .side-nav-list {
-    gap: var(--app-space-xs);
+    gap: var(--app-space-1);
   }
 
   .nav-sublist {
-    gap: var(--app-space-xs);
+    gap: var(--app-space-1);
   }
 
   .component-purpose {
@@ -1486,9 +1511,9 @@ p {
 .token-grid,
 .token-list {
   display: grid;
-  gap: var(--app-space-sm);
+  gap: var(--app-space-2);
   list-style: none;
-  margin: var(--app-space-sm) 0 var(--app-space-lg);
+  margin: var(--app-space-2) 0 var(--app-space-6);
   padding: 0;
 }
 
@@ -1510,7 +1535,7 @@ p {
 }
 
 .token-swatch .token-name {
-  padding: var(--app-space-sm);
+  padding: var(--app-space-2);
 }
 
 .token-name {
@@ -1522,7 +1547,7 @@ p {
 
 .token-value {
   color: var(--app-color-ink-muted);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-xs);
   overflow-wrap: anywhere;
 }
@@ -1531,9 +1556,9 @@ p {
   align-items: center;
   border-block-end: 1px solid var(--app-color-border);
   display: grid;
-  gap: var(--app-space-md);
+  gap: var(--app-space-4);
   grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
-  padding-block: var(--app-space-sm);
+  padding-block: var(--app-space-2);
 }
 
 .token-specimen {

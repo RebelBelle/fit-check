@@ -3,9 +3,9 @@
   background-image: repeating-linear-gradient(
     135deg,
     var(--app-color-border) 0,
-    var(--app-color-border) var(--app-space-xs),
-    var(--app-color-surface-raised) var(--app-space-xs),
-    var(--app-color-surface-raised) var(--app-space-sm)
+    var(--app-color-border) var(--app-space-1),
+    var(--app-color-surface-raised) var(--app-space-1),
+    var(--app-color-surface-raised) var(--app-space-2)
   );
   border: var(--product-control-border-width) solid var(--app-color-border);
   border-radius: var(--product-radius-sm);

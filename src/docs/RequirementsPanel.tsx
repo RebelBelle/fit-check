@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import type { Requirement } from './requirements';
 
 // Requirement text is Markdown; render its `code` spans as code.
@@ -9,10 +9,22 @@ const withInlineCode = (text: string) =>
     .map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
 
 const requirementLevels: Requirement['level'][] = ['MUST', 'SHOULD', 'COULD'];
+type LevelFilter = Requirement['level'] | 'ALL';
 
-// Lists a component's cited rules by level, with a multi-select level filter.
-// Keyed by component, so the filter resets on every component.
-// A focus request shows that rule's level, then moves focus to the rule.
+const titleCase = (level: LevelFilter) =>
+  level.charAt(0) + level.slice(1).toLowerCase();
+
+// "Checked by" names automated checks, _Manual_ checks, or both.
+const checkMethod = (checkedBy: string) => {
+  if (/^not yet audited/i.test(checkedBy)) return 'Not yet audited';
+  if (!/\bManual\b/.test(checkedBy)) return 'Automated';
+  return /^Manual\b/.test(checkedBy) ? 'Manual' : 'Automated + manual';
+};
+
+// Lists a component's cited rules grouped by level, with a single-select
+// level filter and one expanded rule at a time. Keyed by component, so the
+// filter and open rule reset on every component. A focus request shows and
+// opens that rule, then moves focus to it.
 export function RequirementsPanel({
   rules,
   focusRequest,
@@ -20,17 +32,28 @@ export function RequirementsPanel({
   rules: Requirement[];
   focusRequest?: { id: string } | null;
 }) {
-  const [shownLevels, setShownLevels] = useState(
-    () => new Set<Requirement['level']>(requirementLevels),
+  const [filter, setFilter] = useState<LevelFilter>('ALL');
+  const rulesByLevel = requirementLevels
+    .map(
+      (level) => [level, rules.filter((rule) => rule.level === level)] as const,
+    )
+    .filter(([, levelRules]) => levelRules.length);
+  const visibleGroups = rulesByLevel.filter(
+    ([level]) => filter === 'ALL' || filter === level,
   );
-  // A new focus request shows its rule's level during render, so the rule is
-  // in the DOM when the effect moves focus to it.
+  const [openId, setOpenId] = useState<string | null>(
+    () => visibleGroups[0]?.[1][0]?.id ?? null,
+  );
+  // A new focus request shows and opens its rule during render, so the rule
+  // is in the DOM when the effect moves focus to it.
   const [seenFocusRequest, setSeenFocusRequest] = useState(focusRequest);
   if (focusRequest !== seenFocusRequest) {
     setSeenFocusRequest(focusRequest);
     const level = rules.find((rule) => rule.id === focusRequest?.id)?.level;
-    if (level && !shownLevels.has(level))
-      setShownLevels(new Set(shownLevels).add(level));
+    if (level) {
+      if (filter !== 'ALL' && filter !== level) setFilter(level);
+      setOpenId(focusRequest!.id);
+    }
   }
   const handledFocusRequest = useRef<{ id: string } | null>(null);
   useEffect(() => {
@@ -38,87 +61,94 @@ export function RequirementsPanel({
     handledFocusRequest.current = focusRequest;
     document.getElementById(`requirement-${focusRequest.id}`)?.focus();
   }, [focusRequest]);
-  const rulesByLevel = requirementLevels.map(
-    (level) => [level, rules.filter((rule) => rule.level === level)] as const,
-  );
-  const visibleGroups = rulesByLevel.filter(
-    ([level, levelRules]) => shownLevels.has(level) && levelRules.length,
-  );
-  const toggleLevel = (level: Requirement['level']) =>
-    setShownLevels((current) => {
-      const next = new Set(current);
-      if (!next.delete(level)) next.add(level);
-      return next;
-    });
+
+  const selectFilter = (next: LevelFilter) => {
+    setFilter(next);
+    const firstGroup = rulesByLevel.find(
+      ([level]) => next === 'ALL' || next === level,
+    );
+    setOpenId(firstGroup?.[1][0]?.id ?? null);
+  };
+  const manualCount = rules.filter((rule) =>
+    /manual/i.test(checkMethod(rule.checkedBy)),
+  ).length;
+  const chips: [LevelFilter, number][] = [
+    ['ALL', rules.length],
+    ...rulesByLevel.map(
+      ([level, levelRules]) =>
+        [level, levelRules.length] as [LevelFilter, number],
+    ),
+  ];
 
   return (
     <div className="requirements-panel">
-      <h2 className="requirements-title">Requirements</h2>
+      <header className="requirements-header">
+        <h2 className="side-panel-title">Requirements</h2>
+        <p className="requirements-summary">
+          {rules.length} {rules.length === 1 ? 'rule' : 'rules'} · {manualCount}{' '}
+          {manualCount === 1 ? 'includes' : 'include'} a manual check
+        </p>
+      </header>
       <div
-        aria-label="Filter by Level"
+        aria-label="Filter by level"
         className="requirements-filter"
         role="group">
-        {rulesByLevel.map(([level, levelRules]) => {
-          const pressed = levelRules.length > 0 && shownLevels.has(level);
-          return (
-            <button
-              aria-pressed={pressed}
-              className="btn filter-chip"
-              disabled={levelRules.length === 0}
-              key={level}
-              onClick={() => toggleLevel(level)}
-              // The name carries the count with its noun, e.g. "MUST 9 rules".
-              aria-label={`${level} ${levelRules.length} ${levelRules.length === 1 ? 'rule' : 'rules'}`}
-              type="button">
-              {pressed && <Check aria-hidden="true" />}
-              {level} {levelRules.length}
-            </button>
-          );
-        })}
-      </div>
-      {visibleGroups.length === 0 ? (
-        <div className="empty-state">
-          <p className="empty-state-title">No requirements found</p>
+        {chips.map(([level, count]) => (
           <button
-            className="btn"
-            onClick={() => setShownLevels(new Set(requirementLevels))}
+            aria-pressed={filter === level}
+            // The name carries the count with its noun, e.g. "Must 9 rules".
+            aria-label={`${titleCase(level)} ${count} ${count === 1 ? 'rule' : 'rules'}`}
+            className="app-chip"
+            key={level}
+            onClick={() => selectFilter(level)}
             type="button">
-            Reset Filters
+            <span className="app-chip-face">
+              {titleCase(level)}
+              <span className="app-chip-count">{count}</span>
+            </span>
           </button>
-        </div>
-      ) : (
-        visibleGroups.map(([level, levelRules]) => (
-          <section aria-labelledby={`requirements-${level}`} key={level}>
-            <h3 className="requirements-level" id={`requirements-${level}`}>
-              <span>{level}</span>
-              <span className="requirements-count">
-                {String(levelRules.length).padStart(2, '0')}
-              </span>
-            </h3>
-            <ul className="requirements-list">
-              {levelRules.map((rule) => (
-                <li
-                  className="requirement"
-                  id={`requirement-${rule.id}`}
-                  key={rule.id}
-                  tabIndex={-1}>
-                  <div className="requirement-heading">
-                    <strong>{rule.title}</strong>
-                    <span className="requirement-id">{rule.id}</span>
+        ))}
+      </div>
+      {visibleGroups.map(([level, levelRules]) => (
+        <section aria-labelledby={`requirements-${level}`} key={level}>
+          <h3 className="requirements-group-label" id={`requirements-${level}`}>
+            {titleCase(level)} · {levelRules.length}
+          </h3>
+          <ul className="requirements-list">
+            {levelRules.map((rule) => {
+              const open = openId === rule.id;
+              return (
+                <li className="requirement" key={rule.id}>
+                  <button
+                    aria-controls={`requirement-${rule.id}-text`}
+                    aria-expanded={open}
+                    className="requirement-row"
+                    id={`requirement-${rule.id}`}
+                    onClick={() => setOpenId(open ? null : rule.id)}
+                    type="button">
+                    <span className="requirement-text">
+                      <span className="requirement-title">{rule.title}</span>
+                      <span className="requirement-method">
+                        {checkMethod(rule.checkedBy)}
+                      </span>
+                    </span>
+                    <span className="requirement-id requirements-mono">
+                      {rule.id}
+                    </span>
+                    <ChevronDown aria-hidden="true" />
+                  </button>
+                  <div
+                    className="requirement-body"
+                    hidden={!open}
+                    id={`requirement-${rule.id}-text`}>
+                    <p>{withInlineCode(rule.statement)}</p>
                   </div>
-                  <p className="requirement-statement">
-                    {withInlineCode(rule.statement)}
-                  </p>
-                  <p className="requirement-check">
-                    <span className="requirement-check-label">Checked by</span>
-                    {withInlineCode(rule.checkedBy)}
-                  </p>
                 </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

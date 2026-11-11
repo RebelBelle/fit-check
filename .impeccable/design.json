@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T19:39:10Z",
+  "generatedAt": "2026-11-11T06:39:38+00:00",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -118,9 +118,13 @@
         "displayName": "Body",
         "purpose": "Descriptions and accessibility notes; intro paragraphs capped at 60% of the content width."
       },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "List-row titles beside regular meta text, such as rule titles in the Requirements panel."
+      },
       "label": {
         "displayName": "Label",
-        "purpose": "Nav links, buttons and unselected segments."
+        "purpose": "Nav links, buttons, unselected segments and chips, and muted meta lines."
       },
       "label-strong": {
         "displayName": "Label Strong",
@@ -221,6 +225,22 @@
       "description": "Grouped documentation links with a mono eyebrow and coral count.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Components\"><div class=\"ds-nav-top\"><span class=\"ds-eyebrow\">Components</span><span class=\"ds-count\">17</span></div><a class=\"ds-nav-link\" href=\"#\">Avatar</a><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"page\"><span class=\"ds-dot\"></span>Button</a><a class=\"ds-nav-link\" href=\"#\">Card</a></nav>",
       "css": ".ds-nav { background: oklch(95.5% 0.008 255deg); display: flex; flex-direction: column; gap: 0.25rem; padding: 1.5rem; width: 13.5rem; } .ds-nav-top { align-items: center; display: flex; padding: 0 0.5rem 1rem; } .ds-eyebrow { color: var(--app-color-ink-subtle, oklch(51% 0.012 255deg)); font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; } .ds-count { background: oklch(96.8% 0.016 35deg); border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font: 400 0.725rem 'DM Mono', monospace; margin-left: auto; padding: 0.25rem; } .ds-nav-link { align-items: center; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); display: flex; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; gap: 0.5rem; min-height: 2rem; padding: 0.5rem; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-link:hover, .ds-nav-link-active { background: oklch(93% 0.008 255deg); color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-nav-link-active { font-weight: 700; } .ds-dot { background: var(--app-color-accent-500, oklch(66% 0.22 32deg)); border-radius: var(--app-radius-full, 9999px); height: 0.35rem; width: 0.35rem; } .ds-nav-link:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quiet single-select filter chip with a mono count; selected chips get a neutral fill, never the accent.",
+      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Filter by level\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">All <span class=\"ds-chip-count\">11</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Must <span class=\"ds-chip-count\">9</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Should <span class=\"ds-chip-count\">2</span></button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; } .ds-chip { align-items: center; background: transparent; border: 0; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; display: inline-flex; font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; gap: var(--app-space-1, 0.25rem); padding: var(--app-space-2, 0.5rem) var(--app-space-4, 1rem); } .ds-chip:hover { color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-chip[aria-pressed=\"true\"] { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); color: var(--app-color-ink, oklch(24% 0.018 260deg)); font-weight: 700; } .ds-chip:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; } .ds-chip-count { font-family: var(--app-font-family-code, \"DM Mono\", monospace); }"
+    },
+    {
+      "name": "Requirement List",
+      "kind": "custom",
+      "refersTo": "list-group",
+      "description": "Grouped accordion list in the Requirements side panel: one bordered container per level, hairline-divided rows, one row open at a time.",
+      "html": "<p class=\"ds-list-label\">Must · 2</p><ul class=\"ds-list\"><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Native semantics</span><span class=\"ds-list-meta\">Automated + manual</span></span><span class=\"ds-list-id\">A11Y-01</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button><p class=\"ds-list-body\">Components must use the native element for a native role and add ARIA only where no native element exists.</p></li><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Accessible names</span><span class=\"ds-list-meta\">Automated</span></span><span class=\"ds-list-id\">A11Y-02</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></li></ul>",
+      "css": ".ds-list-label { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; margin: 0 0 var(--app-space-2, 0.5rem); } .ds-list { background: var(--app-color-surface, oklch(99.5% 0.003 255deg)); border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); list-style: none; margin: 0; overflow: hidden; padding: 0; } .ds-list li + li { border-top: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); } .ds-list-row { align-items: center; background: transparent; border: 0; color: var(--app-color-ink, oklch(24% 0.018 260deg)); cursor: pointer; display: grid; font-family: \"Inter Variable\", Inter, system-ui, sans-serif; gap: var(--app-space-2, 0.5rem); grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--app-space-3, 0.75rem) var(--app-space-4, 1rem); text-align: left; width: 100%; } .ds-list-row:hover { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); } .ds-list-row:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: -2px; } .ds-list-row svg { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); transition: transform 150ms ease; } .ds-list-row[aria-expanded=\"true\"] svg { transform: rotate(180deg); } .ds-list-text { display: grid; gap: var(--app-space-1, 0.25rem); } .ds-list-title { font-size: 0.875rem; font-weight: 600; } .ds-list-meta, .ds-list-id { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font-size: 0.8125rem; } .ds-list-id { font-family: var(--app-font-family-code, \"DM Mono\", monospace); } .ds-list-body { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; margin: 0; padding: 0 var(--app-space-4, 1rem) var(--app-space-2, 0.5rem); }"
     },
     {
       "name": "Panel",

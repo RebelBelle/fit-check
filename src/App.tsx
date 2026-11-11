@@ -561,6 +561,7 @@ function App() {
               />
             ) : (
               <>
+                <h2 className="side-panel-title">Code</h2>
                 <div
                   aria-label="Component Code Views"
                   className="contract-tabs"
