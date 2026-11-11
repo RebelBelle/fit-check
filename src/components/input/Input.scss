@@ -26,6 +26,20 @@
   }
 }
 
+// Group fieldsets drop their native box. A floated legend is no longer the
+// fieldset's rendered legend, so it joins the grid and takes the form gap.
+fieldset.form-group {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+
+  > legend {
+    float: inline-start;
+    padding: 0;
+  }
+}
+
 .form-label {
   color: var(--product-form-label-foreground);
   font-size: var(--form-label-font-size);

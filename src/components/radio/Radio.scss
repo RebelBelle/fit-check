@@ -121,17 +121,6 @@
   outline: var(--product-control-focus-width) solid var(--product-control-focus);
 }
 
-.form-radio-group {
-  border: 0;
-  margin: 0;
-  min-inline-size: 0;
-  padding: 0;
-
-  > legend {
-    margin-block-end: var(--product-form-gap);
-  }
-}
-
 .form-radio-group .form-radio::before {
   display: none;
 }
