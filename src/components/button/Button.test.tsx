@@ -1,6 +1,21 @@
+// @vitest-environment jsdom
+import { act, type ReactElement } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
-import { Button } from './Button';
+import { Pencil } from 'lucide-react';
+import { describe, expect, it, vi } from 'vitest';
+import { Icon } from '../icon';
+import { Button, IconButton } from './Button';
+
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+const render = (element: ReactElement) => {
+  const container = document.body.appendChild(document.createElement('div'));
+  act(() => createRoot(container).render(element));
+  return container.querySelector('button')!;
+};
 
 describe('Button loading state', () => {
   it('keeps the active variant and label while showing a busy spinner', () => {
@@ -24,5 +39,82 @@ describe('Button loading state', () => {
 
     expect(markup).toContain('disabled=""');
     expect(markup).not.toContain('aria-busy="true"');
+  });
+});
+
+describe('Button accessibility', () => {
+  it('renders a native button that defaults to type button', () => {
+    const button = render(<Button>Save changes</Button>);
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.type).toBe('button');
+  });
+
+  it('takes its accessible name from its visible label', () => {
+    const button = render(<Button>Save changes</Button>);
+    expect(button.textContent).toBe('Save changes');
+    expect(button.hasAttribute('aria-label')).toBe(false);
+    expect(button.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('sets aria-busy, keeps its label, and ignores activation while loading', () => {
+    const onClick = vi.fn();
+    const button = render(
+      <Button loading onClick={onClick}>
+        Save changes
+      </Button>,
+    );
+    act(() => button.click());
+
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.textContent).toBe('Save changes');
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('hides the loading spinner and a beside-label Icon from assistive technology', () => {
+    const button = render(
+      <Button icon={<Icon icon={Pencil} />} loading>
+        Edit
+      </Button>,
+    );
+    const icons = [...button.querySelectorAll('svg')];
+
+    expect(icons).toHaveLength(2);
+    for (const icon of icons) {
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+});
+
+describe('Button Icon accessibility', () => {
+  const iconButton = (props: { loading?: boolean } = {}) =>
+    render(
+      <IconButton label="Edit project" {...props}>
+        <Icon icon={Pencil} />
+      </IconButton>,
+    );
+
+  it('renders a native button', () => {
+    const button = iconButton();
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.type).toBe('button');
+  });
+
+  it('names the button with its required label', () => {
+    expect(iconButton().getAttribute('aria-label')).toBe('Edit project');
+  });
+
+  it('does not add the tooltip as a description', () => {
+    expect(iconButton().hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('keeps the icon and loading spinner decorative and the label as its name', () => {
+    const button = iconButton({ loading: true });
+    const icons = [...button.querySelectorAll('svg')];
+
+    expect(button.getAttribute('aria-label')).toBe('Edit project');
+    expect(icons).toHaveLength(2);
+    for (const icon of icons) {
+      expect(icon.getAttribute('aria-hidden')).toBe('true');
+    }
   });
 });

@@ -119,11 +119,15 @@ Behavior:
 
 Accessibility:
 
-- Must have an accessible name through its content or naming attributes.
-- Keyboard focus must be visibly indicated.
-- Disabled buttons must expose and honor disabled state.
-- Loading exposes aria-busy=true and keeps the visible label available as the button's accessible name.
-- Supports keyboard activation using Enter and Space.
+- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button`.
+- Accessible Name: Takes its accessible name from its visible label. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › takes its accessible name from its visible label`.
+- Disabled State: Disabled buttons use the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button loading state › keeps an explicitly disabled button disabled`.
+- Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.
+- Decorative Icons: The loading spinner and an Icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: Variant boundaries and the focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Target Size: The smallest size is 32px tall, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
@@ -183,11 +187,13 @@ Behavior:
 
 Accessibility:
 
-- Uses a native button with aria-label set from the required label prop.
-- Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.
-- Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.
-- The tooltip repeats the label visually and is not added as a description, so screen readers announce the name once.
-- Pass a decorative Icon without a label; the button's required label provides the accessible name.
+- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button`.
+- Required Label: The required label prop sets aria-label, so the icon-only button always has a name. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › names the button with its required label`.
+- One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
+- Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Target Size: Always renders at the medium size, a 40px square, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
@@ -736,10 +742,10 @@ Behavior:
 
 Accessibility:
 
-- Without a label, the icon is hidden from assistive technology with aria-hidden=true.
-- With a label, the icon is exposed as role=img with the label as its accessible name.
-- A label, the icon's accessible name, is required when the icon stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative.
-- Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative.
+- Decorative by Default: Without a label, the icon is hidden from assistive technology with aria-hidden=true. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › is decorative and medium by default`.
+- Labelled Icon: With a label, the icon is exposed as role=img with the label as its accessible name. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › exposes a labelled icon as an image with its label`.
+- Meaningful Icons: Give a label to an icon that stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative. Meets `A11Y-14`; verified by manual check.
+- Interactive Icons: Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative. Meets `A11Y-14`; verified by manual check.
 
 Composition:
 
@@ -756,6 +762,8 @@ Layout:
 
 - Icon does not shrink inside flex layouts.
 - Color inherits from surrounding text through currentColor.
+
+Requirements: `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `icon-size.sm`, `icon-size.md`, `icon-size.lg`
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Button Icon",
   "purpose": "Triggers an action through an icon-only native button with a required accessible label.",
   "useInstead": [
@@ -98,11 +98,73 @@
     "The Tooltip wrapper positions its content relative to the button and viewport."
   ],
   "a11y": [
-    "Uses a native button with aria-label set from the required label prop.",
-    "Supports native button keyboard activation with Enter and Space and provides a visible focus indicator.",
-    "Loading exposes aria-busy=true and retains the required accessible label while showing a decorative spinner.",
-    "The tooltip repeats the label visually and is not added as a description, so screen readers announce the name once.",
-    "Pass a decorative Icon without a label; the button's required label provides the accessible name."
+    {
+      "id": "native-button",
+      "label": "Native Button",
+      "claim": "Renders a native button, so Enter and Space activate it.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button"
+      }
+    },
+    {
+      "id": "required-label",
+      "label": "Required Label",
+      "claim": "The required label prop sets aria-label, so the icon-only button always has a name.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/button/Button.test.tsx › Button Icon accessibility › names the button with its required label"
+      }
+    },
+    {
+      "id": "one-announcement",
+      "label": "One Announcement",
+      "claim": "The tooltip repeats the label visually and is not added as a description, so the name is announced once.",
+      "meets": ["A11Y-12"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description"
+      }
+    },
+    {
+      "id": "decorative-icon",
+      "label": "Decorative Icon",
+      "claim": "The icon inside is decorative and the label names the button, including while a decorative loading spinner shows.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "target-size",
+      "label": "Target Size",
+      "claim": "Always renders at the medium size, a 40px square, above the 24px minimum target.",
+      "meets": ["A11Y-07"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Transitions and the loading animation are removed under prefers-reduced-motion: reduce.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Icon",
   "purpose": "Renders an SVG icon at a token-defined size, decorative by default, in the current text color.",
   "useInstead": [
@@ -20,13 +20,17 @@
       "name": "icon",
       "description": "SVG icon component to render, such as an icon from the project's icon library.",
       "required": true,
-      "type": { "component": true }
+      "type": {
+        "component": true
+      }
     },
     {
       "name": "size",
       "description": "Selects the icon size.",
       "required": false,
-      "type": { "enum": ["sm", "md", "lg"] },
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
       "default": "md"
     },
     {
@@ -46,11 +50,46 @@
     "Color inherits from surrounding text through currentColor."
   ],
   "a11y": [
-    "Without a label, the icon is hidden from assistive technology with aria-hidden=true.",
-    "With a label, the icon is exposed as role=img with the label as its accessible name.",
-    "A label, the icon's accessible name, is required when the icon stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative.",
-    "Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative."
+    {
+      "id": "decorative-default",
+      "label": "Decorative by Default",
+      "claim": "Without a label, the icon is hidden from assistive technology with aria-hidden=true.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/icon/Icon.test.tsx › Icon › is decorative and medium by default"
+      }
+    },
+    {
+      "id": "labelled-icon",
+      "label": "Labelled Icon",
+      "claim": "With a label, the icon is exposed as role=img with the label as its accessible name.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/icon/Icon.test.tsx › Icon › exposes a labelled icon as an image with its label"
+      }
+    },
+    {
+      "id": "meaningful-icons",
+      "label": "Meaningful Icons",
+      "claim": "Give a label to an icon that stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "interactive-icons",
+      "label": "Interactive Icons",
+      "claim": "Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
+  "requirements": ["A11Y-14"],
   "tokens": ["icon-size.sm", "icon-size.md", "icon-size.lg"],
   "composition": [
     "Button Icon, Button, Dropdown, Dialog, Select, and Avatar render their icons through Icon."

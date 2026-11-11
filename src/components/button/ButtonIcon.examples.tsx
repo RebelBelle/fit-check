@@ -101,7 +101,6 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
 const iconButtonExample: ExampleModule = {
   title: buttonIconContract.name,
   description: buttonIconContract.purpose,
-  accessibility: buttonIconContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(buttonIconContract, playground),
   Example: IconButtonExample,
 };
