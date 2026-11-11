@@ -3,7 +3,10 @@ import { Check, ChevronDown, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
+import { JsonCode } from './docs/JsonCode';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
+import { NewComponentForm, NewComponentPage } from './docs/NewComponent';
+import { emptyDraft, newComponentSlug } from './docs/newComponentDraft';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -18,54 +21,6 @@ import {
   type ProductTheme,
 } from './theming/types';
 import './App.scss';
-
-function highlightJsonLine(line: string) {
-  const parts = line.split(
-    /("(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}[\],:])/g,
-  );
-
-  return parts.map((part, index) => {
-    if (!part) return null;
-
-    if (part.startsWith('"')) {
-      const isKey = parts.slice(index + 1).find((nextPart) => nextPart.trim());
-
-      return (
-        <span
-          className={isKey === ':' ? 'code-attribute' : 'code-string'}
-          key={index}>
-          {part}
-        </span>
-      );
-    }
-
-    if (/^-?\d/.test(part)) {
-      return (
-        <span className="code-number" key={index}>
-          {part}
-        </span>
-      );
-    }
-
-    if (/^(true|false|null)$/.test(part)) {
-      return (
-        <span className="code-component" key={index}>
-          {part}
-        </span>
-      );
-    }
-
-    if (/^[{}[\],:]$/.test(part)) {
-      return (
-        <span className="code-muted" key={index}>
-          {part}
-        </span>
-      );
-    }
-
-    return part;
-  });
-}
 
 const foundationPages: (ExampleModule & { slug: string })[] = [
   {
@@ -256,6 +211,7 @@ const verificationTags = {
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
+  const [draft, setDraft] = useState(emptyDraft);
   const [exampleReset, setExampleReset] = useState(0);
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
   const [contractPanelMounted, setContractPanelMounted] = useState(false);
@@ -281,7 +237,11 @@ function App() {
 
     const onHashChange = () => {
       const next = readHash();
-      if (next === '' || examples.some((example) => example.slug === next)) {
+      if (
+        next === '' ||
+        next === newComponentSlug ||
+        examples.some((example) => example.slug === next)
+      ) {
         setSlug(next);
       }
     };
@@ -296,15 +256,19 @@ function App() {
     ({ category }) => category === (active.category ?? 'component'),
   )!.label;
   const isOverview = slug === '';
-  const activeContract = isOverview
-    ? null
-    : (componentContractsByExampleSlug[active.slug] ?? null);
+  const isDraft = slug === newComponentSlug;
+  const activeContract =
+    isOverview || isDraft
+      ? null
+      : (componentContractsByExampleSlug[active.slug] ?? null);
   const activeContractJson = activeContract
     ? JSON.stringify(activeContract, null, 2)
     : '';
   const isContractPage = activeContract !== null;
-  const workbenchClassName =
-    isContractPage && contractPanelMounted
+  // The draft page always shows its form in the side panel.
+  const workbenchClassName = isDraft
+    ? 'workbench workbench-contract-open'
+    : isContractPage && contractPanelMounted
       ? contractPanelOpen
         ? 'workbench workbench-contract-open'
         : 'workbench workbench-contract-closing'
@@ -373,6 +337,12 @@ function App() {
           <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
+          <a
+            aria-current={isDraft ? 'page' : undefined}
+            className="btn"
+            href={`#${newComponentSlug}`}>
+            New Component
+          </a>
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
             <AppDropdown
@@ -390,7 +360,9 @@ function App() {
 
       <div className={workbenchClassName}>
         <DocumentationNavigation
-          activeSlug={isOverview ? '' : active.slug}
+          activeSlug={
+            isOverview ? '' : isDraft ? newComponentSlug : active.slug
+          }
           examples={examples}
           theme={theme}
         />
@@ -398,6 +370,8 @@ function App() {
         <main id="main-content" className="main-content" tabIndex={-1}>
           {isOverview ? (
             <OverviewPage examples={examples} theme={theme} />
+          ) : isDraft ? (
+            <NewComponentPage draft={draft} />
           ) : (
             <>
               <div className="page-intro">
@@ -517,6 +491,11 @@ function App() {
             </>
           )}
         </main>
+        {isDraft && (
+          <aside aria-label="New Component Form" className="contract-panel">
+            <NewComponentForm draft={draft} onChange={setDraft} />
+          </aside>
+        )}
         {activeContract && contractPanelRendered && (
           <aside
             aria-label={
@@ -608,29 +587,11 @@ function App() {
                   id="component-json-panel"
                   role="tabpanel"
                   tabIndex={0}>
-                  <div className="code-panel contract-json-card">
-                    <div className="code-heading">
-                      <span>
-                        <span className="code-mark" aria-hidden="true">
-                          ⌘
-                        </span>{' '}
-                        Contract
-                      </span>
-                      <span className="code-language">JSON</span>
-                    </div>
-                    <pre>
-                      <code>
-                        {activeContractJson
-                          .split('\n')
-                          .map((line, index, lines) => (
-                            <span key={index}>
-                              {highlightJsonLine(line)}
-                              {index < lines.length - 1 ? '\n' : ''}
-                            </span>
-                          ))}
-                      </code>
-                    </pre>
-                  </div>
+                  <JsonCode
+                    className="contract-json-card"
+                    json={activeContractJson}
+                    title="Contract"
+                  />
                 </div>
               </>
             )}

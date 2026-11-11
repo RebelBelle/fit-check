@@ -81,10 +81,3 @@
 
 - Add to `DECISIONS.md` only for decisions that change the project's overall direction. Do not log individual components, tokens, fixes, or per-commit choices. Ask first if unsure.
 - Keep entries to 1-2 general lines, with no specific brand names.
-
-## Commits
-
-- One line of comma-separated changes, present tense, imperative mood. Most important changes only.
-- No type prefixes or tags (`feat:`, `fix:`, `@feat`).
-- Example: `Add user authentication, fix login timeout bug, update readme instructions`
-- Add a short "why" only when the change would otherwise be unclear. Example: `Pin bundler to 0.1, version 0.2 introduces a severe memory leak. This is a temp stopgap`

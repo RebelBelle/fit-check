@@ -1042,7 +1042,8 @@ p {
   }
 }
 
-.inspector-reset {
+// Icon-only docs button with a hover tooltip, shared through @extend.
+%icon-button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -1106,6 +1107,10 @@ p {
     transform: translateY(0);
     visibility: visible;
   }
+}
+
+.inspector-reset {
+  @extend %icon-button;
 }
 
 .control-group {
@@ -1260,6 +1265,20 @@ p {
   color: oklch(68% 0.015 255deg);
   font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
+  margin-inline-start: auto;
+}
+
+// Copy icon on the dark code heading, recolored from the shared icon button.
+.code-copy {
+  @extend %icon-button;
+
+  color: oklch(76% 0.015 255deg);
+  margin-inline-start: var(--app-space-2);
+
+  &:hover:not(:disabled) {
+    background: oklch(35% 0.02 260deg);
+    color: oklch(92% 0.01 255deg);
+  }
 }
 
 .code-muted {
@@ -1282,7 +1301,9 @@ p {
   color: oklch(82% 0.1 75deg);
 }
 
-.missing-example {
+// Also the New Component draft page's empty states.
+.missing-example,
+.draft-empty {
   background: var(--app-color-surface);
   border: 1px dashed var(--app-color-border-strong);
   border-radius: var(--app-radius-sm);
@@ -1672,5 +1693,114 @@ p {
 
   .overview-component-link:active {
     transform: translateY(0) scale(0.98);
+  }
+}
+
+// New Component form in the draft page's side panel.
+.app-shell {
+  a.btn {
+    text-decoration: none;
+  }
+
+  // Panel and empty-state text use the full width, not the prose measure.
+  .new-component-form,
+  .draft-empty {
+    --app-prose-max-inline-size: none;
+  }
+
+  .new-component-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-4);
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  // Form sections space their heading, fields, and rows evenly.
+  .new-component-form section {
+    display: grid;
+    gap: var(--app-space-3);
+
+    .section-kicker {
+      margin: 0;
+    }
+
+    > .btn {
+      justify-self: start;
+    }
+  }
+
+  .new-component-header {
+    display: grid;
+    gap: var(--app-space-1);
+  }
+
+  .new-component-field {
+    display: grid;
+    gap: var(--app-space-1);
+
+    label,
+    .new-component-label {
+      font-size: var(--app-font-size-sm);
+      font-weight: var(--app-font-weight-semibold);
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--app-color-surface);
+      border: 1px solid var(--app-color-border-strong);
+      border-radius: var(--app-radius-sm);
+      color: var(--app-color-ink);
+      font: inherit;
+      font-size: var(--app-font-size-sm);
+      inline-size: 100%;
+      padding: var(--app-space-2) var(--app-space-3);
+
+      &:focus-visible {
+        outline: 2px solid var(--app-color-focus);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .new-component-hint {
+    color: var(--app-color-ink-muted);
+    font-size: var(--app-font-size-sm);
+    margin: 0;
+  }
+
+  .new-component-row {
+    border: 1px solid var(--app-color-border);
+    border-radius: var(--app-radius-sm);
+    display: grid;
+    gap: var(--app-space-3);
+    margin: 0;
+    padding: var(--app-space-3) var(--app-space-4);
+
+    legend {
+      font-size: var(--app-font-size-sm);
+      font-weight: var(--app-font-weight-bold);
+      padding-inline: var(--app-space-1);
+    }
+  }
+
+  .new-component-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-space-1);
+  }
+
+  .new-component-pair {
+    display: grid;
+    gap: var(--app-space-3);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .new-component-check {
+    align-items: center;
+    display: flex;
+    font-size: var(--app-font-size-sm);
+    gap: var(--app-space-2);
   }
 }
