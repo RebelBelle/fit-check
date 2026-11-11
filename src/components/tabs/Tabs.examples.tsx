@@ -60,7 +60,6 @@ function TabsExample({ theme }: { theme: ProductTheme }) {
 const tabsExample: ExampleModule = {
   title: tabsContract.name,
   description: tabsContract.purpose,
-  accessibility: tabsContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(tabsContract, playground),
   Example: TabsExample,
 };

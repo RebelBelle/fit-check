@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Tooltip",
   "purpose": "Shows supplementary text for a trigger on pointer hover or keyboard focus.",
   "useInstead": [
@@ -62,10 +62,75 @@
     "Disables the entrance animation when reduced motion is preferred."
   ],
   "a11y": [
-    "Gives the tooltip role=tooltip and associates its generated id with the trigger through aria-describedby, preserving any existing described-by ids.",
-    "Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.",
-    "The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently.",
-    "When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is not announced twice."
+    {
+      "id": "describes-trigger",
+      "label": "Describes Trigger",
+      "claim": "Gives the tooltip role=tooltip and links its id to the trigger through aria-describedby, keeping any existing described-by ids.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › keeps existing described-by ids alongside its own"
+      }
+    },
+    {
+      "id": "opens-on-focus",
+      "label": "Opens on Focus",
+      "claim": "Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.",
+      "meets": ["A11Y-06"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › opens on focus and describes the trigger"
+      }
+    },
+    {
+      "id": "escape",
+      "label": "Escape",
+      "claim": "Escape hides the tooltip without moving focus, until hover and focus both end.",
+      "meets": ["A11Y-06"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › dismisses on Escape without moving focus, until focus restarts"
+      }
+    },
+    {
+      "id": "hoverable",
+      "label": "Hoverable",
+      "claim": "Stays open while the pointer moves from the trigger onto the tooltip, and closes once hover ends.",
+      "meets": ["A11Y-06"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › stays open while the pointer moves onto it, and closes after hover ends"
+      }
+    },
+    {
+      "id": "not-a-name",
+      "label": "Not a Name",
+      "claim": "Describes the trigger but never names it; the trigger must be named on its own.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › leaves the trigger's accessible name to the trigger"
+      }
+    },
+    {
+      "id": "one-announcement",
+      "label": "One Announcement",
+      "claim": "When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is announced once.",
+      "meets": ["A11Y-12"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › does not repeat the trigger name as its description"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, the tooltip fades in place instead of growing.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
   "requirements": [
     "A11Y-06",

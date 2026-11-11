@@ -91,7 +91,6 @@ function DropdownExample({ theme }: { theme: ProductTheme }) {
 const dropdownExample: ExampleModule = {
   title: dropdownContract.name,
   description: dropdownContract.purpose,
-  accessibility: dropdownContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(dropdownContract, playground),
   Example: DropdownExample,
 };

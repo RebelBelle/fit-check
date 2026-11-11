@@ -63,7 +63,6 @@ function DialogExample({ theme }: { theme: ProductTheme }) {
 const dialogExample: ExampleModule = {
   title: dialogContract.name,
   description: dialogContract.purpose,
-  accessibility: dialogContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(dialogContract, playground),
   Example: DialogExample,
 };

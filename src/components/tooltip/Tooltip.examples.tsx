@@ -42,7 +42,6 @@ function TooltipExample({ theme }: { theme: ProductTheme }) {
 const tooltipExample: ExampleModule = {
   title: tooltipContract.name,
   description: tooltipContract.purpose,
-  accessibility: tooltipContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(tooltipContract, playground),
   Example: TooltipExample,
 };

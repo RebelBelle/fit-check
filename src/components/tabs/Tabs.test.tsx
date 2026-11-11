@@ -61,6 +61,15 @@ describe('Tabs conformance', () => {
     expect(tabs[1].disabled).toBe(true);
   });
 
+  it('makes every panel focusable', () => {
+    render();
+    const panels = [
+      ...document.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+    ];
+    expect(panels.length).toBeGreaterThan(0);
+    expect(panels.every((panel) => panel.tabIndex === 0)).toBe(true);
+  });
+
   it('keeps only the selected tab in the tab sequence', () => {
     const tabs = render();
     expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1]);

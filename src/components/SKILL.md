@@ -476,10 +476,14 @@ Behavior:
 
 Accessibility:
 
-- Uses the native modal dialog element and labels it with its visible heading.
-- Confirm dialogs use alertdialog semantics and describe the dialog with its body content.
-- Confirm dialogs move initial focus to Cancel; native modal behavior contains focus and returns it to the invoking element when closed.
-- The default close control has the accessible name Close Dialog; Escape closes either variant and triggers onClose.
+- Native Dialog: Uses the native modal dialog element, labelled by its visible heading. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › uses a native dialog labelled by its visible heading`.
+- Heading Level: Renders the title as an h2; a modal starts its own outline, so the level is fixed rather than configurable. Meets `A11Y-15`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › renders the title as a level-two heading`.
+- Confirm Semantics: Confirm dialogs use alertdialog semantics and are described by their body content. Meets `A11Y-01`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › gives a confirm dialog alertdialog semantics described by its body`.
+- Initial Focus: Confirm dialogs move initial focus to Cancel, the least destructive action. Meets `A11Y-10`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › moves initial focus to Cancel in a confirm dialog`.
+- Close Button: The default close control is a native button named Close Dialog, with a decorative icon. Meets `A11Y-02`, `A11Y-14`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › names the close button Close Dialog and keeps its icon decorative`.
+- Close Callback: Closing the dialog, by any route, calls onClose. Meets `A11Y-10`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › calls onClose when the close button closes the dialog`.
+- Native Modal Behavior: The native modal moves focus inside when it opens, keeps it there, closes on Escape, and returns focus to the element that opened it. Meets `A11Y-10`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the dialog fades without moving or blurring. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
@@ -539,10 +543,16 @@ Behavior:
 
 Accessibility:
 
-- Uses a native button trigger with aria-haspopup=menu, aria-expanded, and an accessible label.
-- Labels the menu with the trigger label and exposes menu items as native buttons with role=menuitem; disabled items use the native disabled attribute.
-- Supports ArrowUp and ArrowDown to move among enabled items, Home and End to move to the first and last enabled items, and ArrowRight to open a submenu.
-- In a submenu, ArrowLeft or Escape returns focus to its parent item; Escape from the main menu closes it and returns focus to the trigger.
+- Trigger: Uses a native button trigger with aria-haspopup=menu, aria-expanded, and an accessible name. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › uses a native button trigger with menu popup state and a name`.
+- Menu Items: Labels the menu with the trigger label and exposes items as native buttons with role=menuitem; disabled items use the native disabled attribute. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › labels the menu and exposes items as native menuitem buttons with native disabled`.
+- Arrow Keys: ArrowUp and ArrowDown move among enabled items and wrap; Home and End jump to the first and last enabled items. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › moves among enabled items with arrows, Home, and End`.
+- Submenus: ArrowRight opens a submenu; ArrowLeft or Escape returns focus to its parent item. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › opens a submenu with ArrowRight and returns to its parent with ArrowLeft or Escape`.
+- Escape: Escape from the main menu closes it and returns focus to the trigger. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › closes on Escape from the main menu and returns focus to the trigger`.
+- Decorative Icons: Item icons and the trigger chevron are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › hides item icons and the trigger chevron from assistive technology`.
+- Trigger Focus: The trigger shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Item Focus: Menu items show keyboard focus with the hover background, not a focus ring. Verified by manual check.
+- Target Size: The trigger is at least 32px tall and menu items are at least 24px tall. Meets `A11Y-07`; verified by nothing yet (unverified).
+- Reduced Motion: Under prefers-reduced-motion: reduce, menus fade in place instead of growing from the trigger. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
@@ -1130,11 +1140,13 @@ Behavior:
 
 Accessibility:
 
-- Uses a tablist named by the required label prop, with native buttons carrying tab roles.
-- Associates every tab and panel with generated IDs through aria-controls and aria-labelledby.
-- Exposes selection with aria-selected, places only the selected tab in the tab sequence, and marks disabled tabs with the native disabled attribute.
-- Supports Left and Right Arrow, Home, and End navigation; arrow navigation wraps and skips disabled tabs.
-- Uses native button keyboard activation and gives each panel tabIndex=0.
+- Tab List: Uses a tablist named by the required label prop, with native buttons carrying tab roles, each linked to its panel through aria-controls and aria-labelledby; disabled tabs use the native disabled attribute. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › names the tab list and links every tab to its panel`.
+- Tab Sequence: Exposes selection with aria-selected and places only the selected tab in the tab sequence. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › keeps only the selected tab in the tab sequence`.
+- Arrow Keys: Left and Right Arrow move and wrap, skipping disabled tabs; Home and End jump to the ends. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › moves with arrows, wraps, skips disabled tabs, and jumps with Home and End`.
+- Panel Focus: Every panel has tabIndex=0, so keyboard users can reach panel content after the tab list. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › makes every panel focusable`.
+- Focus Indicator: Tabs and panels show a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The selected indicator and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Reduced Motion: The selected indicator moves without sliding under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
@@ -1260,10 +1272,13 @@ Behavior:
 
 Accessibility:
 
-- Gives the tooltip role=tooltip and associates its generated id with the trigger through aria-describedby, preserving any existing described-by ids.
-- Opens when the trigger receives keyboard focus as well as on non-touch pointer hover.
-- The tooltip describes the trigger but does not provide its accessible name; the trigger must be named independently.
-- When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is not announced twice.
+- Describes Trigger: Gives the tooltip role=tooltip and links its id to the trigger through aria-describedby, keeping any existing described-by ids. Verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › keeps existing described-by ids alongside its own`.
+- Opens on Focus: Opens when the trigger receives keyboard focus as well as on non-touch pointer hover. Meets `A11Y-06`; verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › opens on focus and describes the trigger`.
+- Escape: Escape hides the tooltip without moving focus, until hover and focus both end. Meets `A11Y-06`; verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › dismisses on Escape without moving focus, until focus restarts`.
+- Hoverable: Stays open while the pointer moves from the trigger onto the tooltip, and closes once hover ends. Meets `A11Y-06`; verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › stays open while the pointer moves onto it, and closes after hover ends`.
+- Not a Name: Describes the trigger but never names it; the trigger must be named on its own. Verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › leaves the trigger's accessible name to the trigger`.
+- One Announcement: When the content matches the trigger's aria-label, the tooltip is not added to aria-describedby, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/tooltip/Tooltip.test.tsx › Tooltip conformance › does not repeat the trigger name as its description`.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the tooltip fades in place instead of growing. Meets `A11Y-13`; verified by manual check.
 
 Composition:
 
