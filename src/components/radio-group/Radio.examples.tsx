@@ -73,7 +73,6 @@ const radioExample: ExampleModule = {
   title: radioGroupContract.name,
   group: 'Form',
   description: radioGroupContract.purpose,
-  accessibility: radioGroupContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(radioGroupContract, playground),
   Example: RadioExample,
 };

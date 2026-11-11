@@ -53,7 +53,6 @@ const checkboxExample: ExampleModule = {
   title: checkboxContract.name,
   group: 'Form',
   description: checkboxContract.purpose,
-  accessibility: checkboxContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(checkboxContract, playground),
   Example: CheckboxExample,
 };

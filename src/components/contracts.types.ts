@@ -127,7 +127,6 @@ const isA11yClaim = (value: unknown): value is ContractA11yClaim =>
   typeof value.label === 'string' &&
   typeof value.claim === 'string' &&
   isStringArray(value.meets) &&
-  value.meets.length > 0 &&
   isClaimVerification(value.verifiedBy) &&
   Object.keys(value).every((key) =>
     ['id', 'label', 'claim', 'meets', 'verifiedBy'].includes(key),

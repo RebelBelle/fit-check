@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Checkbox",
   "purpose": "Provides a native checkbox with a visible label and optional hint or error content.",
   "useInstead": [
@@ -111,10 +111,120 @@
     "The selected size changes the indicator size and the shared form label and message sizing."
   ],
   "a11y": [
-    "Renders a native checkbox and associates its visible label through the supplied or generated id.",
-    "Uses native checkbox keyboard, required, disabled, and form behavior.",
-    "Shows a visible focus ring for keyboard focus-visible.",
-    "A truthy hint or error is connected through aria-describedby and announced by a polite live region; a truthy error also exposes aria-invalid=true."
+    {
+      "id": "native-checkbox",
+      "label": "Native Checkbox",
+      "claim": "Renders a native checkbox, keeping native keyboard, required, disabled, and form behavior.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › renders a native checkbox"
+      }
+    },
+    {
+      "id": "visible-label",
+      "label": "Visible Label",
+      "claim": "Associates its visible label with the input through the supplied or generated id.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › names the checkbox with its visible label"
+      }
+    },
+    {
+      "id": "required-field",
+      "label": "Required Field",
+      "claim": "A standalone required checkbox uses the native required attribute.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › uses native required on a standalone checkbox"
+      }
+    },
+    {
+      "id": "required-marker",
+      "label": "Required Marker",
+      "claim": "The visible required asterisk is hidden from assistive technology.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "scripts/component-rules.test.ts › required markers are hidden from assistive technology"
+      }
+    },
+    {
+      "id": "error-state",
+      "label": "Error State",
+      "claim": "A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › marks errors invalid and links them in a polite live region"
+      }
+    },
+    {
+      "id": "hint",
+      "label": "Hint",
+      "claim": "A truthy hint is linked with aria-describedby in the same polite live region, without marking the checkbox invalid.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › links a hint without marking the checkbox invalid"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "boundary-contrast",
+      "label": "Boundary Contrast",
+      "claim": "The box border, checkmark, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "target-size",
+      "label": "Target Size",
+      "claim": "The label wraps the box, so the whole row is the target, at least 24px tall at every size.",
+      "meets": ["A11Y-07"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, the fill and checkmark fade in place instead of moving or drawing.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "forced-colors",
+      "label": "Forced Colors",
+      "claim": "The box border, checkmark, and focus ring stay visible under forced-colors: active.",
+      "meets": ["A11Y-18"],
+      "verifiedBy": {
+        "type": "unverified"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",

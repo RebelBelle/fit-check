@@ -320,10 +320,18 @@ Behavior:
 
 Accessibility:
 
-- Renders a native checkbox and associates its visible label through the supplied or generated id.
-- Uses native checkbox keyboard, required, disabled, and form behavior.
-- Shows a visible focus ring for keyboard focus-visible.
-- A truthy hint or error is connected through aria-describedby and announced by a polite live region; a truthy error also exposes aria-invalid=true.
+- Native Checkbox: Renders a native checkbox, keeping native keyboard, required, disabled, and form behavior. Meets `A11Y-01`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › renders a native checkbox`.
+- Visible Label: Associates its visible label with the input through the supplied or generated id. Meets `A11Y-02`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › names the checkbox with its visible label`.
+- Required Field: A standalone required checkbox uses the native required attribute. Meets `A11Y-08`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › uses native required on a standalone checkbox`.
+- Required Marker: The visible required asterisk is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › marks errors invalid and links them in a polite live region`.
+- Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the checkbox invalid. Meets `A11Y-09`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › links a hint without marking the checkbox invalid`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The box border, checkmark, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Target Size: The label wraps the box, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the fill and checkmark fade in place instead of moving or drawing. Meets `A11Y-13`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
+- Forced Colors: The box border, checkmark, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
 
 Composition:
 
@@ -403,11 +411,14 @@ Behavior:
 
 Accessibility:
 
-- The required legend prop supplies the fieldset label; provide meaningful visible text.
-- Child Checkbox items require labels associated with their native checkbox inputs.
-- Uses native checkbox inputs for required, disabled, and checked states; exposes group errors with aria-invalid.
-- Hint or error text is connected to the fieldset with aria-describedby and announced through a polite live region.
-- Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size.
+- Group Legend: Uses a fieldset whose required legend prop names the group. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/checkbox-group/CheckboxGroup.test.tsx › Checkbox Group conformance › names the group with its legend in a fieldset`.
+- Option Labels: Each child Checkbox labels its own native checkbox input. Meets `A11Y-02`; verified by test `src/components/checkbox-group/CheckboxGroup.test.tsx › Checkbox Group conformance › labels each option's native checkbox`.
+- Required Group: Required means at least one option: every option carries native required until one is checked. Meets `A11Y-08`; verified by test `src/components/checkbox-group/CheckboxGroup.test.tsx › Checkbox Group conformance › requires every option natively until one is checked`.
+- Required Marker: The visible required asterisk beside the legend is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/checkbox-group/CheckboxGroup.test.tsx › Checkbox Group conformance › marks the fieldset invalid and links an error in a polite live region`.
+- Disabled State: Disabled uses the fieldset's native disabled attribute, which disables every option. Meets `A11Y-01`; verified by test `src/components/checkbox-group/CheckboxGroup.test.tsx › Checkbox Group conformance › uses the fieldset's native disabled attribute`.
+- Target Size: Each option row is at least 24px tall, so every input keeps a 24px target zone at every size. Meets `A11Y-07`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
 
@@ -887,12 +898,19 @@ Behavior:
 
 Accessibility:
 
-- Uses a fieldset with a legend to name the group; each Radio label is associated with its native input.
-- Child radios share the required group name, preserving native radio selection and keyboard behavior.
-- Applies native disabled and required states to the radio controls; the required marker beside the legend is hidden from assistive technology.
-- Associates a truthy hint or error with the fieldset through aria-describedby; the message container uses aria-live=polite.
-- A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling.
-- Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size.
+- Group Legend: Uses a fieldset whose required legend prop names the group. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › names the group with its legend in a fieldset`.
+- Option Labels: Each Radio label is associated with its native radio input. Meets `A11Y-02`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › labels each radio's native input`.
+- Shared Name: Child radios share the group name, keeping native single selection and arrow-key behavior. Meets `A11Y-01`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › gives every radio the group name`.
+- Required Field: Required applies the native required attribute to every radio. Meets `A11Y-08`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › uses native required on every radio`.
+- Required Marker: The visible required asterisk beside the legend is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › marks the fieldset invalid and links an error in a polite live region`.
+- Disabled State: Disabled uses the fieldset's native disabled attribute, which disables every radio. Meets `A11Y-01`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › uses the fieldset's native disabled attribute`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The radio border, selected dot, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Target Size: Each option row is at least 24px tall, so every input keeps a 24px target zone at every size. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the selected dot fades in place instead of moving. Meets `A11Y-13`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
+- Forced Colors: The radio border, selected dot, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
 
 Composition:
 
@@ -1037,12 +1055,16 @@ Behavior:
 
 Accessibility:
 
-- Uses a visible label wrapping and labeling the native checkbox input.
-- Exposes switch semantics and checked state through role=switch on the native checkbox.
-- Supports native checkbox keyboard interaction, including toggling with Space.
-- Keeps the native checkbox focusable and shows a visible focus indicator on the track for focus-visible.
-- The decorative track and thumb are hidden from assistive technology.
-- A hint is linked to the switch with aria-describedby; the message container uses aria-live=polite.
+- Switch Role: Exposes switch semantics with role=switch on a native checkbox, keeping native Space toggling and checked state. Meets `A11Y-01`; verified by test `src/components/switch/Switch.test.tsx › Switch conformance › uses a native checkbox with role switch`.
+- Visible Label: A visible label wraps and names the native input. Meets `A11Y-02`; verified by test `src/components/switch/Switch.test.tsx › Switch conformance › names the switch with its visible label`.
+- Decorative Track: The track and thumb are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/switch/Switch.test.tsx › Switch conformance › hides the decorative track and thumb from assistive technology`.
+- Hint: A hint is linked with aria-describedby in a polite live region. Verified by test `src/components/switch/Switch.test.tsx › Switch conformance › links a hint in a polite live region`.
+- Focus Indicator: Shows a :focus-visible ring on the track, built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The track, thumb, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Target Size: The label wraps the track, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the thumb moves without sliding; only the track color fades. Meets `A11Y-13`; verified by manual check.
+- Hint Text: Hint text comes from the consumer and should follow the UI text rules. Meets `A11Y-17`; verified by manual check.
+- Forced Colors: The track, thumb, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
 
 Composition:
 
@@ -1062,7 +1084,7 @@ Layout:
 - The labelPosition variant reverses their visual order when set to start.
 - The size variant scales the label text and switch track and thumb dimensions.
 
-Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 

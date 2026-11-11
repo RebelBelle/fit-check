@@ -93,7 +93,10 @@ function formatClaim(claim) {
       : claim.verifiedBy.type === 'manual'
         ? 'manual check'
         : 'nothing yet (unverified)';
-  return `- ${claim.label}: ${claim.claim} Meets ${claim.meets.map((id) => `\`${id}\``).join(', ')}; verified by ${verification}.`;
+  const meets = claim.meets.length
+    ? `Meets ${claim.meets.map((id) => `\`${id}\``).join(', ')}; verified`
+    : 'Verified';
+  return `- ${claim.label}: ${claim.claim} ${meets} by ${verification}.`;
 }
 
 function renderChildDefinition(child, indent = '  ') {

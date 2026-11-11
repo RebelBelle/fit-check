@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Radio Group",
   "purpose": "Collects one selection from a labeled set of radio options.",
   "useInstead": ["Use Checkbox Group when users may select multiple options."],
@@ -170,12 +170,130 @@
     "Vertical orientation stacks options; horizontal orientation places them in a wrapping row."
   ],
   "a11y": [
-    "Uses a fieldset with a legend to name the group; each Radio label is associated with its native input.",
-    "Child radios share the required group name, preserving native radio selection and keyboard behavior.",
-    "Applies native disabled and required states to the radio controls; the required marker beside the legend is hidden from assistive technology.",
-    "Associates a truthy hint or error with the fieldset through aria-describedby; the message container uses aria-live=polite.",
-    "A truthy error exposes aria-invalid on the fieldset. Radio controls have visible focus styling.",
-    "Each option row is at least 24px tall, so every input keeps a 24px target zone (WCAG 2.5.8) at every size."
+    {
+      "id": "group-legend",
+      "label": "Group Legend",
+      "claim": "Uses a fieldset whose required legend prop names the group.",
+      "meets": ["A11Y-01", "A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › names the group with its legend in a fieldset"
+      }
+    },
+    {
+      "id": "option-labels",
+      "label": "Option Labels",
+      "claim": "Each Radio label is associated with its native radio input.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › labels each radio's native input"
+      }
+    },
+    {
+      "id": "shared-name",
+      "label": "Shared Name",
+      "claim": "Child radios share the group name, keeping native single selection and arrow-key behavior.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › gives every radio the group name"
+      }
+    },
+    {
+      "id": "required-field",
+      "label": "Required Field",
+      "claim": "Required applies the native required attribute to every radio.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › uses native required on every radio"
+      }
+    },
+    {
+      "id": "required-marker",
+      "label": "Required Marker",
+      "claim": "The visible required asterisk beside the legend is hidden from assistive technology.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "scripts/component-rules.test.ts › required markers are hidden from assistive technology"
+      }
+    },
+    {
+      "id": "error-state",
+      "label": "Error State",
+      "claim": "A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › marks the fieldset invalid and links an error in a polite live region"
+      }
+    },
+    {
+      "id": "disabled-state",
+      "label": "Disabled State",
+      "claim": "Disabled uses the fieldset's native disabled attribute, which disables every radio.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › uses the fieldset's native disabled attribute"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "boundary-contrast",
+      "label": "Boundary Contrast",
+      "claim": "The radio border, selected dot, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "target-size",
+      "label": "Target Size",
+      "claim": "Each option row is at least 24px tall, so every input keeps a 24px target zone at every size.",
+      "meets": ["A11Y-07"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, the selected dot fades in place instead of moving.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "forced-colors",
+      "label": "Forced Colors",
+      "claim": "The radio border, selected dot, and focus ring stay visible under forced-colors: active.",
+      "meets": ["A11Y-18"],
+      "verifiedBy": {
+        "type": "unverified"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",

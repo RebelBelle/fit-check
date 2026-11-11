@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Switch",
   "purpose": "Toggles a setting on or off using a labeled native checkbox with switch semantics.",
   "useInstead": [
@@ -91,12 +91,100 @@
     "The size variant scales the label text and switch track and thumb dimensions."
   ],
   "a11y": [
-    "Uses a visible label wrapping and labeling the native checkbox input.",
-    "Exposes switch semantics and checked state through role=switch on the native checkbox.",
-    "Supports native checkbox keyboard interaction, including toggling with Space.",
-    "Keeps the native checkbox focusable and shows a visible focus indicator on the track for focus-visible.",
-    "The decorative track and thumb are hidden from assistive technology.",
-    "A hint is linked to the switch with aria-describedby; the message container uses aria-live=polite."
+    {
+      "id": "switch-role",
+      "label": "Switch Role",
+      "claim": "Exposes switch semantics with role=switch on a native checkbox, keeping native Space toggling and checked state.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/switch/Switch.test.tsx › Switch conformance › uses a native checkbox with role switch"
+      }
+    },
+    {
+      "id": "visible-label",
+      "label": "Visible Label",
+      "claim": "A visible label wraps and names the native input.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/switch/Switch.test.tsx › Switch conformance › names the switch with its visible label"
+      }
+    },
+    {
+      "id": "decorative-track",
+      "label": "Decorative Track",
+      "claim": "The track and thumb are hidden from assistive technology.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/switch/Switch.test.tsx › Switch conformance › hides the decorative track and thumb from assistive technology"
+      }
+    },
+    {
+      "id": "hint",
+      "label": "Hint",
+      "claim": "A hint is linked with aria-describedby in a polite live region.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/switch/Switch.test.tsx › Switch conformance › links a hint in a polite live region"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "Shows a :focus-visible ring on the track, built from the shared focus tokens.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "boundary-contrast",
+      "label": "Boundary Contrast",
+      "claim": "The track, thumb, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "target-size",
+      "label": "Target Size",
+      "claim": "The label wraps the track, so the whole row is the target, at least 24px tall at every size.",
+      "meets": ["A11Y-07"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, the thumb moves without sliding; only the track color fades.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "hint-text",
+      "label": "Hint Text",
+      "claim": "Hint text comes from the consumer and should follow the UI text rules.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "forced-colors",
+      "label": "Forced Colors",
+      "claim": "The track, thumb, and focus ring stay visible under forced-colors: active.",
+      "meets": ["A11Y-18"],
+      "verifiedBy": {
+        "type": "unverified"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",
@@ -105,6 +193,7 @@
     "A11Y-05",
     "A11Y-07",
     "A11Y-13",
+    "A11Y-14",
     "A11Y-17",
     "A11Y-18",
     "BEH-02",
