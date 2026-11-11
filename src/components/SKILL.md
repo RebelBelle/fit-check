@@ -248,11 +248,10 @@ Behavior:
 
 Accessibility:
 
-- Card is a non-interactive container and does not add an interactive role or landmark.
-- A provided title is rendered as a level-three heading.
-- CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology.
-- Renders the title as an h3 by default; set headingLevel so the title fits the page's heading outline without skipping levels.
-- Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable.
+- Plain Container: Card is a non-interactive container and adds no interactive role or landmark. Verified by test `src/components/card/Card.test.tsx › Card conformance › renders a plain container with no interactive role or landmark`.
+- Heading Level: Renders a provided title as an h3 by default; set headingLevel so it fits the page outline without skipping levels. Meets `A11Y-15`; verified by test `src/components/card/Card.test.tsx › Card conformance › renders the title as an h3 by default and honors headingLevel`.
+- Image Alt Text: CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/card/Card.test.tsx › Card conformance › renders image alt text and hides generated artwork`.
+- Distinguishable Actions: Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable. Meets `A11Y-16`; verified by manual check.
 
 Composition:
 
@@ -608,7 +607,8 @@ Behavior:
 
 Accessibility:
 
-- Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation.
+- Neutral Container: Uses a neutral div with no role, so it adds nothing to the accessibility tree. Meets `A11Y-01`; verified by test `src/components/flex/Flex.test.tsx › Flex accessibility › renders a neutral div with no role`.
+- Source Order: Renders children in source order and offers no reversed directions or order options; direction is row or column only, so reading and focus order match what people see. Meets `A11Y-19`; verified by test `src/components/flex/Flex.test.tsx › Flex accessibility › renders children in source order with no reordering options`.
 
 Composition:
 
@@ -658,10 +658,11 @@ Behavior:
 
 Accessibility:
 
-- A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.
-- A provided description is associated with the form through aria-describedby.
-- Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component.
-- Renders the title as an h2 by default; set headingLevel so the title fits the page's heading outline without skipping levels.
+- Native Form: Uses a native form element, preserving native constraint validation and submit behavior. Meets `A11Y-01`; verified by test `src/components/form/Form.test.tsx › Form conformance › renders a native form`.
+- Form Name: A provided title names the form through aria-labelledby, exposing it as a form landmark. Verified by test `src/components/form/Form.test.tsx › Form conformance › names the form with its title, making it a form landmark`.
+- Description: A provided description is linked to the form through aria-describedby. Verified by test `src/components/form/Form.test.tsx › Form conformance › links a description with aria-describedby`.
+- Heading Level: Renders the title as an h2 by default; set headingLevel so it fits the page outline without skipping levels. Meets `A11Y-15`; verified by test `src/components/form/Form.test.tsx › Form conformance › renders the title as an h2 by default and honors headingLevel`.
+- Field Messages: Field labels, hints, and errors come from each field component, not from Form. Verified by manual check.
 
 Composition:
 
@@ -681,6 +682,8 @@ Layout:
 - Stacks the header, fields, and actions vertically with consistent spacing.
 - Actions align to the end edge and wrap when space is limited.
 - Use Grid or Flex inside children to place fields side by side.
+
+Requirements: `A11Y-01`, `A11Y-15` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.field.gap`, `form.header.gap`, `form.actions.gap`, `form.title.font-size`, `form.title.foreground`, `form.description.foreground`
 
@@ -714,7 +717,8 @@ Behavior:
 
 Accessibility:
 
-- Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation.
+- Neutral Container: Uses a neutral div with no role, so it adds nothing to the accessibility tree. Meets `A11Y-01`; verified by test `src/components/grid/Grid.test.tsx › Grid accessibility › renders a neutral div with no role`.
+- Source Order: Renders children in source order and offers no order, area, or placement options, so reading and focus order match what people see. Meets `A11Y-19`; verified by test `src/components/grid/Grid.test.tsx › Grid accessibility › renders children in source order with no reordering options`.
 
 Composition:
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Form",
   "purpose": "Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.",
   "useInstead": [
@@ -37,7 +37,13 @@
       "name": "headingLevel",
       "description": "Heading level of the title (h2 to h6), chosen to fit the page outline.",
       "required": false,
-      "type": { "number": { "minimum": 2, "maximum": 6, "integer": true } },
+      "type": {
+        "number": {
+          "minimum": 2,
+          "maximum": 6,
+          "integer": true
+        }
+      },
       "default": 2
     }
   ],
@@ -53,11 +59,57 @@
     "Use Grid or Flex inside children to place fields side by side."
   ],
   "a11y": [
-    "A provided title is rendered as a level-two heading and names the form through aria-labelledby, exposing it as a form landmark.",
-    "A provided description is associated with the form through aria-describedby.",
-    "Native constraint validation and submit behaviour are preserved; field labels and errors come from each field component.",
-    "Renders the title as an h2 by default; set headingLevel so the title fits the page's heading outline without skipping levels."
+    {
+      "id": "native-form",
+      "label": "Native Form",
+      "claim": "Uses a native form element, preserving native constraint validation and submit behavior.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/form/Form.test.tsx › Form conformance › renders a native form"
+      }
+    },
+    {
+      "id": "form-name",
+      "label": "Form Name",
+      "claim": "A provided title names the form through aria-labelledby, exposing it as a form landmark.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/form/Form.test.tsx › Form conformance › names the form with its title, making it a form landmark"
+      }
+    },
+    {
+      "id": "description",
+      "label": "Description",
+      "claim": "A provided description is linked to the form through aria-describedby.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/form/Form.test.tsx › Form conformance › links a description with aria-describedby"
+      }
+    },
+    {
+      "id": "heading-level",
+      "label": "Heading Level",
+      "claim": "Renders the title as an h2 by default; set headingLevel so it fits the page outline without skipping levels.",
+      "meets": ["A11Y-15"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/form/Form.test.tsx › Form conformance › renders the title as an h2 by default and honors headingLevel"
+      }
+    },
+    {
+      "id": "field-messages",
+      "label": "Field Messages",
+      "claim": "Field labels, hints, and errors come from each field component, not from Form.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
+  "requirements": ["A11Y-01", "A11Y-15"],
   "tokens": [
     "form.field.gap",
     "form.header.gap",

@@ -37,7 +37,6 @@ const flexExample: ExampleModule = {
   category: 'layout',
   title: flexContract.name,
   description: flexContract.purpose,
-  accessibility: flexContract.a11y.join(' '),
   Example: FlexExample,
 };
 

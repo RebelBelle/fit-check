@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import gridContractData from './Grid.contract.json';
@@ -110,5 +111,42 @@ describe('Grid', () => {
     expect(() => validateComponentContract(invalidContract)).toThrow(
       'Invalid component contract.',
     );
+  });
+});
+
+describe('Grid accessibility', () => {
+  it('renders a neutral div with no role', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToStaticMarkup(
+      <Grid columns={{ base: 2 }}>
+        <span>One</span>
+      </Grid>,
+    );
+    const root = host.firstElementChild!;
+    expect(root.tagName).toBe('DIV');
+    expect(root.hasAttribute('role')).toBe(false);
+  });
+
+  it('renders children in source order with no reordering options', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToStaticMarkup(
+      <Grid columns={{ base: 2 }}>
+        <span>One</span>
+        <span>Two</span>
+        <span>Three</span>
+      </Grid>,
+    );
+    expect(
+      [...host.querySelectorAll('span')].map((item) => item.textContent),
+    ).toEqual(['One', 'Two', 'Three']);
+
+    const contract = validateComponentContract(gridContractData);
+    const names = contract.props.map((prop) => prop.name.toLowerCase());
+    for (const reordering of ['order', 'reverse', 'area', 'placement']) {
+      expect(
+        names.some((name) => name.includes(reordering)),
+        reordering,
+      ).toBe(false);
+    }
   });
 });

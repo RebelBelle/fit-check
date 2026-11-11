@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import flexContractData from './Flex.contract.json';
@@ -55,5 +56,44 @@ describe('Flex', () => {
       'md',
       'lg',
     ]);
+  });
+});
+
+describe('Flex accessibility', () => {
+  it('renders a neutral div with no role', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToStaticMarkup(
+      <Flex direction="column">
+        <span>One</span>
+      </Flex>,
+    );
+    const root = host.firstElementChild!;
+    expect(root.tagName).toBe('DIV');
+    expect(root.hasAttribute('role')).toBe(false);
+  });
+
+  it('renders children in source order with no reordering options', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToStaticMarkup(
+      <Flex direction="column">
+        <span>One</span>
+        <span>Two</span>
+        <span>Three</span>
+      </Flex>,
+    );
+    expect(
+      [...host.querySelectorAll('span')].map((item) => item.textContent),
+    ).toEqual(['One', 'Two', 'Three']);
+
+    const contract = validateComponentContract(flexContractData);
+    const names = contract.props.map((prop) => prop.name.toLowerCase());
+    for (const reordering of ['order', 'reverse', 'area', 'placement']) {
+      expect(
+        names.some((name) => name.includes(reordering)),
+        reordering,
+      ).toBe(false);
+    }
+    const direction = contract.props.find((prop) => prop.name === 'direction');
+    expect(direction?.type).toEqual({ enum: ['row', 'column'] });
   });
 });

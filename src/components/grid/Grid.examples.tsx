@@ -47,7 +47,6 @@ const gridExample: ExampleModule = {
   category: 'layout',
   title: gridContract.name,
   description: gridContract.purpose,
-  accessibility: gridContract.a11y.join(' '),
   Example: GridExample,
 };
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Card",
   "purpose": "Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.",
   "useInstead": [
@@ -73,11 +73,45 @@
     "Provided images fill and crop to the media area."
   ],
   "a11y": [
-    "Card is a non-interactive container and does not add an interactive role or landmark.",
-    "A provided title is rendered as a level-three heading.",
-    "CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology.",
-    "Renders the title as an h3 by default; set headingLevel so the title fits the page's heading outline without skipping levels.",
-    "Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable."
+    {
+      "id": "plain-container",
+      "label": "Plain Container",
+      "claim": "Card is a non-interactive container and adds no interactive role or landmark.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/card/Card.test.tsx › Card conformance › renders a plain container with no interactive role or landmark"
+      }
+    },
+    {
+      "id": "heading-level",
+      "label": "Heading Level",
+      "claim": "Renders a provided title as an h3 by default; set headingLevel so it fits the page outline without skipping levels.",
+      "meets": ["A11Y-15"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/card/Card.test.tsx › Card conformance › renders the title as an h3 by default and honors headingLevel"
+      }
+    },
+    {
+      "id": "image-alt",
+      "label": "Image Alt Text",
+      "claim": "CardImage requires alt whenever src is supplied; generated artwork for an omitted or empty src is hidden from assistive technology.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/card/Card.test.tsx › Card conformance › renders image alt text and hides generated artwork"
+      }
+    },
+    {
+      "id": "distinguishable-actions",
+      "label": "Distinguishable Actions",
+      "claim": "Give titleActions an accessible name that includes the card title, such as Project Alpha Actions, so repeated cards stay distinguishable.",
+      "meets": ["A11Y-16"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
   "requirements": ["A11Y-14", "A11Y-15", "A11Y-16"],
   "tokens": [

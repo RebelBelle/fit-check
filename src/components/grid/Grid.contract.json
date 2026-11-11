@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Grid",
   "purpose": "Arranges content in responsive columns with consistent gaps and item alignment.",
   "useInstead": [],
@@ -142,7 +142,26 @@
     "Uses viewport breakpoints at 48rem and 64rem."
   ],
   "a11y": [
-    "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
+    {
+      "id": "neutral-container",
+      "label": "Neutral Container",
+      "claim": "Uses a neutral div with no role, so it adds nothing to the accessibility tree.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/grid/Grid.test.tsx › Grid accessibility › renders a neutral div with no role"
+      }
+    },
+    {
+      "id": "source-order",
+      "label": "Source Order",
+      "claim": "Renders children in source order and offers no order, area, or placement options, so reading and focus order match what people see.",
+      "meets": ["A11Y-19"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/grid/Grid.test.tsx › Grid accessibility › renders children in source order with no reordering options"
+      }
+    }
   ],
   "requirements": ["A11Y-01", "A11Y-19"],
   "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],

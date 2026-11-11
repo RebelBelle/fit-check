@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Flex",
   "purpose": "Arranges content along one axis with consistent spacing and alignment.",
   "useInstead": [],
@@ -87,7 +87,26 @@
     "Uses semantic layout gap tokens."
   ],
   "a11y": [
-    "Uses a neutral div container and preserves child source order for assistive technology and keyboard navigation."
+    {
+      "id": "neutral-container",
+      "label": "Neutral Container",
+      "claim": "Uses a neutral div with no role, so it adds nothing to the accessibility tree.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/flex/Flex.test.tsx › Flex accessibility › renders a neutral div with no role"
+      }
+    },
+    {
+      "id": "source-order",
+      "label": "Source Order",
+      "claim": "Renders children in source order and offers no reversed directions or order options; direction is row or column only, so reading and focus order match what people see.",
+      "meets": ["A11Y-19"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/flex/Flex.test.tsx › Flex accessibility › renders children in source order with no reordering options"
+      }
+    }
   ],
   "requirements": ["A11Y-01", "A11Y-19"],
   "tokens": ["layout.gap.sm", "layout.gap.md", "layout.gap.lg"],
