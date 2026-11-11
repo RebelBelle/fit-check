@@ -14,11 +14,12 @@
     transition: transform var(--product-motion-duration-medium)
       var(--product-motion-easing-overshoot);
 
+    // Like Button: the shared focus ring, offset from the trigger.
     &:focus-visible,
     .is-focused & {
-      outline: var(--product-control-border-width) solid
-        var(--product-action-primary-background);
-      outline-offset: var(--product-control-gap);
+      outline: var(--product-control-focus-width) solid
+        var(--product-control-focus);
+      outline-offset: var(--product-control-focus-offset);
     }
 
     // Pressing sinks quickly, without overshoot.
@@ -84,7 +85,13 @@
     &:hover,
     &:focus-visible {
       background: var(--product-surface-hover);
-      outline: none;
+    }
+
+    // Like Tabs: the shared focus ring, inset so the menu edge never clips it.
+    &:focus-visible {
+      outline: var(--product-control-focus-width) solid
+        var(--product-control-focus);
+      outline-offset: calc(var(--product-control-focus-width) * -1);
     }
 
     &:disabled {

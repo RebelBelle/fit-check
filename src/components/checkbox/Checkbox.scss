@@ -203,3 +203,29 @@
     }
   }
 }
+
+// Forced colors drop custom backgrounds, so the checked fill uses system
+// colors; disabled boxes use GrayText.
+@media (forced-colors: active) {
+  .form-check-input:checked {
+    border-color: Highlight;
+  }
+
+  .form-check-input:checked::after {
+    background-color: Highlight;
+  }
+
+  .form-check-mark {
+    color: HighlightText;
+  }
+
+  .form-check-input:disabled,
+  .form-check-input:disabled + .form-check-mark {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .form-check-input:disabled::after {
+    background-color: Canvas;
+  }
+}

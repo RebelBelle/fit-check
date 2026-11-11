@@ -406,7 +406,10 @@ function App() {
                   {active.title}
                 </div>
                 {isContractPage && (
-                  <div className="side-panel-toggles">
+                  <div
+                    aria-label="Side Panels"
+                    className="btn-group side-panel-toggles"
+                    role="group">
                     {citedRequirements.length > 0 && (
                       <button
                         aria-controls="component-side-panel"
@@ -419,9 +422,7 @@ function App() {
                           sidePanelToggleRefs.current.requirements = element;
                         }}
                         type="button">
-                        {contractPanelOpen && sidePanelView === 'requirements'
-                          ? 'Hide Requirements'
-                          : 'Show Requirements'}
+                        Requirements
                       </button>
                     )}
                     <button
@@ -435,9 +436,7 @@ function App() {
                         sidePanelToggleRefs.current.code = element;
                       }}
                       type="button">
-                      {contractPanelOpen && sidePanelView === 'code'
-                        ? 'Hide Code'
-                        : 'Show Code'}
+                      Code
                     </button>
                   </div>
                 )}

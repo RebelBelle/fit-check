@@ -182,7 +182,7 @@
       "claim": "The track, thumb, and focus ring stay visible under forced-colors: active.",
       "meets": ["A11Y-18"],
       "verifiedBy": {
-        "type": "unverified"
+        "type": "manual"
       }
     }
   ],
@@ -214,6 +214,7 @@
     "motion.duration.fast",
     "z-index.raised",
     "action.primary.background",
+    "control.border-width",
     "control.focus-width",
     "control.focus",
     "control.press-offset",

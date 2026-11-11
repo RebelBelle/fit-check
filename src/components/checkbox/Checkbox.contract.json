@@ -222,7 +222,7 @@
       "claim": "The box border, checkmark, and focus ring stay visible under forced-colors: active.",
       "meets": ["A11Y-18"],
       "verifiedBy": {
-        "type": "unverified"
+        "type": "manual"
       }
     }
   ],

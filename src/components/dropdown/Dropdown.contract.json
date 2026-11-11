@@ -208,7 +208,7 @@
     {
       "id": "trigger-focus",
       "label": "Trigger Focus",
-      "claim": "The trigger shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "The trigger, including a custom trigger, shows a :focus-visible ring built from the shared focus tokens, offset like Button.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -217,8 +217,8 @@
     {
       "id": "item-focus",
       "label": "Item Focus",
-      "claim": "Menu items show keyboard focus with the hover background, not a focus ring.",
-      "meets": [],
+      "claim": "Menu items show a :focus-visible ring built from the shared focus tokens, inset like Tabs so the menu edge never clips it.",
+      "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
       }
@@ -262,7 +262,9 @@
     "radius.full",
     "control.md.height",
     "control.border-width",
-    "action.primary.background",
+    "control.focus-width",
+    "control.focus",
+    "control.focus-offset",
     "control.gap",
     "motion.duration.fast",
     "motion.easing.spring",

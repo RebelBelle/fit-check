@@ -291,7 +291,7 @@
       "claim": "The radio border, selected dot, and focus ring stay visible under forced-colors: active.",
       "meets": ["A11Y-18"],
       "verifiedBy": {
-        "type": "unverified"
+        "type": "manual"
       }
     }
   ],

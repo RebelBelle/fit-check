@@ -135,3 +135,4 @@ Deterministic and agent-agnostic, in two steps:
 - Token usage analysis reports.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
+- Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist.

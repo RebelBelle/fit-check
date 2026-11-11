@@ -41,7 +41,7 @@
 ## Styles
 
 - SCSS only. No `.css` files.
-- App shell: Use hierarchical SCSS selectors scoped under .app (e.g., .app .side-panel .btn).
+- App shell: Use hierarchical SCSS selectors scoped under `.app-shell` (e.g., `.app-shell .side-panel .btn`).
 - Use design tokens and CSS variables rather than introducing new, hardcoded design values.
 - Keep nesting readable and avoid unnecessary specificity.
 - Reuse existing visual patterns rather than introducing one-off treatments.

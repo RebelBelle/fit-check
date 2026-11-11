@@ -16,7 +16,7 @@ Source: WCAG 4.1.2, 2.5.3. Checked by: accessibility test (every example, every 
 Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
 
 **A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt.
-Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: axe audit across themes; _Manual_ in CI.
+Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: Avatar test (initials against every background tone in every theme); other components _Manual_.
 
 **A11Y-05 Non-text contrast.** Control boundaries and state indicators (borders, checkmarks, radio dots, focus rings, selected underlines) MUST meet 3:1 against adjacent colors. Decorative dividers are exempt.
 Source: WCAG 1.4.11. Checked by: _Manual_.
@@ -25,7 +25,7 @@ Source: WCAG 1.4.11. Checked by: _Manual_.
 Source: WCAG 1.4.13; audit finding on Tooltip. Checked by: Tooltip test (focus, Escape, reopen); hover persistence _Manual_.
 
 **A11Y-07 Target size.** Pointer targets MUST be at least 24 by 24 CSS pixels, or keep a 24px zone around each target that no other target overlaps, at every size.
-Source: WCAG 2.5.8; audit finding on small Radio targets. Checked by: axe audit; `control.min-target-size` token.
+Source: WCAG 2.5.8; audit finding on small Radio targets. Checked by: _Manual_; Checkbox and Radio option rows use the `control.min-target-size` token.
 
 **A11Y-08 Required fields.** Required state MUST use the native `required` attribute (or the group's equivalent). A visible required marker MUST be decorative and hidden from assistive technology.
 Source: WCAG 1.3.1, 3.3.2. Checked by: Input test (native required); component rules test (decorative marker).
@@ -53,7 +53,7 @@ Source: WCAG 1.3.2, 2.4.3. Checked by: _Manual_; Flex and Grid contracts expose 
 
 ## SHOULD
 
-**A11Y-15 Heading levels.** Components that render a heading SHOULD let consumers set its level so it fits the page outline without skipping levels.
+**A11Y-15 Heading levels.** Components that render a heading inside page content SHOULD let consumers set its level so it fits the page outline without skipping levels. Modal dialogs use a fixed level, because they open their own outline.
 Source: WCAG 1.3.1; audit finding on Card. Checked by: accessibility test (heading order).
 
 **A11Y-16 Distinguishable repeated controls.** Controls that repeat across instances, such as a card's title actions, SHOULD have names that identify their instance.
@@ -65,4 +65,4 @@ Source: project UI text rules. Checked by: _Manual_.
 ## COULD
 
 **A11Y-18 Forced colors.** Components COULD verify their boundaries, focus rings, and selected states under `forced-colors: active`.
-Source: WCAG 1.4.11 in high-contrast modes. Checked by: not yet audited.
+Source: WCAG 1.4.11 in high-contrast modes. Checked by: _Manual_, with forced colors emulated in Chrome DevTools.

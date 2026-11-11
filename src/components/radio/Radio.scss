@@ -137,3 +137,23 @@
     transition-property: border-color, opacity;
   }
 }
+
+// Forced colors drop custom backgrounds, so the selected dot uses system
+// colors; disabled radios use GrayText.
+@media (forced-colors: active) {
+  .form-radio-input:checked {
+    border-color: Highlight;
+  }
+
+  .form-radio-input:checked::after {
+    background-color: Highlight;
+  }
+
+  .form-radio-input:disabled {
+    border-color: GrayText;
+  }
+
+  .form-radio-input:disabled:checked::after {
+    background-color: GrayText;
+  }
+}

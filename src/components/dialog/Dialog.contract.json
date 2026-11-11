@@ -99,7 +99,7 @@
     {
       "id": "heading-level",
       "label": "Heading Level",
-      "claim": "Renders the title as an h2; a modal starts its own outline, so the level is fixed rather than configurable.",
+      "claim": "Renders the title as a fixed h2, as A11Y-15 allows for modal dialogs, which open their own outline.",
       "meets": ["A11Y-15"],
       "verifiedBy": {
         "type": "test",

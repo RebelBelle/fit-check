@@ -160,3 +160,43 @@
     transition-property: background-color;
   }
 }
+
+// Forced colors drop custom backgrounds, and the track has no border, so it
+// gains one; the thumb and on state use system colors.
+@media (forced-colors: active) {
+  .switch-track {
+    border: var(--product-control-border-width) solid CanvasText;
+    box-sizing: border-box;
+  }
+
+  .switch-thumb {
+    background: CanvasText;
+  }
+
+  // Also matches the hover selectors above, whose theme colors forced colors
+  // would otherwise replace with Canvas and hide the HighlightText thumb.
+  .switch-input:checked + .switch-track,
+  .switch:hover .switch-input:checked + .switch-track,
+  .switch .switch-input:checked:not(:disabled):hover + .switch-track,
+  .switch.is-hovered .switch-input:checked + .switch-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .switch-input:checked + .switch-track .switch-thumb {
+    background: HighlightText;
+  }
+
+  .switch-input:disabled + .switch-track {
+    border-color: GrayText;
+  }
+
+  .switch-input:disabled + .switch-track .switch-thumb,
+  .switch-input:checked:disabled + .switch-track {
+    background: GrayText;
+  }
+
+  .switch-input:checked:disabled + .switch-track .switch-thumb {
+    background: Canvas;
+  }
+}

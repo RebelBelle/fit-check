@@ -330,7 +330,7 @@ Accessibility:
 - Target Size: The label wraps the box, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the fill and checkmark fade in place instead of moving or drawing. Meets `A11Y-13`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The box border, checkmark, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
+- Forced Colors: The box border, checkmark, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -476,7 +476,7 @@ Behavior:
 Accessibility:
 
 - Native Dialog: Uses the native modal dialog element, labelled by its visible heading. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › uses a native dialog labelled by its visible heading`.
-- Heading Level: Renders the title as an h2; a modal starts its own outline, so the level is fixed rather than configurable. Meets `A11Y-15`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › renders the title as a level-two heading`.
+- Heading Level: Renders the title as a fixed h2, as A11Y-15 allows for modal dialogs, which open their own outline. Meets `A11Y-15`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › renders the title as a level-two heading`.
 - Confirm Semantics: Confirm dialogs use alertdialog semantics and are described by their body content. Meets `A11Y-01`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › gives a confirm dialog alertdialog semantics described by its body`.
 - Initial Focus: Confirm dialogs move initial focus to Cancel, the least destructive action. Meets `A11Y-10`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › moves initial focus to Cancel in a confirm dialog`.
 - Close Button: The default close control is a native button named Close Dialog, with a decorative icon. Meets `A11Y-02`, `A11Y-14`; verified by test `src/components/dialog/Dialog.test.tsx › Dialog conformance › names the close button Close Dialog and keeps its icon decorative`.
@@ -548,8 +548,8 @@ Accessibility:
 - Submenus: ArrowRight opens a submenu; ArrowLeft or Escape returns focus to its parent item. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › opens a submenu with ArrowRight and returns to its parent with ArrowLeft or Escape`.
 - Escape: Escape from the main menu closes it and returns focus to the trigger. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › closes on Escape from the main menu and returns focus to the trigger`.
 - Decorative Icons: Item icons and the trigger chevron are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › hides item icons and the trigger chevron from assistive technology`.
-- Trigger Focus: The trigger shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Item Focus: Menu items show keyboard focus with the hover background, not a focus ring. Verified by manual check.
+- Trigger Focus: The trigger, including a custom trigger, shows a :focus-visible ring built from the shared focus tokens, offset like Button. Meets `A11Y-03`; verified by manual check.
+- Item Focus: Menu items show a :focus-visible ring built from the shared focus tokens, inset like Tabs so the menu edge never clips it. Meets `A11Y-03`; verified by manual check.
 - Target Size: The trigger and menu items match the medium control height, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, menus fade in place instead of growing from the trigger. Meets `A11Y-13`; verified by manual check.
 
@@ -573,7 +573,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.focus-offset`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
 
 ### Flex
 
@@ -924,7 +924,7 @@ Accessibility:
 - Target Size: Each option row is at least 24px tall, so every input keeps a 24px target zone at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the selected dot fades in place instead of moving. Meets `A11Y-13`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The radio border, selected dot, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
+- Forced Colors: The radio border, selected dot, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -1078,7 +1078,7 @@ Accessibility:
 - Target Size: The label wraps the track, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the thumb moves without sliding; only the track color fades. Meets `A11Y-13`; verified by manual check.
 - Hint Text: Hint text comes from the consumer and should follow the UI text rules. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The track, thumb, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by nothing yet (unverified).
+- Forced Colors: The track, thumb, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -1100,7 +1100,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.border-width`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Tabs
 

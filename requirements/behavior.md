@@ -11,7 +11,7 @@ Source: audit finding on Button and Button Icon. Checked by: _Manual_ keyboard t
 Source: audit; contract behavior lines. Checked by: _Manual_.
 
 **BEH-03 Controlled or uncontrolled.** Components with paired props (`value` and `defaultValue`, `checked` and `defaultChecked`, `open` and `onOpenChange`) MUST stay either controlled or uncontrolled for their lifetime and MUST NOT switch between the two.
-Source: React controlled-input rules; playground bug found during migration. Checked by: playground sweep for console errors, _Manual_.
+Source: React controlled-input rules; playground bug found during migration. Checked by: _Manual_ playground sweep for React's controlled and uncontrolled warnings in the console.
 
 **BEH-04 Overlays.** Menus, tooltips, and dialogs MUST close on Escape. Menus and dialogs MUST return focus to their trigger when they close, and MUST keep their content within the viewport.
 Source: audit keyboard tests. Checked by: _Manual_.
