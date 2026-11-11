@@ -122,17 +122,28 @@ Deterministic and agent-agnostic, in two steps:
 
 2. Scaffold from a contract: one command fills the contract's folder with a component stub (the contract's props, variants, and slots), styles, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation. It never overwrites a file and adds no component token file; CI fails until the stub's states and controls are finished.
 
+## 12. Visual Contract Editor
+
+Lean: it connects existing pieces (contract validation, `npm run scaffold`, generated playgrounds, CI checks) instead of rebuilding them. Docs-only, available in the dev server. The UI says "component", not "contract", since most people know the former. Anyone can create for now; a Create permission may restrict it later.
+
+1. New Component draft page: New Component opens its own page, so the form never sits over another component, with the form in the side panel. Preview, Playground, and Accessibility show friendly empty states until the component exists. The form covers name, purpose, props (string, boolean, enum, bounded number), variants, slots, and states, with a live JSON preview validated by the existing contract validator and a Copy JSON button.
+2. Save and scaffold: a dev-only Vite middleware, like the token rebuild plugin, writes the contract to `src/components/<folder>/<Name>.contract.json`, refuses to overwrite, and runs `npm run scaffold`; the new component page appears without a restart.
+3. Guided finish: a scaffolded component's page shows a To Finish checklist built from the same checks CI runs (state previews, playground controls, accessibility claims, placeholder markup), so a human or agent sees what is left; it disappears when everything passes.
+
+Not in scope: editing existing contracts, visual styling controls, authoring accessibility claims in the form, Create permissions, and any production or hosted editing.
+
 ## Later
 
+- Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
+- A Create permission that limits who can add components.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
-- Figma component audit and Specs CLI exploration.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
-- Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
-- Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
-- Bidirectional synchronization across design and code.
-- Visual contract editor with structured authoring; creating a contract triggers scaffolding and guides a human or agent through the authored parts (visual design and behavior).
 - Token usage analysis reports.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
 - Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist.
+- Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
+- Figma component audit and Specs CLI exploration.
+- Bidirectional synchronization across design and code.
+- Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
