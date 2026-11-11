@@ -85,7 +85,7 @@ function formatProp(prop) {
   return `- \`${prop.name}\` (${attributes.join('; ')}) — ${prop.description}`;
 }
 
-// v2 contracts list accessibility claims with the rules they meet.
+// Contracts list accessibility claims with the rules they meet.
 function formatClaim(claim) {
   const verification =
     claim.verifiedBy.type === 'test'
@@ -160,9 +160,7 @@ function renderContract(contract, source) {
     ...requiredArray(contract, 'behaviour', source).map((item) => `- ${item}`),
     '',
     'Accessibility:',
-    ...requiredArray(contract, 'a11y', source).map(
-      contract.schemaVersion === 2 ? formatClaim : (item) => `- ${item}`,
-    ),
+    ...requiredArray(contract, 'a11y', source).map(formatClaim),
     '',
     'Composition:',
     ...requiredArray(contract, 'composition', source).map(

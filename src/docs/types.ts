@@ -30,7 +30,6 @@ export type ExampleModule = {
   category?: ExampleCategory;
   group?: string;
   description: string;
-  accessibility?: string;
   stateCoverage?: StateCoverage;
   Example?: (props: { theme: ProductTheme }) => React.JSX.Element;
 };

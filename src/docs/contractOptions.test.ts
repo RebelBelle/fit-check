@@ -11,7 +11,7 @@ import { componentContractsByExampleSlug } from './componentContracts';
 import { getContractControls } from './ContractPlayground';
 
 const contract: ComponentContract = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   name: 'Example',
   purpose: 'Test contract.',
   useInstead: [],

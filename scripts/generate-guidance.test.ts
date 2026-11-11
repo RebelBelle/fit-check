@@ -6,7 +6,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { promisify } from 'node:util';
 import { expect, test } from 'vitest';
 import {
-  type ComponentContractV2,
+  type ComponentContract,
   validateComponentContract,
 } from '../src/components/contracts.types.ts';
 import { requirementsById } from '../src/docs/requirements.ts';
@@ -81,19 +81,16 @@ test('contract validation rejects cross-field inconsistencies with source path',
   }
 });
 
-// v2 contracts list accessibility claims; v1 contracts are skipped until migrated.
-async function loadV2Contracts() {
-  const contracts = await Promise.all(
+async function loadContracts(): Promise<
+  { source: string; contract: ComponentContract }[]
+> {
+  return Promise.all(
     (await listContractFiles(projectRoot)).map(async (path: string) => ({
       source: relative(projectRoot, path).split(sep).join('/'),
       contract: validateComponentContract(
         JSON.parse(await readFile(path, 'utf8')),
       ),
     })),
-  );
-  return contracts.filter(
-    (entry): entry is { source: string; contract: ComponentContractV2 } =>
-      entry.contract.schemaVersion === 2,
   );
 }
 
@@ -125,8 +122,8 @@ async function listTestNames(files: string[]) {
   }
 }
 
-test('v2 contract claims meet only existing requirement IDs', async () => {
-  for (const { source, contract } of await loadV2Contracts()) {
+test('contract claims meet only existing requirement IDs', async () => {
+  for (const { source, contract } of await loadContracts()) {
     for (const claim of contract.a11y) {
       for (const id of claim.meets) {
         expect(
@@ -138,8 +135,8 @@ test('v2 contract claims meet only existing requirement IDs', async () => {
   }
 });
 
-test('v2 contracts address every cited accessibility rule in a claim', async () => {
-  for (const { source, contract } of await loadV2Contracts()) {
+test('contracts address every cited accessibility rule in a claim', async () => {
+  for (const { source, contract } of await loadContracts()) {
     const met = new Set(contract.a11y.flatMap((claim) => claim.meets));
     const unaddressed = (contract.requirements ?? []).filter(
       (id) => id.startsWith('A11Y-') && !met.has(id),
@@ -148,8 +145,8 @@ test('v2 contracts address every cited accessibility rule in a claim', async () 
   }
 });
 
-test('v2 contract claims declare how they are verified', async () => {
-  for (const { source, contract } of await loadV2Contracts()) {
+test('contract claims declare how they are verified', async () => {
+  for (const { source, contract } of await loadContracts()) {
     for (const claim of contract.a11y) {
       expect(
         ['test', 'manual', 'unverified'],
@@ -159,8 +156,8 @@ test('v2 contract claims declare how they are verified', async () => {
   }
 });
 
-test('v2 contract test refs name real tests', async () => {
-  const refs = (await loadV2Contracts()).flatMap(({ source, contract }) =>
+test('contract test refs name real tests', async () => {
+  const refs = (await loadContracts()).flatMap(({ source, contract }) =>
     contract.a11y.flatMap((claim) =>
       claim.verifiedBy.type === 'test'
         ? [{ source, claim: claim.id, ref: claim.verifiedBy.ref }]
@@ -205,7 +202,7 @@ test('guidance includes contract and authored requirement data reproducibly', as
     await writeFile(
       join(componentDir, 'Card.contract.json'),
       JSON.stringify({
-        schemaVersion: 1,
+        schemaVersion: 2,
         name: 'Card',
         purpose: 'Groups related information.',
         useInstead: [],
@@ -237,7 +234,15 @@ test('guidance includes contract and authored requirement data reproducibly', as
         states: [],
         behaviour: ['Renders related content together.'],
         layout: [],
-        a11y: ['Keeps headings in semantic order.'],
+        a11y: [
+          {
+            id: 'heading-order',
+            label: 'Heading Order',
+            claim: 'Keeps headings in semantic order.',
+            meets: ['A11Y-15'],
+            verifiedBy: { type: 'manual' },
+          },
+        ],
         tokens: [],
         composition: [],
         rules: ['Use a link if the whole card navigates.'],
@@ -258,6 +263,9 @@ test('guidance includes contract and authored requirement data reproducibly', as
       '`columns` (number (integer; range 1–4); optional) — Sets the column count.',
     );
     expect(first[0]).toContain('`title` (required; text; multiple)');
+    expect(first[0]).toContain(
+      '- Heading Order: Keeps headings in semantic order. Meets `A11Y-15`; verified by manual check.',
+    );
     expect(first[1]).toContain('Visible controls must have labels.');
     expect(first[1]).toContain('src/components/card/Card.contract.json');
 

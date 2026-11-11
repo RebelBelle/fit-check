@@ -309,16 +309,7 @@ function App() {
         ? 'workbench workbench-contract-open'
         : 'workbench workbench-contract-closing'
       : 'workbench';
-  // v1 contracts list prose notes; v2 contracts list claims.
-  const accessibilityNotes = activeContract
-    ? activeContract.schemaVersion === 1
-      ? activeContract.a11y
-      : []
-    : active.accessibility
-      ? [active.accessibility]
-      : [];
-  const accessibilityClaims =
-    activeContract?.schemaVersion === 2 ? activeContract.a11y : [];
+  const accessibilityClaims = activeContract?.a11y ?? [];
   const citedRequirements = (activeContract?.requirements ?? []).flatMap(
     (id) => requirementsById.get(id) ?? [],
   );
@@ -476,8 +467,7 @@ function App() {
                     </section>
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
-                {(accessibilityNotes.length > 0 ||
-                  accessibilityClaims.length > 0) && (
+                {accessibilityClaims.length > 0 && (
                   <section
                     className="page-section"
                     aria-labelledby={`${active.slug}-accessibility`}>
@@ -486,50 +476,42 @@ function App() {
                       className="section-kicker">
                       Accessibility
                     </div>
-                    {accessibilityClaims.length > 0 ? (
-                      <>
-                        <p className="spec-intro">
-                          How {activeContract?.name} meets each accessibility
-                          rule, and how it is checked.
-                        </p>
-                        <dl className="spec-sheet">
-                          {accessibilityClaims.map((claim) => (
-                            <div className="spec-row" key={claim.id}>
-                              <dt className="spec-label">{claim.label}</dt>
-                              <dd className="spec-value">
-                                <p>{claim.claim}</p>
-                                <p className="spec-meta">
-                                  <span className="spec-tag">
-                                    {verificationTags[claim.verifiedBy.type]}
+                    <p className="spec-intro">
+                      How {activeContract?.name} meets each accessibility rule,
+                      and how it is checked.
+                    </p>
+                    <dl className="spec-sheet">
+                      {accessibilityClaims.map((claim) => (
+                        <div className="spec-row" key={claim.id}>
+                          <dt className="spec-label">{claim.label}</dt>
+                          <dd className="spec-value">
+                            <p>{claim.claim}</p>
+                            <p className="spec-meta">
+                              <span className="spec-tag">
+                                {verificationTags[claim.verifiedBy.type]}
+                              </span>
+                              {claim.meets.map((id) =>
+                                requirementsById.has(id) &&
+                                activeContract?.requirements?.includes(id) ? (
+                                  <button
+                                    aria-label={`Show Requirement ${id}`}
+                                    className="spec-link"
+                                    key={id}
+                                    onClick={() => showRequirement(id)}
+                                    type="button">
+                                    {id}
+                                  </button>
+                                ) : (
+                                  <span className="spec-id" key={id}>
+                                    {id}
                                   </span>
-                                  {claim.meets.map((id) =>
-                                    requirementsById.has(id) &&
-                                    activeContract?.requirements?.includes(
-                                      id,
-                                    ) ? (
-                                      <button
-                                        aria-label={`Show Requirement ${id}`}
-                                        className="spec-link"
-                                        key={id}
-                                        onClick={() => showRequirement(id)}
-                                        type="button">
-                                        {id}
-                                      </button>
-                                    ) : (
-                                      <span className="spec-id" key={id}>
-                                        {id}
-                                      </span>
-                                    ),
-                                  )}
-                                </p>
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </>
-                    ) : (
-                      <p>{accessibilityNotes.join(' ')}</p>
-                    )}
+                                ),
+                              )}
+                            </p>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </section>
                 )}
               </div>
