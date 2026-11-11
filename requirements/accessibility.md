@@ -45,7 +45,7 @@ Source: audit finding on Button Icon. Checked by: _Manual_.
 **A11Y-13 Reduced motion.** Non-essential motion MUST be removed or reduced under `prefers-reduced-motion: reduce`.
 Source: WCAG 2.3.3 (AAA, adopted). Checked by: _Manual_; every animated stylesheet currently has a reduced-motion rule.
 
-**A11Y-14 Images and icons.** Decorative images and icons MUST be hidden from assistive technology. An image MUST have `alt` text that conveys its content, and an icon that carries meaning on its own MUST expose `role="img"` and a label.
+**A11Y-14 Images and icons.** Decorative images and icons MUST be hidden from assistive technology. An image MUST have `alt` text that conveys its content, unless it sits inside an ancestor that has `role="img"` and an accessible name; that image MUST be decorative (`alt=""`) so the name is announced once. An icon that carries meaning on its own MUST expose `role="img"` and a label.
 Source: WCAG 1.1.1. Checked by: accessibility test (image and SVG names); component rules test (icons render only through Icon); image `alt` content _Manual_.
 
 **A11Y-19 Reading order.** Layout components MUST keep visual order the same as source order, so reading and focus order match what people see. They MUST NOT offer reversed directions, `order`, or explicit placement that moves content out of sequence.

@@ -1,8 +1,15 @@
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
+import { promisify } from 'node:util';
 import { expect, test } from 'vitest';
-import { validateComponentContract } from '../src/components/contracts.types.ts';
+import {
+  type ComponentContractV2,
+  validateComponentContract,
+} from '../src/components/contracts.types.ts';
+import { requirementsById } from '../src/docs/requirements.ts';
 import {
   generateGuidance,
   listContractFiles,
@@ -73,6 +80,108 @@ test('contract validation rejects cross-field inconsistencies with source path',
     await rm(root, { recursive: true, force: true });
   }
 });
+
+// v2 contracts list accessibility claims; v1 contracts are skipped until migrated.
+async function loadV2Contracts() {
+  const contracts = await Promise.all(
+    (await listContractFiles(projectRoot)).map(async (path: string) => ({
+      source: relative(projectRoot, path).split(sep).join('/'),
+      contract: validateComponentContract(
+        JSON.parse(await readFile(path, 'utf8')),
+      ),
+    })),
+  );
+  return contracts.filter(
+    (entry): entry is { source: string; contract: ComponentContractV2 } =>
+      entry.contract.schemaVersion === 2,
+  );
+}
+
+// Test names come from the runner's own listing, as
+// "<file> › <describe> › <test name>".
+async function listTestNames(files: string[]) {
+  const directory = await mkdtemp(join(tmpdir(), 'fit-check-test-list-'));
+  const output = join(directory, 'tests.json');
+  try {
+    await promisify(execFile)(
+      resolve(projectRoot, 'node_modules/.bin/vitest'),
+      ['list', `--json=${output}`, ...files],
+      { cwd: projectRoot },
+    );
+    const tests = JSON.parse(await readFile(output, 'utf8')) as {
+      name: string;
+      file: string;
+    }[];
+    return new Set(
+      tests.map(({ file, name }) =>
+        [
+          relative(projectRoot, file).split(sep).join('/'),
+          ...name.split(' > '),
+        ].join(' › '),
+      ),
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+test('v2 contract claims meet only existing requirement IDs', async () => {
+  for (const { source, contract } of await loadV2Contracts()) {
+    for (const claim of contract.a11y) {
+      for (const id of claim.meets) {
+        expect(
+          requirementsById.has(id),
+          `${source} claim "${claim.id}" meets unknown requirement ${id}`,
+        ).toBe(true);
+      }
+    }
+  }
+});
+
+test('v2 contracts address every cited accessibility rule in a claim', async () => {
+  for (const { source, contract } of await loadV2Contracts()) {
+    const met = new Set(contract.a11y.flatMap((claim) => claim.meets));
+    const unaddressed = (contract.requirements ?? []).filter(
+      (id) => id.startsWith('A11Y-') && !met.has(id),
+    );
+    expect(unaddressed, `${source} cites rules no claim meets`).toEqual([]);
+  }
+});
+
+test('v2 contract claims declare how they are verified', async () => {
+  for (const { source, contract } of await loadV2Contracts()) {
+    for (const claim of contract.a11y) {
+      expect(
+        ['test', 'manual', 'unverified'],
+        `${source} claim "${claim.id}" needs verifiedBy`,
+      ).toContain(claim.verifiedBy?.type);
+    }
+  }
+});
+
+test('v2 contract test refs name real tests', async () => {
+  const refs = (await loadV2Contracts()).flatMap(({ source, contract }) =>
+    contract.a11y.flatMap((claim) =>
+      claim.verifiedBy.type === 'test'
+        ? [{ source, claim: claim.id, ref: claim.verifiedBy.ref }]
+        : [],
+    ),
+  );
+  const files = [...new Set(refs.map(({ ref }) => ref.split(' › ')[0]))];
+  const existingFiles = files.filter((file) =>
+    existsSync(resolve(projectRoot, file)),
+  );
+  const tests = existingFiles.length
+    ? await listTestNames(existingFiles)
+    : new Set<string>();
+
+  for (const { source, claim, ref } of refs) {
+    expect(
+      tests.has(ref),
+      `${source} claim "${claim}" refers to a missing test: ${ref}`,
+    ).toBe(true);
+  }
+}, 30_000);
 
 test('committed generated guidance matches current contracts and requirements', async () => {
   const outputs = await renderGuidance(projectRoot);

@@ -247,6 +247,12 @@ function AppDropdown<Value extends string>({
 
 type SidePanelView = 'code' | 'requirements';
 
+const verificationTags = {
+  test: 'Automated',
+  manual: 'Manual',
+  unverified: 'Unverified',
+} as const;
+
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
   const [slug, setSlug] = useState(readHash);
@@ -258,6 +264,9 @@ function App() {
     codePanelTabs[0].id,
   );
   const [sidePanelView, setSidePanelView] = useState<SidePanelView>('code');
+  const [requirementFocus, setRequirementFocus] = useState<{
+    id: string;
+  } | null>(null);
   const sidePanelToggleRefs = useRef<
     Record<SidePanelView, HTMLButtonElement | null>
   >({ code: null, requirements: null });
@@ -300,11 +309,16 @@ function App() {
         ? 'workbench workbench-contract-open'
         : 'workbench workbench-contract-closing'
       : 'workbench';
+  // v1 contracts list prose notes; v2 contracts list claims.
   const accessibilityNotes = activeContract
-    ? activeContract.a11y
+    ? activeContract.schemaVersion === 1
+      ? activeContract.a11y
+      : []
     : active.accessibility
       ? [active.accessibility]
       : [];
+  const accessibilityClaims =
+    activeContract?.schemaVersion === 2 ? activeContract.a11y : [];
   const citedRequirements = (activeContract?.requirements ?? []).flatMap(
     (id) => requirementsById.get(id) ?? [],
   );
@@ -330,10 +344,17 @@ function App() {
     }
     if (!contractPanelOpen && view === 'code')
       setCodePanelTab(codePanelTabs[0].id);
+    setRequirementFocus(null);
     setSidePanelView(view);
     setContractPanelMounted(true);
     setContractPanelRendered(true);
     setContractPanelOpen(true);
+  };
+  // Opens the Requirements panel and moves focus to one cited rule.
+  const showRequirement = (id: string) => {
+    if (!contractPanelOpen || sidePanelView !== 'requirements')
+      toggleSidePanel('requirements');
+    setRequirementFocus({ id });
   };
   const handleCodeTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -455,7 +476,8 @@ function App() {
                     </section>
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
-                {accessibilityNotes.length > 0 && (
+                {(accessibilityNotes.length > 0 ||
+                  accessibilityClaims.length > 0) && (
                   <section
                     className="page-section"
                     aria-labelledby={`${active.slug}-accessibility`}>
@@ -464,7 +486,50 @@ function App() {
                       className="section-kicker">
                       Accessibility
                     </div>
-                    <p>{accessibilityNotes.join(' ')}</p>
+                    {accessibilityClaims.length > 0 ? (
+                      <>
+                        <p className="spec-intro">
+                          How {activeContract?.name} meets each accessibility
+                          rule, and how it is checked.
+                        </p>
+                        <dl className="spec-sheet">
+                          {accessibilityClaims.map((claim) => (
+                            <div className="spec-row" key={claim.id}>
+                              <dt className="spec-label">{claim.label}</dt>
+                              <dd className="spec-value">
+                                <p>{claim.claim}</p>
+                                <p className="spec-meta">
+                                  <span className="spec-tag">
+                                    {verificationTags[claim.verifiedBy.type]}
+                                  </span>
+                                  {claim.meets.map((id) =>
+                                    requirementsById.has(id) &&
+                                    activeContract?.requirements?.includes(
+                                      id,
+                                    ) ? (
+                                      <button
+                                        aria-label={`Show Requirement ${id}`}
+                                        className="spec-link"
+                                        key={id}
+                                        onClick={() => showRequirement(id)}
+                                        type="button">
+                                        {id}
+                                      </button>
+                                    ) : (
+                                      <span className="spec-id" key={id}>
+                                        {id}
+                                      </span>
+                                    ),
+                                  )}
+                                </p>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </>
+                    ) : (
+                      <p>{accessibilityNotes.join(' ')}</p>
+                    )}
                   </section>
                 )}
               </div>
@@ -507,7 +572,11 @@ function App() {
               </span>
             </button>
             {sidePanelView === 'requirements' ? (
-              <RequirementsPanel key={active.slug} rules={citedRequirements} />
+              <RequirementsPanel
+                focusRequest={requirementFocus}
+                key={active.slug}
+                rules={citedRequirements}
+              />
             ) : (
               <>
                 <div

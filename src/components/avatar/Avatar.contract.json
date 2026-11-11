@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Avatar",
   "purpose": "Represents a person or entity with a profile image, initials, or a placeholder.",
   "useInstead": [
@@ -58,9 +58,74 @@
     "Crops profile images to fill the avatar bounds."
   ],
   "a11y": [
-    "Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank.",
-    "Marks the root as an image and treats the nested profile image as decorative to avoid duplicate announcements.",
-    "When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name."
+    {
+      "id": "accessible-name",
+      "label": "Accessible Name",
+      "claim": "Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › exposes the person's name as the accessible name, or 'Unknown person' when name is missing or blank"
+      }
+    },
+    {
+      "id": "decorative-content",
+      "label": "Decorative Content",
+      "claim": "Marks the root as an image and treats the nested profile image and placeholder icon as decorative, so the name is announced once.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › treats the nested profile image and placeholder icon as decorative"
+      }
+    },
+    {
+      "id": "image-role",
+      "label": "Image Role",
+      "claim": "Uses role=\"img\" on a span because no native element groups an image, initials, or an icon under one name; a native img cannot hold initials or an icon.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › uses a span with role img as the root for image, initials, and placeholder content"
+      }
+    },
+    {
+      "id": "no-description",
+      "label": "No Description",
+      "claim": "Exposes no accessible description, so the name is never repeated as a description.",
+      "meets": ["A11Y-12"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › exposes no accessible description"
+      }
+    },
+    {
+      "id": "text-contrast",
+      "label": "Text Contrast",
+      "claim": "Initials meet 4.5:1 against every background tone in every theme.",
+      "meets": ["A11Y-04"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Avatar has no motion of its own; AvatarGroup removes its hover spread under prefers-reduced-motion: reduce.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "interactive-wrapper",
+      "label": "Interactive Wrapper",
+      "claim": "When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",

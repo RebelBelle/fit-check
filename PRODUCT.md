@@ -56,6 +56,7 @@ None yet: no user research, testimonials, metrics, or case studies exist, and no
 ## Product Principles
 
 - Contracts are the source of truth; code, docs, and agent guidance follow from them.
+- Requirements are the floor each contract must meet; a contract may add to or narrow them, never weaken a MUST.
 - Brand differences live only in theme files; switching brands never requires a component edit.
 - Rules that matter are enforced by CI, not only documented.
 - People and agents must be able to use the system from its documentation alone.

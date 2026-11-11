@@ -50,8 +50,20 @@ export type ContractChildDefinition = {
   slots: readonly ContractSlot[];
 };
 
-export type ComponentContract = {
-  schemaVersion: 1;
+/** How a claim is verified: a named test, a manual check, or not yet. */
+export type ContractClaimVerification =
+  { type: 'test'; ref: string } | { type: 'manual' } | { type: 'unverified' };
+
+/** One accessibility claim in a v2 contract, citing the requirements it meets. */
+export type ContractA11yClaim = {
+  id: string;
+  label: string;
+  claim: string;
+  meets: readonly string[];
+  verifiedBy: ContractClaimVerification;
+};
+
+type ComponentContractFields = {
   name: string;
   purpose: string;
   useInstead: readonly string[];
@@ -66,13 +78,26 @@ export type ComponentContract = {
   states: readonly string[];
   behaviour: readonly string[];
   layout: readonly string[];
-  a11y: readonly string[];
   /** IDs of shared rules in requirements/*.md that this component must meet. */
   requirements?: readonly string[];
   tokens: readonly string[];
   composition: readonly string[];
   rules: readonly string[];
 };
+
+// v1 lists accessibility notes as prose; v2 lists claims. Keyed by
+// schemaVersion until every contract is migrated.
+export type ComponentContractV1 = ComponentContractFields & {
+  schemaVersion: 1;
+  a11y: readonly string[];
+};
+
+export type ComponentContractV2 = ComponentContractFields & {
+  schemaVersion: 2;
+  a11y: readonly ContractA11yClaim[];
+};
+
+export type ComponentContract = ComponentContractV1 | ComponentContractV2;
 
 const isEnumPropType = (
   type: ContractPropType,
@@ -84,6 +109,37 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+const isClaimVerification = (
+  value: unknown,
+): value is ContractClaimVerification =>
+  isRecord(value) &&
+  (value.type === 'test'
+    ? typeof value.ref === 'string' &&
+      value.ref.length > 0 &&
+      Object.keys(value).length === 2
+    : (value.type === 'manual' || value.type === 'unverified') &&
+      Object.keys(value).length === 1);
+
+const isA11yClaim = (value: unknown): value is ContractA11yClaim =>
+  isRecord(value) &&
+  typeof value.id === 'string' &&
+  typeof value.label === 'string' &&
+  typeof value.claim === 'string' &&
+  isStringArray(value.meets) &&
+  value.meets.length > 0 &&
+  isClaimVerification(value.verifiedBy) &&
+  Object.keys(value).every((key) =>
+    ['id', 'label', 'claim', 'meets', 'verifiedBy'].includes(key),
+  );
+
+const isA11y = (schemaVersion: unknown, value: unknown) =>
+  schemaVersion === 1
+    ? isStringArray(value)
+    : schemaVersion === 2 &&
+      Array.isArray(value) &&
+      value.every(isA11yClaim) &&
+      new Set(value.map((claim) => claim.id)).size === value.length;
 
 const isNumberConstraints = (
   value: unknown,
@@ -241,7 +297,7 @@ const isContractProp = (value: unknown): value is ContractProp => {
 export function validateComponentContract(value: unknown): ComponentContract {
   if (
     !isRecord(value) ||
-    value.schemaVersion !== 1 ||
+    (value.schemaVersion !== 1 && value.schemaVersion !== 2) ||
     typeof value.name !== 'string' ||
     typeof value.purpose !== 'string' ||
     !isStringArray(value.useInstead) ||
@@ -277,7 +333,7 @@ export function validateComponentContract(value: unknown): ComponentContract {
     !isStringArray(value.states) ||
     !isStringArray(value.behaviour) ||
     !isStringArray(value.layout) ||
-    !isStringArray(value.a11y) ||
+    !isA11y(value.schemaVersion, value.a11y) ||
     (value.requirements !== undefined && !isStringArray(value.requirements)) ||
     !isStringArray(value.tokens) ||
     !isStringArray(value.composition) ||

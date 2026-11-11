@@ -85,6 +85,17 @@ function formatProp(prop) {
   return `- \`${prop.name}\` (${attributes.join('; ')}) — ${prop.description}`;
 }
 
+// v2 contracts list accessibility claims with the rules they meet.
+function formatClaim(claim) {
+  const verification =
+    claim.verifiedBy.type === 'test'
+      ? `test \`${claim.verifiedBy.ref}\``
+      : claim.verifiedBy.type === 'manual'
+        ? 'manual check'
+        : 'nothing yet (unverified)';
+  return `- ${claim.label}: ${claim.claim} Meets ${claim.meets.map((id) => `\`${id}\``).join(', ')}; verified by ${verification}.`;
+}
+
 function renderChildDefinition(child, indent = '  ') {
   const props = child.props.map((prop) => `${indent}  ${formatProp(prop)}`);
   const slots = child.slots.map((slot) => {
@@ -146,7 +157,9 @@ function renderContract(contract, source) {
     ...requiredArray(contract, 'behaviour', source).map((item) => `- ${item}`),
     '',
     'Accessibility:',
-    ...requiredArray(contract, 'a11y', source).map((item) => `- ${item}`),
+    ...requiredArray(contract, 'a11y', source).map(
+      contract.schemaVersion === 2 ? formatClaim : (item) => `- ${item}`,
+    ),
     '',
     'Composition:',
     ...requiredArray(contract, 'composition', source).map(

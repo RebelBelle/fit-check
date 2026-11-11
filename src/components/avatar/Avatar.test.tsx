@@ -1,6 +1,119 @@
+// @vitest-environment jsdom
+/// <reference types="node" />
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { AvatarGroup } from './Avatar';
+import { Avatar, AvatarGroup } from './Avatar';
+
+const render = (element: ReactElement) => {
+  const host = document.createElement('div');
+  host.innerHTML = renderToStaticMarkup(element);
+  return host.firstElementChild as HTMLElement;
+};
+
+const imageAvatar = <Avatar name="Jordan Lee" src="/jordan.png" />;
+const initialsAvatar = <Avatar name="Jordan Lee" />;
+const placeholderAvatar = <Avatar />;
+
+// Relative luminance of an `oklch(L C H)` token value, clamped to sRGB.
+const luminance = (oklch: string) => {
+  const [lightness, chroma, hue] = oklch.split(/\s+/).map(Number);
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const [red, green, blue] = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((channel) => Math.min(1, Math.max(0, channel)));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+describe('Avatar accessibility', () => {
+  it("exposes the person's name as the accessible name, or 'Unknown person' when name is missing or blank", () => {
+    expect(render(initialsAvatar).getAttribute('aria-label')).toBe(
+      'Jordan Lee',
+    );
+    expect(render(placeholderAvatar).getAttribute('aria-label')).toBe(
+      'Unknown person',
+    );
+    expect(render(<Avatar name="   " />).getAttribute('aria-label')).toBe(
+      'Unknown person',
+    );
+  });
+
+  it('treats the nested profile image and placeholder icon as decorative', () => {
+    expect(render(imageAvatar).querySelector('img')?.getAttribute('alt')).toBe(
+      '',
+    );
+    expect(
+      render(placeholderAvatar)
+        .querySelector('svg')
+        ?.getAttribute('aria-hidden'),
+    ).toBe('true');
+  });
+
+  it('uses a span with role img as the root for image, initials, and placeholder content', () => {
+    for (const avatar of [imageAvatar, initialsAvatar, placeholderAvatar]) {
+      const root = render(avatar);
+      expect(root.tagName).toBe('SPAN');
+      expect(root.getAttribute('role')).toBe('img');
+    }
+  });
+
+  it('exposes no accessible description', () => {
+    for (const avatar of [imageAvatar, initialsAvatar, placeholderAvatar]) {
+      const root = render(avatar);
+      for (const element of [root, ...root.querySelectorAll('*')]) {
+        expect(element.hasAttribute('aria-describedby')).toBe(false);
+        expect(element.hasAttribute('aria-description')).toBe(false);
+        expect(element.hasAttribute('title')).toBe(false);
+      }
+    }
+  });
+
+  it('initials meet 4.5:1 against every background tone in every theme', () => {
+    // Initials show on the four name-based tones; the placeholder shows an icon.
+    const tones = [
+      'primary-background',
+      'primary-background-hover',
+      'accent-background',
+      'danger-background',
+    ];
+    // Vitest blanks CSS imports, so the built theme files are read from disk.
+    const buildDirectory = resolve(
+      import.meta.dirname,
+      '../../../tokens/build',
+    );
+    const themes = readdirSync(buildDirectory).filter((file) =>
+      /^theme-.+\.css$/.test(file),
+    );
+    expect(themes.length).toBeGreaterThan(0);
+
+    for (const theme of themes) {
+      const css = readFileSync(resolve(buildDirectory, theme), 'utf8');
+      const token = (name: string) => {
+        const value = new RegExp(
+          `--product-avatar-${name}: oklch\\(([^)]+)\\)`,
+        ).exec(css)?.[1];
+        expect(value, `${theme} defines avatar ${name}`).toBeDefined();
+        return luminance(value!);
+      };
+      const foreground = token('foreground');
+      for (const tone of tones) {
+        const background = token(tone);
+        const ratio =
+          (Math.max(foreground, background) + 0.05) /
+          (Math.min(foreground, background) + 0.05);
+        expect(ratio, `${theme} ${tone}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});
 
 describe('AvatarGroup', () => {
   it('limits visible avatars and calculates the accessible overflow count', () => {

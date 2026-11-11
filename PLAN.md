@@ -104,11 +104,14 @@ Documentation stays independent of its design source throughout.
 - Fix what the build or validators would reject.
 - Record naming conventions in `CONTRIBUTING.md`.
 
-## 10. Requirements Panel - IN PROGRESS
+## 10. Requirements & Accessibility- IN PROGRESS
 
 - Add a requirements side panel containing the rules a component cites, rendered from `requirements/*.md` by ID (prototyped inline on Tooltip in `64b30fc`)
 - Cite rules in the other contracts.
-- Decide where the Accessibility notes live (should they live near Requirements?).
+- Implement Accessibility in the component page as a spec sheet, with cited requirement IDs linking into the Requirements panel.
+- Contracts take precedence over requirements; requirements are the floor every contract must meet, and conflicts fail CI.
+- A contract claim with no test yet is allowed when tagged Unverified.
+- Amend A11Y-14 to cover images inside a named `role="img"` ancestor.
 
 ## 11. Component Scaffold Automation
 

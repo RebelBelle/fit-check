@@ -4,16 +4,16 @@
 
 - Do only what the task names. If something else seems necessary, stop and ask.
 - Before adding a file, folder, dependency, prop, variant, or utility class, state why it is needed now. If the task didn't name it, don't add it.
-- Keep diffs small. If a task needs more than ~6 files, stop and explain.
+- Keep diffs small. If a task needs more than ~10 files, stop and explain.
 - Don't refactor, rename, or reformat code outside the task.
 - Run `npm run lint` and `npm run format` before finishing. Format should only change files you edited; if it touches others, stop and ask.
 
 ## Side Quests
 
 - A side quest is an issue found outside the current task (a bug, a discrepancy, a rule violation). Do not fix it silently and do not drop it.
-- End each reply that finds one with a `Side quests` list: one line per item, what it is and where.
-- Repeat the list of open side quests at the end of every later reply until each is resolved.
-- "Tackle the side quest" means fix it now, leanly, as its own small change. "Defer the side quest" means add one line to the `PLAN.md` Later list and drop it from the list.
+- End each reply that finds one with a `🏰 Side Quests` list: one line per item, what it is and where.
+- Repeat the list of open side quests at the end of every 3rd later reply until each is resolved.
+- "Tackle side quest" means fix it now, leanly, as its own small change. "Defer side quest" means add one line to the `PLAN.md` Later list and drop it from the list.
 - If a side quest turns out to need more than a small change, stop and say so before going further.
 
 ## Structure (fixed)
@@ -41,8 +41,16 @@
 ## Styles
 
 - SCSS only. No `.css` files.
-- Class names are prefixed per component to avoid global collisions.
+- App shell: Use hierarchical SCSS selectors scoped under .app (e.g., .app .side-panel .btn).
+- Use design tokens and CSS variables rather than introducing new, hardcoded design values.
+- Keep nesting readable and avoid unnecessary specificity.
+- Reuse existing visual patterns rather than introducing one-off treatments.
+- Maintain clear spacing hierarchy: related elements should be closer together than unrelated elements or sections.
+- Reuse established spacing patterns across similar components and layouts rather than choosing spacing values independently.
 - Honor `prefers-reduced-motion`. Use `:focus-visible` for focus styles.
+- Extract repeated app shell SCSS patterns into reusable mixins when the same block of styles appears 3+ times. Give mixins descriptive, context-aware names (e.g., `app-text-truncate`) and use `@include` rather than duplicating the declarations.
+- Design system: Scope component styles to their component or theme context to prevent unintended style leakage.
+- Keep documentation shell styles (`--app-*`) separate from product component styles (`--product-*`).
 
 ## Components
 

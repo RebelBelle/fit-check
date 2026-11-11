@@ -52,9 +52,13 @@ Behavior:
 
 Accessibility:
 
-- Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank.
-- Marks the root as an image and treats the nested profile image as decorative to avoid duplicate announcements.
-- When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name.
+- Accessible Name: Exposes the person's name as the accessible name; uses 'Unknown person' when name is missing or blank. Meets `A11Y-14`; verified by test `src/components/avatar/Avatar.test.tsx › Avatar accessibility › exposes the person's name as the accessible name, or 'Unknown person' when name is missing or blank`.
+- Decorative Content: Marks the root as an image and treats the nested profile image and placeholder icon as decorative, so the name is announced once. Meets `A11Y-14`; verified by test `src/components/avatar/Avatar.test.tsx › Avatar accessibility › treats the nested profile image and placeholder icon as decorative`.
+- Image Role: Uses role="img" on a span because no native element groups an image, initials, or an icon under one name; a native img cannot hold initials or an icon. Meets `A11Y-01`; verified by test `src/components/avatar/Avatar.test.tsx › Avatar accessibility › uses a span with role img as the root for image, initials, and placeholder content`.
+- No Description: Exposes no accessible description, so the name is never repeated as a description. Meets `A11Y-12`; verified by test `src/components/avatar/Avatar.test.tsx › Avatar accessibility › exposes no accessible description`.
+- Text Contrast: Initials meet 4.5:1 against every background tone in every theme. Meets `A11Y-04`; verified by test `src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme`.
+- Reduced Motion: Avatar has no motion of its own; AvatarGroup removes its hover spread under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
+- Interactive Wrapper: When an Avatar is used as a control, its button or link wrapper provides the accessible action or destination name. Meets `A11Y-02`; verified by manual check.
 
 Composition:
 

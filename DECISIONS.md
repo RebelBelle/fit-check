@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-10 — Contracts over requirements
+
+- Contracts are the rule; requirements are the floor every contract must meet. A contract may add to or narrow a requirement but never weaken a MUST. Conflicts fail CI, and a person fixes the contract or amends the requirement.
+
 ## 2026-11-08 — Themes as seeds and bases
 
 - Theme files hold color seeds and a few base sizes; the token build generates every color, spacing, size, type, and radius step from them.

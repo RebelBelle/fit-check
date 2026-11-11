@@ -600,6 +600,11 @@ p {
   padding: var(--app-space-md);
 }
 
+.requirement:focus-visible {
+  outline: 2px solid var(--app-color-focus);
+  outline-offset: 2px;
+}
+
 .requirement-heading {
   align-items: baseline;
   display: flex;
@@ -1232,6 +1237,87 @@ p {
   letter-spacing: 0.08em;
   margin-bottom: var(--app-space-md);
   text-transform: uppercase;
+}
+
+// Accessibility claims as a spec sheet: labels in the kicker style, hairline
+// dividers between rows, no surface.
+.spec-intro {
+  color: var(--app-color-ink-muted);
+  margin: 0 0 var(--app-space-sm);
+}
+
+.spec-sheet {
+  margin: 0;
+}
+
+.spec-row {
+  border-top: 1px solid var(--app-color-border);
+  display: grid;
+  gap: var(--app-space-xs) var(--app-space-lg);
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  padding: var(--app-space-md) 0;
+
+  &:last-child {
+    border-bottom: 1px solid var(--app-color-border);
+  }
+
+  // Stacks label above value when the main column is narrow, including
+  // with a side panel open.
+  @container (width <= 44rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.spec-label {
+  color: var(--app-color-ink-subtle);
+  font-family: 'DM Mono', monospace;
+  font-size: var(--app-font-size-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.spec-value {
+  margin: 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.spec-meta {
+  align-items: baseline;
+  color: var(--app-color-ink-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: 'DM Mono', monospace;
+  font-size: var(--app-font-size-sm);
+  gap: var(--app-space-xs) var(--app-space-md);
+  margin-top: var(--app-space-xs);
+}
+
+.spec-tag {
+  color: var(--app-color-ink-muted);
+}
+
+.spec-link {
+  background: none;
+  border: 0;
+  color: var(--app-color-accent-ink);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    border-radius: var(--app-radius-sm);
+    outline: 2px solid var(--app-color-focus);
+    outline-offset: 2px;
+  }
 }
 
 .overview-nav-link {

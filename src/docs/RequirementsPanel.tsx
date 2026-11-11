@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { Requirement } from './requirements';
 
@@ -12,10 +12,32 @@ const requirementLevels: Requirement['level'][] = ['MUST', 'SHOULD', 'COULD'];
 
 // Lists a component's cited rules by level, with a multi-select level filter.
 // Keyed by component, so the filter resets on every component.
-export function RequirementsPanel({ rules }: { rules: Requirement[] }) {
+// A focus request shows that rule's level, then moves focus to the rule.
+export function RequirementsPanel({
+  rules,
+  focusRequest,
+}: {
+  rules: Requirement[];
+  focusRequest?: { id: string } | null;
+}) {
   const [shownLevels, setShownLevels] = useState(
     () => new Set<Requirement['level']>(requirementLevels),
   );
+  // A new focus request shows its rule's level during render, so the rule is
+  // in the DOM when the effect moves focus to it.
+  const [seenFocusRequest, setSeenFocusRequest] = useState(focusRequest);
+  if (focusRequest !== seenFocusRequest) {
+    setSeenFocusRequest(focusRequest);
+    const level = rules.find((rule) => rule.id === focusRequest?.id)?.level;
+    if (level && !shownLevels.has(level))
+      setShownLevels(new Set(shownLevels).add(level));
+  }
+  const handledFocusRequest = useRef<{ id: string } | null>(null);
+  useEffect(() => {
+    if (!focusRequest || handledFocusRequest.current === focusRequest) return;
+    handledFocusRequest.current = focusRequest;
+    document.getElementById(`requirement-${focusRequest.id}`)?.focus();
+  }, [focusRequest]);
   const rulesByLevel = requirementLevels.map(
     (level) => [level, rules.filter((rule) => rule.level === level)] as const,
   );
@@ -75,7 +97,11 @@ export function RequirementsPanel({ rules }: { rules: Requirement[] }) {
             </h3>
             <ul className="requirements-list">
               {levelRules.map((rule) => (
-                <li className="requirement" key={rule.id}>
+                <li
+                  className="requirement"
+                  id={`requirement-${rule.id}`}
+                  key={rule.id}
+                  tabIndex={-1}>
                   <div className="requirement-heading">
                     <strong>{rule.title}</strong>
                     <span className="requirement-id">{rule.id}</span>
