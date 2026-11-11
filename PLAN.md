@@ -114,13 +114,13 @@ Documentation stays independent of its design source throughout.
 - A contract claim with no test yet is allowed when tagged Unverified.
 - Amend A11Y-14 to cover images inside a named `role="img"` ancestor.
 
-## 11. Component Scaffold Automation
+## 11. Component Scaffold Automation - COMPLETED
 
 Deterministic and agent-agnostic, in two steps:
 
 1. Contract-driven registration: a script, run by `npm run generate`, derives instance contracts, instance types, and the React renderer map from contract files, so a new contract is registered without hand-editing `instance-contracts.ts`, `instances.core.ts`, or `instances.tsx`; CI fails when the output is stale.
 
-2. Scaffold from a contract: one command creates the component folder, a component stub with the contract's props, variants, and slots, styles, a component token file stub, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation.
+2. Scaffold from a contract: one command fills the contract's folder with a component stub (the contract's props, variants, and slots), styles, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation. It never overwrites a file and adds no component token file; CI fails until the stub's states and controls are finished.
 
 ## Later
 

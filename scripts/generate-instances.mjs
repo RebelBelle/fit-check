@@ -21,18 +21,19 @@ const excluded = {
 const nativeChildren = new Set(['option', 'optgroup']);
 
 const words = (name) => name.split(/[\s-]+/).filter(Boolean);
-const pascal = (name) =>
+export const pascal = (name) =>
   words(name)
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join('');
-const camel = (name) => {
+export const camel = (name) => {
   const value = pascal(name);
   return value[0].toLowerCase() + value.slice(1);
 };
 const literal = (value) => JSON.stringify(value);
 
-// TypeScript for a contract prop type.
-function typeFor(type) {
+// TypeScript for a contract prop type. A component type becomes
+// `component`: an instance in JSON, a ReactNode in a React stub.
+export function typeFor(type, component = 'ComponentInstance') {
   if (type === 'string' || type === 'number' || type === 'boolean') return type;
   if (type.enum) return type.enum.map(literal).join(' | ');
   if (type.number) {
@@ -48,9 +49,10 @@ function typeFor(type) {
         ).join(' | ')
       : 'number';
   }
-  if (type.oneOf) return type.oneOf.map(typeFor).join(' | ');
+  if (type.oneOf)
+    return type.oneOf.map((item) => typeFor(item, component)).join(' | ');
   if (type.array) {
-    const item = typeFor(type.array);
+    const item = typeFor(type.array, component);
     const { minItems, maxItems } = type;
     // Short bounded arrays become tuples, e.g. two to four grid tracks.
     if (maxItems !== undefined && maxItems <= 4) {
@@ -64,16 +66,16 @@ function typeFor(type) {
     }
     return `(${item})[]`;
   }
-  if (type.object) return objectFor(type.object);
-  if (type.component) return 'ComponentInstance';
+  if (type.object) return objectFor(type.object, component);
+  if (type.component) return component;
   throw new TypeError(`Unsupported contract type ${JSON.stringify(type)}.`);
 }
 
-const objectFor = (props) =>
+const objectFor = (props, component) =>
   `{ ${props
     .map(
       (prop) =>
-        `${prop.name}${prop.required ? '' : '?'}: ${typeFor(prop.type)};`,
+        `${prop.name}${prop.required ? '' : '?'}: ${typeFor(prop.type, component)};`,
     )
     .join(' ')} }`;
 
