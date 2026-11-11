@@ -131,13 +131,13 @@ Accessibility:
 
 Composition:
 
-- IconButton composes Button with an icon and an accessible label.
+- ButtonIcon composes Button with an icon and an accessible label.
 - The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.
 - The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading.
 
 Rules:
 
-- This contract covers Button only; IconButton is separate.
+- This contract covers Button only; ButtonIcon is separate.
 - The props list is selected; standard button attributes are also forwarded.
 - Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, ghost has no border, and danger is a filled action for destructive or irreversible actions such as delete.
 - Disabled styling takes precedence over hover styling; loading retains the selected variant styling.
@@ -179,7 +179,7 @@ Slots:
 
 Behavior:
 
-- Composes a native Button fixed to the ghost variant and medium size; IconButton does not expose variant or size props.
+- Composes a native Button fixed to the ghost variant and medium size; ButtonIcon does not expose variant or size props.
 - Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.
 - The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.
 - Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events and keyboard activation without applying disabled styling.
@@ -555,7 +555,7 @@ Accessibility:
 
 Composition:
 
-- Uses Button or IconButton for the default triggers; triggerContent can provide custom content such as an Avatar.
+- Uses Button or ButtonIcon for the default triggers; triggerContent can provide custom content such as an Avatar.
 - Trigger chevron, icon trigger, and submenu arrow render through decorative Icons; pass small Icons as item icons.
 
 Rules:
@@ -1254,7 +1254,7 @@ Variants:
 
 Props:
 
-- `content` (string; required) — Text displayed in the tooltip and used by IconButton as its label content.
+- `content` (string; required) — Text displayed in the tooltip and used by ButtonIcon as its label content.
 - `placement` (enum: auto | top | bottom | left | right; optional; default: "auto") — Selects a preferred side, or automatically chooses a side with available viewport space.
 - `open` (boolean; optional) — Controls visibility when provided; otherwise visibility follows trigger hover and focus.
 
@@ -1287,7 +1287,7 @@ Accessibility:
 Composition:
 
 - Wraps and clones its trigger element, then renders tooltip content through a body portal.
-- IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings.
+- ButtonIcon composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings.
 
 Rules:
 

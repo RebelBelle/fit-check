@@ -10,7 +10,7 @@ import {
 import { ChevronDown, ChevronRight, Ellipsis } from 'lucide-react';
 import { Icon } from '../icon';
 import { createPortal } from 'react-dom';
-import { Button, IconButton } from '../button';
+import { Button, ButtonIcon } from '../button';
 import './Dropdown.scss';
 
 type DropdownItemOptions = {
@@ -278,14 +278,14 @@ export function Dropdown({
       {triggerContent}
     </button>
   ) : trigger === 'icon' ? (
-    <IconButton
+    <ButtonIcon
       aria-expanded={open}
       aria-haspopup="menu"
       label={label}
       onClick={handleTriggerClick}
       ref={triggerRef}>
       <Icon icon={Ellipsis} />
-    </IconButton>
+    </ButtonIcon>
   ) : (
     <Button
       aria-expanded={open}

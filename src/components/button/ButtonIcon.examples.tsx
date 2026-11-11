@@ -4,7 +4,7 @@ import { Copy, RotateCcw, Save, type LucideIcon } from 'lucide-react';
 import { Flex } from '../flex';
 import { Icon } from '../icon';
 import { Input } from '../input';
-import { IconButton } from './index';
+import { ButtonIcon } from './index';
 import buttonIconContractData from './ButtonIcon.contract.json';
 import { validateComponentContract } from '../contracts.types';
 import {
@@ -44,7 +44,7 @@ const playground: ContractPlaygroundOptions = {
   choiceLegends: { tooltip: 'Tooltip Placement' },
 };
 
-function IconButtonExample({ theme }: { theme: ProductTheme }) {
+function ButtonIconExample({ theme }: { theme: ProductTheme }) {
   // Tracks which type produced the message, so switching types clears it.
   const [status, setStatus] = useState<{ type: string; text: string }>();
   const report = (type: string, text: string) => setStatus({ type, text });
@@ -52,7 +52,7 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
   return (
     <ContractPlayground
       contract={buttonIconContract}
-      component="IconButton"
+      component="ButtonIcon"
       theme={theme}
       layout="centered"
       {...playground}
@@ -71,7 +71,7 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
                 label="Project Name"
                 name="name"
               />
-              <IconButton
+              <ButtonIcon
                 {...props}
                 // A plain button acts without submitting or resetting the form.
                 onClick={(event) => {
@@ -83,7 +83,7 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
                   report('button', `Copied “${String(name)}”`);
                 }}>
                 <Icon icon={typeOf(props).icon} />
-              </IconButton>
+              </ButtonIcon>
             </Flex>
             <div role="status">
               {status && status.type === props.type
@@ -98,11 +98,11 @@ function IconButtonExample({ theme }: { theme: ProductTheme }) {
   );
 }
 
-const iconButtonExample: ExampleModule = {
+const buttonIconExample: ExampleModule = {
   title: buttonIconContract.name,
   description: buttonIconContract.purpose,
   stateCoverage: contractStateCoverage(buttonIconContract, playground),
-  Example: IconButtonExample,
+  Example: ButtonIconExample,
 };
 
-export default iconButtonExample;
+export default buttonIconExample;

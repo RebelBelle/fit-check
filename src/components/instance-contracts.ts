@@ -32,7 +32,7 @@ export const instanceContracts = {
   flex: validateComponentContract(flexContractData),
   form: validateComponentContract(formContractData),
   grid: validateComponentContract(gridContractData),
-  iconButton: validateComponentContract(buttonIconContractData),
+  buttonIcon: validateComponentContract(buttonIconContractData),
   input: validateComponentContract(inputContractData),
   radioGroup: validateComponentContract(radioGroupContractData),
   select: validateComponentContract(selectContractData),

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Avatar } from './avatar';
 import buttonContractData from './button/Button.contract.json';
-import { IconButton } from './button';
+import { ButtonIcon } from './button';
 import cardInstanceData from './card/Card.instance.json';
 import checkboxInstanceData from './checkbox/Checkbox.instance.json';
 import { validateComponentContract } from './contracts.types';
@@ -23,7 +23,7 @@ import {
   type CardInstance,
   type CheckboxGroupInstance,
   type CheckboxInstance,
-  type IconButtonInstance,
+  type ButtonIconInstance,
   type InstanceContracts,
   type InputInstance,
   type SwitchInstance,
@@ -97,21 +97,21 @@ const invalidCheckboxGroupChild: CheckboxGroupInstance['slots']['children'] = {
 };
 void invalidCheckboxGroupChild;
 
-const invalidIconButtonProps: IconButtonInstance['props'] = {
+const invalidButtonIconProps: ButtonIconInstance['props'] = {
   label: 'Profile',
-  // @ts-expect-error IconButton instances reject props absent from the contract.
+  // @ts-expect-error ButtonIcon instances reject props absent from the contract.
   size: 'lg',
 };
-void invalidIconButtonProps;
+void invalidButtonIconProps;
 
-const invalidIconButtonSlots: IconButtonInstance['slots'] = {
-  // @ts-expect-error IconButton accepts one component as its icon.
+const invalidButtonIconSlots: ButtonIconInstance['slots'] = {
+  // @ts-expect-error ButtonIcon accepts one component as its icon.
   children: [
     { component: 'avatar', props: {}, slots: {} },
     { component: 'avatar', props: {}, slots: {} },
   ],
 };
-void invalidIconButtonSlots;
+void invalidButtonIconSlots;
 
 const invalidInputSlots: InputInstance['slots'] = {
   label: 'Email',
@@ -272,10 +272,10 @@ describe('framework-independent instance core', () => {
     expect(input.props).toEqual({ disabled: false });
   });
 
-  it('builds IconButton with a nested Avatar React element as icon content', () => {
+  it('builds ButtonIcon with a nested Avatar React element as icon content', () => {
     const normalized = normalizeInstance(
       {
-        component: 'iconButton',
+        component: 'buttonIcon',
         props: { label: 'Open profile' },
         slots: {
           children: {
@@ -297,20 +297,20 @@ describe('framework-independent instance core', () => {
     });
     expect(isValidElement(rendered)).toBe(true);
     if (!isValidElement(rendered)) {
-      throw new Error('Expected IconButton to render a React element.');
+      throw new Error('Expected ButtonIcon to render a React element.');
     }
-    const iconButtonElement = rendered as ReactElement<{
+    const buttonIconElement = rendered as ReactElement<{
       label: string;
       children: ReactElement;
     }>;
-    expect(iconButtonElement.type).toBe(IconButton);
-    expect(iconButtonElement.props.label).toBe('Open profile');
-    expect(iconButtonElement.props.children.type).toBe(Avatar);
+    expect(buttonIconElement.type).toBe(ButtonIcon);
+    expect(buttonIconElement.props.label).toBe('Open profile');
+    expect(buttonIconElement.props.children.type).toBe(Avatar);
     expectValidationError(
       () =>
         normalizeInstance(
           {
-            component: 'iconButton',
+            component: 'buttonIcon',
             props: { label: 'Open profile' },
             slots: {
               children: [
@@ -1091,7 +1091,7 @@ describe('framework-independent instance core', () => {
       () =>
         normalizeInstance(
           {
-            component: 'iconButton',
+            component: 'buttonIcon',
             props: { label: 'Open profile' },
             slots: { children: 'avatar' },
           },

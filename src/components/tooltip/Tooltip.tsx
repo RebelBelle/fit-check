@@ -200,7 +200,7 @@ export function Tooltip({
     };
   }, [open, content, placement, theme]);
 
-  // A tooltip that repeats the trigger's name, as in IconButton, would be read
+  // A tooltip that repeats the trigger's name, as in ButtonIcon, would be read
   // twice, so it only describes the trigger when it adds something.
   const repeatsName = children.props['aria-label'] === content;
   const describedBy = [children.props['aria-describedby'], !repeatsName && id]

@@ -25,7 +25,7 @@
   "props": [
     {
       "name": "content",
-      "description": "Text displayed in the tooltip and used by IconButton as its label content.",
+      "description": "Text displayed in the tooltip and used by ButtonIcon as its label content.",
       "required": true,
       "type": "string"
     },
@@ -156,7 +156,7 @@
   ],
   "composition": [
     "Wraps and clones its trigger element, then renders tooltip content through a body portal.",
-    "IconButton composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."
+    "ButtonIcon composes Tooltip, using its label as tooltip content and forwarding placement, open, and onOpenChange settings."
   ],
   "rules": [
     "The props list is selected. content is required plain text and children must contain one trigger component instance; onOpenChange is an optional callback prop and is not representable in JSON instances.",

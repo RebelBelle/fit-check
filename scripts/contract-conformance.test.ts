@@ -8,8 +8,6 @@ import { expect, test } from 'vitest';
 // optionality, enum values match the union, and defaults match the defaults
 // the component destructures. No rendering, so the result is deterministic.
 const projectRoot = resolve(import.meta.dirname, '..');
-// Contract names that differ from the exported component name.
-const componentNames: Record<string, string> = { 'Button Icon': 'IconButton' };
 // Defaults applied somewhere other than the props destructuring, with why.
 const defaultExceptions: Record<string, Record<string, string>> = {
   'Button Icon': { type: 'Forwarded to Button, which defaults it.' },
@@ -92,8 +90,7 @@ const isOptional = (symbol: ts.Symbol) =>
 
 test.each(contractFiles)('%s matches its component props', (file) => {
   const contract = JSON.parse(readFileSync(resolve(projectRoot, file), 'utf8'));
-  const componentName =
-    componentNames[contract.name] ?? contract.name.replaceAll(' ', '');
+  const componentName = contract.name.replaceAll(' ', '');
   const index = program.getSourceFile(
     resolve(projectRoot, dirname(file), 'index.ts'),
   )!;

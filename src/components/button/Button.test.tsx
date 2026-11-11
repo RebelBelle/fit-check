@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Pencil } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
 import { Icon } from '../icon';
-import { Button, IconButton } from './Button';
+import { Button, ButtonIcon } from './Button';
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -86,29 +86,29 @@ describe('Button accessibility', () => {
 });
 
 describe('Button Icon accessibility', () => {
-  const iconButton = (props: { loading?: boolean } = {}) =>
+  const buttonIcon = (props: { loading?: boolean } = {}) =>
     render(
-      <IconButton label="Edit project" {...props}>
+      <ButtonIcon label="Edit project" {...props}>
         <Icon icon={Pencil} />
-      </IconButton>,
+      </ButtonIcon>,
     );
 
   it('renders a native button', () => {
-    const button = iconButton();
+    const button = buttonIcon();
     expect(button.tagName).toBe('BUTTON');
     expect(button.type).toBe('button');
   });
 
   it('names the button with its required label', () => {
-    expect(iconButton().getAttribute('aria-label')).toBe('Edit project');
+    expect(buttonIcon().getAttribute('aria-label')).toBe('Edit project');
   });
 
   it('does not add the tooltip as a description', () => {
-    expect(iconButton().hasAttribute('aria-describedby')).toBe(false);
+    expect(buttonIcon().hasAttribute('aria-describedby')).toBe(false);
   });
 
   it('keeps the icon and loading spinner decorative and the label as its name', () => {
-    const button = iconButton({ loading: true });
+    const button = buttonIcon({ loading: true });
     const icons = [...button.querySelectorAll('svg')];
 
     expect(button.getAttribute('aria-label')).toBe('Edit project');

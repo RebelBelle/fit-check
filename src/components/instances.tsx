@@ -7,7 +7,7 @@ import { Input, type InputProps } from './input';
 import { Switch, type SwitchProps } from './switch';
 import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group';
 import { Textarea, type TextareaProps } from './textarea';
-import { IconButton, type IconButtonProps } from './button';
+import { ButtonIcon, type ButtonIconProps } from './button';
 import { Tooltip } from './tooltip';
 import { RadioGroup, type RadioGroupProps } from './radio-group';
 import { Radio, type RadioProps } from './radio';
@@ -38,8 +38,8 @@ export const reactRendererRegistry = {
     createElement(CheckboxGroup, props as unknown as CheckboxGroupProps),
   textarea: (props) =>
     createElement(Textarea, props as unknown as TextareaProps),
-  iconButton: (props) =>
-    createElement(IconButton, props as unknown as IconButtonProps),
+  buttonIcon: (props) =>
+    createElement(ButtonIcon, props as unknown as ButtonIconProps),
   tooltip: (props) =>
     createElement(Tooltip, props as unknown as Parameters<typeof Tooltip>[0]),
   radioGroup: (props) =>

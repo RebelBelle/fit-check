@@ -19,7 +19,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   iconPosition?: 'start' | 'end';
 };
 
-export type IconButtonProps = Omit<
+export type ButtonIconProps = Omit<
   ButtonProps,
   'aria-label' | 'children' | 'size' | 'variant'
 > & {
@@ -87,13 +87,13 @@ export function Button({
   );
 }
 
-export function IconButton({
+export function ButtonIcon({
   label,
   children,
   className = '',
   tooltip,
   ...props
-}: IconButtonProps) {
+}: ButtonIconProps) {
   return (
     <Tooltip content={label} {...tooltip}>
       <Button

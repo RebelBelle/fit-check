@@ -16,7 +16,7 @@ export type ComponentInstance =
   | SwitchInstance
   | CheckboxGroupInstance
   | TextareaInstance
-  | IconButtonInstance
+  | ButtonIconInstance
   | TooltipInstance
   | DropdownInstance
   | RadioGroupInstance
@@ -149,8 +149,8 @@ export type TextareaInstance = {
   slots: { label: string; hint?: string; error?: string };
 };
 
-export type IconButtonInstance = {
-  component: 'iconButton';
+export type ButtonIconInstance = {
+  component: 'buttonIcon';
   props: {
     label: string;
     disabled?: boolean;

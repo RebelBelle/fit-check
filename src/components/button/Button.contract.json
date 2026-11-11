@@ -250,12 +250,12 @@
     "icon-size.md"
   ],
   "composition": [
-    "IconButton composes Button with an icon and an accessible label.",
+    "ButtonIcon composes Button with an icon and an accessible label.",
     "The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.",
     "The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading."
   ],
   "rules": [
-    "This contract covers Button only; IconButton is separate.",
+    "This contract covers Button only; ButtonIcon is separate.",
     "The props list is selected; standard button attributes are also forwarded.",
     "Primary is the highest-emphasis filled action; secondary uses a neutral fill, outline uses a transparent surface with a visible border, ghost has no border, and danger is a filled action for destructive or irreversible actions such as delete.",
     "Disabled styling takes precedence over hover styling; loading retains the selected variant styling.",
