@@ -29,7 +29,7 @@
     "placeholder": {
       "background": {
         "$type": "color",
-        "$value": "{surface.strong}"
+        "$value": "{surface.emphasis}"
       }
     },
     "overflow": {

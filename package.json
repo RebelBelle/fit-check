@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests",
     "validate:contracts": "vitest run scripts/generate-guidance.test.ts",
     "tokens:build": "node scripts/build-tokens.mjs",
-    "tokens:check": "npm run tokens:build && git diff --exit-code HEAD -- tokens/build && ! git ls-files --others --exclude-standard tokens/build | grep .",
+    "tokens:check": "npm run tokens:build && (git diff --exit-code HEAD -- tokens/build && ! git ls-files --others --exclude-standard tokens/build | grep . || (echo 'Generated tokens differ from the last commit. Commit tokens/build.' >&2 && exit 1))",
     "generate": "node scripts/generate-guidance.mjs",
     "check": "npm run format:check && npm run lint && npm test && npm run build && npm run tokens:check",
     "prepare": "husky",
