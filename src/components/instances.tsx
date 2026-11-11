@@ -1,23 +1,6 @@
 import { createElement, Fragment, type ReactNode } from 'react';
-import { Button, type ButtonProps } from './button';
-import { Card, type CardProps } from './card';
-import { Checkbox, type CheckboxProps } from './checkbox';
-import { Avatar, type AvatarProps } from './avatar';
-import { Input, type InputProps } from './input';
-import { Switch, type SwitchProps } from './switch';
-import { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group';
-import { Textarea, type TextareaProps } from './textarea';
-import { ButtonIcon, type ButtonIconProps } from './button';
-import { Tooltip } from './tooltip';
-import { RadioGroup, type RadioGroupProps } from './radio-group';
-import { Radio, type RadioProps } from './radio';
-import { Dropdown, type DropdownProps } from './dropdown';
 import { Dialog, type DialogProps } from './dialog';
-import { Select, type SelectProps } from './select';
-import { Tabs, type TabsProps } from './tabs';
-import { Flex, type FlexProps } from './flex';
-import { Form, type FormProps } from './form';
-import { Grid, type GridProps } from './grid';
+import { generatedReactRenderers } from './instance-renderers';
 import type {
   NormalizedComponentInstance,
   NormalizedContent,
@@ -26,39 +9,15 @@ import type {
 export type ReactRenderer = (props: Record<string, unknown>) => ReactNode;
 export type ReactRendererRegistry = Readonly<Record<string, ReactRenderer>>;
 
+// Renderers come from the contracts; overrides supply what JSON cannot hold.
 export const reactRendererRegistry = {
-  button: (props) => createElement(Button, props as ButtonProps),
-  card: (props) => createElement(Card, props as CardProps),
-  checkbox: (props) =>
-    createElement(Checkbox, props as unknown as CheckboxProps),
-  avatar: (props) => createElement(Avatar, props as AvatarProps),
-  input: (props) => createElement(Input, props as unknown as InputProps),
-  switch: (props) => createElement(Switch, props as SwitchProps),
-  checkboxGroup: (props) =>
-    createElement(CheckboxGroup, props as unknown as CheckboxGroupProps),
-  textarea: (props) =>
-    createElement(Textarea, props as unknown as TextareaProps),
-  buttonIcon: (props) =>
-    createElement(ButtonIcon, props as unknown as ButtonIconProps),
-  tooltip: (props) =>
-    createElement(Tooltip, props as unknown as Parameters<typeof Tooltip>[0]),
-  radioGroup: (props) =>
-    createElement(RadioGroup, props as unknown as RadioGroupProps),
-  radio: (props) => createElement(Radio, props as unknown as RadioProps),
-  dropdown: (props) =>
-    createElement(Dropdown, props as unknown as DropdownProps),
+  ...generatedReactRenderers,
+  // A JSON instance cannot carry a callback, so Dialog gets a no-op onClose.
   dialog: (props) =>
     createElement(Dialog, {
       ...props,
       onClose: () => undefined,
     } as unknown as DialogProps),
-  select: (props) => createElement(Select, props as unknown as SelectProps),
-  tabs: (props) => createElement(Tabs, props as unknown as TabsProps),
-  flex: (props) => createElement(Flex, props as FlexProps),
-  form: (props) => createElement(Form, props as FormProps),
-  grid: (props) => createElement(Grid, props as GridProps),
-  option: (props) => createElement('option', props),
-  optgroup: (props) => createElement('optgroup', props),
 } satisfies ReactRendererRegistry;
 
 function isContentArray(
