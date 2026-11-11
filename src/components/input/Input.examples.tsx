@@ -65,7 +65,6 @@ const inputExample: ExampleModule = {
   title: inputContract.name,
   group: 'Form',
   description: inputContract.purpose,
-  accessibility: inputContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(inputContract, playground),
   Example: InputExample,
 };

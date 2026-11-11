@@ -43,7 +43,6 @@ const textareaExample: ExampleModule = {
   title: textareaContract.name,
   group: 'Form',
   description: textareaContract.purpose,
-  accessibility: textareaContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(textareaContract, playground),
   Example: TextareaExample,
 };

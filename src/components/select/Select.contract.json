@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Select",
   "purpose": "Provides a labeled native choice field with optional hint and error content.",
   "useInstead": [
@@ -178,11 +178,113 @@
     "The selected size sets the label and message font sizes and the select text size, padding, and minimum height."
   ],
   "a11y": [
-    "Renders the required label prop in a label element associated with the select id.",
-    "Links a truthy hint or error message to the select with aria-describedby; the message container uses aria-live=polite.",
-    "A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.",
-    "Shows a visible focus ring for keyboard focus-visible and preserves native select keyboard and form behavior.",
-    "The decorative caret is hidden from assistive technology."
+    {
+      "id": "native-control",
+      "label": "Native Control",
+      "claim": "Uses a native select element, preserving its keyboard and form behavior.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › renders a native select element"
+      }
+    },
+    {
+      "id": "visible-label",
+      "label": "Visible Label",
+      "claim": "Renders the required label prop in a label element associated with the select id.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › names the select with its visible label"
+      }
+    },
+    {
+      "id": "required-field",
+      "label": "Required Field",
+      "claim": "Required uses the native required attribute.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › uses native required and flags the label for its marker"
+      }
+    },
+    {
+      "id": "required-marker",
+      "label": "Required Marker",
+      "claim": "The visible required asterisk is hidden from assistive technology.",
+      "meets": ["A11Y-08"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "scripts/component-rules.test.ts › required markers are hidden from assistive technology"
+      }
+    },
+    {
+      "id": "error-state",
+      "label": "Error State",
+      "claim": "A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › marks errors invalid and links them in a polite live region"
+      }
+    },
+    {
+      "id": "hint",
+      "label": "Hint",
+      "claim": "A truthy hint is linked with aria-describedby in the same polite live region, without marking the select invalid.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › links a hint without marking the select invalid"
+      }
+    },
+    {
+      "id": "disabled-state",
+      "label": "Disabled State",
+      "claim": "Disabled uses the native disabled attribute.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › uses the native disabled attribute"
+      }
+    },
+    {
+      "id": "decorative-caret",
+      "label": "Decorative Caret",
+      "claim": "The caret icon is hidden from assistive technology.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/select/Select.test.tsx › Select conformance › hides the decorative caret from assistive technology"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "boundary-contrast",
+      "label": "Boundary Contrast",
+      "claim": "The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
   ],
   "requirements": [
     "A11Y-01",

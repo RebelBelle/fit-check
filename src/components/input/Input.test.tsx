@@ -57,6 +57,10 @@ describe('Input conformance', () => {
     expect(message.textContent).toBe('We never share it');
   });
 
+  it('renders a native input element', () => {
+    expect(render({ label: 'Email' }).input.tagName).toBe('INPUT');
+  });
+
   it('uses the native disabled attribute', () => {
     expect(render({ label: 'Email', disabled: true }).input.disabled).toBe(
       true,

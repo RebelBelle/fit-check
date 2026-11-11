@@ -804,10 +804,16 @@ Behavior:
 
 Accessibility:
 
-- Renders the required label prop in a label element associated with the input id.
-- Links a truthy hint or error message to the input with aria-describedby; the message container uses aria-live=polite.
-- A truthy error sets aria-invalid=true; required uses the native required attribute and its visible asterisk is hidden from assistive technology.
-- Shows a visible focus ring for keyboard focus-visible and preserves native input keyboard and form behavior.
+- Native Control: Uses a native input element, preserving its keyboard and form behavior. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › renders a native input element`.
+- Visible Label: Renders the required label prop in a label element associated with the input id. Meets `A11Y-02`; verified by test `src/components/input/Input.test.tsx › Input conformance › names the input with its visible label`.
+- Required Field: Required uses the native required attribute. Meets `A11Y-08`; verified by test `src/components/input/Input.test.tsx › Input conformance › uses native required and flags the label for its marker`.
+- Required Marker: The visible required asterisk is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › marks errors invalid and links them in a polite live region`.
+- Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the input invalid. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › links a hint without marking the input invalid`.
+- Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › uses the native disabled attribute`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
 
@@ -963,11 +969,17 @@ Behavior:
 
 Accessibility:
 
-- Renders the required label prop in a label element associated with the select id.
-- Links a truthy hint or error message to the select with aria-describedby; the message container uses aria-live=polite.
-- A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.
-- Shows a visible focus ring for keyboard focus-visible and preserves native select keyboard and form behavior.
-- The decorative caret is hidden from assistive technology.
+- Native Control: Uses a native select element, preserving its keyboard and form behavior. Meets `A11Y-01`; verified by test `src/components/select/Select.test.tsx › Select conformance › renders a native select element`.
+- Visible Label: Renders the required label prop in a label element associated with the select id. Meets `A11Y-02`; verified by test `src/components/select/Select.test.tsx › Select conformance › names the select with its visible label`.
+- Required Field: Required uses the native required attribute. Meets `A11Y-08`; verified by test `src/components/select/Select.test.tsx › Select conformance › uses native required and flags the label for its marker`.
+- Required Marker: The visible required asterisk is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/select/Select.test.tsx › Select conformance › marks errors invalid and links them in a polite live region`.
+- Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the select invalid. Meets `A11Y-09`; verified by test `src/components/select/Select.test.tsx › Select conformance › links a hint without marking the select invalid`.
+- Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/select/Select.test.tsx › Select conformance › uses the native disabled attribute`.
+- Decorative Caret: The caret icon is hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/select/Select.test.tsx › Select conformance › hides the decorative caret from assistive technology`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
 
@@ -1160,10 +1172,16 @@ Behavior:
 
 Accessibility:
 
-- Renders the required label prop in a label element associated with the textarea id.
-- Links a truthy hint or error message to the textarea with aria-describedby; the message container uses aria-live=polite.
-- A truthy error sets aria-invalid=true; required uses native validation and its visible asterisk is hidden from assistive technology.
-- Shows a visible focus ring for keyboard focus-visible and preserves native textarea keyboard and form behavior.
+- Native Control: Uses a native textarea element, preserving its keyboard and form behavior. Meets `A11Y-01`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › renders a native textarea element`.
+- Visible Label: Renders the required label prop in a label element associated with the textarea id. Meets `A11Y-02`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › names the textarea with its visible label`.
+- Required Field: Required uses the native required attribute. Meets `A11Y-08`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › uses native required and flags the label for its marker`.
+- Required Marker: The visible required asterisk is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
+- Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › marks errors invalid and links them in a polite live region`.
+- Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the textarea invalid. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › links a hint without marking the textarea invalid`.
+- Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › uses the native disabled attribute`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
 

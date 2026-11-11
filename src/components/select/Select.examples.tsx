@@ -68,7 +68,6 @@ const selectExample: ExampleModule = {
   title: selectContract.name,
   group: 'Form',
   description: selectContract.purpose,
-  accessibility: selectContract.a11y.join(' '),
   stateCoverage: contractStateCoverage(selectContract, playground),
   Example: SelectExample,
 };
