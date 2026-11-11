@@ -176,7 +176,7 @@
     {
       "id": "target-size",
       "label": "Target Size",
-      "claim": "The smallest size is 32px tall, above the 24px minimum target.",
+      "claim": "Every size uses the shared control heights, which stay above the 24px minimum target.",
       "meets": ["A11Y-07"],
       "verifiedBy": {
         "type": "manual"

@@ -126,7 +126,7 @@ Accessibility:
 - Decorative Icons: The loading spinner and an Icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
 - Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
 - Boundary Contrast: Variant boundaries and the focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
-- Target Size: The smallest size is 32px tall, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
+- Target Size: Every size uses the shared control heights, which stay above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
@@ -192,7 +192,7 @@ Accessibility:
 - One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
 - Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
 - Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Target Size: Always renders at the medium size, a 40px square, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
+- Target Size: Always renders at the medium control height as a square, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
@@ -550,7 +550,7 @@ Accessibility:
 - Decorative Icons: Item icons and the trigger chevron are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › hides item icons and the trigger chevron from assistive technology`.
 - Trigger Focus: The trigger shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
 - Item Focus: Menu items show keyboard focus with the hover background, not a focus ring. Verified by manual check.
-- Target Size: The trigger is at least 32px tall and menu items are at least 24px tall. Meets `A11Y-07`; verified by nothing yet (unverified).
+- Target Size: The trigger and menu items match the medium control height, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, menus fade in place instead of growing from the trigger. Meets `A11Y-13`; verified by manual check.
 
 Composition:
@@ -573,7 +573,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `action.primary.background`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
 
 ### Flex
 

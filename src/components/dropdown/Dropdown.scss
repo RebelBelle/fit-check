@@ -39,6 +39,8 @@
   }
 
   &-menu {
+    --dropdown-item-height: var(--product-control-md-height);
+
     animation: dropdown-open var(--product-motion-duration-medium)
       var(--product-motion-easing-spring) both;
     background: var(--product-surface-default);
@@ -72,6 +74,7 @@
     display: flex;
     font: inherit;
     gap: var(--product-control-gap);
+    min-block-size: var(--dropdown-item-height);
     padding: var(--product-control-gap) var(--product-control-md-padding-inline);
     text-align: left;
     transition: background-color var(--product-motion-duration-fast)

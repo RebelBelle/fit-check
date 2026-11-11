@@ -226,10 +226,10 @@
     {
       "id": "target-size",
       "label": "Target Size",
-      "claim": "The trigger is at least 32px tall and menu items are at least 24px tall.",
+      "claim": "The trigger and menu items match the medium control height, above the 24px minimum target.",
       "meets": ["A11Y-07"],
       "verifiedBy": {
-        "type": "unverified"
+        "type": "manual"
       }
     },
     {
@@ -260,6 +260,7 @@
     "menu.min-width",
     "z-index.dropdown",
     "radius.full",
+    "control.md.height",
     "control.border-width",
     "action.primary.background",
     "control.gap",

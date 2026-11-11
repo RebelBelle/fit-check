@@ -150,7 +150,7 @@
     {
       "id": "target-size",
       "label": "Target Size",
-      "claim": "Always renders at the medium size, a 40px square, above the 24px minimum target.",
+      "claim": "Always renders at the medium control height as a square, above the 24px minimum target.",
       "meets": ["A11Y-07"],
       "verifiedBy": {
         "type": "manual"
