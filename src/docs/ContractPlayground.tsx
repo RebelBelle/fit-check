@@ -61,7 +61,15 @@ export type ContractPlaygroundOptions = {
   compositions?: readonly Composition[];
   /** Content states shown as Yes/No controls that add optional content, e.g. a card image. */
   contentStates?: Readonly<
-    Record<string, { legend: string; props: ValuesFrom }>
+    Record<
+      string,
+      {
+        legend: string;
+        props: ValuesFrom;
+        /** Offers the control only when this returns true, e.g. footer actions on vertical cards. */
+        when?: (values: Values) => boolean;
+      }
+    >
   >;
   /** Props left out of the playground, each with the reason why. */
   exclude?: Readonly<Record<string, string>>;
@@ -465,7 +473,9 @@ export function ContractPlayground({
   const contentValues: Values = Object.assign(
     {},
     ...Object.entries(contentStates)
-      .filter(([state]) => values[state])
+      .filter(
+        ([state, { when }]) => values[state] && (when?.(controlValues) ?? true),
+      )
       .map(([, { props }]) => resolve(props, controlValues)),
   );
   const [state, setState] = useState(stateOptions[0] ?? 'default');
@@ -574,6 +584,11 @@ export function ContractPlayground({
           {controls.map((control) => {
             const requires = propsByName.get(control.prop)?.requires;
             if (requires && isEmpty(controlValues[requires])) return null;
+            if (
+              control.kind === 'content' &&
+              contentStates[control.prop]?.when?.(controlValues) === false
+            )
+              return null;
             if (control.kind === 'enum') {
               const allowed = optionsFor(control, controlValues);
               return allowed.length > 1 ? (

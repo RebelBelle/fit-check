@@ -6,6 +6,7 @@ import { validateComponentContract } from '../contracts.types';
 import { ContractPlayground } from '../../docs/ContractPlayground';
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
+import './Flex.examples.scss';
 
 const flexContract = validateComponentContract(flexContractData);
 
@@ -20,12 +21,12 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
       initial={{ alignItems: 'center', justifyContent: 'between' }}
       theme={theme}
       render={(props) => (
-        <Flex {...props}>
+        <Flex {...props} className="flex-example">
           <Flex className="flex-example-copy" direction="column" gap="sm">
             <strong>Weekly Summary</strong>
             <p>Receive a concise overview of product activity</p>
           </Flex>
-          <Switch label="Email updates" />
+          <Switch className="flex-example-switch" label="Email updates" />
         </Flex>
       )}>
       {childrenCode}

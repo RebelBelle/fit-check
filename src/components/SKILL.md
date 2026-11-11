@@ -240,7 +240,7 @@ Slots:
 
 Behavior:
 
-- Renders optional media before the body and optional footer actions after it.
+- Renders optional media before the body and, in vertical cards only, optional footer actions after it.
 - Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
 - When either optional callback is provided, renders both Cancel and Save buttons; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.

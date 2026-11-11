@@ -43,3 +43,25 @@ describe('Card conformance', () => {
     expect(render(<CardImage />).getAttribute('aria-hidden')).toBe('true');
   });
 });
+
+describe('Card footer actions', () => {
+  it('renders footer actions only in vertical cards', () => {
+    const noop = () => {};
+    expect(
+      render(<Card onCancel={noop} onSave={noop} />).querySelector(
+        '.card-footer',
+      ),
+    ).not.toBeNull();
+    const horizontal = {
+      orientation: 'horizontal',
+      onSave: noop,
+    } as unknown as Parameters<typeof Card>[0];
+    expect(
+      render(<Card {...horizontal} />).querySelector('.card-footer'),
+    ).toBeNull();
+  });
+});
+
+// @ts-expect-error Horizontal cards take no footer actions.
+const horizontalFooter = <Card orientation="horizontal" onSave={() => {}} />;
+void horizontalFooter;

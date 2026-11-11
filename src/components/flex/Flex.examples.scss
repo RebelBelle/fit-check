@@ -1,7 +1,18 @@
+// A column is only as tall as its content, which leaves Justify Content no
+// space to distribute, so the demo column gets spare height.
+.flex-example[data-direction='column'] {
+  min-block-size: calc(var(--product-control-md-height) * 5);
+}
+
 .flex-example-copy {
   text-align: start;
 }
 
 .flex-example-copy p {
   margin: 0;
+}
+
+// In a row, the copy wraps instead of squeezing the switch label onto two lines.
+.flex-example-switch {
+  flex-shrink: 0;
 }

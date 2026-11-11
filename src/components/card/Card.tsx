@@ -2,19 +2,20 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Button } from '../button';
 import './Card.scss';
 
-export interface CardProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'title'
-> {
-  orientation?: 'vertical' | 'horizontal';
+type CardBaseProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Heading level of the title, to fit the page outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   image?: ReactNode;
   title?: ReactNode;
   titleActions?: ReactNode;
-  onCancel?: () => void;
-  onSave?: () => void;
-}
+};
+
+// Footer actions belong to vertical cards; a horizontal card has none.
+export type CardProps = CardBaseProps &
+  (
+    | { orientation?: 'vertical'; onCancel?: () => void; onSave?: () => void }
+    | { orientation: 'horizontal'; onCancel?: never; onSave?: never }
+  );
 
 type CardImageProps =
   { src: string; alt: string } | { src?: undefined; alt?: never };
@@ -148,7 +149,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           )}
           {children}
         </div>
-        {(onCancel || onSave) && (
+        {orientation === 'vertical' && (onCancel || onSave) && (
           <div className="card-footer">
             <Button variant="secondary" onClick={onCancel}>
               Cancel

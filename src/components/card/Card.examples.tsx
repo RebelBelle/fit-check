@@ -76,6 +76,7 @@ const playground: ContractPlaygroundOptions = {
     withFooterActions: {
       legend: 'Footer Actions',
       props: { onCancel: noop, onSave: noop },
+      when: (values) => !isHorizontal(values),
     },
   },
 };
