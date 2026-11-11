@@ -37,13 +37,15 @@ export function Switch({
   const switchId = id ?? generatedId;
   const messageId = `${switchId}-message`;
 
+  const labelText = <span className="switch-label">{label}</span>;
+
   return (
     <div
       className={className ? `form-group ${className}` : 'form-group'}
       data-size={size}>
-      <label
-        className={`switch switch-${size} switch-label-${labelPosition}`}
-        htmlFor={switchId}>
+      {/* The label renders where it shows, so source order matches visual order. */}
+      <label className={`switch switch-${size}`} htmlFor={switchId}>
+        {labelPosition === 'start' && labelText}
         <span className="switch-control">
           <input
             {...props}
@@ -58,7 +60,7 @@ export function Switch({
             <span className="switch-thumb" />
           </span>
         </span>
-        <span className="switch-label">{label}</span>
+        {labelPosition === 'end' && labelText}
       </label>
       <div id={messageId} className="form-message" aria-live="polite">
         {hint}

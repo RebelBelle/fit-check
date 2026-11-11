@@ -33,10 +33,6 @@
     font-size: var(--product-control-lg-font-size);
   }
 
-  &-label-start {
-    flex-direction: row-reverse;
-  }
-
   &-control {
     block-size: var(--switch-track-height);
     flex: 0 0 auto;
