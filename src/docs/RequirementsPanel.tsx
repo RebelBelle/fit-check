@@ -89,66 +89,77 @@ export function RequirementsPanel({
           {manualCount === 1 ? 'includes' : 'include'} a manual check
         </p>
       </header>
-      <div
-        aria-label="Filter by level"
-        className="requirements-filter"
-        role="group">
-        {chips.map(([level, count]) => (
-          <button
-            aria-pressed={filter === level}
-            // The name carries the count with its noun, e.g. "Must 9 rules".
-            aria-label={`${titleCase(level)} ${count} ${count === 1 ? 'rule' : 'rules'}`}
-            className="app-chip"
-            key={level}
-            onClick={() => selectFilter(level)}
-            type="button">
-            <span className="app-chip-face">
-              {titleCase(level)}
-              <span className="app-chip-count">{count}</span>
-            </span>
-          </button>
+      <div className="requirements-body">
+        <div
+          aria-label="Filter by level"
+          className="requirements-filter"
+          role="group">
+          {chips.map(([level, count]) => (
+            <button
+              aria-pressed={filter === level}
+              // The name carries the count with its noun, e.g. "Must 9 rules".
+              aria-label={`${titleCase(level)} ${count} ${count === 1 ? 'rule' : 'rules'}`}
+              className="app-chip"
+              key={level}
+              onClick={() => selectFilter(level)}
+              type="button">
+              <span className="app-chip-face">
+                {titleCase(level)}{' '}
+                <span aria-hidden="true" className="app-count-separator">
+                  ·
+                </span>{' '}
+                <span className="app-count">{count}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        {visibleGroups.map(([level, levelRules]) => (
+          <section aria-labelledby={`requirements-${level}`} key={level}>
+            <h3
+              className="requirements-group-label"
+              id={`requirements-${level}`}>
+              {titleCase(level)}{' '}
+              <span aria-hidden="true" className="app-count-separator">
+                ·
+              </span>{' '}
+              <span className="app-count">{levelRules.length}</span>
+            </h3>
+            <ul className="requirements-list">
+              {levelRules.map((rule) => {
+                const open = openId === rule.id;
+                return (
+                  <li className="requirement" key={rule.id}>
+                    <button
+                      aria-controls={`requirement-${rule.id}-text`}
+                      aria-expanded={open}
+                      className="requirement-row"
+                      id={`requirement-${rule.id}`}
+                      onClick={() => setOpenId(open ? null : rule.id)}
+                      type="button">
+                      <span className="requirement-text">
+                        <span className="requirement-title">{rule.title}</span>
+                        <span className="requirement-method">
+                          {checkMethod(rule.checkedBy)}
+                        </span>
+                      </span>
+                      <span className="requirement-id requirements-mono">
+                        {rule.id}
+                      </span>
+                      <ChevronDown aria-hidden="true" />
+                    </button>
+                    <div
+                      className="requirement-body"
+                      hidden={!open}
+                      id={`requirement-${rule.id}-text`}>
+                      <p>{withInlineCode(rule.statement)}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
         ))}
       </div>
-      {visibleGroups.map(([level, levelRules]) => (
-        <section aria-labelledby={`requirements-${level}`} key={level}>
-          <h3 className="requirements-group-label" id={`requirements-${level}`}>
-            {titleCase(level)} · {levelRules.length}
-          </h3>
-          <ul className="requirements-list">
-            {levelRules.map((rule) => {
-              const open = openId === rule.id;
-              return (
-                <li className="requirement" key={rule.id}>
-                  <button
-                    aria-controls={`requirement-${rule.id}-text`}
-                    aria-expanded={open}
-                    className="requirement-row"
-                    id={`requirement-${rule.id}`}
-                    onClick={() => setOpenId(open ? null : rule.id)}
-                    type="button">
-                    <span className="requirement-text">
-                      <span className="requirement-title">{rule.title}</span>
-                      <span className="requirement-method">
-                        {checkMethod(rule.checkedBy)}
-                      </span>
-                    </span>
-                    <span className="requirement-id requirements-mono">
-                      {rule.id}
-                    </span>
-                    <ChevronDown aria-hidden="true" />
-                  </button>
-                  <div
-                    className="requirement-body"
-                    hidden={!open}
-                    id={`requirement-${rule.id}-text`}>
-                    <p>{withInlineCode(rule.statement)}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
     </div>
   );
 }

@@ -20,6 +20,7 @@ Maintain a platform-independent, machine-readable design-system specification th
 - Three-tier token architecture and token build pipeline.
 - Dynamic theme discovery and theme switching.
 - Assemble the component reference page: custom documentation shell, navigation, playground and example registration.
+- Navigation search: filters Foundations, Primitives, and Components by name as you type, stays pinned to the top of the sidebar, and opens with `/`.
 - SCSS styling architecture.
 
 ## 2. Component Library — COMPLETED

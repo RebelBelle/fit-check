@@ -1,6 +1,7 @@
 @use 'sass:color';
 @use 'sass:math';
 
+// The docs brand color. Change this one value and the whole accent scale follows.
 $app-accent-seed: oklch(66% 0.22 32deg);
 $app-accent-stops: (
   50: 97%,
@@ -43,6 +44,36 @@ $app-accent-stops: (
   }
 }
 
+// Docs-shell keyboard focus: a 1px accent edge with a soft halo. The edge is
+// an outline drawn over the border, so bordered and borderless controls look
+// the same. Inset for controls that sit flush inside a clipped container.
+@mixin app-focus-ring($inset: false) {
+  @if $inset {
+    box-shadow: var(--app-focus-ring-inset);
+  } @else {
+    box-shadow: var(--app-focus-ring);
+  }
+
+  outline: 1px solid var(--app-color-focus);
+  outline-offset: -1px;
+}
+
+// The current or chosen item in navigation lists, menus, chips, and pressed
+// button groups: a neutral fill with full-strength ink.
+@mixin app-selected {
+  background: var(--app-color-selected);
+  color: var(--app-color-ink);
+  font-weight: var(--app-font-weight-semibold);
+}
+
+// Scroll and overflow containers clip anything past their padding box,
+// including focus halos. Room the size of the halo, cancelled by a matching
+// negative margin, keeps rings whole without moving content.
+@mixin app-focus-ring-room {
+  margin: calc(-1 * var(--app-space-1));
+  padding: var(--app-space-1);
+}
+
 /*
  * Stable documentation identity, independent of the product theme previewed below.
  * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
@@ -54,16 +85,24 @@ $app-accent-stops: (
   --app-color-surface: oklch(99.5% 0.003 255deg);
   --app-color-surface-raised: oklch(100% 0.002 255deg);
   --app-color-surface-hover: oklch(95% 0.008 255deg);
+
+  // The current or chosen item in navigation lists and menus.
+  --app-color-selected: oklch(93% 0.008 255deg);
+
+  // North star: use this for the accent color; reach for a numbered step only
+  // when a lighter or darker shade is genuinely needed.
+  --app-color-accent: var(--app-color-accent-500);
   --app-color-surface-tint: var(--app-color-accent-50);
   --app-color-ink: oklch(24% 0.018 260deg);
   --app-color-ink-muted: oklch(47% 0.015 255deg);
   --app-color-ink-subtle: oklch(51% 0.012 255deg);
   --app-color-border: oklch(90% 0.009 255deg);
   --app-color-border-strong: oklch(82% 0.012 255deg);
-  --app-color-accent-ink: var(--app-color-accent-800);
   --app-color-accent-soft: var(--app-color-accent-100);
   --app-color-on-accent: oklch(99% 0.003 255deg);
-  --app-color-focus: var(--app-color-accent-700);
+  --app-color-focus: var(--app-color-accent);
+  --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
+  --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-opacity-disabled: 50%;
   --app-glass-background:
     radial-gradient(
@@ -89,7 +128,9 @@ $app-accent-stops: (
   --app-font-size-sm: 0.8125rem;
   --app-font-size-md: 0.875rem;
   --app-font-size-lg: 1rem;
-  --app-font-size-3xl: 3rem;
+  --app-font-size-xl: 1.25rem;
+  --app-font-size-2xl: 2.75rem;
+  --app-font-weight-light: 300;
   --app-font-weight-regular: 400;
   --app-font-weight-semibold: 600;
   --app-font-weight-bold: 700;
@@ -97,6 +138,7 @@ $app-accent-stops: (
   --app-space-2: 0.5rem;
   --app-space-3: 0.75rem;
   --app-space-4: 1rem;
+  --app-space-5: 1.25rem;
   --app-space-6: 1.5rem;
   --app-preview-max-inline-size: 40rem;
   --app-prose-max-inline-size: 60%;
@@ -109,15 +151,8 @@ $app-accent-stops: (
     0 2px 4px oklch(35% 0.025 275deg / 6%),
     0 8px 20px oklch(35% 0.025 275deg / 9%);
   --app-duration-fast: 150ms;
+  --app-duration-medium: 220ms;
   --app-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.app-shell {
-  background: var(--app-color-page);
-  color: var(--app-color-ink);
-  display: flex;
-  flex-direction: column;
-  max-height: 100vh;
 }
 
 :root {
@@ -178,13 +213,22 @@ p {
   margin-top: 0;
 }
 
-h1 {
-  color: var(--app-color-ink);
-  font-size: var(--app-font-size-3xl);
-  font-weight: var(--app-font-weight-bold);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+.page-heading h1,
+.page-description {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
   margin: 0 0 0.5rem;
+}
+
+.page-heading h1 {
+  color: var(--app-color-ink);
+  font-size: var(--app-font-size-2xl);
+  font-weight: var(--app-font-weight-bold);
+}
+
+.page-description {
+  font-size: var(--app-font-size-xl);
+  font-weight: var(--app-font-weight-light);
 }
 
 p {
@@ -230,7 +274,7 @@ p {
   flex-shrink: 0;
 
   --app-logo-ink: #14161f; // var(--your-text-token);
-  --app-logo-accent: var(--app-color-accent-500); // var(--your-accent-token);
+  --app-logo-accent: var(--app-color-accent); // var(--your-accent-token);
   --app-logo-check: var(--app-color-on-accent);
 
   > svg {
@@ -252,6 +296,12 @@ p {
 }
 
 .app-shell {
+  background: var(--app-color-page);
+  color: var(--app-color-ink);
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+
   .btn {
     background: var(--app-color-surface);
     border: 1px solid var(--app-color-border-strong);
@@ -269,14 +319,68 @@ p {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--app-color-focus);
-      outline-offset: 2px;
+      @include app-focus-ring;
     }
 
     // Like Button's disabled state: no hover, no press, not-allowed cursor.
     &:disabled {
       cursor: not-allowed;
       opacity: var(--app-opacity-disabled);
+    }
+  }
+
+  .btn-group {
+    display: inline-flex;
+
+    > .btn {
+      border-radius: 0;
+    }
+
+    > .btn:first-child {
+      border-end-start-radius: var(--app-radius-sm);
+      border-start-start-radius: var(--app-radius-sm);
+    }
+
+    > .btn:last-child {
+      border-end-end-radius: var(--app-radius-sm);
+      border-start-end-radius: var(--app-radius-sm);
+    }
+
+    > .btn + .btn {
+      margin-inline-start: -1px;
+    }
+
+    // Lifts the hovered or focused button so its border and ring sit on top.
+    > .btn:hover,
+    > .btn:focus-visible {
+      position: relative;
+      z-index: 1;
+    }
+
+    > .btn[aria-expanded='true'],
+    > .btn[aria-pressed='true'] {
+      @include app-selected;
+    }
+  }
+
+  .text-link {
+    background: none;
+    border: 0;
+    color: var(--app-color-accent);
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+      border-radius: var(--app-radius-sm);
+
+      @include app-focus-ring;
     }
   }
 }
@@ -314,7 +418,14 @@ p {
   position: absolute;
   right: 0;
   top: calc(100% + 0.25rem);
+  transform-origin: top right;
   z-index: 20;
+
+  // Grows out of its trigger with a slight overshoot, like the Dropdown component.
+  @media (prefers-reduced-motion: no-preference) {
+    animation: app-menu-open var(--app-duration-medium) var(--app-ease-bounce)
+      both;
+  }
 }
 
 .app-dropdown-option {
@@ -333,33 +444,58 @@ p {
   text-align: left;
   width: 100%;
 
-  &:hover,
-  &:focus-visible {
+  &:hover {
     background: var(--app-color-surface-hover);
-    outline: none;
   }
 
   &[aria-checked='true'] {
-    background: var(--app-color-accent-soft);
-    color: var(--app-color-accent-ink);
-    font-weight: var(--app-font-weight-bold);
+    @include app-selected;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: -2px;
+    @include app-focus-ring($inset: true);
   }
+}
+
+// An accent badge with a white check, like the logo, marks the chosen option.
+.app-dropdown-check {
+  align-items: center;
+  background: var(--app-color-accent);
+  block-size: 1rem;
+  border-radius: var(--app-radius-full);
+  color: var(--app-color-on-accent);
+  display: inline-flex;
+  flex: 0 0 auto;
+  inline-size: 1rem;
+  justify-content: center;
 
   svg {
-    height: 0.875rem;
-    width: 0.875rem;
+    block-size: 0.625rem;
+    inline-size: 0.625rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: app-check-pop var(--app-duration-medium) var(--app-ease-bounce)
+      both;
+  }
+}
+
+@keyframes app-menu-open {
+  from {
+    opacity: 0;
+    transform: scale(0.9, 0.7);
+  }
+}
+
+@keyframes app-check-pop {
+  from {
+    transform: scale(0);
   }
 }
 
 .nav-link:focus-visible,
 .segment:focus-visible {
-  outline: 2px solid var(--app-color-focus);
-  outline-offset: 2px;
+  @include app-focus-ring;
 }
 
 .workbench {
@@ -370,7 +506,8 @@ p {
   min-height: 0;
   overflow: auto;
   position: relative;
-  transition: grid-template-columns 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: grid-template-columns var(--app-duration-medium)
+    cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &-contract-open {
     grid-template-columns: 13.5rem minmax(0, 1fr) 25rem;
@@ -383,46 +520,6 @@ p {
 
 .sidebar {
   overflow: hidden;
-  overflow-y: auto;
-}
-
-// Related .btn controls joined edge to edge, sharing borders. The open or
-// pressed button shows the selected state.
-.app-shell {
-  .btn-group {
-    display: inline-flex;
-
-    > .btn {
-      border-radius: 0;
-    }
-
-    > .btn:first-child {
-      border-end-start-radius: var(--app-radius-sm);
-      border-start-start-radius: var(--app-radius-sm);
-    }
-
-    > .btn:last-child {
-      border-end-end-radius: var(--app-radius-sm);
-      border-start-end-radius: var(--app-radius-sm);
-    }
-
-    > .btn + .btn {
-      margin-inline-start: -1px;
-    }
-
-    // Lifts the hovered or focused button so its border and ring sit on top.
-    > .btn:hover,
-    > .btn:focus-visible {
-      position: relative;
-      z-index: 1;
-    }
-
-    > .btn[aria-expanded='true'],
-    > .btn[aria-pressed='true'] {
-      background: var(--app-color-surface-hover);
-      color: var(--app-color-accent-ink);
-    }
-  }
 }
 
 .side-panel-toggles {
@@ -442,7 +539,8 @@ p {
 }
 
 .animate-expand {
-  animation: soft-expand 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: soft-expand var(--app-duration-medium)
+    cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .animate-expand-reverse {
@@ -472,14 +570,13 @@ p {
   }
 
   &-active {
-    border-bottom-color: var(--app-color-accent-ink);
-    color: var(--app-color-accent-ink);
-    font-weight: var(--app-font-weight-bold);
+    border-bottom-color: var(--app-color-accent);
+    color: var(--app-color-ink);
+    font-weight: var(--app-font-weight-semibold);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 }
 
@@ -511,8 +608,7 @@ p {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 }
 
@@ -534,26 +630,31 @@ p {
   }
 }
 
-.requirements-panel {
+.requirements-panel,
+.requirements-body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   gap: var(--app-space-4);
   min-height: 0;
-  overflow-y: auto;
 }
 
-// Clears the panel's absolute close button. Stays in view while the list
-// scrolls.
+// Only the body scrolls, so the header and its border stay put and the
+// scrollbar starts below them.
+.requirements-body {
+  overflow-y: auto;
+
+  @include app-focus-ring-room;
+}
+
+// Clears the panel's absolute close button.
 .requirements-header {
-  background: var(--app-color-page);
   border-bottom: 1px solid var(--app-color-border);
   display: grid;
+  flex: 0 0 auto;
   gap: var(--app-space-1);
   padding-block-end: var(--app-space-4);
   padding-inline-end: var(--app-space-6);
-  position: sticky;
-  top: 0;
 }
 
 // Shared by the Requirements and Code side panels.
@@ -597,7 +698,7 @@ p {
 
   &[aria-pressed='true'] {
     color: var(--app-color-ink);
-    font-weight: var(--app-font-weight-bold);
+    font-weight: var(--app-font-weight-semibold);
   }
 
   &:focus-visible {
@@ -613,23 +714,30 @@ p {
   padding: var(--app-space-2) var(--app-space-4);
 
   .app-chip[aria-pressed='true'] & {
-    background: var(--app-color-surface-hover);
+    @include app-selected;
   }
 
   .app-chip:focus-visible & {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 }
 
-.app-chip-count {
-  font-family: var(--app-font-family-code);
+// "Label · count", shared by the filter chips and the group headings so a
+// count reads the same in both: regular weight after a quiet separator.
+.app-count-separator {
+  color: var(--app-color-ink-subtle);
+  font-weight: var(--app-font-weight-regular);
 }
 
-.requirements-group-label {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-sm);
+.app-count {
   font-weight: var(--app-font-weight-regular);
+}
+
+// Matches the pressed filter chip, so the group you're viewing reads as selected.
+.requirements-group-label {
+  color: var(--app-color-ink);
+  font-size: var(--app-font-size-sm);
+  font-weight: var(--app-font-weight-semibold);
   margin: 0 0 var(--app-space-2);
 }
 
@@ -652,6 +760,9 @@ p {
   align-items: center;
   background: transparent;
   border: 0;
+
+  // Matches the list's inner corners so the inset focus ring isn't clipped.
+  border-radius: calc(var(--app-radius-sm) - 1px);
   color: var(--app-color-ink);
   cursor: pointer;
   display: grid;
@@ -667,8 +778,7 @@ p {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: -2px;
+    @include app-focus-ring($inset: true);
   }
 
   svg {
@@ -806,6 +916,121 @@ p {
   gap: var(--app-space-1);
 }
 
+.sidebar-search {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  margin-block-end: var(--app-space-3);
+  position: relative;
+}
+
+// Only the links scroll, so the search stays put and nothing slides under it.
+.sidebar-links {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+
+  @include app-focus-ring-room;
+}
+
+.sidebar-search-icon {
+  block-size: 1rem;
+  color: var(--app-color-ink-subtle);
+  inline-size: 1rem;
+  inset-inline-start: var(--app-space-3);
+  pointer-events: none;
+  position: absolute;
+}
+
+.sidebar-search-input {
+  appearance: none;
+  background: var(--app-color-surface-raised);
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
+  box-shadow: var(--app-shadow-low);
+  color: var(--app-color-ink);
+  font: inherit;
+  font-size: var(--app-font-size-sm);
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding-block: var(--app-space-2);
+  padding-inline: calc(var(--app-space-3) + 1rem + var(--app-space-2))
+    var(--app-space-6);
+  transition:
+    border-color var(--app-duration-fast) ease,
+    box-shadow var(--app-duration-fast) ease;
+
+  &::placeholder {
+    color: var(--app-color-ink-subtle);
+  }
+
+  // Replaced by .sidebar-search-clear.
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  &:hover {
+    border-color: var(--app-color-border-strong);
+  }
+
+  &:focus-visible {
+    @include app-focus-ring;
+  }
+}
+
+// A small version of the panel close button.
+.sidebar-search-clear {
+  align-items: center;
+  background: transparent;
+  block-size: 1.5rem;
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  color: var(--app-color-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  inline-size: 1.5rem;
+  inset-inline-end: var(--app-space-2);
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+
+  svg {
+    block-size: 0.875rem;
+    inline-size: 0.875rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--app-color-ink);
+  }
+
+  &:focus-visible {
+    @include app-focus-ring;
+  }
+}
+
+.sidebar-search-shortcut {
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-space-1);
+  color: var(--app-color-ink-subtle);
+  font-family: var(--app-font-family-code);
+  font-size: var(--app-font-size-xs);
+  inset-inline-end: var(--app-space-2);
+  line-height: 1;
+  padding: var(--app-space-1) var(--app-space-2);
+  pointer-events: none;
+  position: absolute;
+}
+
+.sidebar-search-empty {
+  color: var(--app-color-ink-muted);
+  font-size: var(--app-font-size-sm);
+  margin: 0;
+  padding: var(--app-space-2);
+}
+
 // Shown only on small screens, where it collapses the navigation list.
 .sidebar-menu-toggle {
   align-items: center;
@@ -830,11 +1055,16 @@ p {
 
 .sidebar-menu-current {
   color: var(--app-color-ink);
-  font-weight: var(--app-font-weight-bold);
+  font-weight: var(--app-font-weight-semibold);
 }
 
 .side-nav {
   display: block;
+
+  .nav-link,
+  .nav-item {
+    padding-inline-start: var(--app-space-5);
+  }
 }
 
 .side-nav-list,
@@ -871,16 +1101,13 @@ p {
 }
 
 .nav-link {
-  &:hover,
-  &-active,
-  &-active:hover {
-    background: oklch(93% 0.008 255deg);
+  &:hover {
+    background: var(--app-color-selected);
     color: var(--app-color-ink);
   }
 
-  &-active,
-  &-active:hover {
-    font-weight: var(--app-font-weight-semibold);
+  &-active {
+    @include app-selected;
   }
 
   &-active .nav-symbol {
@@ -890,7 +1117,7 @@ p {
 
 .nav-symbol {
   align-items: center;
-  background-color: var(--app-color-accent-500);
+  background-color: var(--app-color-accent);
   border-radius: var(--app-radius-full);
   display: inline-flex;
   height: 0.35rem;
@@ -900,13 +1127,9 @@ p {
 }
 
 .nav-count {
-  background: color-mix(
-    in oklab,
-    var(--app-color-accent-soft) 55%,
-    var(--app-color-surface)
-  );
+  background: var(--app-color-selected);
   border-radius: var(--app-radius-sm);
-  color: var(--app-color-accent-ink);
+  color: var(--app-color-ink-muted);
   font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-xs);
   margin-left: auto;
@@ -1066,8 +1289,7 @@ p {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 
   svg {
@@ -1122,7 +1344,7 @@ p {
     color: var(--app-color-ink-muted);
     float: left;
     font-size: var(--app-font-size-sm);
-    font-weight: var(--app-font-weight-bold);
+    font-weight: var(--app-font-weight-semibold);
     margin: 0 0 0.4rem;
     padding: 0;
     width: 100%;
@@ -1135,7 +1357,7 @@ p {
   color: var(--app-color-ink-muted);
   display: flex;
   font-size: var(--app-font-size-sm);
-  font-weight: var(--app-font-weight-bold);
+  font-weight: var(--app-font-weight-semibold);
   justify-content: space-between;
 }
 
@@ -1147,18 +1369,18 @@ p {
   inline-size: 3rem;
   padding: 0.2rem;
 
+  // On matches the dropdown's check badge: the bright accent with a white thumb.
   &[aria-checked='true'] {
-    background: var(--app-color-accent-soft);
+    background: var(--app-color-accent);
 
     .toggle-thumb {
-      border-color: var(--app-color-accent-ink);
+      border-color: var(--app-color-accent);
       transform: translateX(1.25rem);
     }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 }
 
@@ -1206,11 +1428,11 @@ p {
     background: var(--app-color-surface-raised);
     border-color: var(--app-color-border);
     box-shadow: var(--app-shadow-low);
-    color: var(--app-color-accent-ink);
-    font-weight: var(--app-font-weight-bold);
+    color: var(--app-color-ink);
+    font-weight: var(--app-font-weight-semibold);
 
     &:hover {
-      color: var(--app-color-accent-ink);
+      color: var(--app-color-ink);
     }
   }
 }
@@ -1363,27 +1585,6 @@ p {
   color: var(--app-color-ink-muted);
 }
 
-.spec-link {
-  background: none;
-  border: 0;
-  color: var(--app-color-accent-ink);
-  cursor: pointer;
-  font: inherit;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  &:focus-visible {
-    border-radius: var(--app-radius-sm);
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
-  }
-}
-
 .overview-nav-link {
   margin-bottom: var(--app-space-4);
 }
@@ -1413,8 +1614,7 @@ p {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--app-color-focus);
-    outline-offset: 2px;
+    @include app-focus-ring;
   }
 
   strong {
@@ -1429,23 +1629,11 @@ p {
 }
 
 @media (width <= 900px) {
-  .workbench-contract-open,
-  .workbench-contract-closing {
-    grid-template-columns: 13.5rem minmax(0, 1fr);
+  .page-description {
+    max-inline-size: unset;
   }
 
-  .contract-panel {
-    grid-column: 2;
-    margin: var(--app-space-3) var(--app-space-3) var(--app-space-3) 0;
-    position: static;
-  }
-}
-
-@media (width <= 900px) {
-  .workbench {
-    grid-template-columns: 12rem minmax(0, 1fr);
-  }
-
+  .workbench,
   .workbench-contract-open,
   .workbench-contract-closing {
     grid-template-columns: 12rem minmax(0, 1fr);
@@ -1457,6 +1645,12 @@ p {
 
   .code-panel {
     grid-column: auto;
+  }
+
+  .contract-panel {
+    grid-column: 2;
+    margin: var(--app-space-3) var(--app-space-3) var(--app-space-3) 0;
+    position: static;
   }
 }
 
@@ -1514,6 +1708,15 @@ p {
     display: flex;
   }
 
+  .sidebar-search-input {
+    font-size: var(--app-font-size-lg);
+    min-block-size: 2.75rem;
+  }
+
+  .sidebar-search-shortcut {
+    display: none;
+  }
+
   .sidebar:not(.sidebar-open) > :not(.sidebar-menu-toggle) {
     display: none;
   }
@@ -1535,10 +1738,6 @@ p {
 
   .nav-sublist {
     gap: var(--app-space-1);
-  }
-
-  .component-purpose {
-    max-width: 30rem;
   }
 
   .playground-canvas {
@@ -1614,7 +1813,7 @@ p {
 }
 
 .token-dot {
-  background: var(--app-color-accent-500);
+  background: var(--app-color-accent);
   block-size: 0.75rem;
   border-radius: var(--app-radius-full);
   display: block;
