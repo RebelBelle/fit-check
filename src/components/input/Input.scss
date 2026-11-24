@@ -138,3 +138,9 @@ fieldset.form-group {
     --input-border: var(--product-control-border-invalid);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input {
+    transition: none;
+  }
+}

@@ -4,7 +4,16 @@ import { parseRequirements, requirementsById } from './requirements';
 
 describe('requirements', () => {
   it('parses every authored rule with its level and check', () => {
-    expect(requirementsById.size).toBe(30);
+    const authoredIds = Object.values(
+      import.meta.glob<string>('../../requirements/*.md', {
+        eager: true,
+        import: 'default',
+        query: '?raw',
+      }),
+    ).flatMap((markdown) =>
+      [...markdown.matchAll(/^\*\*([A-Z0-9]+-\d+) /gm)].map(([, id]) => id),
+    );
+    expect([...requirementsById.keys()].sort()).toEqual(authoredIds.sort());
     expect(requirementsById.get('A11Y-05')).toMatchObject({
       level: 'MUST',
       title: 'Non-text contrast',

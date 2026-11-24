@@ -143,7 +143,7 @@ Not in scope: editing existing contracts, visual styling controls, authoring acc
 - Token usage analysis reports.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
-- Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist.
+- Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist. Reuse the contract claim test ref pattern (`file › suite › test`, checked by `generate-guidance.test.ts`).
 - Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
 - Figma component audit and Specs CLI exploration.
 - Bidirectional synchronization across design and code.
