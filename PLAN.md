@@ -1,17 +1,5 @@
 # Fit-Check Roadmap
 
-## Project Objective
-
-Maintain a platform-independent, machine-readable design-system specification that AI agents and future tooling can consume, validate and use consistently across design and implementation.
-
-## Principles
-
-- Build an AI-friendly, token-driven React design system with explicit component contracts, accessible behavior, enforceable rules, and generated documentation.
-- Keep the architecture design-tool agnostic. Brand differences belong in theme files; theme switching must not require component changes.
-- Use SCSS, Vite, React, TypeScript, and a lightweight custom documentation site. No Storybook.
-- Keep implementation incremental. Avoid unnecessary abstractions and explain significant architectural trade-offs before expanding scope.
-- Maintain `DECISIONS.md` as the architectural decision log.
-
 ## 1. Foundation — COMPLETED
 
 - Vite, React, TypeScript, repository structure and development tooling.
@@ -111,7 +99,6 @@ Documentation stays independent of its design source throughout.
 - Cite rules in the other contracts.
 - Implement Accessibility in the component page as a spec sheet, with cited requirement IDs linking into the Requirements panel.
 - Every contract lists accessibility claims that name the rules they meet and how each is verified.
-- Contracts take precedence over requirements; requirements are the floor every contract must meet, and conflicts fail CI.
 - A contract claim with no test yet is allowed when tagged Unverified.
 - Amend A11Y-14 to cover images inside a named `role="img"` ancestor.
 
@@ -135,7 +122,7 @@ Not in scope: editing existing contracts, visual styling controls, authoring acc
 
 ## 13. Guardrails Against AI Guesswork
 
-Goal: wherever the system is silent, outdated, or contradicts itself, an agent finds an explicit answer or an explicit "stop and ask" instead of filling the gap itself. Every rule here is machine-readable, validated in CI, and carried into the generated `SKILL.md` and `AGENTS.md`. Already in place and not repeated here: contracts are the source of truth, contracts take precedence over requirements, and accessibility claims may be tagged Unverified.
+Goal: wherever the system is silent, outdated, or contradicts itself, an agent finds an explicit answer or an explicit "stop and ask" instead of filling the gap itself. Every rule here is machine-readable, validated in CI, and carried into the generated `SKILL.md` and `AGENTS.md`.
 
 1. Component lifecycle status
    - Problem: every contract looks equally supported today, so an agent cannot tell a stable component from a trial or a retiring one.
@@ -149,7 +136,7 @@ Goal: wherever the system is silent, outdated, or contradicts itself, an agent f
    - Rules: every statement an agent may rely on is in exactly one class: approved (contract, requirement, or `AGENTS.md` rule), open question (recorded and undecided), or needs human review (named situations where an agent stops). Anything outside a contract is unsupported by default: no new props, variants, states, slots, tokens, or conventions without an approved source. Open questions live with the contract or requirement they belong to, not in chat or commit messages.
    - Limits: extends the existing `requirements/` format and generated guidance; no new top-level files or folders. The Unverified claim tag stays as is.
    - Done: contracts can record open questions; a named list of human-review triggers exists (for example: a needed prop or state the contract lacks, a deprecated component with no alternative, a requirement and contract that disagree, a missing token); generated guidance states the unsupported-by-default rule and the triggers; an eval in `evals/` checks that an agent asked for undeclared behavior stops and asks rather than inventing it.
-   - Open: does a contract with open questions have to be `experimental`? Where do product-wide open questions live, given `DECISIONS.md` is only for direction changes?
+   - Open: does a contract with open questions have to be `experimental`? Where do product-wide open questions live?
 
 3. Source authority and consistency
    - Problem: precedence between contracts and requirements is set, but not for the other sources an agent reads (tokens, implementation, docs pages, generated guidance, `PRODUCT.md`, `DESIGN.md`, and later design-tool files), and the same idea can go by different names in each.
@@ -160,11 +147,9 @@ Goal: wherever the system is silent, outdated, or contradicts itself, an agent f
 
 ## 14. Governance
 
-Lean: write down what is already true, then add the few missing pieces. No process a solo project cannot follow.
+Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 
-1. Ownership: add an Ownership section to `CONTRIBUTING.md` naming the owner, listing the changes that need owner approval (contracts, requirements, tokens, themes, public API), and stating that agents propose changes but never approve them.
-2. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
-3. "Almost fits" flow: document in `CONTRIBUTING.md` the three outcomes when a component falls short: use it as is, extend the contract, or build a local one-off that stays out of the system.
+1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
 
 ## Later
 
