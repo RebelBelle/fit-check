@@ -156,14 +156,60 @@ test('contract claims declare how they are verified', async () => {
   }
 });
 
-test('contract test refs name real tests', async () => {
-  const refs = (await loadContracts()).flatMap(({ source, contract }) =>
-    contract.a11y.flatMap((claim) =>
-      claim.verifiedBy.type === 'test'
-        ? [{ source, claim: claim.id, ref: claim.verifiedBy.ref }]
-        : [],
+test('contracts that need an accessible name require their label or legend', async () => {
+  // These take their name from other content: text, a person's name, or a heading.
+  const namedByContent = ['Avatar', 'Button', 'Dialog'];
+
+  for (const { source, contract } of await loadContracts()) {
+    if (!contract.requirements?.includes('A11Y-02')) continue;
+    if (namedByContent.includes(contract.name)) continue;
+
+    const names = [
+      ...contract.props.map(({ name, required, default: fallback }) => ({
+        name,
+        guaranteed: required === true || Boolean(fallback),
+      })),
+      ...contract.slots.map(({ name, required }) => ({
+        name,
+        guaranteed: required === true,
+      })),
+    ].filter(({ name }) => name === 'label' || name === 'legend');
+
+    expect(names, `${source} has no label or legend`).not.toEqual([]);
+    for (const { name, guaranteed } of names) {
+      expect(guaranteed, `${source} must require its ${name}`).toBe(true);
+    }
+  }
+});
+
+test('requirements name a test unless they are checked only manually', () => {
+  for (const { id, checkedBy, tests } of requirementsById.values()) {
+    if (tests.length) continue;
+    expect(
+      checkedBy,
+      `${id} names an automated check but has no Tests line`,
+    ).toMatch(/^(Manual|not yet audited)\b/i);
+  }
+});
+
+test('contract and requirement test refs name real tests', async () => {
+  const refs = [
+    ...(await loadContracts()).flatMap(({ source, contract }) =>
+      contract.a11y.flatMap((claim) =>
+        claim.verifiedBy.type === 'test'
+          ? [
+              {
+                owner: `${source} claim "${claim.id}"`,
+                ref: claim.verifiedBy.ref,
+              },
+            ]
+          : [],
+      ),
     ),
-  );
+    ...[...requirementsById.values()].flatMap(({ id, tests }) =>
+      tests.map((ref) => ({ owner: `requirement ${id}`, ref })),
+    ),
+  ];
   const files = [...new Set(refs.map(({ ref }) => ref.split(' › ')[0]))];
   const existingFiles = files.filter((file) =>
     existsSync(resolve(projectRoot, file)),
@@ -172,11 +218,10 @@ test('contract test refs name real tests', async () => {
     ? await listTestNames(existingFiles)
     : new Set<string>();
 
-  for (const { source, claim, ref } of refs) {
-    expect(
-      tests.has(ref),
-      `${source} claim "${claim}" refers to a missing test: ${ref}`,
-    ).toBe(true);
+  for (const { owner, ref } of refs) {
+    expect(tests.has(ref), `${owner} refers to a missing test: ${ref}`).toBe(
+      true,
+    );
   }
 }, 30_000);
 

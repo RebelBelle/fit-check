@@ -23,7 +23,7 @@ describe('requirements', () => {
 
   it('reads a rule from Markdown', () => {
     const [rule] = parseRequirements(
-      '## SHOULD\n\n**TEST-01 Example rule.** Components SHOULD pass.\nSource: test. Checked by: unit test.',
+      '## SHOULD\n\n**TEST-01 Example rule.** Components SHOULD pass.\nSource: test. Checked by: unit test.\nTests: `a.test.ts › passes`; `b.test.ts › suite › passes`.',
     );
     expect(rule).toEqual({
       id: 'TEST-01',
@@ -31,6 +31,7 @@ describe('requirements', () => {
       title: 'Example rule',
       statement: 'Components SHOULD pass.',
       checkedBy: 'unit test',
+      tests: ['a.test.ts › passes', 'b.test.ts › suite › passes'],
     });
   });
 

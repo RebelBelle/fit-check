@@ -133,6 +133,39 @@ Lean: it connects existing pieces (contract validation, `npm run scaffold`, gene
 
 Not in scope: editing existing contracts, visual styling controls, authoring accessibility claims in the form, Create permissions, and any production or hosted editing.
 
+## 13. Guardrails Against AI Guesswork
+
+Goal: wherever the system is silent, outdated, or contradicts itself, an agent finds an explicit answer or an explicit "stop and ask" instead of filling the gap itself. Every rule here is machine-readable, validated in CI, and carried into the generated `SKILL.md` and `AGENTS.md`. Already in place and not repeated here: contracts are the source of truth, contracts take precedence over requirements, and accessibility claims may be tagged Unverified.
+
+1. Component lifecycle status
+   - Problem: every contract looks equally supported today, so an agent cannot tell a stable component from a trial or a retiring one.
+   - Rules: each contract declares one status: `experimental`, `ready`, or `deprecated`. A deprecated contract names an approved alternative, or states that none exists, and gives migration guidance (prop and variant mapping where one exists). An experimental contract states what is still unsettled. Status applies to the whole component in this step.
+   - Limits: adding the field bumps `schemaVersion`, so the validator, types, generated instance contracts, and `CONTRIBUTING.md` versioning rules change together. Status changes follow the existing versioning rules (deprecation is minor, removal is breaking).
+   - Done: every contract has a valid status, CI fails when it is missing or a deprecated contract lacks an alternative and migration path, and generated guidance tells agents to prefer `ready`, use `experimental` only when asked, and never pick a `deprecated` component for new work.
+   - Open: should individual props, variants, and slots carry their own status? Should experimental components appear in the generated index by default? Does a deprecated component keep its docs page until removal?
+
+2. AI uncertainty boundaries
+   - Problem: requirements and guidance say what is approved but not what is undecided, so an agent infers missing behavior, props, states, or conventions from similar components or general practice.
+   - Rules: every statement an agent may rely on is in exactly one class: approved (contract, requirement, or `AGENTS.md` rule), open question (recorded and undecided), or needs human review (named situations where an agent stops). Anything outside a contract is unsupported by default: no new props, variants, states, slots, tokens, or conventions without an approved source. Open questions live with the contract or requirement they belong to, not in chat or commit messages.
+   - Limits: extends the existing `requirements/` format and generated guidance; no new top-level files or folders. The Unverified claim tag stays as is.
+   - Done: contracts can record open questions; a named list of human-review triggers exists (for example: a needed prop or state the contract lacks, a deprecated component with no alternative, a requirement and contract that disagree, a missing token); generated guidance states the unsupported-by-default rule and the triggers; an eval in `evals/` checks that an agent asked for undeclared behavior stops and asks rather than inventing it.
+   - Open: does a contract with open questions have to be `experimental`? Where do product-wide open questions live, given `DECISIONS.md` is only for direction changes?
+
+3. Source authority and consistency
+   - Problem: precedence between contracts and requirements is set, but not for the other sources an agent reads (tokens, implementation, docs pages, generated guidance, `PRODUCT.md`, `DESIGN.md`, and later design-tool files), and the same idea can go by different names in each.
+   - Rules: one authority order covers every source, with which sources are authored and which are generated. Generated files are never authoritative over their inputs. A terminology map lists each canonical term and the names it goes by elsewhere (code, docs, UI text, design tools), such as "component" in the UI for "contract". When two sources disagree, the check reports the conflict and which source wins; it never resolves it silently, and an agent reports it rather than choosing.
+   - Limits: design-tool sources are listed as future, non-authoritative inputs only; comparing against them stays in Later. Reuses existing stale-output and contract-conflict checks where possible.
+   - Done: the authority order and terminology map are written once and included in generated guidance; each source records its version or generation state; CI fails on a known conflict (for example, a term used against its mapping, a docs or guidance statement that contradicts its contract, or a stale generated file) and names both sources.
+   - Open: which conflicts can be detected deterministically and which need a review step? Does the terminology map cover UI text, or only system terms?
+
+## 14. Governance
+
+Lean: write down what is already true, then add the few missing pieces. No process a solo project cannot follow.
+
+1. Ownership: add an Ownership section to `CONTRIBUTING.md` naming the owner, listing the changes that need owner approval (contracts, requirements, tokens, themes, public API), and stating that agents propose changes but never approve them.
+2. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
+3. "Almost fits" flow: document in `CONTRIBUTING.md` the three outcomes when a component falls short: use it as is, extend the contract, or build a local one-off that stays out of the system.
+
 ## Later
 
 - Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
@@ -143,8 +176,8 @@ Not in scope: editing existing contracts, visual styling controls, authoring acc
 - Token usage analysis reports.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
-- Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist. Reuse the contract claim test ref pattern (`file › suite › test`, checked by `generate-guidance.test.ts`).
 - Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
 - Figma component audit and Specs CLI exploration.
 - Bidirectional synchronization across design and code.
 - Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
+- Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.

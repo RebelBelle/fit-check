@@ -30,16 +30,6 @@ Warm, playful, exploratory. The interface should make it easy to try examples an
 
 Avoid marketing-heavy layouts. The documentation should prioritize fast navigation and hands-on demos, taking cues from Linear and Radix documentation.
 
-## Design System Inspiration
-
-| Design System                                   | Category                                 | Pertinent Inspiration                                                                                                                                                                        |
-| ----------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Adobe Spectrum 2](https://spectrum.adobe.com/) | Enterprise Design System                 | Refined, expressive visual language, stronger hierarchy, modern iconography, and polished components.                                                                                        |
-| [Radix Themes](https://www.radix-ui.com/themes) | React UI System                          | Clean, restrained UI, cohesive component styling, and flexible visual theming.                                                                                                               |
-| [Park UI](https://park-ui.com/)                 | Open-Code Component System               | Minimal, carefully styled components, consistent visual variants, and AI-friendly composability.                                                                                             |
-| [shadcn/ui](https://ui.shadcn.com/)             | Open-Code / AI-Oriented Component System | Modern, clean SaaS aesthetics, editable components, and composable patterns.                                                                                                                 |
-| [Layout UI](https://layout.design/)             | AI-Oriented Design-System Context        | Machine-readable component rules and design-system context for AI agents. Retain as an architectural reference; its showcased visual style is more specific and less universally applicable. |
-
 ## Design Principles
 
 - Make component behavior easy to explore through working examples.
@@ -61,6 +51,17 @@ None yet: no user research, testimonials, metrics, or case studies exist, and no
 - Rules that matter are enforced by CI, not only documented.
 - People and agents must be able to use the system from its documentation alone.
 - Claims about the system are backed by evidence before they are made.
+
+## Governance
+
+Governance decides who can change Fit-Check, how a change is approved, and how people and agents learn about it. It is sized to the operating context: one owner, coding agents as the main contributors, no outside consumers yet. It grows only when a new contributor or consumer arrives.
+
+- **One owner.** The author owns the system, approves every change to contracts, requirements, tokens, themes, and the public API, and is responsible for its health.
+- **Agents contribute; people approve.** Agents propose and implement changes under `AGENTS.md`. A person approves anything that changes a contract, a requirement, or the public API.
+- **Checks are the first reviewer.** A change that fails `npm run check` cannot be pushed and fails CI. Human review covers what checks cannot judge: purpose, naming, and fit.
+- **Every change is visible.** Each release has a version and a changelog entry. Breaking changes and deprecations are announced before they land.
+- **Deprecate before removing.** A deprecated component, prop, or token keeps working, is marked in its contract and docs, and names its replacement until a breaking release removes it.
+- **No silent forks.** When a component is missing or almost fits, the answer is a request, a contract extension, or a documented one-off outside the system.
 
 ## Accessibility & Inclusion
 
