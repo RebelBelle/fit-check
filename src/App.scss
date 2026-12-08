@@ -1,48 +1,25 @@
 @use 'sass:color';
-@use 'sass:math';
 
-// The docs brand color. Change this one value and the whole accent scale follows.
-$app-accent-seed: oklch(66% 0.22 32deg);
-$app-accent-stops: (
-  50: 97%,
-  100: 94%,
-  200: 88%,
-  300: 80%,
-  400: 72%,
-  500: 66%,
-  600: 58%,
-  700: 50%,
-  800: 42%,
-  900: 34%,
-  950: 26%,
+// Primitives: eight warm grays and one coral, named hues with no job. Roles
+// below point at these; nothing else in the shell should use them directly.
+$app-chalk: oklch(99.8% 0.002 85deg);
+$app-mist: oklch(96.5% 0.006 80deg);
+$app-oat: oklch(93.5% 0.008 74deg);
+$app-stone: oklch(80% 0.01 65deg);
+$app-ash: oklch(47% 0.011 58deg);
+$app-iron: oklch(37% 0.01 50deg);
+$app-graphite: oklch(30% 0.01 50deg);
+$app-charcoal: oklch(24% 0.009 50deg);
+
+// The one brand color in the shell, used only by the logo.
+$app-coral: oklch(66% 0.22 32deg);
+$app-font-fallback: (
+  -apple-system,
+  blinkmacsystemfont,
+  'Segoe UI',
+  system-ui,
+  sans-serif
 );
-
-@function app-accent-step($lightness) {
-  $seed-lightness: color.channel($app-accent-seed, 'lightness', $space: oklch);
-  $seed-chroma: color.channel($app-accent-seed, 'chroma', $space: oklch);
-  $chroma-factor: 0;
-
-  @if $lightness >= $seed-lightness {
-    $chroma-factor: math.div(100% - $lightness, 100% - $seed-lightness);
-  } @else {
-    $chroma-factor: math.div($lightness, $seed-lightness);
-  }
-
-  $step-color: color.change(
-    $app-accent-seed,
-    $lightness: $lightness,
-    $chroma: $seed-chroma * $chroma-factor,
-    $space: oklch
-  );
-
-  @return color.to-gamut($step-color, $space: rgb, $method: local-minde);
-}
-
-@mixin emit-app-accent-scale {
-  @each $step, $lightness in $app-accent-stops {
-    --app-color-accent-#{$step}: #{app-accent-step($lightness)};
-  }
-}
 
 // Docs-shell keyboard focus: a 1px accent edge with a soft halo. The edge is
 // an outline drawn over the border, so bordered and borderless controls look
@@ -79,50 +56,31 @@ $app-accent-stops: (
  * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
  */
 :root {
-  @include emit-app-accent-scale;
-
-  --app-color-page: oklch(97% 0.006 255deg);
-  --app-color-surface: oklch(99.5% 0.003 255deg);
-  --app-color-surface-raised: oklch(100% 0.002 255deg);
-  --app-color-surface-hover: oklch(95% 0.008 255deg);
+  --app-color-page: #{$app-mist};
+  --app-color-surface: #{$app-chalk};
+  --app-color-surface-raised: #{$app-chalk};
+  --app-color-surface-hover: #{$app-mist};
 
   // The current or chosen item in navigation lists and menus.
-  --app-color-selected: oklch(93% 0.008 255deg);
+  --app-color-selected: #{$app-oat};
 
-  // North star: use this for the accent color; reach for a numbered step only
-  // when a lighter or darker shade is genuinely needed.
-  --app-color-accent: var(--app-color-accent-500);
-  --app-color-surface-tint: var(--app-color-accent-50);
-  --app-color-ink: oklch(24% 0.018 260deg);
-  --app-color-ink-muted: oklch(47% 0.015 255deg);
-  --app-color-ink-subtle: oklch(51% 0.012 255deg);
-  --app-color-border: oklch(90% 0.009 255deg);
-  --app-color-border-strong: oklch(82% 0.012 255deg);
-  --app-color-accent-soft: var(--app-color-accent-100);
-  --app-color-on-accent: oklch(99% 0.003 255deg);
+  // Ink Rail is monochrome: the accent is the ink itself.
+  --app-color-accent: #{$app-charcoal};
+  --app-color-ink: #{$app-charcoal};
+  --app-color-ink-muted: #{$app-ash};
+  --app-color-ink-subtle: #{$app-ash};
+  --app-color-border: #{$app-oat};
+  --app-color-border-strong: #{$app-stone};
+  --app-color-accent-soft: #{color.change($app-charcoal, $alpha: 0.16)};
+  --app-color-on-accent: #{$app-chalk};
   --app-color-focus: var(--app-color-accent);
   --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-opacity-disabled: 50%;
-  --app-glass-background:
-    radial-gradient(
-      ellipse at 12% 12%,
-      oklch(89% 0.035 294deg / 30%),
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse at 92% 88%,
-      oklch(89% 0.03 225deg / 30%),
-      transparent 62%
-    ),
-    linear-gradient(
-      145deg,
-      oklch(98% 0.004 275deg / 70%),
-      oklch(95% 0.014 278deg / 62%)
-    );
-  --app-radius-sm: 0.5rem;
-  --app-radius-md: 1rem;
+  --app-radius-sm: 0.125rem;
+  --app-radius-md: 0.25rem;
   --app-radius-full: 9999px;
+  --app-font-family-display: 'Albert Sans Variable', #{$app-font-fallback};
   --app-font-family-code: 'DM Mono', monospace;
   --app-font-size-xs: 0.725rem;
   --app-font-size-sm: 0.8125rem;
@@ -142,14 +100,13 @@ $app-accent-stops: (
   --app-space-6: 1.5rem;
   --app-preview-max-inline-size: 40rem;
   --app-prose-max-inline-size: 60%;
-  --app-shadow-low:
-    0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%);
+  --app-shadow-low: 0 1px 2px #{color.change($app-charcoal, $alpha: 0.06)};
   --app-shadow-panel:
-    0 1px 2px oklch(35% 0.025 275deg / 6%),
-    0 4px 12px oklch(35% 0.025 275deg / 5%);
+    0 1px 2px #{color.change($app-charcoal, $alpha: 0.05)},
+    0 4px 14px #{color.change($app-charcoal, $alpha: 0.06)};
   --app-shadow-lift:
-    0 2px 4px oklch(35% 0.025 275deg / 6%),
-    0 8px 20px oklch(35% 0.025 275deg / 9%);
+    0 2px 4px #{color.change($app-charcoal, $alpha: 0.06)},
+    0 10px 24px #{color.change($app-charcoal, $alpha: 0.09)};
   --app-duration-fast: 150ms;
   --app-duration-medium: 220ms;
   --app-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -157,13 +114,8 @@ $app-accent-stops: (
 
 :root {
   font-family:
-    'Inter Variable',
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    system-ui,
-    sans-serif;
+    'Archivo Variable',
+    #{$app-font-fallback};
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -203,8 +155,8 @@ a {
 }
 
 ::selection {
-  background: oklch(87% 0.07 275deg);
-  color: oklch(24% 0.018 260deg);
+  background: $app-stone;
+  color: $app-charcoal;
 }
 
 h1,
@@ -213,9 +165,18 @@ p {
   margin-top: 0;
 }
 
+// Display headings: heavy Albert Sans against the light Archivo description.
+h1,
+h2,
+h3 {
+  font-family: var(--app-font-family-display);
+  font-weight: var(--app-font-weight-bold);
+  letter-spacing: -0.03em;
+}
+
 .page-heading h1,
 .page-description {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 1.25;
   margin: 0 0 0.5rem;
 }
@@ -229,6 +190,7 @@ p {
 .page-description {
   font-size: var(--app-font-size-xl);
   font-weight: var(--app-font-weight-light);
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -252,9 +214,25 @@ p {
 }
 
 .topbar {
+  // Signature: the header is inverted Graphite. Roles are remapped inside it,
+  // so every control there inherits the dark values.
+  --app-color-surface: #{$app-graphite};
+  --app-color-surface-raised: #{$app-iron};
+  --app-color-surface-hover: #{$app-iron};
+  --app-color-selected: #{$app-iron};
+  --app-color-ink: #{$app-oat};
+  --app-color-ink-muted: #{$app-stone};
+  --app-color-ink-subtle: #{$app-stone};
+  --app-color-border: #{$app-iron};
+  --app-color-border-strong: #{$app-stone};
+  --app-color-accent: #{$app-oat};
+  --app-color-accent-soft: #{color.change($app-oat, $alpha: 0.22)};
+  --app-color-on-accent: #{$app-graphite};
+
   align-items: center;
   background: var(--app-color-surface);
   border-bottom: 1px solid var(--app-color-border);
+  color: var(--app-color-ink);
   display: flex;
   justify-content: space-between;
   padding: var(--app-space-3) var(--app-space-6);
@@ -273,9 +251,9 @@ p {
   display: inline-flex;
   flex-shrink: 0;
 
-  --app-logo-ink: #14161f; // var(--your-text-token);
-  --app-logo-accent: var(--app-color-accent); // var(--your-accent-token);
-  --app-logo-check: var(--app-color-on-accent);
+  --app-logo-ink: var(--app-color-ink);
+  --app-logo-accent: #{$app-coral};
+  --app-logo-check: #{$app-chalk};
 
   > svg {
     block-size: 1.5rem;
@@ -901,9 +879,11 @@ p {
 }
 
 .sidebar {
+  // The sidebar sits on Oat, so its selected item steps up to Mist.
+  --app-color-selected: #{$app-mist};
+
   align-items: stretch;
-  background: oklch(95.5% 0.008 255deg);
-  border-right: 1px solid var(--app-color-border);
+  background: $app-oat;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1127,8 +1107,6 @@ p {
 }
 
 .nav-count {
-  background: var(--app-color-selected);
-  border-radius: var(--app-radius-sm);
   color: var(--app-color-ink-muted);
   font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-xs);
@@ -1362,7 +1340,7 @@ p {
 }
 
 .toggle {
-  background: oklch(96% 0.006 255deg);
+  background: var(--app-color-surface-hover);
   border: 0;
   border-radius: var(--app-radius-sm);
   cursor: pointer;
@@ -1395,7 +1373,7 @@ p {
 }
 
 .segmented-control {
-  background: oklch(96% 0.006 255deg);
+  background: var(--app-color-surface-hover);
   border-radius: var(--app-radius-sm);
   clear: both;
   display: flex;
@@ -1438,10 +1416,10 @@ p {
 }
 
 .code-panel {
-  background: oklch(25% 0.022 260deg);
-  border: 1px solid oklch(35% 0.02 260deg);
+  background: $app-graphite;
+  border: 1px solid $app-iron;
   border-radius: var(--app-radius-md);
-  color: oklch(92% 0.01 255deg);
+  color: $app-oat;
   grid-column: 1 / -1;
   overflow: hidden;
 
@@ -1464,8 +1442,8 @@ p {
 
 .code-heading {
   align-items: center;
-  border-bottom: 1px solid oklch(37% 0.02 260deg);
-  color: oklch(89% 0.01 255deg);
+  border-bottom: 1px solid $app-iron;
+  color: $app-oat;
   display: flex;
   font-size: var(--app-font-size-sm);
   justify-content: space-between;

@@ -145,11 +145,49 @@ Goal: wherever the system is silent, outdated, or contradicts itself, an agent f
    - Done: the authority order and terminology map are written once and included in generated guidance; each source records its version or generation state; CI fails on a known conflict (for example, a term used against its mapping, a docs or guidance statement that contradicts its contract, or a stale generated file) and names both sources.
    - Open: which conflicts can be detected deterministically and which need a review step? Does the terminology map cover UI text, or only system terms?
 
+4. Foundation change boundaries
+   - Problem: step 2 bounds component work, but token and theme work (color, typography, spacing, radius, motion, layout) has no stated limits, so an agent asked to improve a foundation can rename roles, drop states, or reshape themes.
+   - Rules: each foundation area states what may change (values, scale steps), what stays fixed (semantic role names, state set, theme shape, tier references), and its review criteria. Color: roles stay distinct, every state is covered, contrast passes, and each theme behaves correctly. Typography: hierarchy holds and body text stays readable across sizes.
+   - Limits: authored as rules that flow into generated guidance; no new top-level files or folders.
+   - Done: generated guidance lists the fixed and changeable parts and the review criteria for each area; CI fails when a foundation change renames or removes a semantic role.
+   - Open: which review criteria become Checked-by tests, and which stay a human review list?
+
+5. Theme contrast check
+   - Problem: the token build checks contrast only for the action color against white; every other contrast check needs the browser audit, so a new or changed theme can fail contrast and still pass CI.
+   - Rules: every semantic foreground and border color meets WCAG 2.2 AA against the backgrounds it is used on, in every theme, computed from the built tokens without a browser. Themes are discovered by filename, never named.
+   - Done: CI fails on a pair below threshold and names the theme, the pair, and the ratio.
+   - Open: where are foreground/background pairings declared: in the semantic tokens, or in a separate pairing list?
+
+6. Token deprecation and migration maps
+   - Problem: step 1 covers whole components only. `PRODUCT.md` says tokens are deprecated before removal, but tokens have no deprecation mechanism, and renamed tokens, props, and variants have no machine-readable mapping a script or agent can apply.
+   - Rules: a deprecated token uses DTCG `$deprecated`, names its replacement, and keeps working until a breaking release. Contract migration guidance from step 1 becomes a machine-readable old-to-new mapping for props and variants, not prose only.
+   - Done: the build warns when a deprecated token is used; one command rewrites deprecated token, prop, and variant names to their replacements; generated guidance tells agents never to use a deprecated name in new work.
+   - Open: does the migration command rewrite code, or only report what to change?
+
+7. Role-named radius and elevation
+   - Problem: semantic `radius.sm/md/lg` and `elevation.md/lg` are scale names, so an agent cannot tell a control's radius from an overlay's and picks by appearance. `radius.sm/md/lg` also only rename `border-radius.*`, against the token rules.
+   - Rules: semantic radius and elevation tokens name roles (for example control, container, nested surface, overlay; raised, floating, overlay). A nested surface's radius relates to its container's. Size scales live only in the foundation tier.
+   - Limits: renaming `--product-*` variables is breaking, so it goes through step 6's migration map and the `CONTRIBUTING.md` versioning rules.
+   - Done: no semantic radius or elevation token is a scale name, and components read role tokens only.
+   - Open: is nested radius computed (outer radius minus padding) or authored?
+
+8. Token purpose metadata
+   - Problem: no token file has a `$description`; names say what a role is but not when to use it, when not to, or what it is easily confused with.
+   - Rules: every semantic token carries a `$description` covering purpose, when to use it, and what to avoid. Component tokens need one only when the name does not make the purpose clear.
+   - Done: CI fails on a semantic token without a description; descriptions appear in generated guidance and on the Foundations pages.
+   - Open: should component tokens require descriptions too?
+
+9. Token dependency trace
+   - Problem: when a foundation value changes, nothing shows which semantic tokens, component tokens, and components depend on it, which is the review list step 4 needs.
+   - Done: one command lists every token and component that references a given token, directly or through aliases, and step 4's review uses it.
+   - Open: does it run in CI on token changes, or only on demand?
+
 ## 14. Governance
 
 Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 
 1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
+2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
 
 ## Later
 
@@ -158,7 +196,7 @@ Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
-- Token usage analysis reports.
+- Light and dark modes: each semantic role keeps its meaning while referencing different foundation values per mode, and theme shape stays identical.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
 - Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.

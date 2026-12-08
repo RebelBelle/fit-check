@@ -1,3 +1,5 @@
+import '@fontsource-variable/albert-sans';
+import '@fontsource-variable/archivo';
 import '@fontsource-variable/inter';
 import '@fontsource/dm-mono/400.css';
 import { StrictMode } from 'react';
