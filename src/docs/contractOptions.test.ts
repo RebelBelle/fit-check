@@ -6,6 +6,7 @@ import type { ExampleModule } from './types';
 import {
   getContractStateOptions,
   getContractVariantOptions,
+  segmentLabel,
 } from './contractOptions';
 import { componentContractsByExampleSlug } from './componentContracts';
 import { getContractControls } from './ContractPlayground';
@@ -134,7 +135,7 @@ describe('component contract state demonstrations', () => {
           markup.indexOf('</fieldset>', legendIndex),
         );
         for (const option of options) {
-          expect(controlMarkup).toContain(`>${option}</button>`);
+          expect(controlMarkup).toContain(`>${segmentLabel(option)}</button>`);
         }
       }
 

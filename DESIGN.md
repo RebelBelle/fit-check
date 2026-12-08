@@ -169,7 +169,7 @@ This file describes the **documentation identity** only: the workbench shell, na
 
 **Creative North Star: "The Workbench"**
 
-Fit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme is **Ink Rail**: a warm monochrome shell of eight grays, so the product component in the middle of the bench, rendered in whichever theme is selected, is the only real color on the page. The header and code panels are inverted onto Graphite, a soft charcoal that frames the bench without the hard contrast of near-black. Coral appears once, in the logo.
+Fit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme is **Ink Rail**: a warm monochrome shell of eight grays, so the product component in the middle of the bench, rendered in whichever theme is selected, is the only real color on the page. The header and code panels are inverted onto Graphite, a soft charcoal that frames the bench without the hard contrast of near-black. Coral appears only twice: in the logo and as the bar marking the current page.
 
 The mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against a light Archivo description. Controls still feel snappy and alive, with crisp, instant feedback and small, bouncy transitions, always within `prefers-reduced-motion`.
 
@@ -177,7 +177,7 @@ Rejected: marketing-heavy layouts; beige or terracotta shell palettes (the grays
 
 **Key Characteristics:**
 
-- Warm monochrome shell from eight named grays; the accent is the ink itself.
+- Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.
 - Inverted Graphite header and code panels; Oat sidebar with a Mist active item.
 - Near-square corners (0.125rem and 0.25rem) and soft warm shadows.
 - Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code.
@@ -189,18 +189,18 @@ Eight warm, low-chroma grays (hue 50 to 85, chroma 0.011 or less) and one coral.
 
 ### Primary
 
-- **Coral**: the logo only. It is the one brand color in the shell.
+- **Coral**: the logo and the 2px bar on the active nav item. It is the one brand color in the shell, used sparingly.
 
 ### Neutral
 
 - **Chalk**: panels, buttons, raised surfaces, the selected segment, and marks drawn on an accent fill (Surface, Surface Raised, On Accent).
 - **Mist**: the page, hover fills, segmented-control and toggle tracks, and the active item in the sidebar (Page, Surface Hover).
 - **Oat**: the sidebar, hairline borders, and the Selected fill for menus, chips and pressed buttons (Border, Selected). On Graphite it is the text color.
-- **Stone**: control outlines (Border Strong) and the text-selection highlight. On Graphite it is the secondary text and the outline color.
+- **Stone**: control outlines (Border Strong), the focus edge (`--app-color-focus`) and the text-selection highlight. On Graphite it is the secondary text and the outline color.
 - **Ash**: body copy, nav links, labels and meta (Ink Muted and Ink Subtle share it): 6.2:1 on Mist, 5.4:1 or better on Oat.
 - **Iron**: hover, raised and selected states inside the header, and the borders of the header and code panels.
 - **Graphite**: the header and code panel backgrounds, and the theme menu that opens from the header.
-- **Charcoal**: headings and primary text (Ink), the accent (focus edge, toggle on, check badge, active-page dot), and the logo lettering: 14.9:1 on Mist.
+- **Charcoal**: headings and primary text (Ink), the accent (toggle on, check badge, active-page dot, the faint focus halo), and the logo lettering: 14.9:1 on Mist.
 
 ### Inverted Header
 
@@ -212,7 +212,7 @@ The `.topbar` rule remaps the same roles onto Graphite: Surface becomes Graphite
 
 ### Named Rules
 
-**The One Brand Color Rule.** Coral is used only in the logo. Focus, "on" marks and selection are all neutral, so nothing in the shell competes with the product theme being previewed.
+**The One Brand Color Rule.** Coral is used only in the logo and the active-page bar. Focus, "on" marks and other selection are neutral, so nothing in the shell competes with the product theme being previewed.
 
 **The Few Grays Rule.** The shell uses only the eight named grays. A new need maps to an existing gray through a role; adding a ninth needs a reason no existing gray can meet.
 
@@ -268,7 +268,7 @@ Soft, warm shadows tinted with Charcoal separate surfaces instead of borders. St
 
 ## Shapes
 
-Near-square, precise corners: 0.25rem on panels and code blocks, 0.125rem on buttons, segments, nav links and menus, and full pills for dots and badges. Borders are 1px Oat hairlines, and the sidebar has none. Focus is a 1px Charcoal edge drawn over the control's own border plus a 3px Charcoal halo at 16% (`app-focus-ring`); in the header both switch to Oat. Controls flush inside a clipped list use the same ring inset, with corners just inside the container's.
+Near-square, precise corners: 0.25rem on panels and code blocks, 0.125rem on buttons, segments, nav links and menus, and full pills for dots and badges. Borders are 1px Oat hairlines, and the sidebar has none. Focus is deliberately soft: a 1px Stone edge drawn over the control's own border plus a 3px Charcoal halo at 8% (`app-focus-ring`); in the header the halo is Oat at 12%. Controls flush inside a clipped list use the same ring inset, with corners just inside the container's.
 
 ## Components
 
@@ -278,12 +278,12 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 
 - **Shape:** near-square (0.125rem), 2.125rem tall.
 - **Default:** Surface background, Border Strong outline, Ink Muted label.
-- **Hover / Focus:** Surface Hover background with Ink label; the Charcoal focus ring on keyboard focus.
+- **Hover / Focus:** Surface Hover background with Ink label; the soft Stone focus ring on keyboard focus.
 - **Pressed (in a group):** Selected fill, Ink, semibold.
 
 ### Segmented Controls
 
-- **Style:** a Mist tray holding equal-width segments; labels are capitalized.
+- **Style:** a Mist tray of equal-width segments in balanced rows: up to four options share one row, more split evenly (five as 3 + 2, six as 3 + 3), and all fit on one row once the control is 30rem wide. Labels are capitalized, and camelCase values read as words (Focus Visible).
 - **Selected:** a raised Chalk segment with the Low shadow and a bold Ink label.
 
 ### Toggle Switches
@@ -295,7 +295,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 ### Navigation
 
 - **Style:** an Oat column with no right border. 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with plain Ink Muted counts (no fill), in the order Foundations, Layout, Components. Overview leads the list.
-- **Hover / Active:** inside the sidebar, Selected is remapped to Mist, one step lighter than the column, so the active item reads without a dark pill. The active link takes Mist, Ink and semibold, and shows a small Charcoal dot (0.35rem) after its label, Overview included. Overview sits flush with the group labels; pages are indented one step (1.5rem) beneath them, and nested pages a step further, so the dot never changes the indent.
+- **Hover / Active:** inside the sidebar, Selected is remapped to Mist, one step lighter than the column, so the active item reads without a dark pill. The active link takes Mist, Ink, semibold and a 2px Coral bar on its inline-start edge, and shows a small Charcoal dot (0.35rem) after its label, Overview included. Overview sits flush with the group labels; pages are indented one step (1.5rem) beneath them, and nested pages a step further, so the dot never changes the indent.
 - **Search:** a raised field fixed above the links with a search icon, a "/" shortcut hint and, once typed in, a small icon clear button. It filters pages by title or group name as you type, hides Overview and empty groups while searching, and shows a "No matches" line.
 - **Mobile (below 640px):** the list hides behind a full-width bordered button reading "Browse" plus the bold current page title, with a chevron that flips when open; picking a page closes it.
 
@@ -313,7 +313,8 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 
 ### Side Panels
 
-- **Style:** a 25rem right-hand column with a Title heading (Requirements, Code) and a top-right icon close button.
+- **Style:** a 25rem right-hand column with a Title heading (Requirements, Code) and a top-right icon close button. It always runs full height whatever it holds, and the code block fills the available height.
+- **Mobile (below 640px):** the panel stacks below the content and scrolls into view when it opens or switches.
 - **Requirements header:** the title over a muted summary line, closed by a hairline. The header stays fixed; only the chips and list below it scroll, with room left for focus rings.
 - **Grouped list:** one Surface container per group with 1px Border and 0.125rem corners, under a semibold Ink heading such as "Must · 9" that matches the selected chip. Rows are hairline-divided full-width buttons (0.75rem × 1rem padding): a semibold title over a muted method line, a DM Mono ID, and a chevron that flips when open. One row is open at a time; its text is a single muted paragraph.
 
@@ -341,7 +342,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 
 ### Do:
 
-- **Do** keep Coral in the logo only; use `--app-color-accent` (Charcoal, Oat in the header) for focus and small "on" marks, and show selection with the Selected fill (`app-selected`).
+- **Do** keep Coral to the logo and the active-page bar; use `--app-color-accent` (Charcoal, Oat in the header) for small "on" marks and the soft Stone `--app-color-focus` for focus, and show selection with the Selected fill (`app-selected`).
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element the shared `app-focus-ring` on `:focus-visible`, and give scroll containers `app-focus-ring-room` so rings are never clipped.
 - **Do** make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.

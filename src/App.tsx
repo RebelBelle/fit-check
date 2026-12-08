@@ -345,6 +345,20 @@ function App() {
     setContractPanelRendered(true);
     setContractPanelOpen(true);
   };
+  // On phone the side panel stacks below the content, so bring it into view
+  // when it opens or switches; otherwise the press looks like it did nothing.
+  useEffect(() => {
+    if (!contractPanelOpen || !window.matchMedia('(width <= 640px)').matches)
+      return;
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    document.getElementById('component-side-panel')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [contractPanelOpen, sidePanelView]);
+
   // Opens the Requirements panel and moves focus to one cited rule.
   const showRequirement = (id: string) => {
     if (!contractPanelOpen || sidePanelView !== 'requirements')

@@ -71,9 +71,11 @@ $app-font-fallback: (
   --app-color-ink-subtle: #{$app-ash};
   --app-color-border: #{$app-oat};
   --app-color-border-strong: #{$app-stone};
-  --app-color-accent-soft: #{color.change($app-charcoal, $alpha: 0.16)};
+  --app-color-accent-soft: #{color.change($app-charcoal, $alpha: 0.08)};
   --app-color-on-accent: #{$app-chalk};
-  --app-color-focus: var(--app-color-accent);
+
+  // Focus is deliberately soft: a Stone edge with a faint halo.
+  --app-color-focus: #{$app-stone};
   --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-opacity-disabled: 50%;
@@ -226,7 +228,7 @@ p {
   --app-color-border: #{$app-iron};
   --app-color-border-strong: #{$app-stone};
   --app-color-accent: #{$app-oat};
-  --app-color-accent-soft: #{color.change($app-oat, $alpha: 0.22)};
+  --app-color-accent-soft: #{color.change($app-oat, $alpha: 0.12)};
   --app-color-on-accent: #{$app-graphite};
 
   align-items: center;
@@ -1086,8 +1088,12 @@ p {
     color: var(--app-color-ink);
   }
 
+  // The one place besides the logo where Coral appears: a 2px bar marking
+  // the current page.
   &-active {
     @include app-selected;
+
+    box-shadow: inset 2px 0 0 $app-coral;
   }
 
   &-active .nav-symbol {
@@ -1372,14 +1378,27 @@ p {
   inline-size: 1.35rem;
 }
 
+// The segmented control's own width decides whether all options fit on one row.
+.segmented-control-group {
+  container-type: inline-size;
+}
+
 .segmented-control {
   background: var(--app-color-surface-hover);
   border-radius: var(--app-radius-sm);
   clear: both;
-  display: flex;
-  flex-wrap: wrap;
+
+  // Equal cells in balanced rows: up to four options share one row, more
+  // split evenly (5 as 3 + 2, 6 as 3 + 3), and a wide playground fits all of
+  // them on one row. Column counts come from SegmentedControl.
+  display: grid;
   gap: 0.15rem;
+  grid-template-columns: repeat(var(--segment-columns), minmax(0, 1fr));
   padding: 0.35rem;
+
+  @container (width >= 30rem) {
+    grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
+  }
 }
 
 .segment {
@@ -1391,7 +1410,7 @@ p {
   flex: 1;
   font-size: var(--app-font-size-sm);
   min-height: 1.75rem;
-  padding: 0.2rem 0.35rem;
+  padding: 0.2rem 0.25rem;
   text-transform: capitalize;
   transition:
     background-color 150ms ease,
@@ -1658,9 +1677,14 @@ p {
     display: block;
   }
 
+  // Stacked below the content, the panel lines up with it: a top hairline
+  // instead of the side rule, and the same 1rem inset as the page.
   .contract-panel {
+    border-left: 0;
+    border-top: 1px solid var(--app-color-border);
     height: min(36rem, 70vh);
-    margin: var(--app-space-3);
+    margin: 0;
+    padding: 1rem;
   }
 
   .workbench-contract-closing .contract-panel {

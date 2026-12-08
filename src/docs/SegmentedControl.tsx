@@ -1,4 +1,5 @@
-import { use, useRef } from 'react';
+import { use, useRef, type CSSProperties } from 'react';
+import { segmentLabel } from './contractOptions';
 import { PlaygroundControlContext } from './Playground';
 
 type SegmentedControlProps<T extends string> = {
@@ -18,9 +19,19 @@ export function SegmentedControl<T extends string>({
   const initialValue = useRef(value);
 
   return (
-    <fieldset className="control-group">
+    <fieldset className="control-group segmented-control-group">
       <legend>{legend}</legend>
-      <div className="segmented-control">
+      <div
+        className="segmented-control"
+        style={
+          {
+            '--segment-count': options.length,
+            '--segment-columns':
+              options.length <= 4
+                ? options.length
+                : Math.ceil(options.length / 2),
+          } as CSSProperties
+        }>
         {options.map((option) => (
           <button
             key={option}
@@ -31,7 +42,7 @@ export function SegmentedControl<T extends string>({
               onChange(option);
               reportControlChange?.(legend, option !== initialValue.current);
             }}>
-            {option}
+            {segmentLabel(option)}
           </button>
         ))}
       </div>
