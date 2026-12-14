@@ -189,6 +189,19 @@ Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
 2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
 
+## 15. Figma Parity (minimal)
+
+One-way sync from code. Generate component sets, variants, properties, and variable bindings from contracts.
+
+- **Skills:** `figma-tokens` (tokens to Variables), `figma-parity` (audit and fix drift), `new-figma-component` (new component pages).
+- **Variables:** foundation and semantic tokens only, in 3 collections: Primitives (hidden), Theme (one mode per theme), and Mode (light/dark). Component tokens stay in code.
+- **Styles:** composite tokens (typography, shadow) become Styles built from Variables.
+- **Properties:** names and options match contract props exactly. A rename is reviewed like an API change. Behavior-only props are listed in the component description.
+- **Export:** publish one DTCG file per theme and mode.
+- **Drift check:** `figma-parity` reports and fixes drift in components, props, anatomy, and bindings.
+
+Non-goal: syncing from Figma to code.
+
 ## Later
 
 - Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
@@ -199,8 +212,4 @@ Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 - Light and dark modes: each semantic role keeps its meaning while referencing different foundation values per mode, and theme shape stays identical.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
-- Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
-- Figma component audit and Specs CLI exploration.
-- Bidirectional synchronization across design and code.
-- Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
