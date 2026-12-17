@@ -187,7 +187,7 @@ Goal: wherever the system is silent, outdated, or contradicts itself, an agent f
 Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 
 1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
-2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
+2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, future `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
 
 ## 15. Figma Parity (minimal)
 
