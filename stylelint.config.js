@@ -2,6 +2,7 @@
 // curves are banned on every property, and the few unitless typography and
 // stacking properties must read a token.
 const useToken = 'Use a design token (var(--product-*)).';
+const useAppToken = 'Use a docs token (var(--app-*)).';
 
 export default {
   extends: ['stylelint-config-standard-scss'],
@@ -46,6 +47,36 @@ export default {
             ],
           },
           { message: useToken },
+        ],
+      },
+    },
+    {
+      // Layout dimensions may stay raw
+      files: ['src/App.scss'],
+      rules: {
+        'declaration-property-unit-disallowed-list': [
+          {
+            '/^(padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left|border-radius|font-size)/':
+              ['rem', 'em'],
+            '/^(transition|animation)/': ['ms', 's'],
+          },
+          { message: useAppToken },
+        ],
+        'color-no-hex': [true, { message: useAppToken }],
+        'color-named': ['never', { message: useAppToken }],
+        'function-disallowed-list': [
+          ['rgb', 'rgba', 'hsl', 'hsla', 'oklch', 'cubic-bezier'],
+          { message: useAppToken },
+        ],
+        'declaration-property-value-allowed-list': [
+          {
+            '/^(font-size|font-weight|font-family)$/': [
+              '/^var\\(--app-/',
+              'inherit',
+              'unset',
+            ],
+          },
+          { message: useAppToken },
         ],
       },
     },

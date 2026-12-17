@@ -140,7 +140,7 @@ export function Playground({
             <div className="inspector-heading-actions">
               <button
                 aria-label="Reset Preview"
-                className="inspector-reset"
+                className="btn btn-icon btn-sm inspector-reset"
                 data-tooltip="Reset Preview"
                 disabled={!hasChangedControls}
                 onClick={resetExample}
