@@ -144,7 +144,7 @@ export function DocumentationNavigation({
         {query ? (
           <button
             aria-label="Clear Search"
-            className="sidebar-search-clear"
+            className="btn btn-icon btn-sm sidebar-search-clear"
             onClick={() => {
               setQuery('');
               searchRef.current?.focus();

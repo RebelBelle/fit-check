@@ -1,0 +1,153 @@
+// @vitest-environment jsdom
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import axe from 'axe-core';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import App from './App';
+
+// The docs shell gets the same structural axe checks as component examples.
+// Contrast and target size need real layout, so they stay in the browser audit.
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }) as unknown as MediaQueryList;
+Element.prototype.scrollIntoView ??= () => {};
+
+let root: Root;
+let container: HTMLDivElement;
+
+const renderAt = async (hash: string) => {
+  window.location.hash = hash;
+  container = document.createElement('div');
+  document.body.replaceChildren(container);
+  root = createRoot(container);
+  await act(async () => root.render(createElement(App)));
+};
+
+const violations = async (label: string) => {
+  const results = await axe.run(document.body, {
+    runOnly: {
+      type: 'tag',
+      values: [
+        'wcag2a',
+        'wcag2aa',
+        'wcag21a',
+        'wcag21aa',
+        'wcag22aa',
+        'best-practice',
+      ],
+    },
+    rules: {
+      'color-contrast': { enabled: false },
+      'target-size': { enabled: false },
+    },
+  });
+  return results.violations.map(
+    (violation) =>
+      `${label}: ${violation.id} (${violation.nodes
+        .map((node) => node.target.join(' '))
+        .join(', ')})`,
+  );
+};
+
+const button = (name: string) =>
+  [...container.querySelectorAll('button')].find(
+    (element) =>
+      element.getAttribute('aria-label') === name ||
+      element.textContent?.trim() === name,
+  )!;
+
+const press = async (element: Element, key: string) =>
+  act(async () => {
+    element.dispatchEvent(
+      new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+    );
+  });
+
+beforeEach(() => {
+  document.documentElement.lang = 'en';
+});
+
+afterEach(async () => {
+  await act(async () => root.unmount());
+});
+
+describe('docs shell accessibility', () => {
+  it.each([
+    ['Overview', ''],
+    ['Button page', 'button'],
+  ])('%s has no structural violations', async (label, hash) => {
+    await renderAt(hash);
+    expect(await violations(label)).toEqual([]);
+  });
+
+  it('has no structural violations with each side panel open', async () => {
+    await renderAt('button');
+    const problems: string[] = [];
+    for (const panel of ['Code', 'Requirements']) {
+      await act(async () => button(panel).click());
+      problems.push(...(await violations(`${panel} panel`)));
+      await act(async () => button('Close').click());
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('theme menu', () => {
+  it('opens, moves, and closes from the keyboard', async () => {
+    await renderAt('');
+    const trigger = container.querySelector<HTMLButtonElement>(
+      '.app-dropdown-trigger',
+    )!;
+    const options = () => [
+      ...container.querySelectorAll<HTMLButtonElement>(
+        '[role="menuitemradio"]',
+      ),
+    ];
+
+    await press(trigger, 'ArrowDown');
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    const selected = options().findIndex(
+      (option) => option.getAttribute('aria-checked') === 'true',
+    );
+    expect(document.activeElement).toBe(options()[selected]);
+
+    await press(document.activeElement!, 'End');
+    expect(document.activeElement).toBe(options().at(-1));
+    await press(document.activeElement!, 'ArrowDown');
+    expect(document.activeElement).toBe(options()[0]);
+    await press(document.activeElement!, 'ArrowUp');
+    expect(document.activeElement).toBe(options().at(-1));
+    await press(document.activeElement!, 'Home');
+    expect(document.activeElement).toBe(options()[0]);
+
+    await press(document.activeElement!, 'Escape');
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('chooses a theme and returns focus to the trigger', async () => {
+    await renderAt('');
+    const trigger = container.querySelector<HTMLButtonElement>(
+      '.app-dropdown-trigger',
+    )!;
+    await act(async () => trigger.click());
+    const last = [
+      ...container.querySelectorAll<HTMLButtonElement>(
+        '[role="menuitemradio"]',
+      ),
+    ].at(-1)!;
+    const label = last.textContent;
+    await act(async () => last.click());
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.textContent).toBe(label);
+    expect(document.activeElement).toBe(trigger);
+  });
+});
