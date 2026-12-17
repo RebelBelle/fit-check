@@ -27,3 +27,8 @@ export function getContractStateOptions(
   }
   return contract.states.filter((state) => configuredStates.includes(state));
 }
+
+/** An option's visible label: camelCase values split into words, so focusVisible reads as Focus Visible once CSS capitalizes it. */
+export function segmentLabel(option: string) {
+  return option.replace(/([a-z])([A-Z])/g, '$1 $2');
+}

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T06:39:38+00:00",
+  "generatedAt": "2026-12-08T18:21:34+00:00",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
-      "sunset-coral": {
+      "coral": {
         "role": "primary",
-        "displayName": "Sunset Coral",
+        "displayName": "Coral",
         "canonical": "oklch(66% 0.22 32deg)",
         "tonalRamp": [
           "oklch(26% 0.087 32deg)",
@@ -19,96 +19,65 @@
           "oklch(93.5% 0.033 34.4deg)"
         ]
       },
-      "sunset-coral-soft": {
-        "role": "primary",
-        "displayName": "Sunset Coral Soft",
-        "canonical": "oklch(93.5% 0.033 34deg)"
-      },
-      "sunset-coral-ink": {
-        "role": "primary",
-        "displayName": "Sunset Coral Ink",
-        "canonical": "oklch(42% 0.14 32deg)"
-      },
-      "sunset-coral-focus": {
-        "role": "primary",
-        "displayName": "Focus Coral",
-        "canonical": "oklch(50% 0.167 32deg)"
-      },
-      "page": {
+      "chalk": {
         "role": "neutral",
-        "displayName": "Page",
-        "canonical": "oklch(97% 0.006 255deg)",
+        "displayName": "Chalk",
+        "canonical": "oklch(99.8% 0.002 85deg)"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(96.5% 0.006 80deg)"
+      },
+      "oat": {
+        "role": "neutral",
+        "displayName": "Oat",
+        "canonical": "oklch(93.5% 0.008 74deg)"
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "oklch(80% 0.01 65deg)"
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "oklch(47% 0.011 58deg)"
+      },
+      "iron": {
+        "role": "neutral",
+        "displayName": "Iron",
+        "canonical": "oklch(37% 0.01 50deg)"
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(30% 0.01 50deg)"
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "oklch(24% 0.009 50deg)",
         "tonalRamp": [
-          "oklch(15% 0.012 255deg)",
-          "oklch(26% 0.016 258deg)",
-          "oklch(38% 0.016 256deg)",
-          "oklch(50% 0.014 255deg)",
-          "oklch(64% 0.012 255deg)",
-          "oklch(78% 0.01 255deg)",
-          "oklch(90% 0.008 255deg)",
-          "oklch(97% 0.006 255deg)"
+          "oklch(24% 0.009 50deg)",
+          "oklch(30% 0.01 50deg)",
+          "oklch(37% 0.01 50deg)",
+          "oklch(47% 0.011 58deg)",
+          "oklch(80% 0.01 65deg)",
+          "oklch(93.5% 0.008 74deg)",
+          "oklch(96.5% 0.006 80deg)",
+          "oklch(99.8% 0.002 85deg)"
         ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Surface",
-        "canonical": "oklch(99.5% 0.003 255deg)"
-      },
-      "surface-raised": {
-        "role": "neutral",
-        "displayName": "Surface Raised",
-        "canonical": "oklch(100% 0.002 255deg)"
-      },
-      "surface-hover": {
-        "role": "neutral",
-        "displayName": "Surface Hover",
-        "canonical": "oklch(95% 0.008 255deg)"
-      },
-      "sidebar": {
-        "role": "neutral",
-        "displayName": "Sidebar",
-        "canonical": "oklch(95.5% 0.008 255deg)"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "oklch(24% 0.018 260deg)"
-      },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Ink Muted",
-        "canonical": "oklch(47% 0.015 255deg)"
-      },
-      "ink-subtle": {
-        "role": "neutral",
-        "displayName": "Ink Subtle",
-        "canonical": "oklch(51% 0.012 255deg)"
-      },
-      "border": {
-        "role": "neutral",
-        "displayName": "Border",
-        "canonical": "oklch(90% 0.009 255deg)"
-      },
-      "border-strong": {
-        "role": "neutral",
-        "displayName": "Border Strong",
-        "canonical": "oklch(82% 0.012 255deg)"
-      },
-      "code-surface": {
-        "role": "neutral",
-        "displayName": "Code Surface",
-        "canonical": "oklch(25% 0.022 260deg)"
-      },
-      "code-text": {
-        "role": "neutral",
-        "displayName": "Code Text",
-        "canonical": "oklch(92% 0.01 255deg)"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
         "purpose": "The page title, one per page."
+      },
+      "page-description": {
+        "displayName": "Page Description",
+        "purpose": "The page's one-line description, a light paragraph directly under the title on every page; not a heading."
       },
       "title": {
         "displayName": "Title",
@@ -126,9 +95,13 @@
         "displayName": "Label",
         "purpose": "Nav links, buttons, unselected segments and chips, and muted meta lines."
       },
+      "label-selected": {
+        "displayName": "Label Selected",
+        "purpose": "The current selection on a Selected fill: active nav link, chosen menu option, selected chip, pressed grouped button."
+      },
       "label-strong": {
         "displayName": "Label Strong",
-        "purpose": "Control legends and the current selection: active nav link, selected segment, active tab, selected menu option."
+        "purpose": "Control legends, the selected segment and the active tab."
       },
       "eyebrow": {
         "displayName": "Eyebrow",
@@ -146,17 +119,17 @@
     "shadows": [
       {
         "name": "low",
-        "value": "0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)",
-        "purpose": "Selected segment."
+        "value": "0 1px 2px oklch(24% 0.009 50deg / 6%)",
+        "purpose": "Selected segment and toggle thumb."
       },
       {
         "name": "panel",
-        "value": "0 1px 2px oklch(35% 0.025 275deg / 6%), 0 4px 12px oklch(35% 0.025 275deg / 5%)",
+        "value": "0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)",
         "purpose": "Static panels and dropdown menus at rest."
       },
       {
         "name": "lift",
-        "value": "0 2px 4px oklch(35% 0.025 275deg / 6%), 0 8px 20px oklch(35% 0.025 275deg / 9%)",
+        "value": "0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)",
         "purpose": "Interactive cards on hover, together with a 2px rise."
       }
     ],
@@ -172,14 +145,19 @@
         "purpose": "Press scale and hover lift on interactive controls, behind prefers-reduced-motion."
       },
       {
-        "name": "soft-expand",
-        "value": "220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Code panel opening and closing."
-      },
-      {
         "name": "layered-state",
         "value": "fill 180ms decelerate, then stroke draw 300ms; small marks overshoot",
         "purpose": "Two-beat state changes: a fill grows from the center, then a mark draws its stroke; exits clear at once."
+      },
+      {
+        "name": "soft-expand",
+        "value": "var(--app-duration-medium) (220ms) cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Code panel opening and closing."
+      },
+      {
+        "name": "menu-open",
+        "value": "var(--app-duration-medium) (220ms) cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Theme menu grows from its trigger's top-right corner with a slight overshoot; its check badge pops in on the same curve."
       }
     ],
     "breakpoints": [
@@ -200,7 +178,7 @@
       "refersTo": "button",
       "description": "Default docs-shell button, such as Show Code.",
       "html": "<button class=\"ds-btn\" type=\"button\">Show Code</button>",
-      "css": ".ds-btn { background: var(--app-color-surface, oklch(99.5% 0.003 255deg)); border: 1px solid var(--app-color-border-strong, oklch(82% 0.012 255deg)); border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; font: 400 0.8125rem/1 \"Inter Variable\", Inter, system-ui, sans-serif; min-height: 2.125rem; padding: 0.35rem 0.7rem; transition: background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-btn:hover { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-btn:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; } .ds-btn:active { transform: scale(0.96); }"
+      "css": ".ds-btn { background: var(--app-color-surface, oklch(99.8% 0.002 85deg)); border: 1px solid var(--app-color-border-strong, oklch(80% 0.01 65deg)); border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); cursor: pointer; font: 400 0.8125rem/1 \"Archivo Variable\", system-ui, sans-serif; min-height: 2.125rem; padding: 0.35rem 0.7rem; transition: background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-btn:hover { background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); } .ds-btn:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); } .ds-btn:active { transform: scale(0.96); } .ds-btn[aria-pressed=\"true\"] { background: var(--app-color-selected, oklch(93.5% 0.008 74deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 600; }"
     },
     {
       "name": "Segmented Control",
@@ -208,7 +186,7 @@
       "refersTo": "segment-active",
       "description": "Inspector control for choosing a variant, size or state.",
       "html": "<fieldset class=\"ds-control\"><legend>Size</legend><div class=\"ds-segments\"><button class=\"ds-segment\" type=\"button\">sm</button><button class=\"ds-segment ds-segment-active\" type=\"button\" aria-pressed=\"true\">md</button><button class=\"ds-segment\" type=\"button\">lg</button></div></fieldset>",
-      "css": ".ds-control { border: 0; margin: 0; padding: 0; min-width: 16rem; } .ds-control legend { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 700 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; margin-bottom: 0.4rem; padding: 0; } .ds-segments { background: oklch(96% 0.006 255deg); border-radius: var(--app-radius-sm, 0.5rem); display: flex; gap: 0.15rem; padding: 0.35rem; } .ds-segment { background: transparent; border: 1px solid transparent; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; flex: 1; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; min-height: 1.75rem; text-transform: capitalize; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; } .ds-segment:hover { color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-segment-active { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); border-color: var(--app-color-border, oklch(90% 0.009 255deg)); box-shadow: var(--app-shadow-low, 0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font-weight: 700; } .ds-segment:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+      "css": ".ds-control { border: 0; margin: 0; padding: 0; min-width: 16rem; } .ds-control legend { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 700 0.8125rem \"Archivo Variable\", system-ui, sans-serif; margin-bottom: 0.4rem; padding: 0; } .ds-segments { background: oklch(96.5% 0.006 80deg); border-radius: var(--app-radius-sm, 0.125rem); display: flex; gap: 0.15rem; padding: 0.35rem; } .ds-segment { background: transparent; border: 1px solid transparent; border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); cursor: pointer; flex: 1; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; min-height: 1.75rem; text-transform: capitalize; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease; } .ds-segment:hover { color: var(--app-color-ink, oklch(24% 0.009 50deg)); } .ds-segment-active { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border-color: var(--app-color-border, oklch(93.5% 0.008 74deg)); box-shadow: var(--app-shadow-low, 0 1px 2px oklch(24% 0.009 50deg / 6%)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 700; } .ds-segment:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Toggle Switch",
@@ -216,31 +194,39 @@
       "refersTo": "toggle-on",
       "description": "Inspector on/off control: the segmented tray as a track with a raised square-ish thumb.",
       "html": "<label class=\"ds-toggle-control\">Show Icons<button class=\"ds-toggle\" type=\"button\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-toggle-thumb\"></span></button></label>",
-      "css": ".ds-toggle-control { align-items: center; color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); display: flex; font: 700 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; justify-content: space-between; min-width: 16rem; } .ds-toggle { background: oklch(96% 0.006 255deg); border: 0; border-radius: var(--app-radius-sm, 0.5rem); cursor: pointer; inline-size: 3rem; padding: 0.2rem; } .ds-toggle-thumb { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); block-size: 1.35rem; border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: 0.35rem; box-shadow: var(--app-shadow-low, 0 1px 2px oklch(26% 0.02 260deg / 7%), 0 1px 1px oklch(26% 0.02 260deg / 4%)); display: block; inline-size: 1.35rem; transition: border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-toggle[aria-checked=\"true\"] { background: var(--app-color-accent-soft, oklch(93.5% 0.033 34deg)); } .ds-toggle[aria-checked=\"true\"] .ds-toggle-thumb { border-color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); transform: translateX(1.25rem); } .ds-toggle:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+      "css": ".ds-toggle-control { align-items: center; color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); display: flex; font: 700 0.8125rem \"Archivo Variable\", system-ui, sans-serif; justify-content: space-between; min-width: 16rem; } .ds-toggle { background: oklch(96.5% 0.006 80deg); border: 0; border-radius: var(--app-radius-sm, 0.125rem); cursor: pointer; inline-size: 3rem; padding: 0.2rem; } .ds-toggle-thumb { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); block-size: 1.35rem; border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: 0.35rem; box-shadow: var(--app-shadow-low, 0 1px 2px oklch(24% 0.009 50deg / 6%)); display: block; inline-size: 1.35rem; transition: border-color 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); } .ds-toggle[aria-checked=\"true\"] { background: var(--app-color-accent, oklch(24% 0.009 50deg)); } .ds-toggle[aria-checked=\"true\"] .ds-toggle-thumb { border-color: var(--app-color-accent, oklch(24% 0.009 50deg)); transform: translateX(1.25rem); } .ds-toggle:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Sidebar Navigation",
       "kind": "nav",
       "refersTo": "nav-link-active",
       "description": "Grouped documentation links with a mono eyebrow and coral count.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Components\"><div class=\"ds-nav-top\"><span class=\"ds-eyebrow\">Components</span><span class=\"ds-count\">17</span></div><a class=\"ds-nav-link\" href=\"#\">Avatar</a><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"page\"><span class=\"ds-dot\"></span>Button</a><a class=\"ds-nav-link\" href=\"#\">Card</a></nav>",
-      "css": ".ds-nav { background: oklch(95.5% 0.008 255deg); display: flex; flex-direction: column; gap: 0.25rem; padding: 1.5rem; width: 13.5rem; } .ds-nav-top { align-items: center; display: flex; padding: 0 0.5rem 1rem; } .ds-eyebrow { color: var(--app-color-ink-subtle, oklch(51% 0.012 255deg)); font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; } .ds-count { background: oklch(96.8% 0.016 35deg); border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font: 400 0.725rem 'DM Mono', monospace; margin-left: auto; padding: 0.25rem; } .ds-nav-link { align-items: center; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); display: flex; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; gap: 0.5rem; min-height: 2rem; padding: 0.5rem; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-link:hover, .ds-nav-link-active { background: oklch(93% 0.008 255deg); color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-nav-link-active { font-weight: 700; } .ds-dot { background: var(--app-color-accent-500, oklch(66% 0.22 32deg)); border-radius: var(--app-radius-full, 9999px); height: 0.35rem; width: 0.35rem; } .ds-nav-link:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+      "html": "<nav class=\"ds-nav\" aria-label=\"Components\"><div class=\"ds-nav-top\"><span class=\"ds-eyebrow\">Components</span><span class=\"ds-count\">17</span></div><a class=\"ds-nav-link\" href=\"#\">Avatar</a><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\" aria-current=\"page\">Button<span class=\"ds-dot\"></span></a><a class=\"ds-nav-link\" href=\"#\">Card</a></nav>",
+      "css": ".ds-nav { --app-color-selected: oklch(96.5% 0.006 80deg); background: oklch(93.5% 0.008 74deg); display: flex; flex-direction: column; gap: 0.25rem; padding: 1.5rem; width: 13.5rem; } .ds-nav-top { align-items: center; display: flex; padding: 0 0.5rem 1rem; } .ds-eyebrow { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; } .ds-count { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 400 0.725rem 'DM Mono', monospace; margin-left: auto; padding: 0.25rem; } .ds-nav-link { padding-inline-start: 1.5rem; align-items: center; border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); display: flex; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; gap: 0.5rem; min-height: 2rem; padding-block: 0.5rem; padding-inline-end: 0.5rem; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-link:hover { background: var(--app-color-selected, oklch(93.5% 0.008 74deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); } .ds-nav-link-active { box-shadow: inset 2px 0 0 oklch(66% 0.22 32deg); background: var(--app-color-selected, oklch(93.5% 0.008 74deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 600; } .ds-dot { background: var(--app-color-accent, oklch(24% 0.009 50deg)); border-radius: var(--app-radius-full, 9999px); height: 0.35rem; width: 0.35rem; } .ds-nav-link:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
+    },
+    {
+      "name": "Navigation Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Fixed above the sidebar links; filters pages by name as you type, with a / shortcut hint and an icon clear button.",
+      "html": "<div class=\"ds-search\" role=\"search\"><svg class=\"ds-search-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search-input\" aria-label=\"Search Navigation\" placeholder=\"Search\" type=\"search\"><kbd class=\"ds-search-kbd\" aria-hidden=\"true\">/</kbd></div>",
+      "css": ".ds-search { align-items: center; display: flex; position: relative; width: 12rem; } .ds-search-icon { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); left: 0.75rem; pointer-events: none; position: absolute; } .ds-search-input { appearance: none; background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); box-shadow: var(--app-shadow-low, 0 1px 2px oklch(24% 0.009 50deg / 6%)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; min-height: 2.25rem; padding: 0.5rem 1.5rem 0.5rem 2.25rem; width: 100%; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-search-input::placeholder { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); } .ds-search-input:hover { border-color: var(--app-color-border-strong, oklch(80% 0.01 65deg)); } .ds-search-input:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); } .ds-search-kbd { border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: 0.25rem; color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); font: 400 0.725rem \"DM Mono\", monospace; line-height: 1; padding: 0.25rem 0.5rem; pointer-events: none; position: absolute; right: 0.5rem; }"
     },
     {
       "name": "Filter Chip",
       "kind": "chip",
       "refersTo": "chip",
       "description": "Quiet single-select filter chip with a mono count; selected chips get a neutral fill, never the accent.",
-      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Filter by level\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">All <span class=\"ds-chip-count\">11</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Must <span class=\"ds-chip-count\">9</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Should <span class=\"ds-chip-count\">2</span></button></div>",
-      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; } .ds-chip { align-items: center; background: transparent; border: 0; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; display: inline-flex; font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; gap: var(--app-space-1, 0.25rem); padding: var(--app-space-2, 0.5rem) var(--app-space-4, 1rem); } .ds-chip:hover { color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-chip[aria-pressed=\"true\"] { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); color: var(--app-color-ink, oklch(24% 0.018 260deg)); font-weight: 700; } .ds-chip:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; } .ds-chip-count { font-family: var(--app-font-family-code, \"DM Mono\", monospace); }"
+      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Filter by level\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">All <span class=\"ds-sep\" aria-hidden=\"true\">·</span> <span class=\"ds-chip-count\">11</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Must <span class=\"ds-sep\" aria-hidden=\"true\">·</span> <span class=\"ds-chip-count\">9</span></button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Should <span class=\"ds-sep\" aria-hidden=\"true\">·</span> <span class=\"ds-chip-count\">2</span></button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; } .ds-chip { align-items: center; background: transparent; border: 0; border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); cursor: pointer; display: inline-flex; font: 400 0.8125rem/1.6 \"Archivo Variable\", system-ui, sans-serif; gap: var(--app-space-1, 0.25rem); padding: var(--app-space-2, 0.5rem) var(--app-space-4, 1rem); } .ds-chip:hover { color: var(--app-color-ink, oklch(24% 0.009 50deg)); } .ds-chip[aria-pressed=\"true\"] { background: var(--app-color-selected, oklch(93.5% 0.008 74deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 600; } .ds-chip:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); } .ds-chip-count { font-weight: 400; } .ds-sep { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); font-weight: 400; }"
     },
     {
       "name": "Requirement List",
       "kind": "custom",
       "refersTo": "list-group",
       "description": "Grouped accordion list in the Requirements side panel: one bordered container per level, hairline-divided rows, one row open at a time.",
-      "html": "<p class=\"ds-list-label\">Must · 2</p><ul class=\"ds-list\"><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Native semantics</span><span class=\"ds-list-meta\">Automated + manual</span></span><span class=\"ds-list-id\">A11Y-01</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button><p class=\"ds-list-body\">Components must use the native element for a native role and add ARIA only where no native element exists.</p></li><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Accessible names</span><span class=\"ds-list-meta\">Automated</span></span><span class=\"ds-list-id\">A11Y-02</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></li></ul>",
-      "css": ".ds-list-label { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; margin: 0 0 var(--app-space-2, 0.5rem); } .ds-list { background: var(--app-color-surface, oklch(99.5% 0.003 255deg)); border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); list-style: none; margin: 0; overflow: hidden; padding: 0; } .ds-list li + li { border-top: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); } .ds-list-row { align-items: center; background: transparent; border: 0; color: var(--app-color-ink, oklch(24% 0.018 260deg)); cursor: pointer; display: grid; font-family: \"Inter Variable\", Inter, system-ui, sans-serif; gap: var(--app-space-2, 0.5rem); grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--app-space-3, 0.75rem) var(--app-space-4, 1rem); text-align: left; width: 100%; } .ds-list-row:hover { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); } .ds-list-row:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: -2px; } .ds-list-row svg { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); transition: transform 150ms ease; } .ds-list-row[aria-expanded=\"true\"] svg { transform: rotate(180deg); } .ds-list-text { display: grid; gap: var(--app-space-1, 0.25rem); } .ds-list-title { font-size: 0.875rem; font-weight: 600; } .ds-list-meta, .ds-list-id { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font-size: 0.8125rem; } .ds-list-id { font-family: var(--app-font-family-code, \"DM Mono\", monospace); } .ds-list-body { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.8125rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; margin: 0; padding: 0 var(--app-space-4, 1rem) var(--app-space-2, 0.5rem); }"
+      "html": "<p class=\"ds-list-label\">Must <span class=\"ds-sep\" aria-hidden=\"true\">·</span> <span class=\"ds-count-inline\">2</span></p><ul class=\"ds-list\"><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Native semantics</span><span class=\"ds-list-meta\">Automated + manual</span></span><span class=\"ds-list-id\">A11Y-01</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button><p class=\"ds-list-body\">Components must use the native element for a native role and add ARIA only where no native element exists.</p></li><li><button class=\"ds-list-row\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-list-text\"><span class=\"ds-list-title\">Accessible names</span><span class=\"ds-list-meta\">Automated</span></span><span class=\"ds-list-id\">A11Y-02</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></li></ul>",
+      "css": ".ds-list-label { color: var(--app-color-ink, oklch(24% 0.009 50deg)); font: 600 0.8125rem/1.6 \"Archivo Variable\", system-ui, sans-serif; margin: 0 0 var(--app-space-2, 0.5rem); } .ds-list { background: var(--app-color-surface, oklch(99.8% 0.002 85deg)); border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); list-style: none; margin: 0; overflow: hidden; padding: 0; } .ds-list li + li { border-top: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); } .ds-list-row { align-items: center; border-radius: calc(var(--app-radius-sm, 0.125rem) - 1px); background: transparent; border: 0; color: var(--app-color-ink, oklch(24% 0.009 50deg)); cursor: pointer; display: grid; font-family: \"Archivo Variable\", system-ui, sans-serif; gap: var(--app-space-2, 0.5rem); grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--app-space-3, 0.75rem) var(--app-space-4, 1rem); text-align: left; width: 100%; } .ds-list-row:hover { background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); } .ds-list-row:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring-inset, inset 0 0 0 4px oklch(24% 0.009 50deg / 8%)); } .ds-list-row svg { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); transition: transform 150ms ease; } .ds-list-row[aria-expanded=\"true\"] svg { transform: rotate(180deg); } .ds-list-text { display: grid; gap: var(--app-space-1, 0.25rem); } .ds-list-title { font-size: 0.875rem; font-weight: 600; } .ds-list-meta, .ds-list-id { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font-size: 0.8125rem; } .ds-list-id { font-family: var(--app-font-family-code, \"DM Mono\", monospace); } .ds-list-body { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 400 0.8125rem/1.6 \"Archivo Variable\", system-ui, sans-serif; margin: 0; padding: 0 var(--app-space-4, 1rem) var(--app-space-2, 0.5rem); } .ds-sep, .ds-count-inline { font-weight: 400; } .ds-sep { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); }"
     },
     {
       "name": "Panel",
@@ -248,7 +234,7 @@
       "refersTo": "panel",
       "description": "Raised white panel that holds previews, inspectors and overview cards.",
       "html": "<section class=\"ds-panel\"><span class=\"ds-kicker\">Preview</span><p class=\"ds-panel-body\">Component preview sits here.</p></section>",
-      "css": ".ds-panel { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); border-radius: var(--app-radius-md, 1rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(35% 0.025 275deg / 6%), 0 4px 12px oklch(35% 0.025 275deg / 5%)); padding: 1rem; width: 20rem; } .ds-kicker { color: var(--app-color-ink-subtle, oklch(51% 0.012 255deg)); display: block; font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-panel-body { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.875rem/1.6 \"Inter Variable\", Inter, system-ui, sans-serif; margin: 0.75rem 0 0; }"
+      "css": ".ds-panel { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border-radius: var(--app-radius-md, 0.25rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)); padding: 1rem; width: 20rem; } .ds-kicker { color: var(--app-color-ink-subtle, oklch(47% 0.011 58deg)); display: block; font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-panel-body { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 400 0.875rem/1.6 \"Archivo Variable\", system-ui, sans-serif; margin: 0.75rem 0 0; }"
     },
     {
       "name": "Overview Card Link",
@@ -256,7 +242,7 @@
       "refersTo": "panel",
       "description": "Linked card listing a component on the Overview page.",
       "html": "<a class=\"ds-card-link\" href=\"#\"><strong>Button</strong><span>Triggers an action in the current interface.</span></a>",
-      "css": ".ds-card-link { border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink, oklch(24% 0.018 260deg)); display: flex; flex-direction: column; gap: 0.25rem; font: 400 0.875rem \"Inter Variable\", Inter, system-ui, sans-serif; padding: 1rem; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); width: 16rem; } .ds-card-link strong { font-weight: 700; } .ds-card-link span { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font-size: 0.8125rem; line-height: 1.5; } .ds-card-link:hover { box-shadow: var(--app-shadow-lift, 0 2px 4px oklch(35% 0.025 275deg / 6%), 0 8px 20px oklch(35% 0.025 275deg / 9%)); transform: translateY(-2px); background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); border-color: var(--app-color-border-strong, oklch(82% 0.012 255deg)); } .ds-card-link:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+      "css": ".ds-card-link { border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink, oklch(24% 0.009 50deg)); display: flex; flex-direction: column; gap: 0.25rem; font: 400 0.875rem \"Archivo Variable\", system-ui, sans-serif; padding: 1rem; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); width: 16rem; } .ds-card-link strong { font-weight: 700; } .ds-card-link span { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font-size: 0.8125rem; line-height: 1.5; } .ds-card-link:hover { box-shadow: var(--app-shadow-lift, 0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)); transform: translateY(-2px); background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); border-color: var(--app-color-border-strong, oklch(80% 0.01 65deg)); } .ds-card-link:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Tabs",
@@ -264,15 +250,15 @@
       "refersTo": "tab-active",
       "description": "Text tabs in the code panel, such as JSON and Usage.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\" type=\"button\">JSON</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" type=\"button\">Usage</button></div>",
-      "css": ".ds-tabs { border-bottom: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); display: flex; gap: 0.25rem; } .ds-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); cursor: pointer; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; margin-bottom: -1px; min-height: 2.5rem; padding: 0.5rem 0.75rem; } .ds-tab:hover { color: var(--app-color-ink, oklch(24% 0.018 260deg)); } .ds-tab-active { border-bottom-color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font-weight: 700; } .ds-tab:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: 2px; }"
+      "css": ".ds-tabs { border-bottom: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); display: flex; gap: 0.25rem; } .ds-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); cursor: pointer; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; margin-bottom: -1px; min-height: 2.5rem; padding: 0.5rem 0.75rem; } .ds-tab:hover { color: var(--app-color-ink, oklch(24% 0.009 50deg)); } .ds-tab-active { border-bottom-color: var(--app-color-ink, oklch(24% 0.009 50deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 700; } .ds-tab:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Menu Option",
       "kind": "custom",
       "refersTo": "menu-option-selected",
-      "description": "Theme picker menu with a selected option.",
-      "html": "<div class=\"ds-menu\" role=\"menu\"><button class=\"ds-option ds-option-selected\" role=\"menuitemradio\" aria-checked=\"true\" type=\"button\"><span>Theme 1</span><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></button><button class=\"ds-option\" role=\"menuitemradio\" aria-checked=\"false\" type=\"button\"><span>Theme 2</span></button></div>",
-      "css": ".ds-menu { background: var(--app-color-surface-raised, oklch(100% 0.002 255deg)); border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(35% 0.025 275deg / 6%), 0 4px 12px oklch(35% 0.025 275deg / 5%)); padding: 0.25rem; width: 10rem; } .ds-option { align-items: center; background: transparent; border: 0; border-radius: var(--app-radius-sm, 0.5rem); color: var(--app-color-ink, oklch(24% 0.018 260deg)); cursor: pointer; display: flex; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; justify-content: space-between; min-height: 2rem; padding: 0.35rem 0.5rem; width: 100%; } .ds-option:hover { background: var(--app-color-surface-hover, oklch(95% 0.008 255deg)); } .ds-option-selected { background: var(--app-color-accent-soft, oklch(93.5% 0.033 34deg)); color: var(--app-color-accent-ink, oklch(42% 0.14 32deg)); font-weight: 700; } .ds-option:focus-visible { outline: 2px solid var(--app-color-focus, oklch(50% 0.167 32deg)); outline-offset: -2px; }"
+      "description": "Theme picker menu: Selected fill and semibold Ink for the chosen option, with a Sunset Coral check badge.",
+      "html": "<div class=\"ds-menu\" role=\"menu\"><button class=\"ds-option ds-option-selected\" role=\"menuitemradio\" aria-checked=\"true\" type=\"button\"><span>Theme 1</span><span class=\"ds-check\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span></button><button class=\"ds-option\" role=\"menuitemradio\" aria-checked=\"false\" type=\"button\"><span>Theme 2</span></button></div>",
+      "css": ".ds-menu { transform-origin: top right; background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)); padding: 0.25rem; width: 10rem; } .ds-option { align-items: center; background: transparent; border: 0; border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink, oklch(24% 0.009 50deg)); cursor: pointer; display: flex; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; justify-content: space-between; min-height: 2rem; padding: 0.35rem 0.5rem; width: 100%; } .ds-option:hover { background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); } .ds-option-selected { background: var(--app-color-selected, oklch(93.5% 0.008 74deg)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); font-weight: 600; } .ds-check { align-items: center; background: var(--app-color-accent, oklch(24% 0.009 50deg)); block-size: 1rem; border-radius: var(--app-radius-full, 9999px); color: var(--app-color-on-accent, oklch(99.8% 0.002 85deg)); display: inline-flex; inline-size: 1rem; justify-content: center; } .ds-option:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring-inset, inset 0 0 0 4px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Code Panel",
@@ -280,35 +266,40 @@
       "refersTo": "code-panel",
       "description": "Dark code sample with a header and soft syntax colors.",
       "html": "<div class=\"ds-code\"><div class=\"ds-code-head\"><span><span class=\"ds-code-mark\">⌘</span> Example</span><span class=\"ds-code-lang\">TSX</span></div><pre><code><span class=\"ds-muted\">&lt;</span><span class=\"ds-comp\">Button</span> <span class=\"ds-attr\">variant=</span><span class=\"ds-str\">\"primary\"</span><span class=\"ds-muted\">&gt;</span>Save<span class=\"ds-muted\">&lt;/</span><span class=\"ds-comp\">Button</span><span class=\"ds-muted\">&gt;</span></code></pre></div>",
-      "css": ".ds-code { background: oklch(25% 0.022 260deg); border: 1px solid oklch(35% 0.02 260deg); border-radius: var(--app-radius-md, 1rem); color: oklch(92% 0.01 255deg); overflow: hidden; width: 22rem; } .ds-code-head { border-bottom: 1px solid oklch(37% 0.02 260deg); color: oklch(89% 0.01 255deg); display: flex; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; justify-content: space-between; padding: 0.65rem 0.85rem; } .ds-code-mark { color: oklch(76% 0.12 275deg); } .ds-code-lang { color: oklch(68% 0.015 255deg); font-family: 'DM Mono', monospace; } .ds-code pre { margin: 0; padding: 0.9rem; } .ds-code code { font: 400 0.8125rem/1.8 'DM Mono', monospace; white-space: pre; } .ds-muted { color: oklch(67% 0.015 255deg); } .ds-comp { color: oklch(78% 0.11 275deg); } .ds-attr { color: oklch(79% 0.08 210deg); } .ds-str { color: oklch(82% 0.1 150deg); }"
+      "css": ".ds-code { background: oklch(30% 0.01 50deg); border: 1px solid oklch(37% 0.01 50deg); border-radius: var(--app-radius-md, 0.25rem); color: oklch(93.5% 0.008 74deg); overflow: hidden; width: 22rem; } .ds-code-head { border-bottom: 1px solid oklch(37% 0.01 50deg); color: oklch(93.5% 0.008 74deg); display: flex; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; justify-content: space-between; padding: 0.65rem 0.85rem; } .ds-code-mark { color: oklch(76% 0.12 275deg); } .ds-code-lang { color: oklch(68% 0.015 255deg); font-family: 'DM Mono', monospace; } .ds-code pre { margin: 0; padding: 0.9rem; } .ds-code code { font: 400 0.8125rem/1.8 'DM Mono', monospace; white-space: pre; } .ds-muted { color: oklch(67% 0.015 255deg); } .ds-comp { color: oklch(78% 0.11 275deg); } .ds-attr { color: oklch(79% 0.08 210deg); } .ds-str { color: oklch(82% 0.1 150deg); }"
     },
     {
       "name": "Token Swatch",
       "kind": "card",
       "description": "Foundations tile showing a token's live color with its path and resolved value.",
       "html": "<div class=\"ds-swatch\"><span class=\"ds-swatch-color\"></span><span class=\"ds-swatch-name\"><strong>action.primary.background</strong><code>oklch(0.5850 0.2371 295.00)</code></span></div>",
-      "css": ".ds-swatch { background: var(--app-color-surface, oklch(99.5% 0.003 255deg)); border: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); border-radius: var(--app-radius-sm, 0.5rem); overflow: hidden; width: 12rem; } .ds-swatch-color { background: oklch(58.5% 0.237 295deg); block-size: 3.5rem; border-block-end: 1px solid var(--app-color-border, oklch(90% 0.009 255deg)); display: block; } .ds-swatch-name { display: grid; font: 400 0.8125rem \"Inter Variable\", Inter, system-ui, sans-serif; gap: 0.15rem; padding: 0.5rem; } .ds-swatch-name code { color: var(--app-color-ink-muted, oklch(47% 0.015 255deg)); font: 400 0.725rem \"DM Mono\", monospace; }"
+      "css": ".ds-swatch { background: var(--app-color-surface, oklch(99.8% 0.002 85deg)); border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); overflow: hidden; width: 12rem; } .ds-swatch-color { background: oklch(58.5% 0.237 295deg); block-size: 3.5rem; border-block-end: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); display: block; } .ds-swatch-name { display: grid; font: 400 0.8125rem \"Archivo Variable\", system-ui, sans-serif; gap: 0.15rem; padding: 0.5rem; } .ds-swatch-name code { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 400 0.725rem \"DM Mono\", monospace; }"
     }
   ],
   "narrative": {
     "northStar": "The Workbench",
-    "overview": "Fit Check is a well-lit bench where components are laid out to pick up, turn over and test. The shell stays cool, clean and out of the way so the product component in the middle of the bench, rendered in whichever theme is selected, is always the brightest thing on the page. Sunset Coral is the one warm signal: it marks what is selected, active or focused, and the logo.\n\nThe mood is optimistic, modern, slightly warm and expressive, but the workbench itself is precise: cool blue-gray neutrals, thin borders, generous panel radii and a tight, readable sidebar. Personality comes from interaction rather than decoration. Controls should feel snappy and alive, with crisp, instant feedback and small, bouncy transitions that make moving around the docs feel like play, always within `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts; generic AI-styled light beiges and terracottas; text that is too pale or too small to read comfortably; neon. Dark mode is planned and must stay possible.",
+    "overview": "Fit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme is **Ink Rail**: a warm monochrome shell of eight grays, so the product component in the middle of the bench, rendered in whichever theme is selected, is the only real color on the page. The header and code panels are inverted onto Graphite, a soft charcoal that frames the bench without the hard contrast of near-black. Coral appears only twice: in the logo and as the bar marking the current page.\n\nThe mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against a light Archivo description. Controls still feel snappy and alive, with crisp, instant feedback and small, bouncy transitions, always within `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts; beige or terracotta shell palettes (the grays stay near-neutral); text that is too pale or too small to read comfortably; neon; a dark sidebar (too heavy); hard near-black panels. Dark mode is planned and must stay possible.",
     "keyCharacteristics": [
-      "Cool neutral shell, one warm accent (Sunset Coral) for state.",
-      "Rounded white panels on a pale blue-gray page.",
-      "Inter for interface text, DM Mono for eyebrows and code.",
-      "Dark code panels with a soft syntax palette.",
-      "Snappy, playful interaction feedback; static decoration kept minimal."
+      "Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.",
+      "Inverted Graphite header and code panels; Oat sidebar with a Mist active item.",
+      "Near-square corners (0.125rem and 0.25rem) and soft warm shadows.",
+      "Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code.",
+      "Code panels keep their soft violet, cyan, green and amber syntax palette."
     ],
     "rules": [
       {
-        "name": "The One Warm Signal Rule",
-        "body": "Sunset Coral only means state: selected, active, focused, or the brand mark. Neutrals do everything else, so the accent never competes with the product theme being previewed.",
+        "name": "The One Brand Color Rule",
+        "body": "Coral is used only in the logo and the active-page bar. Focus, \"on\" marks and other selection are neutral, so nothing in the shell competes with the product theme being previewed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Few Grays Rule",
+        "body": "The shell uses only the eight named grays. A new need maps to an existing gray through a role; adding a ninth needs a reason no existing gray can meet.",
         "section": "colors"
       },
       {
         "name": "The Readable Ink Rule",
-        "body": "Text uses Ink, Ink Muted or Ink Subtle at 4.5:1 or better against its actual background. Ink Subtle is the lightest text allowed anywhere.",
+        "body": "Text uses Ink, Ink Muted or Ink Subtle at 4.5:1 or better against its actual background. Ash is the lightest text allowed on a light surface, Stone on Graphite.",
         "section": "colors"
       },
       {
@@ -317,8 +308,8 @@
         "section": "typography"
       },
       {
-        "name": "The Bold Means Current Rule",
-        "body": "Bold marks headings, legends and the current selection. Unselected navigation and options stay regular, so the active item reads at a glance.",
+        "name": "The Weight Means Current Rule",
+        "body": "Extra weight marks headings, legends and the current selection. Unselected navigation and options stay regular, so the active item reads at a glance.",
         "section": "typography"
       },
       {
@@ -328,17 +319,17 @@
       }
     ],
     "dos": [
-      "Do reserve Sunset Coral for selection, activity, focus and the logo.",
+      "Do keep Coral to the logo and the active-page bar; use `--app-color-accent` (Charcoal, Oat in the header) for small \"on\" marks and the soft Stone `--app-color-focus` for focus, and show selection with the Selected fill (`app-selected`).",
       "Do keep every text color at 4.5:1 or better against its background.",
-      "Do give every interactive element a visible `:focus-visible` ring (2px Focus Coral, 2px offset).",
+      "Do give every interactive element the shared `app-focus-ring` on `:focus-visible`, and give scroll containers `app-focus-ring-room` so rings are never clipped.",
       "Do make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.",
-      "Do use `--app-*` tokens for anything in the docs shell, and keep product components on `--product-*` tokens.",
-      "Do allow soft gradient fills when they add warmth."
+      "Do use `--app-*` roles for anything in the docs shell, and keep product components on `--product-*` tokens. Point a role at one of the eight grays rather than writing a new color."
     ],
     "donts": [
-      "Don't use generic AI-styled light beiges and terracottas as the shell palette.",
-      "Don't set interface text below 0.8125rem (count badges excepted) or lighter than Ink Subtle.",
+      "Don't push the warm grays into beige or terracotta: keep shell neutrals at chroma 0.011 or less.",
+      "Don't set interface text below 0.8125rem (counts excepted) or lighter than Ink Subtle.",
       "Don't use neon colors or glows.",
+      "Don't set text in Coral.",
       "Don't let docs styling leak into product previews; product theme scopes reset docs-only values.",
       "Don't hard-code the shell as light-only; dark mode is planned."
     ]

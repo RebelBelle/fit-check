@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
 import { exampleCategories, type ExampleModule } from './types';
 
@@ -59,9 +59,41 @@ export function DocumentationNavigation({
   activeSlug: string;
   theme: ProductTheme;
 }) {
-  const sections = buildNavigationSections(examples);
   // On small screens the list collapses behind a toggle so content comes first.
   const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const normalizedQuery = query.trim().toLowerCase();
+  // A page matches on its own title or its group's name, so "button" also finds Button (icon-only).
+  const sections = buildNavigationSections(
+    normalizedQuery
+      ? examples.filter((example) =>
+          [example.title, example.group ?? ''].some((name) =>
+            name.toLowerCase().includes(normalizedQuery),
+          ),
+        )
+      : examples,
+  ).filter((section) => section.count > 0 || !normalizedQuery);
+
+  // "/" jumps to search from anywhere except another text field.
+  useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (
+        event.key !== '/' ||
+        event.metaKey ||
+        event.ctrlKey ||
+        target.isContentEditable ||
+        target.closest('input, textarea, select')
+      )
+        return;
+      event.preventDefault();
+      setMenuOpen(true);
+      searchRef.current?.focus();
+    };
+    document.addEventListener('keydown', focusSearch);
+    return () => document.removeEventListener('keydown', focusSearch);
+  }, []);
   const activeTitle =
     examples.find((example) => example.slug === activeSlug)?.title ??
     'Overview';
@@ -73,8 +105,8 @@ export function DocumentationNavigation({
       }
       href={`#${example.slug}`}
       aria-current={example.slug === activeSlug ? 'page' : undefined}>
-      <span className="nav-symbol" aria-hidden="true" />
       {example.title}
+      <span className="nav-symbol" aria-hidden="true" />
     </a>
   );
 
@@ -93,63 +125,103 @@ export function DocumentationNavigation({
         Browse <span className="sidebar-menu-current">{activeTitle}</span>
         <ChevronDown aria-hidden="true" />
       </button>
-      <a
-        className={`nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
-        href="#"
-        aria-current={activeSlug === '' ? 'page' : undefined}>
-        Overview
-      </a>
-      {sections.map((section) => (
-        <div className="sidebar-nav-group" key={section.label}>
-          <div className="nav-item sidebar-topline">
-            {section.label}
-            <span className="nav-count">
-              {String(section.count).padStart(2, '0')}
-            </span>
-          </div>
-          <nav className="side-nav" aria-label={section.label}>
-            <ul className="side-nav-list">
-              {section.entries.map((entry) => {
-                // A grouped example titled like its group becomes the group's own link.
-                const groupExample = entry.grouped
-                  ? entry.examples.find(
-                      (example) => example.title === entry.label,
-                    )
-                  : undefined;
+      <div className="sidebar-search" role="search">
+        <Search aria-hidden="true" className="sidebar-search-icon" />
+        <input
+          ref={searchRef}
+          aria-label="Search Navigation"
+          autoComplete="off"
+          className="sidebar-search-input"
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setQuery('');
+          }}
+          placeholder="Search"
+          spellCheck={false}
+          type="search"
+          value={query}
+        />
+        {query ? (
+          <button
+            aria-label="Clear Search"
+            className="sidebar-search-clear"
+            onClick={() => {
+              setQuery('');
+              searchRef.current?.focus();
+            }}
+            type="button">
+            <X aria-hidden="true" strokeWidth={1.5} />
+          </button>
+        ) : (
+          <kbd aria-hidden="true" className="sidebar-search-shortcut">
+            /
+          </kbd>
+        )}
+      </div>
+      <div className="sidebar-links">
+        {normalizedQuery ? null : (
+          <a
+            className={`nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
+            href="#"
+            aria-current={activeSlug === '' ? 'page' : undefined}>
+            Overview
+            <span className="nav-symbol" aria-hidden="true" />
+          </a>
+        )}
+        {normalizedQuery && sections.length === 0 ? (
+          <p className="sidebar-search-empty" role="status">
+            No matches for “{query.trim()}”
+          </p>
+        ) : null}
+        {sections.map((section) => (
+          <div className="sidebar-nav-group" key={section.label}>
+            <div className="nav-item sidebar-topline">
+              {section.label}
+              <span className="nav-count">
+                {String(section.count).padStart(2, '0')}
+              </span>
+            </div>
+            <nav className="side-nav" aria-label={section.label}>
+              <ul className="side-nav-list">
+                {section.entries.map((entry) => {
+                  // A grouped example titled like its group becomes the group's own link.
+                  const groupExample = entry.grouped
+                    ? entry.examples.find(
+                        (example) => example.title === entry.label,
+                      )
+                    : undefined;
 
-                return (
-                  <li
-                    key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
-                    {entry.grouped ? (
-                      <>
-                        {groupExample ? (
-                          renderNavLink(groupExample)
-                        ) : (
-                          <span className="nav-item">
-                            <span className="nav-symbol" aria-hidden="true" />
-                            {entry.label}
-                          </span>
-                        )}
-                        <ul className="nav-sublist">
-                          {entry.examples
-                            .filter((example) => example !== groupExample)
-                            .map((example) => (
-                              <li key={example.slug}>
-                                {renderNavLink(example)}
-                              </li>
-                            ))}
-                        </ul>
-                      </>
-                    ) : (
-                      renderNavLink(entry.examples[0])
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-      ))}
+                  return (
+                    <li
+                      key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
+                      {entry.grouped ? (
+                        <>
+                          {groupExample ? (
+                            renderNavLink(groupExample)
+                          ) : (
+                            <span className="nav-item">{entry.label}</span>
+                          )}
+                          <ul className="nav-sublist">
+                            {entry.examples
+                              .filter((example) => example !== groupExample)
+                              .map((example) => (
+                                <li key={example.slug}>
+                                  {renderNavLink(example)}
+                                </li>
+                              ))}
+                          </ul>
+                        </>
+                      ) : (
+                        renderNavLink(entry.examples[0])
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+        ))}
+      </div>
     </aside>
   );
 }

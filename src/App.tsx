@@ -191,7 +191,11 @@ function AppDropdown<Value extends string>({
               tabIndex={index === activeIndex ? 0 : -1}
               type="button">
               <span>{option.label}</span>
-              {option.value === value && <Check aria-hidden="true" />}
+              {option.value === value && (
+                <span aria-hidden="true" className="app-dropdown-check">
+                  <Check strokeWidth={3} />
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -305,6 +309,20 @@ function App() {
     setContractPanelRendered(true);
     setContractPanelOpen(true);
   };
+  // On phone the side panel stacks below the content, so bring it into view
+  // when it opens or switches; otherwise the press looks like it did nothing.
+  useEffect(() => {
+    if (!contractPanelOpen || !window.matchMedia('(width <= 640px)').matches)
+      return;
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    document.getElementById('component-side-panel')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [contractPanelOpen, sidePanelView]);
+
   // Opens the Requirements panel and moves focus to one cited rule.
   const showRequirement = (id: string) => {
     if (!contractPanelOpen || sidePanelView !== 'requirements')
@@ -417,7 +435,7 @@ function App() {
               </div>
               <section id={active.slug} className="page-heading">
                 <h1>{active.title}</h1>
-                <p className="component-purpose">{active.description}</p>
+                <p className="page-description">{active.description}</p>
               </section>
               <div className="page-content">
                 <PlaygroundUsageTargetContext value={usagePanelTarget}>
@@ -468,7 +486,7 @@ function App() {
                                 activeContract?.requirements?.includes(id) ? (
                                   <button
                                     aria-label={`Show Requirement ${id}`}
-                                    className="spec-link"
+                                    className="text-link"
                                     key={id}
                                     onClick={() => showRequirement(id)}
                                     type="button">

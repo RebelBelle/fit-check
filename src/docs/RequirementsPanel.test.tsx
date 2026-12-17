@@ -73,7 +73,7 @@ describe('RequirementsPanel', () => {
       expect(chip(label)?.getAttribute('aria-label')).toBe(
         `${label} ${count} ${count === 1 ? 'rule' : 'rules'}`,
       );
-      expect(chip(label)?.textContent).toBe(`${label}${count}`);
+      expect(chip(label)?.textContent).toBe(`${label} · ${count}`);
     }
   });
 

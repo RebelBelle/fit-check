@@ -7,6 +7,8 @@ export type Requirement = {
   title: string;
   statement: string;
   checkedBy: string;
+  // Automated checks as `file › suite › test` refs; CI fails when one is missing.
+  tests: string[];
 };
 
 const documents = import.meta.glob<string>('../../requirements/*.md', {
@@ -16,7 +18,7 @@ const documents = import.meta.glob<string>('../../requirements/*.md', {
 });
 
 const rulePattern =
-  /\*\*([A-Z0-9]+-\d+) ([^*]+?)\.\*\* ([\s\S]+?)\nSource: [\s\S]*?Checked by: (.+)/;
+  /\*\*([A-Z0-9]+-\d+) ([^*]+?)\.\*\* ([\s\S]+?)\nSource: [\s\S]*?Checked by: (.+)(?:\nTests: (.+))?/;
 
 export function parseRequirements(markdown: string): Requirement[] {
   const requirements: Requirement[] = [];
@@ -29,13 +31,14 @@ export function parseRequirements(markdown: string): Requirement[] {
     }
     const rule = rulePattern.exec(block.trim());
     if (rule && level) {
-      const [, id, title, statement, checkedBy] = rule;
+      const [, id, title, statement, checkedBy, tests] = rule;
       requirements.push({
         id,
         level,
         title,
         statement: statement.trim(),
         checkedBy: checkedBy.replace(/_/g, '').trim().replace(/\.$/, ''),
+        tests: [...(tests ?? '').matchAll(/`([^`]+)`/g)].map(([, ref]) => ref),
       });
     }
   }

@@ -13,7 +13,7 @@ Create the next missing component contract using the repository's authored JSON 
 2. Before authoring, inspect the component's implementation/API, SCSS, playground example, relevant documentation, token sources, and components it composes. Verify props, defaults, variants, states, conditional and fallback behavior, layout, accessibility, and example-specific behavior from those sources.
 3. Create one platform-independent, data-only `*.contract.json` using the existing `ComponentContract` format. Validate it with `validateComponentContract` from `src/components/contracts.types.ts`.
 4. Integrate that same JSON into the component example and documentation workflow. Derive the page title, purpose, and accessibility notes from the validated contract. Add the contract to `src/App.tsx` so the existing read-only JSON panel and collapsible behavior consume the authored JSON directly.
-5. Keep `PLAN.md` concise and milestone-oriented. Update only the general contract-coverage milestone when appropriate. Never add per-component checklists, schema descriptions, verification steps, or execution logs. Update `DECISIONS.md` only for a meaningful architectural decision.
+5. Keep `PLAN.md` concise and milestone-oriented. Update only the general contract-coverage milestone when appropriate. Never add per-component checklists, schema descriptions, verification steps, or execution logs.
 6. Run formatting, lint, typecheck, production build, and contract validation when available. Check the final diff and report the selected component, files changed, source verification, checks, and unresolved discrepancies. Do not commit unless asked.
 
 ## Contract authoring rules

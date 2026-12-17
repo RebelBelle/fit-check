@@ -20,7 +20,7 @@ export function OverviewPage({
       </div>
       <section className="page-heading">
         <h1>Overview</h1>
-        <p className="component-purpose">
+        <p className="page-description">
           Explore the foundations, layout, and UI components used across the
           system.
         </p>

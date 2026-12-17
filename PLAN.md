@@ -1,17 +1,5 @@
 # Fit-Check Roadmap
 
-## Project Objective
-
-Maintain a platform-independent, machine-readable design-system specification that AI agents and future tooling can consume, validate and use consistently across design and implementation.
-
-## Principles
-
-- Build an AI-friendly, token-driven React design system with explicit component contracts, accessible behavior, enforceable rules, and generated documentation.
-- Keep the architecture design-tool agnostic. Brand differences belong in theme files; theme switching must not require component changes.
-- Use SCSS, Vite, React, TypeScript, and a lightweight custom documentation site. No Storybook.
-- Keep implementation incremental. Avoid unnecessary abstractions and explain significant architectural trade-offs before expanding scope.
-- Maintain `DECISIONS.md` as the architectural decision log.
-
 ## 1. Foundation — COMPLETED
 
 - Vite, React, TypeScript, repository structure and development tooling.
@@ -20,6 +8,7 @@ Maintain a platform-independent, machine-readable design-system specification th
 - Three-tier token architecture and token build pipeline.
 - Dynamic theme discovery and theme switching.
 - Assemble the component reference page: custom documentation shell, navigation, playground and example registration.
+- Navigation search: filters Foundations, Primitives, and Components by name as you type, stays pinned to the top of the sidebar, and opens with `/`.
 - SCSS styling architecture.
 
 ## 2. Component Library — COMPLETED
@@ -110,7 +99,6 @@ Documentation stays independent of its design source throughout.
 - Cite rules in the other contracts.
 - Implement Accessibility in the component page as a spec sheet, with cited requirement IDs linking into the Requirements panel.
 - Every contract lists accessibility claims that name the rules they meet and how each is verified.
-- Contracts take precedence over requirements; requirements are the floor every contract must meet, and conflicts fail CI.
 - A contract claim with no test yet is allowed when tagged Unverified.
 - Amend A11Y-14 to cover images inside a named `role="img"` ancestor.
 
@@ -132,6 +120,88 @@ Lean: it connects existing pieces (contract validation, `npm run scaffold`, gene
 
 Not in scope: editing existing contracts, visual styling controls, authoring accessibility claims in the form, Create permissions, and any production or hosted editing.
 
+## 13. Guardrails Against AI Guesswork
+
+Goal: wherever the system is silent, outdated, or contradicts itself, an agent finds an explicit answer or an explicit "stop and ask" instead of filling the gap itself. Every rule here is machine-readable, validated in CI, and carried into the generated `SKILL.md` and `AGENTS.md`.
+
+1. Component lifecycle status
+   - Problem: every contract looks equally supported today, so an agent cannot tell a stable component from a trial or a retiring one.
+   - Rules: each contract declares one status: `experimental`, `ready`, or `deprecated`. A deprecated contract names an approved alternative, or states that none exists, and gives migration guidance (prop and variant mapping where one exists). An experimental contract states what is still unsettled. Status applies to the whole component in this step.
+   - Limits: adding the field bumps `schemaVersion`, so the validator, types, generated instance contracts, and `CONTRIBUTING.md` versioning rules change together. Status changes follow the existing versioning rules (deprecation is minor, removal is breaking).
+   - Done: every contract has a valid status, CI fails when it is missing or a deprecated contract lacks an alternative and migration path, and generated guidance tells agents to prefer `ready`, use `experimental` only when asked, and never pick a `deprecated` component for new work.
+   - Open: should individual props, variants, and slots carry their own status? Should experimental components appear in the generated index by default? Does a deprecated component keep its docs page until removal?
+
+2. AI uncertainty boundaries
+   - Problem: requirements and guidance say what is approved but not what is undecided, so an agent infers missing behavior, props, states, or conventions from similar components or general practice.
+   - Rules: every statement an agent may rely on is in exactly one class: approved (contract, requirement, or `AGENTS.md` rule), open question (recorded and undecided), or needs human review (named situations where an agent stops). Anything outside a contract is unsupported by default: no new props, variants, states, slots, tokens, or conventions without an approved source. Open questions live with the contract or requirement they belong to, not in chat or commit messages.
+   - Limits: extends the existing `requirements/` format and generated guidance; no new top-level files or folders. The Unverified claim tag stays as is.
+   - Done: contracts can record open questions; a named list of human-review triggers exists (for example: a needed prop or state the contract lacks, a deprecated component with no alternative, a requirement and contract that disagree, a missing token); generated guidance states the unsupported-by-default rule and the triggers; an eval in `evals/` checks that an agent asked for undeclared behavior stops and asks rather than inventing it.
+   - Open: does a contract with open questions have to be `experimental`? Where do product-wide open questions live?
+
+3. Source authority and consistency
+   - Problem: precedence between contracts and requirements is set, but not for the other sources an agent reads (tokens, implementation, docs pages, generated guidance, `PRODUCT.md`, `DESIGN.md`, and later design-tool files), and the same idea can go by different names in each.
+   - Rules: one authority order covers every source, with which sources are authored and which are generated. Generated files are never authoritative over their inputs. A terminology map lists each canonical term and the names it goes by elsewhere (code, docs, UI text, design tools), such as "component" in the UI for "contract". When two sources disagree, the check reports the conflict and which source wins; it never resolves it silently, and an agent reports it rather than choosing.
+   - Limits: design-tool sources are listed as future, non-authoritative inputs only; comparing against them stays in Later. Reuses existing stale-output and contract-conflict checks where possible.
+   - Done: the authority order and terminology map are written once and included in generated guidance; each source records its version or generation state; CI fails on a known conflict (for example, a term used against its mapping, a docs or guidance statement that contradicts its contract, or a stale generated file) and names both sources.
+   - Open: which conflicts can be detected deterministically and which need a review step? Does the terminology map cover UI text, or only system terms?
+
+4. Foundation change boundaries
+   - Problem: step 2 bounds component work, but token and theme work (color, typography, spacing, radius, motion, layout) has no stated limits, so an agent asked to improve a foundation can rename roles, drop states, or reshape themes.
+   - Rules: each foundation area states what may change (values, scale steps), what stays fixed (semantic role names, state set, theme shape, tier references), and its review criteria. Color: roles stay distinct, every state is covered, contrast passes, and each theme behaves correctly. Typography: hierarchy holds and body text stays readable across sizes.
+   - Limits: authored as rules that flow into generated guidance; no new top-level files or folders.
+   - Done: generated guidance lists the fixed and changeable parts and the review criteria for each area; CI fails when a foundation change renames or removes a semantic role.
+   - Open: which review criteria become Checked-by tests, and which stay a human review list?
+
+5. Theme contrast check
+   - Problem: the token build checks contrast only for the action color against white; every other contrast check needs the browser audit, so a new or changed theme can fail contrast and still pass CI.
+   - Rules: every semantic foreground and border color meets WCAG 2.2 AA against the backgrounds it is used on, in every theme, computed from the built tokens without a browser. Themes are discovered by filename, never named.
+   - Done: CI fails on a pair below threshold and names the theme, the pair, and the ratio.
+   - Open: where are foreground/background pairings declared: in the semantic tokens, or in a separate pairing list?
+
+6. Token deprecation and migration maps
+   - Problem: step 1 covers whole components only. `PRODUCT.md` says tokens are deprecated before removal, but tokens have no deprecation mechanism, and renamed tokens, props, and variants have no machine-readable mapping a script or agent can apply.
+   - Rules: a deprecated token uses DTCG `$deprecated`, names its replacement, and keeps working until a breaking release. Contract migration guidance from step 1 becomes a machine-readable old-to-new mapping for props and variants, not prose only.
+   - Done: the build warns when a deprecated token is used; one command rewrites deprecated token, prop, and variant names to their replacements; generated guidance tells agents never to use a deprecated name in new work.
+   - Open: does the migration command rewrite code, or only report what to change?
+
+7. Role-named radius and elevation
+   - Problem: semantic `radius.sm/md/lg` and `elevation.md/lg` are scale names, so an agent cannot tell a control's radius from an overlay's and picks by appearance. `radius.sm/md/lg` also only rename `border-radius.*`, against the token rules.
+   - Rules: semantic radius and elevation tokens name roles (for example control, container, nested surface, overlay; raised, floating, overlay). A nested surface's radius relates to its container's. Size scales live only in the foundation tier.
+   - Limits: renaming `--product-*` variables is breaking, so it goes through step 6's migration map and the `CONTRIBUTING.md` versioning rules.
+   - Done: no semantic radius or elevation token is a scale name, and components read role tokens only.
+   - Open: is nested radius computed (outer radius minus padding) or authored?
+
+8. Token purpose metadata
+   - Problem: no token file has a `$description`; names say what a role is but not when to use it, when not to, or what it is easily confused with.
+   - Rules: every semantic token carries a `$description` covering purpose, when to use it, and what to avoid. Component tokens need one only when the name does not make the purpose clear.
+   - Done: CI fails on a semantic token without a description; descriptions appear in generated guidance and on the Foundations pages.
+   - Open: should component tokens require descriptions too?
+
+9. Token dependency trace
+   - Problem: when a foundation value changes, nothing shows which semantic tokens, component tokens, and components depend on it, which is the review list step 4 needs.
+   - Done: one command lists every token and component that references a given token, directly or through aliases, and step 4's review uses it.
+   - Open: does it run in CI on token changes, or only on demand?
+
+## 14. Governance
+
+Policy lives in `PRODUCT.md`; this section holds only the remaining work.
+
+1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
+2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, future `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
+
+## 15. Figma Parity (minimal)
+
+One-way sync from code. Generate component sets, variants, properties, and variable bindings from contracts.
+
+- **Skills:** `figma-tokens` (tokens to Variables), `figma-parity` (audit and fix drift), `new-figma-component` (new component pages).
+- **Variables:** foundation and semantic tokens only, in 3 collections: Primitives (hidden), Theme (one mode per theme), and Mode (light/dark). Component tokens stay in code.
+- **Styles:** composite tokens (typography, shadow) become Styles built from Variables.
+- **Properties:** names and options match contract props exactly. A rename is reviewed like an API change. Behavior-only props are listed in the component description.
+- **Export:** publish one DTCG file per theme and mode.
+- **Drift check:** `figma-parity` reports and fixes drift in components, props, anatomy, and bindings.
+
+Non-goal: syncing from Figma to code.
+
 ## Later
 
 - Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
@@ -139,11 +209,7 @@ Not in scope: editing existing contracts, visual styling controls, authoring acc
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
-- Token usage analysis reports.
+- Light and dark modes: each semantic role keeps its meaning while referencing different foundation values per mode, and theme shape stays identical.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
-- Make requirement "Checked by" lines verifiable: they are free text today, so nothing confirms the checks they name exist.
-- Figma integration for generating and updating component sets, variants, properties, and variable bindings from contracts.
-- Figma component audit and Specs CLI exploration.
-- Bidirectional synchronization across design and code.
-- Contract-to-design-source validation: compare design-tool components, properties, anatomy, and variable bindings against contracts.
+- Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.

@@ -2,6 +2,7 @@
 import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import { segmentLabel } from './contractOptions';
 import type { ExampleModule } from './types';
 
 // Composed playgrounds keep parent or trigger states in their own control,
@@ -35,7 +36,7 @@ const options = (legend: string) =>
 const choose = (legend: string, option: string) =>
   act(() => {
     [...control(legend)!.querySelectorAll('button')]
-      .find((button) => button.textContent === option)!
+      .find((button) => button.textContent === segmentLabel(option))!
       .click();
   });
 
@@ -71,9 +72,10 @@ describe('composed playgrounds', () => {
 
       expect(control(composition.stateLegend)).toBeUndefined();
       toggle(composition.legend);
-      expect(options(composition.stateLegend)).toEqual([...composition.states]);
+      const stateLabels = composition.states.map(segmentLabel);
+      expect(options(composition.stateLegend)).toEqual(stateLabels);
       expect(
-        options('State').filter((state) => composition.states.includes(state!)),
+        options('State').filter((state) => stateLabels.includes(state!)),
       ).toEqual([]);
 
       const previews = composition.states.map((state) => {
