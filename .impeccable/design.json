@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T17:12:56+00:00",
+  "generatedAt": "2026-12-17T17:40:49+00:00",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -301,53 +301,52 @@
   ],
   "narrative": {
     "northStar": "The Workbench",
-    "overview": "\n**Creative North Star: \"The Workbench\"**\n\nFit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme is **Ink Rail**: a warm monochrome shell of eight grays, so the product component in the middle of the bench, rendered in whichever theme is selected, is the only real color on the page. The header and code panels are inverted onto Graphite, a soft charcoal that frames the bench without the hard contrast of near-black. Coral appears only twice: in the logo and as the bar marking the current page.\n\nThe mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against a light Archivo description. Controls still feel snappy and alive, with crisp, instant feedback and small, bouncy transitions, always within `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts; beige or terracotta shell palettes (the grays stay near-neutral); text that is too pale or too small to read comfortably; neon; a dark sidebar (too heavy); hard near-black panels. Dark mode is planned and must stay possible.",
+    "overview": "\n**Creative North Star: \"The Workbench\"**\n\nFit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme, **Ink Rail**, is a warm monochrome shell of eight grays, so the product component on the bench, in whichever theme is selected, is the only real color on the page. The header and code panels sit on Graphite, a soft charcoal that frames the bench without the hard contrast of near-black.\n\nThe mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo. Controls feel snappy, with instant feedback and small, bouncy transitions inside `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. Dark mode is planned and must stay possible.",
     "keyCharacteristics": [
-      "Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge. Brick appears only on invalid fields.",
+      "Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.",
       "Inverted Graphite header and code panels; Oat sidebar with a Mist active item.",
-      "Near-square corners (0.125rem and 0.25rem) and soft warm shadows.",
-      "Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code.",
-      "Code panels keep their soft violet, cyan, green and amber syntax palette."
+      "Near-square corners and soft warm shadows.",
+      "Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code."
     ],
     "rules": [
       {
         "name": "The One Brand Color Rule",
-        "body": "Coral is used only in the logo and the active-page bar. Focus, \"on\" marks and other selection are neutral, so nothing in the shell competes with the product theme being previewed.",
+        "body": "Coral is used only in the logo and the active-page bar. Focus, \"on\" marks and selection stay neutral, so nothing competes with the product theme being previewed.",
         "section": "colors"
       },
       {
         "name": "The Few Grays Rule",
-        "body": "The shell uses only the eight named grays, plus Brick for errors. A new need maps to an existing gray through a role; adding a ninth needs a reason no existing gray can meet.",
+        "body": "The shell uses only the eight named grays, plus Brick for errors. A new need maps to an existing gray through a role.",
         "section": "colors"
       },
       {
         "name": "The Readable Ink Rule",
-        "body": "Text uses Ink or Ink Muted at 4.5:1 or better against its actual background. Ash is the lightest text allowed on a light surface, Stone on Graphite.",
+        "body": "Text uses Ink or Ink Muted at 4.5:1 or better against its actual background. Ash is the lightest text on a light surface, Stone on Graphite.",
         "section": "colors"
       },
       {
         "name": "The Comfortable Reading Rule",
-        "body": "Most interface text is 0.8125rem (13px), the smallest size for words. Only the numeric count badges go smaller (0.725rem). Prefer 0.875rem for anything people read rather than scan.",
+        "body": "Most interface text is 0.8125rem (13px), the smallest size for words. Only count badges go smaller. Prefer 0.875rem for anything people read rather than scan.",
         "section": "typography"
       },
       {
         "name": "The Weight Means Current Rule",
-        "body": "Extra weight marks headings, legends and the current selection. Unselected navigation and options stay regular, so the active item reads at a glance.",
+        "body": "Extra weight marks headings, legends and the current selection. Unselected navigation and options stay regular.",
         "section": "typography"
       },
       {
         "name": "The Earned Lift Rule",
-        "body": "Only surfaces that can be acted on rise on hover. Static panels keep their quiet resting shadow and never lift.",
+        "body": "Only surfaces that can be acted on rise on hover. Static panels never lift.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep Coral to the logo and the active-page bar; use `--app-color-accent` (Charcoal, Oat in the header) for small \"on\" marks and the soft Stone `--app-color-focus` for focus, and show selection with the Selected fill (`app-selected`).",
+      "Do keep Coral to the logo and the active-page bar; use `--app-color-accent` for \"on\" marks, `--app-color-focus` for focus, and the Selected fill for selection.",
       "Do keep every text color at 4.5:1 or better against its background.",
-      "Do give every interactive element the shared `app-focus-ring` on `:focus-visible`, and give scroll containers `app-focus-ring-room` so rings are never clipped.",
-      "Do make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.",
-      "Do use `--app-*` roles for anything in the docs shell, and keep product components on `--product-*` tokens. Point a role at one of the eight grays rather than writing a new color, and use the space, control-height and motion tokens rather than literal sizes and timings.",
-      "Do build new docs buttons from the shared button and its small and icon variants, and new fields from the shared field style, instead of one-off controls."
+      "Do give every interactive element `app-focus-ring` on `:focus-visible`, and scroll containers `app-focus-ring-room`.",
+      "Do keep bouncy motion short and behind `prefers-reduced-motion`, and build state changes in layers.",
+      "Do use `--app-*` roles, space, control-height and motion tokens in the docs shell, and keep product components on `--product-*` tokens.",
+      "Do build new docs controls from the shared button variants and field style."
     ],
     "donts": [
       "Don't push the warm grays into beige or terracotta: keep shell neutrals at chroma 0.011 or less.",
@@ -355,7 +354,7 @@
       "Don't use Brick for anything but an invalid field's border.",
       "Don't use neon colors or glows.",
       "Don't set text in Coral.",
-      "Don't let docs styling leak into product previews; product theme scopes reset docs-only values.",
+      "Don't let docs styling leak into product previews.",
       "Don't hard-code the shell as light-only; dark mode is planned."
     ]
   }
