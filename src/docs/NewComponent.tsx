@@ -274,7 +274,7 @@ export function NewComponentForm({
                 </label>
               )}
               <button
-                className="btn"
+                className="btn btn-quiet btn-sm"
                 onClick={() =>
                   set({ props: draft.props.filter((_, i) => i !== index) })
                 }
@@ -355,7 +355,7 @@ export function NewComponentForm({
                 Required
               </label>
               <button
-                className="btn"
+                className="btn btn-quiet btn-sm"
                 onClick={() =>
                   set({ slots: draft.slots.filter((_, i) => i !== index) })
                 }
