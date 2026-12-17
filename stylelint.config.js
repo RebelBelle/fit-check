@@ -51,8 +51,7 @@ export default {
       },
     },
     {
-      // Docs shell: spacing, type, radius, color, and timing read --app-*
-      // tokens. Layout dimensions (column widths, panel sizes) may be raw.
+      // Layout dimensions may stay raw
       files: ['src/App.scss'],
       rules: {
         'declaration-property-unit-disallowed-list': [

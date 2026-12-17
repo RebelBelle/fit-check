@@ -1,6 +1,6 @@
 @use 'sass:color';
 
-// Primitives and the :root tokens below are the only place raw values live.
+// Raw values live only in primitives and :root tokens
 /* stylelint-disable function-disallowed-list -- token definitions */
 
 // Primitives: eight warm grays and one coral, named hues with no job. Roles
@@ -17,7 +17,7 @@ $app-charcoal: oklch(24% 0.009 50deg);
 // The one brand color in the shell, used only by the logo.
 $app-coral: oklch(66% 0.22 32deg);
 
-// Errors only.
+// Errors only
 $app-brick: oklch(50% 0.17 28deg);
 $app-font-fallback: (
   -apple-system,
@@ -49,8 +49,6 @@ $app-font-fallback: (
   font-weight: var(--app-font-weight-semibold);
 }
 
-// Docs-shell text field, select, and textarea: one look for every field,
-// with hover, focus, disabled, and invalid states like the product's controls.
 @mixin app-field-control {
   background: var(--app-color-surface);
   border: 1px solid var(--app-color-border-strong);
@@ -63,7 +61,7 @@ $app-font-fallback: (
   padding: var(--app-space-2) var(--app-space-3);
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: border-color var(--app-duration-fast) ease;
+    transition: border-color var(--app-motion-duration-fast) ease;
   }
 
   &::placeholder {
@@ -124,16 +122,11 @@ $app-font-fallback: (
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-color-danger: #{$app-brick};
   --app-opacity-disabled: 50%;
-
-  // Shared control sizing, like the product's control tokens: buttons,
-  // fields, menu options, tabs, and icon buttons all use these heights.
   --app-control-height-sm: 1.75rem;
   --app-control-height-md: 2.125rem;
   --app-control-height-lg: 2.5rem;
   --app-control-icon-size: 1rem;
   --app-control-icon-size-sm: 0.875rem;
-
-  // Code panel syntax colors on Graphite.
   --app-color-code-mark: oklch(76% 0.12 275deg);
   --app-color-code-muted: oklch(67% 0.015 255deg);
   --app-color-code-language: oklch(68% 0.015 255deg);
@@ -175,11 +168,11 @@ $app-font-fallback: (
   --app-shadow-lift:
     0 2px 4px #{color.change($app-charcoal, $alpha: 0.06)},
     0 10px 24px #{color.change($app-charcoal, $alpha: 0.09)};
-  --app-duration-instant: 1ms;
-  --app-duration-fast: 150ms;
-  --app-duration-medium: 220ms;
-  --app-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --app-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --app-motion-duration-instant: 1ms;
+  --app-motion-duration-fast: 150ms;
+  --app-motion-duration-medium: 220ms;
+  --app-motion-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --app-motion-easing-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 /* stylelint-enable function-disallowed-list */
 
@@ -348,7 +341,6 @@ p {
   flex-direction: column;
   max-height: 100vh;
 
-  // Centers its content, so an icon and a label line up at any height.
   .btn {
     align-items: center;
     background: var(--app-color-surface);
@@ -385,8 +377,7 @@ p {
     }
   }
 
-  // Kept at class specificity, so a later rule such as .sidebar-menu-toggle
-  // can still hide or restyle its own button.
+  // :where keeps class specificity so .sidebar-menu-toggle can override it
   :where(.btn) {
     display: inline-flex;
   }
@@ -396,8 +387,7 @@ p {
     padding-inline: var(--app-space-2);
   }
 
-  // Icon-only button: a square, borderless .btn. Needs an aria-label; add
-  // data-tooltip with the same text to show it on hover and focus.
+  // Needs an aria-label; data-tooltip shows the same text
   .btn-icon {
     background: transparent;
     border-color: transparent;
@@ -423,7 +413,7 @@ p {
     font-size: var(--app-font-size-sm);
     font-weight: var(--app-font-weight-regular);
 
-    // Anchored to the button's end edge so it opens inward and never widens the scroll area.
+    // Opens inward so it never widens the scroll area
     inset-inline-end: 0;
     opacity: 0;
     padding: var(--app-space-1) var(--app-space-2);
@@ -437,9 +427,9 @@ p {
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        opacity var(--app-duration-fast) ease,
-        transform var(--app-duration-fast) ease,
-        visibility var(--app-duration-fast) ease;
+        opacity var(--app-motion-duration-fast) ease,
+        transform var(--app-motion-duration-fast) ease,
+        visibility var(--app-motion-duration-fast) ease;
     }
   }
 
@@ -544,8 +534,8 @@ p {
 
   // Grows out of its trigger with a slight overshoot, like the Dropdown component.
   @media (prefers-reduced-motion: no-preference) {
-    animation: app-menu-open var(--app-duration-medium) var(--app-ease-bounce)
-      both;
+    animation: app-menu-open var(--app-motion-duration-medium)
+      var(--app-motion-easing-bounce) both;
   }
 }
 
@@ -596,8 +586,8 @@ p {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: app-check-pop var(--app-duration-medium) var(--app-ease-bounce)
-      both;
+    animation: app-check-pop var(--app-motion-duration-medium)
+      var(--app-motion-easing-bounce) both;
   }
 }
 
@@ -627,8 +617,8 @@ p {
   min-height: 0;
   overflow: auto;
   position: relative;
-  transition: grid-template-columns var(--app-duration-medium)
-    var(--app-ease-out);
+  transition: grid-template-columns var(--app-motion-duration-medium)
+    var(--app-motion-easing-out);
 
   &-contract-open {
     grid-template-columns: 13.5rem minmax(0, 1fr) 25rem;
@@ -660,7 +650,8 @@ p {
 }
 
 .animate-expand {
-  animation: soft-expand var(--app-duration-medium) var(--app-ease-out) both;
+  animation: soft-expand var(--app-motion-duration-medium)
+    var(--app-motion-easing-out) both;
 }
 
 .animate-expand-reverse {
@@ -700,7 +691,6 @@ p {
   }
 }
 
-// The side panel's close button: a .btn-icon pinned to the panel corner.
 .app-shell .side-panel-close {
   inset-block-start: var(--app-space-4);
   inset-inline-end: var(--app-space-4);
@@ -863,7 +853,7 @@ p {
     block-size: var(--app-space-4);
     color: var(--app-color-ink-muted);
     inline-size: var(--app-space-4);
-    transition: transform var(--app-duration-fast) ease;
+    transition: transform var(--app-motion-duration-fast) ease;
   }
 
   &[aria-expanded='true'] svg {
@@ -941,11 +931,11 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   .workbench {
-    transition-duration: var(--app-duration-instant);
+    transition-duration: var(--app-motion-duration-instant);
   }
 
   .animate-expand {
-    animation-duration: var(--app-duration-instant);
+    animation-duration: var(--app-motion-duration-instant);
   }
 
   .sidebar-menu-toggle svg,
@@ -1039,7 +1029,6 @@ p {
   }
 }
 
-// A small .btn-icon inside the search field's end edge.
 .app-shell .sidebar-search-clear {
   inset-inline-end: var(--app-space-1);
   position: absolute;
@@ -1075,7 +1064,7 @@ p {
     block-size: 1rem;
     inline-size: 1rem;
     margin-inline-start: auto;
-    transition: transform var(--app-duration-fast) ease;
+    transition: transform var(--app-motion-duration-fast) ease;
   }
 
   &[aria-expanded='true'] {
@@ -1130,8 +1119,8 @@ p {
   padding: var(--app-space-2);
   text-decoration: none;
   transition:
-    background-color var(--app-duration-fast) ease,
-    color var(--app-duration-fast) ease;
+    background-color var(--app-motion-duration-fast) ease,
+    color var(--app-motion-duration-fast) ease;
 }
 
 .nav-link {
@@ -1301,7 +1290,6 @@ p {
   }
 }
 
-// Pushes the Reset Preview .btn-icon to the end of the heading.
 .inspector-reset {
   margin-inline-start: auto;
 }
@@ -1405,9 +1393,9 @@ p {
   padding: 0 var(--app-space-1);
   text-transform: capitalize;
   transition:
-    background-color var(--app-duration-fast) ease,
-    color var(--app-duration-fast) ease,
-    box-shadow var(--app-duration-fast) ease;
+    background-color var(--app-motion-duration-fast) ease,
+    color var(--app-motion-duration-fast) ease,
+    box-shadow var(--app-motion-duration-fast) ease;
 
   &:hover {
     color: var(--app-color-ink);
@@ -1590,8 +1578,8 @@ p {
   padding: var(--app-space-4);
   text-decoration: none;
   transition:
-    background-color var(--app-duration-fast) ease,
-    border-color var(--app-duration-fast) ease;
+    background-color var(--app-motion-duration-fast) ease,
+    border-color var(--app-motion-duration-fast) ease;
 
   &:hover {
     background: var(--app-color-surface-hover);
@@ -1838,17 +1826,17 @@ p {
   .contract-tab,
   .overview-component-link {
     transition:
-      background-color var(--app-duration-fast) ease,
-      border-color var(--app-duration-fast) ease,
-      box-shadow var(--app-duration-fast) ease,
-      color var(--app-duration-fast) ease,
-      transform var(--app-duration-fast) var(--app-ease-bounce);
+      background-color var(--app-motion-duration-fast) ease,
+      border-color var(--app-motion-duration-fast) ease,
+      box-shadow var(--app-motion-duration-fast) ease,
+      color var(--app-motion-duration-fast) ease,
+      transform var(--app-motion-duration-fast) var(--app-motion-easing-bounce);
   }
 
   .toggle-thumb {
     transition:
-      border-color var(--app-duration-fast) ease,
-      transform var(--app-duration-fast) var(--app-ease-bounce);
+      border-color var(--app-motion-duration-fast) ease,
+      transform var(--app-motion-duration-fast) var(--app-motion-easing-bounce);
   }
 
   .btn:active:not(:disabled),

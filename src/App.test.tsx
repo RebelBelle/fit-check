@@ -5,8 +5,7 @@ import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
 
-// The docs shell gets the same structural axe checks as component examples.
-// Contrast and target size need real layout, so they stay in the browser audit.
+// Contrast and target size need real layout, so the browser audit covers them
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
