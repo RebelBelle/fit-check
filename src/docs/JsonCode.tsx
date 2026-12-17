@@ -83,7 +83,7 @@ export function JsonCode({
         {copyable && (
           <button
             aria-label={label}
-            className="code-copy"
+            className="btn btn-icon btn-sm code-copy"
             data-tooltip={label}
             disabled={copyDisabled}
             onClick={async () => {

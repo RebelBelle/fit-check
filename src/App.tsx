@@ -545,13 +545,11 @@ function App() {
             }}>
             <button
               aria-label="Close"
-              className="btn-close"
+              className="btn btn-icon side-panel-close"
+              data-tooltip="Close"
               onClick={closeSidePanel}
               type="button">
               <X aria-hidden="true" strokeWidth={1.5} />
-              <span aria-hidden="true" className="side-panel-close-tip">
-                Close
-              </span>
             </button>
             {sidePanelView === 'requirements' ? (
               <RequirementsPanel
