@@ -243,7 +243,7 @@ function App() {
       const next = readHash();
       if (
         next === '' ||
-        next === newComponentSlug ||
+        (import.meta.env.DEV && next === newComponentSlug) ||
         examples.some((example) => example.slug === next)
       ) {
         setSlug(next);
@@ -260,7 +260,8 @@ function App() {
     ({ category }) => category === (active.category ?? 'component'),
   )!.label;
   const isOverview = slug === '';
-  const isDraft = slug === newComponentSlug;
+  // The New Component editor drafts contracts, so it exists only in the dev server.
+  const isDraft = import.meta.env.DEV && slug === newComponentSlug;
   const activeContract =
     isOverview || isDraft
       ? null
@@ -355,12 +356,14 @@ function App() {
           <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
-          <a
-            aria-current={isDraft ? 'page' : undefined}
-            className="btn"
-            href={`#${newComponentSlug}`}>
-            New Component
-          </a>
+          {import.meta.env.DEV && (
+            <a
+              aria-current={isDraft ? 'page' : undefined}
+              className="btn"
+              href={`#${newComponentSlug}`}>
+              New Component
+            </a>
+          )}
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
             <AppDropdown
