@@ -11,6 +11,7 @@ colors:
   iron: 'oklch(37% 0.01 50deg)'
   graphite: 'oklch(30% 0.01 50deg)'
   charcoal: 'oklch(24% 0.009 50deg)'
+  brick: 'oklch(50% 0.17 28deg)'
 typography:
   display:
     fontFamily: 'Albert Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
@@ -67,23 +68,37 @@ typography:
 rounded:
   sm: '0.125rem'
   md: '0.25rem'
+  lg: '0.35rem'
   full: '9999px'
 spacing:
   '1': '0.25rem'
   '2': '0.5rem'
   '3': '0.75rem'
   '4': '1rem'
+  '5': '1.25rem'
   '6': '1.5rem'
+  '12': '3rem'
+  hairline: '0.125rem'
 components:
   button:
     backgroundColor: '{colors.chalk}'
     textColor: '{colors.ash}'
     rounded: '{rounded.sm}'
-    padding: '0.35rem 0.7rem'
+    padding: '0 0.75rem'
     height: '2.125rem'
   button-hover:
     backgroundColor: '{colors.mist}'
     textColor: '{colors.charcoal}'
+  button-sm:
+    padding: '0 0.5rem'
+    height: '1.75rem'
+  button-icon:
+    backgroundColor: 'transparent'
+    textColor: '{colors.ash}'
+    rounded: '{rounded.sm}'
+    size: '2.125rem'
+  button-icon-sm:
+    size: '1.75rem'
   button-pressed:
     backgroundColor: '{colors.oat}'
     textColor: '{colors.charcoal}'
@@ -101,10 +116,10 @@ components:
     typography: '{typography.label}'
     rounded: '{rounded.sm}'
     padding: '0.5rem'
-    height: '2rem'
+    height: '2.125rem'
   toggle:
     rounded: '{rounded.sm}'
-    padding: '0.2rem'
+    padding: '0.25rem'
     width: '3rem'
   toggle-on:
     backgroundColor: '{colors.charcoal}'
@@ -120,7 +135,7 @@ components:
     textColor: '{colors.charcoal}'
     typography: '{typography.label}'
     rounded: '{rounded.sm}'
-    height: '2.25rem'
+    height: '2.125rem'
   menu-option-selected:
     backgroundColor: '{colors.oat}'
     textColor: '{colors.charcoal}'
@@ -177,7 +192,7 @@ Rejected: marketing-heavy layouts; beige or terracotta shell palettes (the grays
 
 **Key Characteristics:**
 
-- Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.
+- Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge. Brick appears only on invalid fields.
 - Inverted Graphite header and code panels; Oat sidebar with a Mist active item.
 - Near-square corners (0.125rem and 0.25rem) and soft warm shadows.
 - Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code.
@@ -185,7 +200,7 @@ Rejected: marketing-heavy layouts; beige or terracotta shell palettes (the grays
 
 ## Colors
 
-Eight warm, low-chroma grays (hue 50 to 85, chroma 0.011 or less) and one coral. The grays are primitives defined once as Sass variables at the top of `src/App.scss`; every `--app-color-*` role points at one of them.
+Eight warm, low-chroma grays (hue 50 to 85, chroma 0.011 or less), one coral, and one error brick. All are primitives defined once as Sass variables at the top of `src/App.scss`; every `--app-color-*` role points at one of them, and no raw color appears below the `:root` token block (Stylelint enforces this).
 
 ### Primary
 
@@ -197,31 +212,35 @@ Eight warm, low-chroma grays (hue 50 to 85, chroma 0.011 or less) and one coral.
 - **Mist**: the page, hover fills, segmented-control and toggle tracks, and the active item in the sidebar (Page, Surface Hover).
 - **Oat**: the sidebar, hairline borders, and the Selected fill for menus, chips and pressed buttons (Border, Selected). On Graphite it is the text color.
 - **Stone**: control outlines (Border Strong), the focus edge (`--app-color-focus`) and the text-selection highlight. On Graphite it is the secondary text and the outline color.
-- **Ash**: body copy, nav links, labels and meta (Ink Muted and Ink Subtle share it): 6.2:1 on Mist, 5.4:1 or better on Oat.
+- **Ash**: body copy, nav links, labels, placeholders, icons and meta (Ink Muted, the one secondary text role): 6.2:1 on Mist, 5.4:1 or better on Oat.
 - **Iron**: hover, raised and selected states inside the header, and the borders of the header and code panels.
 - **Graphite**: the header and code panel backgrounds, and the theme menu that opens from the header.
 - **Charcoal**: headings and primary text (Ink), the accent (toggle on, check badge, active-page dot, the faint focus halo), and the logo lettering: 14.9:1 on Mist.
 
 ### Inverted Header
 
-The `.topbar` rule remaps the same roles onto Graphite: Surface becomes Graphite, Surface Raised, Hover and Selected become Iron, Ink and Accent become Oat, Ink Muted and Subtle become Stone, Border becomes Iron and Border Strong becomes Stone. Every control in the header, including the theme menu, inherits the dark values with no extra rules.
+The `.topbar` rule remaps the same roles onto Graphite: Surface becomes Graphite, Surface Raised, Hover and Selected become Iron, Ink and Accent become Oat, Ink Muted becomes Stone, Border becomes Iron and Border Strong becomes Stone. Every control in the header, including the theme menu, inherits the dark values with no extra rules.
+
+### Error
+
+- **Brick** (`--app-color-danger`): the border of a docs field marked `aria-invalid`. It is the only status color in the shell and is never used for text or decoration.
 
 ### Code
 
-- **Code panel**: Graphite with Iron borders and Oat text. Syntax colors stay soft and mid-chroma: component violet, attribute cyan, string green, number amber, punctuation gray, all 4.6:1 or better on Graphite.
+- **Code panel**: Graphite with Iron borders and Oat text. Syntax colors stay soft and mid-chroma, each a `--app-color-code-*` token: mark and component violet, attribute cyan, string green, number amber, muted and language gray, all 4.6:1 or better on Graphite.
 
 ### Named Rules
 
 **The One Brand Color Rule.** Coral is used only in the logo and the active-page bar. Focus, "on" marks and other selection are neutral, so nothing in the shell competes with the product theme being previewed.
 
-**The Few Grays Rule.** The shell uses only the eight named grays. A new need maps to an existing gray through a role; adding a ninth needs a reason no existing gray can meet.
+**The Few Grays Rule.** The shell uses only the eight named grays, plus Brick for errors. A new need maps to an existing gray through a role; adding a ninth needs a reason no existing gray can meet.
 
-**The Readable Ink Rule.** Text uses Ink, Ink Muted or Ink Subtle at 4.5:1 or better against its actual background. Ash is the lightest text allowed on a light surface, Stone on Graphite.
+**The Readable Ink Rule.** Text uses Ink or Ink Muted at 4.5:1 or better against its actual background. Ash is the lightest text allowed on a light surface, Stone on Graphite.
 
 ## Typography
 
 **Display Font:** Albert Sans (with -apple-system, Segoe UI, system-ui, sans-serif), from `--app-font-family-display`, for `h1` to `h3`
-**Interface Font:** Archivo (same fallbacks), set on `:root`
+**Interface Font:** Archivo (same fallbacks), from `--app-font-family-body`, set on `:root`
 **Mono Font:** DM Mono (with monospace), from `--app-font-family-code`
 
 Four weights: light (300), regular (400), semibold (600) and bold (700), from `--app-font-weight-light`, `--app-font-weight-regular`, `--app-font-weight-semibold` and `--app-font-weight-bold`. Light is only for the page description. Semibold marks the current selection and list-row titles; bold is for headings, legends, the selected segment and the active tab.
@@ -239,7 +258,7 @@ Four weights: light (300), regular (400), semibold (600) and bold (700), from `-
 - **Label Selected** (600, 0.8125rem): the current selection on a Selected fill: the active nav link, the selected menu option, the selected filter chip, a pressed grouped button. Requirement group headings match it.
 - **Label Strong** (700, 0.8125rem): control legends, the selected segment and the active tab.
 - **Eyebrow** (DM Mono 400, 0.8125rem, 0.08em, uppercase for section kickers): sidebar group names and section kickers.
-- **Count** (DM Mono 400, 0.725rem, Ink Muted, no fill): the numbers beside sidebar groups, the only text below 0.8125rem. Rule IDs in list rows use DM Mono at the surrounding label size. Counts beside a label ("Must · 9") use the interface font, regular weight, after an Ink Subtle middle dot, in both chips and headings.
+- **Count** (DM Mono 400, 0.725rem, Ink Muted, no fill): the numbers beside sidebar groups, the only text below 0.8125rem. Rule IDs in list rows use DM Mono at the surrounding label size. Counts beside a label ("Must · 9") use the interface font, regular weight, after an Ink Muted middle dot, in both chips and headings.
 - **Code** (DM Mono, 0.8125rem, 1.8): code panels.
 
 ### Named Rules
@@ -250,7 +269,7 @@ Four weights: light (300), regular (400), semibold (600) and bold (700), from `-
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. The sidebar is a fixed search field over a links area that scrolls on its own; side panels likewise keep their header fixed and scroll only the body beneath it. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks and the navigation, search included, collapses behind a full-width Browse toggle that names the current page, so content leads the screen. Spacing follows a numbered 0.25rem scale: `--app-space-1` (0.25rem), `-2` (0.5rem), `-3` (0.75rem), `-4` (1rem) and `-6` (1.5rem); the number is the multiple of 0.25rem, so new steps slot in without renaming. Use 0.75rem for list-row and compact-container padding, where 0.5rem is cramped and 1rem is loose. Example pages, Foundations pages, and the Overview share the same structure: breadcrumb, a page heading of title over description (0.5rem apart), then sections led by mono eyebrows.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem code panel that slides in on the right. The sidebar is a fixed search field over a links area that scrolls on its own; side panels likewise keep their header fixed and scroll only the body beneath it. Below 900px the sidebar narrows to 12rem and the code panel drops below the content; below 640px everything stacks and the navigation, search included, collapses behind a full-width Browse toggle that names the current page, so content leads the screen. Spacing follows a numbered 0.25rem scale: `--app-space-1` (0.25rem), `-2` (0.5rem), `-3` (0.75rem), `-4` (1rem), `-5` (1.25rem), `-6` (1.5rem) and `-12` (3rem), plus `--app-space-hairline` (0.125rem) for the tightest gaps; the number is the multiple of 0.25rem, so new steps slot in without renaming. Controls share three heights: `--app-control-height-sm` (1.75rem), `-md` (2.125rem) and `-lg` (2.5rem), with icons at 1rem (0.875rem in small controls). Use 0.75rem for list-row and compact-container padding, where 0.5rem is cramped and 1rem is loose. Example pages, Foundations pages, and the Overview share the same structure: breadcrumb, a page heading of title over description (0.5rem apart), then sections led by mono eyebrows.
 
 ## Elevation & Depth
 
@@ -268,18 +287,19 @@ Soft, warm shadows tinted with Charcoal separate surfaces instead of borders. St
 
 ## Shapes
 
-Near-square, precise corners: 0.25rem on panels and code blocks, 0.125rem on buttons, segments, nav links and menus, and full pills for dots and badges. Borders are 1px Oat hairlines, and the sidebar has none. Focus is deliberately soft: a 1px Stone edge drawn over the control's own border plus a 3px Charcoal halo at 8% (`app-focus-ring`); in the header the halo is Oat at 12%. Controls flush inside a clipped list use the same ring inset, with corners just inside the container's.
+Near-square, precise corners: 0.25rem on panels and code blocks, 0.125rem on buttons, fields, segments, nav links and menus, 0.35rem (`--app-radius-lg`) on the toggle thumb, and full pills for dots and badges. Borders are 1px Oat hairlines, and the sidebar has none. Focus is deliberately soft: a 1px Stone edge drawn over the control's own border plus a 3px Charcoal halo at 8% (`app-focus-ring`); in the header the halo is Oat at 12%. Controls flush inside a clipped list use the same ring inset, with corners just inside the container's.
 
 ## Components
 
-Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion is layered and tactile: a state change builds in two beats, a fill or surface that grows from the center first, then a mark that draws its stroke into place, rather than everything popping at once. Fills and surfaces decelerate to rest; only small marks, dots and thumbs may overshoot slightly. Strokes draw instead of fading, entrances take their time while exits clear at once, and every movement stays inside the control's own footprint. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-ease-bounce`), with buttons, segments, nav links and tabs scaling to 0.96 on press, and toggle thumbs sliding on the same bounce. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens over `--app-duration-medium` (220ms) with `cubic-bezier(0.2, 0.8, 0.2, 1)`; the theme menu grows from its trigger over the same duration on the bounce, and its check badge pops in.
+Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion is layered and tactile: a state change builds in two beats, a fill or surface that grows from the center first, then a mark that draws its stroke into place, rather than everything popping at once. Fills and surfaces decelerate to rest; only small marks, dots and thumbs may overshoot slightly. Strokes draw instead of fading, entrances take their time while exits clear at once, and every movement stays inside the control's own footprint. Color changes use 150ms `ease`; press and lift use 150ms `cubic-bezier(0.34, 1.56, 0.64, 1)` (`--app-motion-easing-bounce`), with buttons, chips, menu options, toggles, segments, nav links and tabs scaling to 0.96 on press, and toggle thumbs sliding on the same bounce. All transform motion sits behind `prefers-reduced-motion: no-preference`. The code panel opens over `--app-motion-duration-medium` (220ms) with `--app-motion-easing-out` (`cubic-bezier(0.2, 0.8, 0.2, 1)`); under reduced motion it snaps over `--app-motion-duration-instant` (1ms); the theme menu grows from its trigger over the same duration on the bounce, and its check badge pops in.
 
 ### Buttons
 
-- **Shape:** near-square (0.125rem), 2.125rem tall.
+- **Shape:** near-square (0.125rem), 2.125rem tall (1.75rem small), 0.75rem side padding (0.5rem small), label and optional 1rem icon centered with a 0.5rem gap.
 - **Default:** Surface background, Border Strong outline, Ink Muted label.
 - **Hover / Focus:** Surface Hover background with Ink label; the soft Stone focus ring on keyboard focus.
 - **Pressed (in a group):** Selected fill, Ink, semibold.
+- **Icon:** a square, borderless, transparent variant of the same button (2.125rem, or 1.75rem with a 0.875rem icon) for close, clear and reset actions. It always has an accessible name, and a matching `data-tooltip` shows that name below it on hover and keyboard focus: an Ink chip with Surface Raised text that fades and drops into place, anchored to the button's end edge so it opens inward.
 
 ### Segmented Controls
 
@@ -288,15 +308,15 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 
 ### Toggle Switches
 
-- **Style:** the segmented control's Mist tray as a 3rem track holding one raised, square-ish white thumb (1.35rem, 0.35rem corners, Low shadow); no On/Off text. The bold legend sits on the left of the same row.
+- **Style:** the segmented control's Mist tray as a 3rem track holding one raised, square-ish white thumb (1.35rem, `--app-radius-lg` corners, Low shadow); no On/Off text. The bold legend sits on the left of the same row.
 - **On:** the thumb slides right and the track and thumb border turn Charcoal, like the menu check badge.
 - **Use:** every on/off playground setting (boolean props, optional content, compositions); multi-option choices stay segmented.
 
 ### Navigation
 
-- **Style:** an Oat column with no right border. 2rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with plain Ink Muted counts (no fill), in the order Foundations, Layout, Components. Overview leads the list.
+- **Style:** an Oat column with no right border. 2.125rem rows of regular 0.8125rem labels in Ink Muted, grouped under DM Mono eyebrows with plain Ink Muted counts (no fill), in the order Foundations, Layout, Components. Overview leads the list.
 - **Hover / Active:** inside the sidebar, Selected is remapped to Mist, one step lighter than the column, so the active item reads without a dark pill. The active link takes Mist, Ink, semibold and a 2px Coral bar on its inline-start edge, and shows a small Charcoal dot (0.35rem) after its label, Overview included. Overview sits flush with the group labels; pages are indented one step (1.5rem) beneath them, and nested pages a step further, so the dot never changes the indent.
-- **Search:** a raised field fixed above the links with a search icon, a "/" shortcut hint and, once typed in, a small icon clear button. It filters pages by title or group name as you type, hides Overview and empty groups while searching, and shows a "No matches" line.
+- **Search:** a field fixed above the links with a search icon, a "/" shortcut hint and, once typed in, a small icon button to clear it. It uses the shared docs field style: Surface background, Border Strong outline that darkens to Ink Muted on hover, 2.125rem tall, Ink Muted placeholder, the shared focus ring, and a Brick border when invalid. It filters pages by title or group name as you type, hides Overview and empty groups while searching, and shows a "No matches" line.
 - **Mobile (below 640px):** the list hides behind a full-width bordered button reading "Browse" plus the bold current page title, with a chevron that flips when open; picking a page closes it.
 
 ### Foundations Pages
@@ -313,7 +333,7 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 
 ### Side Panels
 
-- **Style:** a 25rem right-hand column with a Title heading (Requirements, Code) and a top-right icon close button. It always runs full height whatever it holds, and the code block fills the available height.
+- **Style:** a 25rem right-hand column with a Title heading (Requirements, Code) and a top-right icon button to close it, with a Close tooltip. It always runs full height whatever it holds, and the code block fills the available height.
 - **Mobile (below 640px):** the panel stacks below the content and scrolls into view when it opens or switches.
 - **Requirements header:** the title over a muted summary line, closed by a hairline. The header stays fixed; only the chips and list below it scroll, with room left for focus rings.
 - **Grouped list:** one Surface container per group with 1px Border and 0.125rem corners, under a semibold Ink heading such as "Must · 9" that matches the selected chip. Rows are hairline-divided full-width buttons (0.75rem × 1rem padding): a semibold title over a muted method line, a DM Mono ID, and a chevron that flips when open. One row is open at a time; its text is a single muted paragraph.
@@ -346,12 +366,14 @@ Snappy and alive: crisp, instant feedback with small, bouncy transitions. Motion
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element the shared `app-focus-ring` on `:focus-visible`, and give scroll containers `app-focus-ring-room` so rings are never clipped.
 - **Do** make interaction feedback immediate, and keep bouncy motion short and behind `prefers-reduced-motion`. Build state changes in layers (grow the fill, then draw the mark), let only small marks overshoot, and clear on exit faster than you arrive.
-- **Do** use `--app-*` roles for anything in the docs shell, and keep product components on `--product-*` tokens. Point a role at one of the eight grays rather than writing a new color.
+- **Do** use `--app-*` roles for anything in the docs shell, and keep product components on `--product-*` tokens. Point a role at one of the eight grays rather than writing a new color, and use the space, control-height and motion tokens rather than literal sizes and timings.
+- **Do** build new docs buttons from the shared button and its small and icon variants, and new fields from the shared field style, instead of one-off controls.
 
 ### Don't:
 
 - **Don't** push the warm grays into beige or terracotta: keep shell neutrals at chroma 0.011 or less.
-- **Don't** set interface text below 0.8125rem (counts excepted) or lighter than Ink Subtle.
+- **Don't** set interface text below 0.8125rem (counts excepted) or lighter than Ink Muted.
+- **Don't** use Brick for anything but an invalid field's border.
 - **Don't** use neon colors or glows.
 - **Don't** set text in Coral.
 - **Don't** let docs styling leak into product previews; product theme scopes reset docs-only values.
