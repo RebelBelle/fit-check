@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown, Plus, Search, X } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
 import { exampleCategories, type ExampleModule } from './types';
 
@@ -95,8 +95,10 @@ export function DocumentationNavigation({
     return () => document.removeEventListener('keydown', focusSearch);
   }, []);
   const activeTitle =
-    examples.find((example) => example.slug === activeSlug)?.title ??
-    'Overview';
+    activeSlug === 'new-component'
+      ? 'New Component'
+      : (examples.find((example) => example.slug === activeSlug)?.title ??
+        'Overview');
   const renderNavLink = (example: RegisteredExample) => (
     <a
       key={example.slug}
@@ -158,6 +160,15 @@ export function DocumentationNavigation({
           </kbd>
         )}
       </div>
+      {import.meta.env.DEV && (
+        <a
+          aria-current={activeSlug === 'new-component' ? 'page' : undefined}
+          className="btn sidebar-new-component"
+          href="#new-component">
+          <Plus aria-hidden="true" />
+          New Component
+        </a>
+      )}
       <div className="sidebar-links">
         {normalizedQuery ? null : (
           <a

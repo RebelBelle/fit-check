@@ -906,6 +906,25 @@ p {
   position: relative;
 }
 
+// Pinned with the search; a link styled as a button, since it opens a page.
+.sidebar-new-component {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-2);
+  justify-content: center;
+  margin-block-end: var(--app-space-3);
+  text-decoration: none;
+
+  svg {
+    block-size: 1rem;
+    inline-size: 1rem;
+  }
+
+  &[aria-current='page'] {
+    @include app-selected;
+  }
+}
+
 // Only the links scroll, so the search stays put and nothing slides under it.
 .sidebar-links {
   display: flex;
