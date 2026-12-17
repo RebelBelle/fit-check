@@ -1513,9 +1513,7 @@ p {
   color: var(--app-color-code-number);
 }
 
-// Also the New Component draft page's empty states.
-.missing-example,
-.draft-empty {
+.missing-example {
   background: var(--app-color-surface);
   border: 1px dashed var(--app-color-border-strong);
   border-radius: var(--app-radius-sm);
@@ -1902,39 +1900,218 @@ p {
   }
 }
 
-// Docs-shell forms: the New Component form's own layout, then reusable fields.
+// Docs-shell forms: the New Component editor's own layout, then reusable fields.
 .app-shell {
-  // Panel and empty-state text use the full width, not the prose measure.
-  .new-component-form,
-  .draft-empty {
-    --app-prose-max-inline-size: none;
-  }
-
-  .new-component-form {
+  // Name and purpose are edited in place, in the heading's own type.
+  .new-component-heading h1 {
+    align-items: center;
     display: flex;
-    flex-direction: column;
-    gap: var(--app-space-4);
-    min-height: 0;
-    overflow-y: auto;
+    gap: var(--app-space-3);
+
+    // The check follows the name, where the browser can size to content.
+    .new-component-ghost {
+      field-sizing: content;
+      inline-size: auto;
+      max-inline-size: 100%;
+      min-inline-size: 4ch;
+    }
   }
 
-  // Form sections space their heading, fields, and rows evenly.
-  .new-component-form section {
-    display: grid;
+  .new-component-ghost {
+    background: transparent;
+    border: 1px dashed transparent;
+    border-radius: var(--app-radius-sm);
+    color: var(--app-color-ink);
+    display: block;
+    font: inherit;
+    inline-size: 100%;
+    letter-spacing: inherit;
+    margin-inline: calc(-1 * var(--app-space-1));
+    min-inline-size: 0;
+    padding: 0 var(--app-space-1);
+
+    &::placeholder {
+      color: var(--app-color-ink-muted);
+    }
+
+    &:hover {
+      border-color: var(--app-color-border-strong);
+    }
+
+    &:focus-visible {
+      @include app-focus-ring;
+    }
+  }
+
+  // Done: a filled check. Not yet: an empty ring.
+  .done-mark {
+    align-items: center;
+    block-size: var(--app-space-5);
+    border: 1px solid var(--app-color-border-strong);
+    border-radius: var(--app-radius-full);
+    color: var(--app-color-on-accent);
+    display: inline-flex;
+    flex-shrink: 0;
+    inline-size: var(--app-space-5);
+    justify-content: center;
+
+    &[data-done] {
+      background: var(--app-color-accent);
+      border-color: var(--app-color-accent);
+    }
+
+    svg {
+      block-size: var(--app-control-icon-size-sm);
+      inline-size: var(--app-control-icon-size-sm);
+    }
+  }
+
+  .new-component-preview {
     gap: var(--app-space-3);
+    min-block-size: 26rem;
 
     .section-kicker {
       margin: 0;
     }
+  }
+
+  // A grid-paper stage with a dashed outline of the component.
+  .draft-wireframe {
+    align-items: center;
+    background-image:
+      linear-gradient(var(--app-color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--app-color-border) 1px, transparent 1px);
+    background-size: var(--app-space-6) var(--app-space-6);
+    border-radius: var(--app-radius-sm);
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    padding: var(--app-space-6);
+  }
+
+  .draft-wireframe-pill {
+    align-items: center;
+    background: var(--app-color-surface);
+    border: 1px dashed var(--app-color-ink-muted);
+    border-radius: var(--app-radius-full);
+    color: var(--app-color-ink);
+    display: inline-flex;
+    font-weight: var(--app-font-weight-semibold);
+    gap: var(--app-space-2);
+    padding: var(--app-space-2) var(--app-space-4);
+  }
+
+  .draft-wireframe-dot,
+  .status-dot {
+    background: var(--app-color-ink-muted);
+    block-size: var(--app-space-2);
+    border-radius: var(--app-radius-full);
+    flex-shrink: 0;
+    inline-size: var(--app-space-2);
+  }
+
+  // Hints in the narrow inspector use its full width.
+  .new-component-inspector {
+    --app-prose-max-inline-size: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--app-space-4);
+  }
+
+  .new-component-controls {
+    display: grid;
+    gap: var(--app-space-4);
+
+    .control-group + .control-group {
+      padding-top: 0;
+    }
+  }
+
+  // Props, Slots, and States: one open at a time, divided by hairlines.
+  .editor-section {
+    border-top: 1px solid var(--app-color-border);
+
+    h3 {
+      font: inherit;
+      letter-spacing: inherit;
+      margin: 0;
+    }
+  }
+
+  .editor-section-toggle {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--app-color-ink);
+    cursor: pointer;
+    display: flex;
+    gap: var(--app-space-2);
+    inline-size: 100%;
+    padding: var(--app-space-3) 0;
+    text-align: start;
+
+    > svg {
+      block-size: var(--app-control-icon-size);
+      color: var(--app-color-ink-muted);
+      inline-size: var(--app-control-icon-size);
+    }
+
+    &:focus-visible {
+      @include app-focus-ring;
+    }
+  }
+
+  .editor-section-title {
+    font-weight: var(--app-font-weight-semibold);
+  }
+
+  .editor-section-summary {
+    color: var(--app-color-ink-muted);
+    flex: 1;
+    font-size: var(--app-font-size-sm);
+  }
+
+  .editor-section-body:not([hidden]) {
+    display: grid;
+    gap: var(--app-space-3);
+    padding-block-end: var(--app-space-4);
 
     > .btn {
       justify-self: start;
     }
   }
 
-  .new-component-header {
+  // One prop or slot: name, type, and remove, then its values if it has any.
+  .editor-row {
     display: grid;
-    gap: var(--app-space-1);
+    gap: var(--app-space-2);
+
+    input,
+    select {
+      @include app-field-control;
+    }
+  }
+
+  .editor-row-main {
+    align-items: center;
+    display: grid;
+    gap: var(--app-space-2);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .new-component-status {
+    align-items: center;
+    border-top: 1px solid var(--app-color-border);
+    display: flex;
+    font-size: var(--app-font-size-sm);
+    gap: var(--app-space-2);
+    max-inline-size: none;
+    padding-block-start: var(--app-space-3);
+
+    .status-dot[data-ready] {
+      background: var(--app-color-accent);
+    }
   }
 
   // Docs-shell form fields, reusable by any form in the app.

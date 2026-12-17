@@ -86,6 +86,11 @@ export function sharedStates(contracts: readonly ComponentContract[]) {
     .map(([state]) => state);
 }
 
+/** A component name: Title Case words, such as Status Badge. */
+export const titleCaseName = /^[A-Z][A-Za-z0-9 ]*$/;
+/** A prop or slot name: camelCase, such as iconPosition. */
+export const camelCaseName = /^[a-z][A-Za-z0-9]*$/;
+
 const orList = (names: readonly string[]) =>
   names.length < 2
     ? names.join('')
@@ -177,14 +182,14 @@ export function checkDraft(
   draft: ComponentDraft,
 ): { contract: ComponentContract } | { problem: string } {
   if (!draft.name.trim()) return { problem: 'Name your component to start' };
-  if (!/^[A-Z][A-Za-z0-9 ]*$/.test(draft.name.trim())) {
+  if (!titleCaseName.test(draft.name.trim())) {
     return { problem: 'Name uses Title Case words, such as Status Badge' };
   }
   if (!draft.purpose.trim()) return { problem: 'Describe what it is for' };
   const names = [...draft.props, ...draft.slots].map((item) =>
     item.name.trim(),
   );
-  if (names.some((name) => !/^[a-z][A-Za-z0-9]*$/.test(name))) {
+  if (names.some((name) => !camelCaseName.test(name))) {
     return {
       problem: 'Prop and slot names use camelCase, such as iconPosition',
     };

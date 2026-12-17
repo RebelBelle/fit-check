@@ -5,8 +5,13 @@ import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { JsonCode } from './docs/JsonCode';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
-import { NewComponentForm, NewComponentPage } from './docs/NewComponent';
-import { emptyDraft, newComponentSlug } from './docs/newComponentDraft';
+import { NewComponentPage } from './docs/NewComponent';
+import {
+  checkDraft,
+  draftToContract,
+  emptyDraft,
+  newComponentSlug,
+} from './docs/newComponentDraft';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -266,14 +271,17 @@ function App() {
     isOverview || isDraft
       ? null
       : (componentContractsByExampleSlug[active.slug] ?? null);
-  const activeContractJson = activeContract
-    ? JSON.stringify(activeContract, null, 2)
-    : '';
+  // A draft shows its JSON in the same Code panel; Usage waits for creation.
+  const activeContractJson = isDraft
+    ? JSON.stringify(draftToContract(draft), null, 2)
+    : activeContract
+      ? JSON.stringify(activeContract, null, 2)
+      : '';
   const isContractPage = activeContract !== null;
-  // The draft page always shows its form in the side panel.
-  const workbenchClassName = isDraft
-    ? 'workbench workbench-contract-open'
-    : isContractPage && contractPanelMounted
+  const hasSidePanel = isContractPage || isDraft;
+  const shownCodeTab: CodePanelTab = isDraft ? 'json' : codePanelTab;
+  const workbenchClassName =
+    hasSidePanel && contractPanelMounted
       ? contractPanelOpen
         ? 'workbench workbench-contract-open'
         : 'workbench workbench-contract-closing'
@@ -334,7 +342,8 @@ function App() {
     event: KeyboardEvent<HTMLButtonElement>,
     currentTab: CodePanelTab,
   ) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (isDraft || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight'))
+      return;
 
     event.preventDefault();
     const step = event.key === 'ArrowRight' ? 1 : -1;
@@ -346,6 +355,37 @@ function App() {
     setCodePanelTab(nextTab);
     codeTabRefs.current[nextTab]?.focus();
   };
+  const sidePanelToggles = (
+    <div
+      aria-label="Side Panels"
+      className="btn-group side-panel-toggles"
+      role="group">
+      {citedRequirements.length > 0 && (
+        <button
+          aria-controls="component-side-panel"
+          aria-expanded={contractPanelOpen && sidePanelView === 'requirements'}
+          className="btn"
+          onClick={() => toggleSidePanel('requirements')}
+          ref={(element) => {
+            sidePanelToggleRefs.current.requirements = element;
+          }}
+          type="button">
+          Requirements
+        </button>
+      )}
+      <button
+        aria-controls="component-side-panel"
+        aria-expanded={contractPanelOpen && sidePanelView === 'code'}
+        className="btn"
+        onClick={() => toggleSidePanel('code')}
+        ref={(element) => {
+          sidePanelToggleRefs.current.code = element;
+        }}
+        type="button">
+        Code
+      </button>
+    </div>
+  );
   return (
     <div className="app-shell" id="top">
       <a className="skip-link" href="#main-content">
@@ -393,7 +433,11 @@ function App() {
           {isOverview ? (
             <OverviewPage examples={examples} theme={theme} />
           ) : isDraft ? (
-            <NewComponentPage draft={draft} />
+            <NewComponentPage
+              draft={draft}
+              onChange={setDraft}
+              sidePanelToggles={sidePanelToggles}
+            />
           ) : (
             <>
               <div className="page-intro">
@@ -401,41 +445,7 @@ function App() {
                   {activeNavigationSection} <span aria-hidden="true">/</span>{' '}
                   {active.title}
                 </div>
-                {isContractPage && (
-                  <div
-                    aria-label="Side Panels"
-                    className="btn-group side-panel-toggles"
-                    role="group">
-                    {citedRequirements.length > 0 && (
-                      <button
-                        aria-controls="component-side-panel"
-                        aria-expanded={
-                          contractPanelOpen && sidePanelView === 'requirements'
-                        }
-                        className="btn"
-                        onClick={() => toggleSidePanel('requirements')}
-                        ref={(element) => {
-                          sidePanelToggleRefs.current.requirements = element;
-                        }}
-                        type="button">
-                        Requirements
-                      </button>
-                    )}
-                    <button
-                      aria-controls="component-side-panel"
-                      aria-expanded={
-                        contractPanelOpen && sidePanelView === 'code'
-                      }
-                      className="btn"
-                      onClick={() => toggleSidePanel('code')}
-                      ref={(element) => {
-                        sidePanelToggleRefs.current.code = element;
-                      }}
-                      type="button">
-                      Code
-                    </button>
-                  </div>
-                )}
+                {isContractPage && sidePanelToggles}
               </div>
               <section id={active.slug} className="page-heading">
                 <h1>{active.title}</h1>
@@ -513,12 +523,7 @@ function App() {
             </>
           )}
         </main>
-        {isDraft && (
-          <aside aria-label="New Component Form" className="contract-panel">
-            <NewComponentForm draft={draft} onChange={setDraft} />
-          </aside>
-        )}
-        {activeContract && contractPanelRendered && (
+        {hasSidePanel && contractPanelRendered && (
           <aside
             aria-label={
               sidePanelView === 'code'
@@ -567,9 +572,9 @@ function App() {
                   {codePanelTabs.map(({ id, label }) => (
                     <button
                       aria-controls={`component-${id}-panel`}
-                      aria-selected={codePanelTab === id}
+                      aria-selected={shownCodeTab === id}
                       className={
-                        codePanelTab === id
+                        shownCodeTab === id
                           ? 'contract-tab contract-tab-active'
                           : 'contract-tab'
                       }
@@ -581,7 +586,8 @@ function App() {
                         codeTabRefs.current[id] = element;
                       }}
                       role="tab"
-                      tabIndex={codePanelTab === id ? 0 : -1}
+                      disabled={isDraft && id === 'usage'}
+                      tabIndex={shownCodeTab === id ? 0 : -1}
                       type="button">
                       {label}
                     </button>
@@ -591,7 +597,7 @@ function App() {
                 <div
                   aria-labelledby="component-usage-tab"
                   className="contract-tab-panel"
-                  hidden={codePanelTab !== 'usage'}
+                  hidden={shownCodeTab !== 'usage'}
                   id="component-usage-panel"
                   role="tabpanel"
                   tabIndex={0}>
@@ -603,12 +609,14 @@ function App() {
                 <div
                   aria-labelledby="component-json-tab"
                   className="contract-tab-panel"
-                  hidden={codePanelTab !== 'json'}
+                  hidden={shownCodeTab !== 'json'}
                   id="component-json-panel"
                   role="tabpanel"
                   tabIndex={0}>
                   <JsonCode
                     className="contract-json-card"
+                    copyDisabled={isDraft && !('contract' in checkDraft(draft))}
+                    copyable={isDraft}
                     json={activeContractJson}
                     title="Contract"
                   />

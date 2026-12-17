@@ -1,25 +1,26 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Check, Minus, Plus, X } from 'lucide-react';
 import { componentContractsByExampleSlug } from './componentContracts';
-import { JsonCode } from './JsonCode';
 import {
+  camelCaseName,
   checkDraft,
-  draftToContract,
   list,
   newProp,
   newSlot,
   sharedStates,
+  titleCaseName,
   type ComponentDraft,
   type DraftContentType,
   type DraftProp,
   type DraftPropType,
   type DraftSlot,
 } from './newComponentDraft';
+import { SegmentedControl, ToggleControl } from './SegmentedControl';
 
 // What the design system already has, offered as picks so people choose
 // rather than invent.
 const contracts = Object.values(componentContractsByExampleSlug);
 const knownStates = sharedStates(contracts);
-const knownComponents = [...new Set(contracts.map(({ name }) => name))].sort();
 
 // focusVisible → Focus Visible
 const titleCase = (name: string) =>
@@ -27,98 +28,113 @@ const titleCase = (name: string) =>
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/^./, (first) => first.toUpperCase());
 
-// A labelled set of on/off chips for picking several options.
-function ChipPicker({
-  id,
-  label,
-  hint,
-  options,
-  selected,
-  format = (option) => option,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  hint: string;
-  options: readonly string[];
-  selected: readonly string[];
-  format?: (option: string) => string;
-  onChange: (selected: string[]) => void;
-}) {
+const plural = (count: number, noun: string) =>
+  `${count} ${count === 1 ? noun : `${noun}s`}`;
+
+// An enum prop's current value: its default, else its first value.
+const enumValues = (prop: DraftProp) => [...new Set(list(prop.values))];
+const enumValue = (prop: DraftProp) => {
+  const values = enumValues(prop);
+  return values.includes(prop.default.trim()) ? prop.default.trim() : values[0];
+};
+
+const propIsDone = (prop: DraftProp) =>
+  camelCaseName.test(prop.name.trim()) &&
+  (prop.type !== 'enum' || enumValues(prop).length > 0);
+
+// A filled check when a part is done, an empty ring when it is not.
+function DoneMark({ done }: { done: boolean }) {
   return (
-    <div className="app-field">
-      <span className="app-field-label" id={id}>
-        {label}
-      </span>
-      <div
-        aria-describedby={`${id}-hint`}
-        aria-labelledby={id}
-        className="app-chip-group"
-        role="group">
-        {options.map((option) => {
-          const on = selected.includes(option);
-          return (
-            <button
-              aria-pressed={on}
-              className="app-chip"
-              key={option}
-              onClick={() =>
-                onChange(
-                  on
-                    ? selected.filter((item) => item !== option)
-                    : [...selected, option],
-                )
-              }
-              type="button">
-              <span className="app-chip-face">{format(option)}</span>
-            </button>
-          );
-        })}
-      </div>
-      <p className="app-field-hint" id={`${id}-hint`}>
-        {hint}
-      </p>
-    </div>
+    <span
+      aria-label={done ? 'Complete' : 'Not complete'}
+      className="done-mark"
+      data-done={done || undefined}
+      role="img">
+      {done && <Check aria-hidden="true" />}
+    </span>
   );
 }
 
-// Field ids stay unique across repeated rows, e.g. prop-2-name.
-function Field({
+type SectionId = 'props' | 'slots' | 'states';
+
+// One collapsible part of the editor, opened from its heading.
+function EditorSection({
   id,
-  label,
-  hint,
+  title,
+  done,
+  summary,
+  open,
+  onToggle,
   children,
 }: {
-  id: string;
-  label: string;
-  hint?: string;
+  id: SectionId;
+  title: string;
+  done: boolean;
+  summary: string;
+  open: boolean;
+  onToggle: () => void;
   children: ReactNode;
 }) {
   return (
-    <div className="app-field">
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {hint && (
-        <p className="app-field-hint" id={`${id}-hint`}>
-          {hint}
-        </p>
-      )}
-    </div>
+    <section className="editor-section">
+      <h3>
+        <button
+          aria-controls={`editor-${id}`}
+          aria-expanded={open}
+          className="editor-section-toggle"
+          onClick={onToggle}
+          type="button">
+          <DoneMark done={done} />
+          <span className="editor-section-title">{title}</span>
+          <span className="editor-section-summary">{summary}</span>
+          {open ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
+        </button>
+      </h3>
+      <div className="editor-section-body" hidden={!open} id={`editor-${id}`}>
+        {children}
+      </div>
+    </section>
   );
 }
 
-export function NewComponentForm({
+// Removes one repeated row, such as a prop.
+function RemoveButton({
+  label,
+  onClick,
+}: {
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      aria-label={`Remove ${label}`}
+      className="btn btn-icon btn-sm"
+      data-tooltip="Remove"
+      onClick={onClick}
+      type="button">
+      <X aria-hidden="true" />
+    </button>
+  );
+}
+
+/**
+ * The draft's page, edited in place: name and purpose are the heading, the
+ * preview is a wireframe, and the playground holds the props, slots, and
+ * states. The JSON lives in the standard Code side panel.
+ */
+export function NewComponentPage({
   draft,
   onChange,
+  sidePanelToggles,
 }: {
   draft: ComponentDraft;
   onChange: (draft: ComponentDraft) => void;
+  sidePanelToggles: ReactNode;
 }) {
+  const [openSection, setOpenSection] = useState<SectionId | null>('props');
   const result = checkDraft(draft);
-  const json = JSON.stringify(draftToContract(draft), null, 2);
-  const set = (patch: Partial<ComponentDraft>) => {
+  const set = (patch: Partial<ComponentDraft>) =>
     onChange({ ...draft, ...patch });
-  };
   const setProp = (index: number, patch: Partial<DraftProp>) =>
     set({
       props: draft.props.map((prop, i) =>
@@ -131,339 +147,308 @@ export function NewComponentForm({
         i === index ? { ...slot, ...patch } : slot,
       ),
     });
+  const toggleSection = (id: SectionId) =>
+    setOpenSection((current) => (current === id ? null : id));
 
-  return (
-    <div className="new-component-form">
-      <header className="new-component-header">
-        <h2 className="side-panel-title">New Component</h2>
-        <p className="app-field-hint">
-          Describe it here; the page fills in as you go.
-        </p>
-      </header>
-
-      <Field id="component-name" label="Name">
-        <input
-          id="component-name"
-          onChange={(event) => set({ name: event.target.value })}
-          placeholder="Status Badge"
-          value={draft.name}
-        />
-      </Field>
-      <Field id="component-purpose" label="Purpose">
-        <textarea
-          id="component-purpose"
-          onChange={(event) => set({ purpose: event.target.value })}
-          placeholder="Shows a short status next to related content."
-          rows={2}
-          value={draft.purpose}
-        />
-      </Field>
-
-      <section aria-labelledby="new-component-props">
-        <h3 className="section-kicker" id="new-component-props">
-          Props
-        </h3>
-        {draft.props.map((prop, index) => {
-          const id = `prop-${index + 1}`;
-          return (
-            <fieldset className="app-fieldset" key={index}>
-              <legend>Prop {index + 1}</legend>
-              <Field id={`${id}-name`} label="Name">
-                <input
-                  id={`${id}-name`}
-                  onChange={(event) =>
-                    setProp(index, { name: event.target.value })
-                  }
-                  placeholder="tone"
-                  value={prop.name}
-                />
-              </Field>
-              <Field id={`${id}-type`} label="Type">
-                <select
-                  id={`${id}-type`}
-                  onChange={(event) =>
-                    setProp(index, {
-                      type: event.target.value as DraftPropType,
-                    })
-                  }
-                  value={prop.type}>
-                  <option value="string">Text</option>
-                  <option value="boolean">On or Off</option>
-                  <option value="enum">One of a List</option>
-                  <option value="number">Number</option>
-                </select>
-              </Field>
-              {prop.type === 'enum' && (
-                <Field
-                  hint="Separate values with commas"
-                  id={`${id}-values`}
-                  label="Values">
-                  <input
-                    aria-describedby={`${id}-values-hint`}
-                    id={`${id}-values`}
-                    onChange={(event) =>
-                      setProp(index, { values: event.target.value })
-                    }
-                    placeholder="neutral, danger"
-                    value={prop.values}
-                  />
-                </Field>
-              )}
-              {prop.type === 'number' && (
-                <div className="app-field-pair">
-                  <Field id={`${id}-min`} label="Minimum">
-                    <input
-                      id={`${id}-min`}
-                      inputMode="numeric"
-                      onChange={(event) =>
-                        setProp(index, { min: event.target.value })
-                      }
-                      value={prop.min}
-                    />
-                  </Field>
-                  <Field id={`${id}-max`} label="Maximum">
-                    <input
-                      id={`${id}-max`}
-                      inputMode="numeric"
-                      onChange={(event) =>
-                        setProp(index, { max: event.target.value })
-                      }
-                      value={prop.max}
-                    />
-                  </Field>
-                </div>
-              )}
-              <Field id={`${id}-default`} label="Default">
-                <input
-                  id={`${id}-default`}
-                  onChange={(event) =>
-                    setProp(index, { default: event.target.value })
-                  }
-                  value={prop.default}
-                />
-              </Field>
-              <Field id={`${id}-description`} label="Description">
-                <input
-                  id={`${id}-description`}
-                  onChange={(event) =>
-                    setProp(index, { description: event.target.value })
-                  }
-                  value={prop.description}
-                />
-              </Field>
-              <label className="app-check">
-                <input
-                  checked={prop.required}
-                  onChange={(event) =>
-                    setProp(index, { required: event.target.checked })
-                  }
-                  type="checkbox"
-                />
-                Required
-              </label>
-              {prop.type === 'enum' && (
-                <label className="app-check">
-                  <input
-                    checked={prop.variant}
-                    onChange={(event) =>
-                      setProp(index, { variant: event.target.checked })
-                    }
-                    type="checkbox"
-                  />
-                  Show as a visual variant
-                </label>
-              )}
-              <button
-                className="btn"
-                onClick={() =>
-                  set({ props: draft.props.filter((_, i) => i !== index) })
-                }
-                type="button">
-                Remove Prop {index + 1}
-              </button>
-            </fieldset>
-          );
-        })}
-        <button
-          className="btn"
-          onClick={() => set({ props: [...draft.props, newProp()] })}
-          type="button">
-          Add Prop
-        </button>
-      </section>
-
-      <section aria-labelledby="new-component-slots">
-        <h3 className="section-kicker" id="new-component-slots">
-          Slots
-        </h3>
-        {draft.slots.map((slot, index) => {
-          const id = `slot-${index + 1}`;
-          return (
-            <fieldset className="app-fieldset" key={index}>
-              <legend>Slot {index + 1}</legend>
-              <Field id={`${id}-name`} label="Name">
-                <input
-                  id={`${id}-name`}
-                  onChange={(event) =>
-                    setSlot(index, { name: event.target.value })
-                  }
-                  placeholder="children"
-                  value={slot.name}
-                />
-              </Field>
-              <Field id={`${id}-content`} label="Content">
-                <select
-                  id={`${id}-content`}
-                  onChange={(event) =>
-                    setSlot(index, {
-                      contentType: event.target.value as DraftContentType,
-                    })
-                  }
-                  value={slot.contentType}>
-                  <option value="text">Text</option>
-                  <option value="component">Components</option>
-                  <option value="mixed">Text and Components</option>
-                </select>
-              </Field>
-              {slot.contentType !== 'text' && (
-                <ChipPicker
-                  hint="Existing components this slot is meant for"
-                  id={`${id}-components`}
-                  label="Can Hold"
-                  onChange={(components) => setSlot(index, { components })}
-                  options={knownComponents}
-                  selected={slot.components}
-                />
-              )}
-              <Field id={`${id}-description`} label="Description">
-                <input
-                  id={`${id}-description`}
-                  onChange={(event) =>
-                    setSlot(index, { description: event.target.value })
-                  }
-                  value={slot.description}
-                />
-              </Field>
-              <label className="app-check">
-                <input
-                  checked={slot.required}
-                  onChange={(event) =>
-                    setSlot(index, { required: event.target.checked })
-                  }
-                  type="checkbox"
-                />
-                Required
-              </label>
-              <button
-                className="btn"
-                onClick={() =>
-                  set({ slots: draft.slots.filter((_, i) => i !== index) })
-                }
-                type="button">
-                Remove Slot {index + 1}
-              </button>
-            </fieldset>
-          );
-        })}
-        <button
-          className="btn"
-          onClick={() => set({ slots: [...draft.slots, newSlot()] })}
-          type="button">
-          Add Slot
-        </button>
-      </section>
-
-      <section aria-labelledby="new-component-states">
-        <h3 className="section-kicker" id="new-component-states">
-          States
-        </h3>
-        <ChipPicker
-          format={titleCase}
-          hint="How it can look or behave, shared with other components"
-          id="component-states"
-          label="Shared States"
-          onChange={(states) => set({ states })}
-          options={knownStates}
-          selected={draft.states}
-        />
-        <Field
-          hint="Only for states the design system does not have yet, separated by commas"
-          id="component-new-states"
-          label="New States">
-          <input
-            aria-describedby="component-new-states-hint"
-            id="component-new-states"
-            onChange={(event) => set({ newStates: event.target.value })}
-            value={draft.newStates}
-          />
-        </Field>
-      </section>
-
-      <section aria-labelledby="new-component-json">
-        <h3 className="section-kicker" id="new-component-json">
-          JSON
-        </h3>
-        <p className="app-field-hint" role="status">
-          {'contract' in result
-            ? 'Ready to create; copy the JSON from the corner icon'
-            : result.problem}
-        </p>
-        <JsonCode
-          copyable
-          copyDisabled={!('contract' in result)}
-          json={json}
-          title="Component"
-        />
-      </section>
-    </div>
+  // Live controls set each prop's default, which the wireframe shows.
+  const controls = draft.props.flatMap((prop, index) => {
+    const legend = titleCase(prop.name.trim() || `Prop ${index + 1}`);
+    if (prop.type === 'boolean') {
+      return [
+        <ToggleControl
+          key={index}
+          legend={legend}
+          onChange={(on) => setProp(index, { default: String(on) })}
+          value={prop.default === 'true'}
+        />,
+      ];
+    }
+    if (prop.type === 'enum' && enumValues(prop).length > 0) {
+      return [
+        <SegmentedControl
+          key={index}
+          legend={legend}
+          onChange={(value) => setProp(index, { default: value })}
+          options={enumValues(prop)}
+          value={enumValue(prop)}
+        />,
+      ];
+    }
+    return [];
+  });
+  const stateCount = new Set([...draft.states, ...list(draft.newStates)]).size;
+  const firstEnum = draft.props.find(
+    (prop) => prop.type === 'enum' && enumValues(prop).length > 0,
   );
-}
-
-// The draft's page: headings follow the form; content areas wait for creation.
-export function NewComponentPage({ draft }: { draft: ComponentDraft }) {
-  const props = draft.props.length;
-  const states = new Set([...draft.states, ...list(draft.newStates)]).size;
-  const counts = [
-    `${props} ${props === 1 ? 'prop' : 'props'}`,
-    `${states} ${states === 1 ? 'state' : 'states'}`,
-  ].join(' and ');
+  const firstBoolean = draft.props.find((prop) => prop.type === 'boolean');
+  const wireframe = [
+    draft.name.trim() || 'New Component',
+    firstEnum && titleCase(enumValue(firstEnum)),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <>
       <div className="page-intro">
         <div className="breadcrumbs">
           Components <span aria-hidden="true">/</span> New Component
+          <span className="app-count-separator">· draft</span>
         </div>
+        {sidePanelToggles}
       </div>
-      <section className="page-heading">
-        <h1>{draft.name.trim() || 'New Component'}</h1>
-        <p className="component-purpose">
-          {draft.purpose.trim() || 'Describe what it is for in the form.'}
-        </p>
+      <section className="page-heading new-component-heading">
+        <h1>
+          <input
+            aria-label="Component Name"
+            className="new-component-ghost"
+            onChange={(event) => set({ name: event.target.value })}
+            placeholder="Name Your Component"
+            value={draft.name}
+          />
+          <DoneMark done={titleCaseName.test(draft.name.trim())} />
+        </h1>
+        <input
+          aria-label="Purpose"
+          className="page-description new-component-ghost"
+          onChange={(event) => set({ purpose: event.target.value })}
+          placeholder="Describe what it is for"
+          value={draft.purpose}
+        />
       </section>
       <div className="page-content">
-        {[
-          ['Preview', 'The preview appears once the component is created.'],
-          [
-            'Playground',
-            `Controls appear for each prop and state; ${counts} so far.`,
-          ],
-          [
-            'Accessibility',
-            'Accessibility claims are added once the component exists.',
-          ],
-        ].map(([title, message]) => (
-          <section
-            aria-labelledby={`draft-${title.toLowerCase()}`}
-            className="page-section"
-            key={title}>
-            <div className="section-kicker" id={`draft-${title.toLowerCase()}`}>
-              {title}
+        <section aria-label="New Component Editor" className="playground">
+          <div className="playground-canvas new-component-preview">
+            <div className="section-kicker">Preview</div>
+            <div className="draft-wireframe">
+              <span className="draft-wireframe-pill">
+                {firstBoolean?.default === 'true' && (
+                  <span className="draft-wireframe-dot" />
+                )}
+                {wireframe}
+              </span>
             </div>
-            <p className="draft-empty">{message}</p>
-          </section>
-        ))}
+            <p className="app-field-hint">
+              Wireframe. The real preview appears once it&apos;s created.
+            </p>
+          </div>
+
+          <div className="playground-inspector new-component-inspector">
+            <div className="inspector-heading">
+              <div className="section-kicker">Playground</div>
+              <span className="app-field-hint">
+                {plural(controls.length, 'control')} ·{' '}
+                {plural(stateCount, 'state')}
+              </span>
+            </div>
+            {controls.length > 0 ? (
+              <div className="new-component-controls">{controls}</div>
+            ) : (
+              <p className="app-field-hint">Add props below to get controls</p>
+            )}
+
+            <EditorSection
+              done={draft.props.length > 0 && draft.props.every(propIsDone)}
+              id="props"
+              onToggle={() => toggleSection('props')}
+              open={openSection === 'props'}
+              summary={plural(draft.props.length, 'prop')}
+              title="Props">
+              {draft.props.map((prop, index) => {
+                const label = `Prop ${index + 1}`;
+                return (
+                  <div className="editor-row" key={index}>
+                    <div className="editor-row-main">
+                      <input
+                        aria-label={`${label} Name`}
+                        onChange={(event) =>
+                          setProp(index, { name: event.target.value })
+                        }
+                        placeholder="tone"
+                        value={prop.name}
+                      />
+                      <select
+                        aria-label={`${label} Type`}
+                        onChange={(event) =>
+                          setProp(index, {
+                            type: event.target.value as DraftPropType,
+                          })
+                        }
+                        value={prop.type}>
+                        <option value="string">Text</option>
+                        <option value="boolean">On or Off</option>
+                        <option value="enum">One of a List</option>
+                        <option value="number">Number</option>
+                      </select>
+                      <RemoveButton
+                        label={label}
+                        onClick={() =>
+                          set({
+                            props: draft.props.filter((_, i) => i !== index),
+                          })
+                        }
+                      />
+                    </div>
+                    {prop.type === 'enum' && (
+                      <input
+                        aria-label={`${label} Values`}
+                        onChange={(event) =>
+                          setProp(index, { values: event.target.value })
+                        }
+                        placeholder="Values, such as neutral, danger"
+                        value={prop.values}
+                      />
+                    )}
+                    {prop.type === 'number' && (
+                      <div className="app-field-pair">
+                        <input
+                          aria-label={`${label} Minimum`}
+                          inputMode="numeric"
+                          onChange={(event) =>
+                            setProp(index, { min: event.target.value })
+                          }
+                          placeholder="Minimum"
+                          value={prop.min}
+                        />
+                        <input
+                          aria-label={`${label} Maximum`}
+                          inputMode="numeric"
+                          onChange={(event) =>
+                            setProp(index, { max: event.target.value })
+                          }
+                          placeholder="Maximum"
+                          value={prop.max}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <button
+                className="btn btn-sm"
+                onClick={() => set({ props: [...draft.props, newProp()] })}
+                type="button">
+                <Plus aria-hidden="true" />
+                Add Prop
+              </button>
+            </EditorSection>
+
+            <EditorSection
+              done={
+                draft.slots.length > 0 &&
+                draft.slots.every((slot) =>
+                  camelCaseName.test(slot.name.trim()),
+                )
+              }
+              id="slots"
+              onToggle={() => toggleSection('slots')}
+              open={openSection === 'slots'}
+              summary={plural(draft.slots.length, 'slot')}
+              title="Slots">
+              {draft.slots.map((slot, index) => {
+                const label = `Slot ${index + 1}`;
+                return (
+                  <div className="editor-row" key={index}>
+                    <div className="editor-row-main">
+                      <input
+                        aria-label={`${label} Name`}
+                        onChange={(event) =>
+                          setSlot(index, { name: event.target.value })
+                        }
+                        placeholder="children"
+                        value={slot.name}
+                      />
+                      <select
+                        aria-label={`${label} Content`}
+                        onChange={(event) =>
+                          setSlot(index, {
+                            contentType: event.target.value as DraftContentType,
+                          })
+                        }
+                        value={slot.contentType}>
+                        <option value="text">Text</option>
+                        <option value="component">Components</option>
+                        <option value="mixed">Text and Components</option>
+                      </select>
+                      <RemoveButton
+                        label={label}
+                        onClick={() =>
+                          set({
+                            slots: draft.slots.filter((_, i) => i !== index),
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+              <button
+                className="btn btn-sm"
+                onClick={() => set({ slots: [...draft.slots, newSlot()] })}
+                type="button">
+                <Plus aria-hidden="true" />
+                Add Slot
+              </button>
+            </EditorSection>
+
+            <EditorSection
+              done={stateCount > 0}
+              id="states"
+              onToggle={() => toggleSection('states')}
+              open={openSection === 'states'}
+              summary={plural(stateCount, 'state')}
+              title="States">
+              <div
+                aria-label="Shared States"
+                className="app-chip-group"
+                role="group">
+                {knownStates.map((state) => {
+                  const on = draft.states.includes(state);
+                  return (
+                    <button
+                      aria-pressed={on}
+                      className="app-chip"
+                      key={state}
+                      onClick={() =>
+                        set({
+                          states: on
+                            ? draft.states.filter((item) => item !== state)
+                            : [...draft.states, state],
+                        })
+                      }
+                      type="button">
+                      <span className="app-chip-face">{titleCase(state)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="app-field">
+                <label htmlFor="component-new-states">New States</label>
+                <input
+                  aria-describedby="component-new-states-hint"
+                  id="component-new-states"
+                  onChange={(event) => set({ newStates: event.target.value })}
+                  value={draft.newStates}
+                />
+                <p className="app-field-hint" id="component-new-states-hint">
+                  Only for states the design system does not have yet, separated
+                  by commas
+                </p>
+              </div>
+            </EditorSection>
+          </div>
+        </section>
       </div>
+      <p className="new-component-status" role="status">
+        <span
+          aria-hidden="true"
+          className="status-dot"
+          data-ready={'contract' in result || undefined}
+        />
+        {'contract' in result
+          ? 'Ready to create; copy the JSON from the Code panel'
+          : result.problem}
+      </p>
     </>
   );
 }
