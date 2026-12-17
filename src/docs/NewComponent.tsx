@@ -46,14 +46,14 @@ function ChipPicker({
   onChange: (selected: string[]) => void;
 }) {
   return (
-    <div className="new-component-field">
-      <span className="new-component-label" id={id}>
+    <div className="app-field">
+      <span className="app-field-label" id={id}>
         {label}
       </span>
       <div
         aria-describedby={`${id}-hint`}
         aria-labelledby={id}
-        className="new-component-chips"
+        className="app-chip-group"
         role="group">
         {options.map((option) => {
           const on = selected.includes(option);
@@ -75,7 +75,7 @@ function ChipPicker({
           );
         })}
       </div>
-      <p className="new-component-hint" id={`${id}-hint`}>
+      <p className="app-field-hint" id={`${id}-hint`}>
         {hint}
       </p>
     </div>
@@ -95,11 +95,11 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="new-component-field">
+    <div className="app-field">
       <label htmlFor={id}>{label}</label>
       {children}
       {hint && (
-        <p className="new-component-hint" id={`${id}-hint`}>
+        <p className="app-field-hint" id={`${id}-hint`}>
           {hint}
         </p>
       )}
@@ -136,7 +136,7 @@ export function NewComponentForm({
     <div className="new-component-form">
       <header className="new-component-header">
         <h2 className="side-panel-title">New Component</h2>
-        <p className="new-component-hint">
+        <p className="app-field-hint">
           Describe it here; the page fills in as you go.
         </p>
       </header>
@@ -166,7 +166,7 @@ export function NewComponentForm({
         {draft.props.map((prop, index) => {
           const id = `prop-${index + 1}`;
           return (
-            <fieldset className="new-component-row" key={index}>
+            <fieldset className="app-fieldset" key={index}>
               <legend>Prop {index + 1}</legend>
               <Field id={`${id}-name`} label="Name">
                 <input
@@ -210,7 +210,7 @@ export function NewComponentForm({
                 </Field>
               )}
               {prop.type === 'number' && (
-                <div className="new-component-pair">
+                <div className="app-field-pair">
                   <Field id={`${id}-min`} label="Minimum">
                     <input
                       id={`${id}-min`}
@@ -251,7 +251,7 @@ export function NewComponentForm({
                   value={prop.description}
                 />
               </Field>
-              <label className="new-component-check">
+              <label className="app-check">
                 <input
                   checked={prop.required}
                   onChange={(event) =>
@@ -262,7 +262,7 @@ export function NewComponentForm({
                 Required
               </label>
               {prop.type === 'enum' && (
-                <label className="new-component-check">
+                <label className="app-check">
                   <input
                     checked={prop.variant}
                     onChange={(event) =>
@@ -299,7 +299,7 @@ export function NewComponentForm({
         {draft.slots.map((slot, index) => {
           const id = `slot-${index + 1}`;
           return (
-            <fieldset className="new-component-row" key={index}>
+            <fieldset className="app-fieldset" key={index}>
               <legend>Slot {index + 1}</legend>
               <Field id={`${id}-name`} label="Name">
                 <input
@@ -344,7 +344,7 @@ export function NewComponentForm({
                   value={slot.description}
                 />
               </Field>
-              <label className="new-component-check">
+              <label className="app-check">
                 <input
                   checked={slot.required}
                   onChange={(event) =>
@@ -403,7 +403,7 @@ export function NewComponentForm({
         <h3 className="section-kicker" id="new-component-json">
           JSON
         </h3>
-        <p className="new-component-hint" role="status">
+        <p className="app-field-hint" role="status">
           {'contract' in result
             ? 'Ready to create; copy the JSON from the corner icon'
             : result.problem}

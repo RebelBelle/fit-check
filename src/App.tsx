@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
+import { Check, ChevronDown, Plus, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
@@ -359,9 +359,10 @@ function App() {
           {import.meta.env.DEV && (
             <a
               aria-current={isDraft ? 'page' : undefined}
-              className="btn"
+              className="btn btn-primary"
               href={`#${newComponentSlug}`}>
-              New Component
+              <Plus aria-hidden="true" />
+              <span className="btn-text">New Component</span>
             </a>
           )}
           <div className="theme-control">
