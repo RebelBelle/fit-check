@@ -33,7 +33,7 @@
     "info": {
       "accent": {
         "$type": "color",
-        "$value": "{action.primary.background}"
+        "$value": "{info}"
       }
     },
     "success": {

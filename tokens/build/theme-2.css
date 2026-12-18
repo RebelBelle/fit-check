@@ -22,7 +22,8 @@
   --product-selection-indicator-width: 2px; /* tokens/semantic.json › selection › indicator-width */
   --product-disabled-surface: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-disabled-text: oklch(0.7200 0.0019 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-info: oklch(0.5500 0.1500 250.00); /* tokens/semantic.json › info */
+  --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger */
   --product-success: oklch(0.5500 0.1500 150.00); /* tokens/semantic.json › success */
   --product-warning: oklch(0.6000 0.1500 65.00); /* tokens/semantic.json › warning */
   --product-radius-sm: 0.25rem; /* tokens/semantic.json › radius › sm → generated border-radius › sm from tokens/themes/theme-2.json › border-radius › base */
@@ -41,7 +42,7 @@
   --product-control-placeholder: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › control › placeholder → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border: oklch(0.6600 0.0023 260.00); /* tokens/semantic.json › control › border → generated color › neutral › 500 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border-hover: oklch(0.5000 0.0027 260.00); /* tokens/semantic.json › control › border-hover → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-control-border-invalid: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › control › border-invalid → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-control-border-invalid: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › control › border-invalid → tokens/semantic.json › danger */
   --product-control-track-background: oklch(0.6600 0.0023 260.00); /* tokens/semantic.json › control › track › background → generated color › neutral › 500 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-track-background-hover: oklch(0.5800 0.0028 260.00); /* tokens/semantic.json › control › track › background-hover → generated color › neutral › 600 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-border-width: 1px; /* tokens/semantic.json › control › border-width */
@@ -98,10 +99,10 @@
   --product-alert-radius: 0.5rem; /* tokens/components/alert.json › alert › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
   --product-alert-padding: 1.5rem; /* tokens/components/alert.json › alert › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */
   --product-alert-title-font-weight: 600; /* tokens/components/alert.json › alert › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
-  --product-alert-info-accent: oklch(0.5450 0.1057 172.00); /* tokens/components/alert.json › alert › info › accent → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-2.json › color › brand › seed */
+  --product-alert-info-accent: oklch(0.5500 0.1500 250.00); /* tokens/components/alert.json › alert › info › accent → tokens/semantic.json › info */
   --product-alert-success-accent: oklch(0.5500 0.1500 150.00); /* tokens/components/alert.json › alert › success › accent → tokens/semantic.json › success */
   --product-alert-warning-accent: oklch(0.6000 0.1500 65.00); /* tokens/components/alert.json › alert › warning › accent → tokens/semantic.json › warning */
-  --product-alert-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/alert.json › alert › error › accent → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-alert-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/alert.json › alert › error › accent → tokens/semantic.json › danger */
   --product-alert-gap: 0.5rem; /* tokens/components/alert.json › alert › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-2.json › space › unit */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
@@ -112,11 +113,10 @@
   --product-avatar-placeholder-background: oklch(0.5000 0.0027 260.00); /* tokens/components/avatar.json › avatar › placeholder › background → tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-avatar-overflow-background: oklch(0.5000 0.0027 260.00); /* tokens/components/avatar.json › avatar › overflow › background → tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-avatar-accent-background: oklch(0.4200 0.0814 172.00); /* tokens/components/avatar.json › avatar › accent › background → tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-2.json › color › brand › seed */
-  --product-avatar-danger-background: oklch(0.5800 0.2200 27.00); /* tokens/components/avatar.json › avatar › danger › background → tokens/semantic.json › danger → tokens/shared.json › color › danger */
   --product-button-primary-background: oklch(0.5450 0.1057 172.00); /* tokens/components/button.json › button › primary › background → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-2.json › color › brand › seed */
   --product-button-primary-hover: oklch(0.4850 0.0940 172.00); /* tokens/components/button.json › button › primary › hover → tokens/semantic.json › action › primary › hover → generated color › brand › action-hover from tokens/themes/theme-2.json › color › brand › seed */
   --product-button-primary-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › primary › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-button-danger-background: oklch(0.5800 0.2200 27.00); /* tokens/components/button.json › button › danger › background → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-button-danger-background: oklch(0.5800 0.2200 27.00); /* tokens/components/button.json › button › danger › background → tokens/semantic.json › danger */
   --product-button-danger-hover: oklch(0.5200 0.2200 27.00); /* tokens/components/button.json › button › danger › hover → tokens/semantic.json › action › danger › hover */
   --product-button-danger-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › danger › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-button-secondary-background: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › secondary › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
@@ -160,7 +160,7 @@
   --product-form-gap: 0.5rem; /* tokens/components/form.json › form › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-2.json › space › unit */
   --product-form-label-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/form.json › form › label › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-form-hint-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/form.json › form › hint › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-form-error-foreground: oklch(0.5800 0.2200 27.00); /* tokens/components/form.json › form › error › foreground → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-form-error-foreground: oklch(0.5800 0.2200 27.00); /* tokens/components/form.json › form › error › foreground → tokens/semantic.json › danger */
   --product-form-title-font-size: 1.25rem; /* tokens/components/form.json › form › title › font-size → tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-2.json › font-size › base */
   --product-form-title-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/form.json › form › title › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-form-description-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/form.json › form › description › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */

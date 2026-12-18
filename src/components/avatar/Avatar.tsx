@@ -25,7 +25,7 @@ function getTone(name: string) {
   return (
     Array.from(name).reduce((tone, character) => {
       return tone + character.charCodeAt(0);
-    }, 0) % 4
+    }, 0) % 3
   );
 }
 

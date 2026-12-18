@@ -42,7 +42,14 @@
     "surface": { "$type": "color", "$value": "{color.neutral.50}" },
     "text": { "$type": "color", "$value": "{color.neutral.400}" }
   },
-  "danger": { "$type": "color", "$value": "{color.danger}" },
+  "info": {
+    "$type": "color",
+    "$value": { "colorSpace": "oklch", "components": [0.55, 0.15, 250] }
+  },
+  "danger": {
+    "$type": "color",
+    "$value": { "colorSpace": "oklch", "components": [0.58, 0.22, 27] }
+  },
   "success": {
     "$type": "color",
     "$value": { "colorSpace": "oklch", "components": [0.55, 0.15, 150] }
