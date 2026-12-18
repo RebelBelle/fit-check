@@ -4,7 +4,6 @@ import { Logo } from './core/Logo';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
-import { NewComponentPage } from './docs/NewComponentPage';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -106,8 +105,6 @@ const examples = [
   })),
 ].sort((a, b) => a.title.localeCompare(b.title));
 const readHash = () => window.location.hash.slice(1);
-// The New Component page drafts contracts, so it exists only in the dev server.
-const newComponentSlug = import.meta.env.DEV ? 'new-component' : null;
 const brandName = 'Fit Check';
 // Code panel tabs in display order; the first one opens selected.
 const codePanelTabs = [
@@ -288,11 +285,7 @@ function App() {
 
     const onHashChange = () => {
       const next = readHash();
-      if (
-        next === '' ||
-        next === newComponentSlug ||
-        examples.some((example) => example.slug === next)
-      ) {
+      if (next === '' || examples.some((example) => example.slug === next)) {
         setSlug(next);
       }
     };
@@ -307,11 +300,9 @@ function App() {
     ({ category }) => category === (active.category ?? 'component'),
   )!.label;
   const isOverview = slug === '';
-  const isNewComponent = slug === newComponentSlug;
-  const activeContract =
-    isOverview || isNewComponent
-      ? null
-      : (componentContractsByExampleSlug[active.slug] ?? null);
+  const activeContract = isOverview
+    ? null
+    : (componentContractsByExampleSlug[active.slug] ?? null);
   const activeContractJson = activeContract
     ? JSON.stringify(activeContract, null, 2)
     : '';
@@ -417,7 +408,7 @@ function App() {
 
       <div className={workbenchClassName}>
         <DocumentationNavigation
-          activeSlug={isOverview || isNewComponent ? slug : active.slug}
+          activeSlug={isOverview ? '' : active.slug}
           examples={examples}
           theme={theme}
         />
@@ -425,8 +416,6 @@ function App() {
         <main id="main-content" className="main-content" tabIndex={-1}>
           {isOverview ? (
             <OverviewPage examples={examples} theme={theme} />
-          ) : isNewComponent ? (
-            <NewComponentPage />
           ) : (
             <>
               <div className="page-intro">
