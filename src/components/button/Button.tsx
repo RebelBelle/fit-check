@@ -1,6 +1,5 @@
 import type { ButtonHTMLAttributes, ReactElement, ReactNode, Ref } from 'react';
-import { LoaderCircle } from 'lucide-react';
-import { Icon } from '../icon';
+import { Spinner } from '../spinner';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
 
@@ -70,9 +69,10 @@ export function Button({
             {children}
             {iconPosition === 'end' && icon}
           </span>
-          <Icon
+          {/* Hidden: aria-busy and the label already say the button is busy. */}
+          <Spinner
+            aria-hidden
             className="button-loading-icon"
-            icon={LoaderCircle}
             size={size === 'lg' ? 'md' : 'sm'}
           />
         </>

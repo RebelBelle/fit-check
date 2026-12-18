@@ -184,7 +184,7 @@ Accessibility:
 Composition:
 
 - ButtonIcon composes Button with an icon and an accessible label.
-- The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.
+- The loading spinner is a Spinner hidden from assistive technology: small for sm and md buttons, medium for lg.
 - The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading.
 
 Rules:
@@ -204,7 +204,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
 
 ### Button Icon
 
@@ -249,7 +249,7 @@ Accessibility:
 
 Composition:
 
-- Composes Button with a single Icon element and Tooltip with the label as its content.
+- Composes Button with a single Icon element and Tooltip with the label as its content; the loading spinner is Button's hidden Spinner.
 
 Rules:
 
@@ -1176,7 +1176,8 @@ Accessibility:
 
 Composition:
 
-- Spinner uses Icon for its indicator. By default it is the same icon and loop as Button's loading spinner.
+- Spinner uses Icon for its indicator.
+- Button and Button Icon show a Spinner while loading, hidden from assistive technology because aria-busy and the label already convey the state.
 
 Rules:
 

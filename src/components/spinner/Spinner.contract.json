@@ -73,7 +73,8 @@
   "requirements": ["A11Y-13", "A11Y-14"],
   "tokens": ["motion.duration.loop"],
   "composition": [
-    "Spinner uses Icon for its indicator. By default it is the same icon and loop as Button's loading spinner."
+    "Spinner uses Icon for its indicator.",
+    "Button and Button Icon show a Spinner while loading, hidden from assistive technology because aria-busy and the label already convey the state."
   ],
   "rules": [
     "Sizes follow the icon size scale, not the control height scale.",

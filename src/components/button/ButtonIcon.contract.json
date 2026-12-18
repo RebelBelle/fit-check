@@ -191,7 +191,7 @@
     "control.md.height"
   ],
   "composition": [
-    "Composes Button with a single Icon element and Tooltip with the label as its content."
+    "Composes Button with a single Icon element and Tooltip with the label as its content; the loading spinner is Button's hidden Spinner."
   ],
   "rules": [
     "The props list is selected. label and children are required; children must be a single ReactElement, normally an Icon.",
