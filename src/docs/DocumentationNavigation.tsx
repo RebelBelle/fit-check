@@ -197,7 +197,7 @@ export function DocumentationNavigation({
       <div className="sidebar-links">
         {normalizedQuery ? null : (
           <a
-            className={`nav-link${activeSlug === '' ? ' nav-link-active' : ''}`}
+            className={`nav-link nav-link-parent${activeSlug === '' ? ' nav-link-active' : ''}`}
             href="#"
             aria-current={activeSlug === '' ? 'page' : undefined}>
             Overview

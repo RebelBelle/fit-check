@@ -1162,6 +1162,17 @@ p {
   padding: var(--app-space-1);
 }
 
+// Sidebar parents (Overview, section labels, group headers) use full ink and
+// no hover fill, so only page links read as hoverable rows
+.sidebar-topline,
+.nav-link-parent {
+  color: var(--app-color-ink);
+}
+
+.nav-link-parent:hover:not(.nav-link-active) {
+  background: none;
+}
+
 // A collapsible group header in the sidebar, styled like the links it opens.
 .app-shell .nav-group-toggle {
   background: none;
@@ -1171,11 +1182,6 @@ p {
   font-weight: var(--app-font-weight-semibold);
   inline-size: 100%;
   text-align: start;
-
-  &:hover {
-    background: var(--app-color-selected);
-    color: var(--app-color-ink);
-  }
 
   .nav-count {
     padding-inline-end: 0;
