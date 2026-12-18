@@ -105,11 +105,11 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 ## Open Questions
 
-1. Loading: only Button `loading` exists. No spinner, skeleton, or progress component, and no wait-time thresholds are decided.
+1. Loading: Spinner is planned. Skeleton, progress, and wait-time thresholds are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
-3. Navigation: Button and Tabs both send links elsewhere, but no link component exists.
-4. Status feedback: no toast, banner, or alert. Closest are a field `error` and Dialog.
-5. Non-modal surface: Dialog points to one, but none exists.
+3. Navigation: Link is planned. Button and Tabs already point to it.
+4. Status feedback: Alert is planned for inline messages. Toast and banner are still undecided.
+5. Non-modal surface: Alert is planned for messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
 7. Tags, badges, chips: none exist.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?

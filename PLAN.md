@@ -33,6 +33,12 @@ All initial components are implemented:
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
 
+Planned next, in priority order:
+
+- Alert: inline status message (info, success, warning, error) that stays on the page; the non-modal option Dialog points to.
+- Link: native `<a>` for navigation, the alternative Button and Tabs point to.
+- Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
+
 ## 3. Contracts and Generated Artifacts — COMPLETED
 
 - Establish a platform-agnostic, machine-readable JSON component contract format.
