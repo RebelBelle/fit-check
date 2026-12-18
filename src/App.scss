@@ -1167,6 +1167,7 @@ p {
 .sidebar-topline,
 .nav-link-parent {
   color: var(--app-color-ink);
+  font-weight: var(--app-font-weight-semibold);
 }
 
 .nav-link-parent:hover:not(.nav-link-active) {
