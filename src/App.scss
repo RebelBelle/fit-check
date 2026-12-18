@@ -605,6 +605,7 @@ p {
 }
 
 .nav-link:focus-visible,
+.app-shell .nav-group-toggle:focus-visible,
 .segment:focus-visible {
   @include app-focus-ring;
 }
@@ -1159,6 +1160,34 @@ p {
   font-size: var(--app-font-size-xs);
   margin-left: auto;
   padding: var(--app-space-1);
+}
+
+// A collapsible group header in the sidebar, styled like the links it opens.
+.app-shell .nav-group-toggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  inline-size: 100%;
+  text-align: start;
+
+  &:hover {
+    background: var(--app-color-selected);
+    color: var(--app-color-ink);
+  }
+
+  .nav-count {
+    padding-inline-end: 0;
+  }
+}
+
+.nav-group-chevron {
+  block-size: var(--app-control-icon-size-sm);
+  flex-shrink: 0;
+  inline-size: var(--app-control-icon-size-sm);
+
+  [aria-expanded='true'] > & {
+    transform: rotate(90deg);
+  }
 }
 
 .main-content {
@@ -1823,6 +1852,7 @@ p {
   .toggle,
   .segment,
   .nav-link,
+  .nav-group-toggle,
   .contract-tab,
   .overview-component-link {
     transition:
@@ -1831,6 +1861,10 @@ p {
       box-shadow var(--app-motion-duration-fast) ease,
       color var(--app-motion-duration-fast) ease,
       transform var(--app-motion-duration-fast) var(--app-motion-easing-bounce);
+  }
+
+  .nav-group-chevron {
+    transition: transform var(--app-motion-duration-fast) ease;
   }
 
   .toggle-thumb {

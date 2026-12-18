@@ -1,54 +1,63 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search, X } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
-import { exampleCategories, type ExampleModule } from './types';
+import {
+  componentGroupOf,
+  componentGroups,
+  exampleCategories,
+  type ExampleModule,
+} from './types';
 
 export type RegisteredExample = ExampleModule & { slug: string };
 
 type NavigationSection = {
   label: string;
   count: number;
-  entries: {
-    label: string;
-    grouped: boolean;
-    examples: RegisteredExample[];
-  }[];
+  // Foundations list pages directly; Components list them in groups.
+  pages: RegisteredExample[];
+  groups: { label: string; examples: RegisteredExample[] }[];
 };
 
 function buildNavigationSections(
   examples: RegisteredExample[],
 ): NavigationSection[] {
-  const navigationEntries = examples
-    .reduce<NavigationSection['entries']>((entries, example) => {
-      const grouped = Boolean(example.group);
-      const label = example.group ?? example.title;
-      const existing = entries.find(
-        (entry) => entry.label === label && entry.grouped === grouped,
-      );
-
-      if (existing) existing.examples.push(example);
-      else entries.push({ label, grouped, examples: [example] });
-      return entries;
-    }, [])
-    .map((entry) => ({
-      ...entry,
-      examples: entry.examples.toSorted((a, b) =>
-        a.title.localeCompare(b.title),
-      ),
-    }))
-    .toSorted((a, b) => a.label.localeCompare(b.label));
-
   return exampleCategories.map(({ category, label }) => {
-    const entries = navigationEntries.filter(
-      (entry) => (entry.examples[0]?.category ?? 'component') === category,
-    );
+    const pages = examples
+      .filter((example) => (example.category ?? 'component') === category)
+      .toSorted((a, b) => a.title.localeCompare(b.title));
+    const groups =
+      category === 'component'
+        ? componentGroups
+            .map((group) => ({
+              label: group.label,
+              examples: pages.filter((page) =>
+                group.titles.includes(page.title),
+              ),
+            }))
+            .filter((group) => group.examples.length > 0)
+        : [];
 
     return {
       label,
-      count: entries.reduce((total, entry) => total + entry.examples.length, 0),
-      entries,
+      count: pages.length,
+      pages: groups.length > 0 ? [] : pages,
+      groups,
     };
   });
+}
+
+const formatCount = (count: number) => String(count).padStart(2, '0');
+const collapsedGroupsKey = 'fit-check-nav-collapsed';
+
+function readCollapsedGroups() {
+  try {
+    const stored: unknown = JSON.parse(
+      localStorage.getItem(collapsedGroupsKey) ?? '[]',
+    );
+    return new Set(Array.isArray(stored) ? stored.map(String) : []);
+  } catch {
+    return new Set<string>();
+  }
 }
 
 export function DocumentationNavigation({
@@ -64,16 +73,43 @@ export function DocumentationNavigation({
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const normalizedQuery = query.trim().toLowerCase();
-  // A page matches on its own title or its group's name, so "button" also finds Button (icon-only).
+  // A page matches on its own title or its group's name, so "forms" finds every form control.
   const sections = buildNavigationSections(
     normalizedQuery
       ? examples.filter((example) =>
-          [example.title, example.group ?? ''].some((name) =>
-            name.toLowerCase().includes(normalizedQuery),
+          [example.title, componentGroupOf(example.title)?.label ?? ''].some(
+            (name) => name.toLowerCase().includes(normalizedQuery),
           ),
         )
       : examples,
   ).filter((section) => section.count > 0 || !normalizedQuery);
+  const activeGroup = componentGroupOf(
+    examples.find((example) => example.slug === activeSlug)?.title ?? '',
+  )?.label;
+  const [collapsedGroups, setCollapsedGroups] = useState(() => {
+    const stored = readCollapsedGroups();
+    if (activeGroup) stored.delete(activeGroup);
+    return stored;
+  });
+  const saveCollapsedGroups = (next: Set<string>) => {
+    setCollapsedGroups(next);
+    localStorage.setItem(collapsedGroupsKey, JSON.stringify([...next]));
+  };
+  // Opening a page opens its group, even one the reader collapsed earlier.
+  const [openedForSlug, setOpenedForSlug] = useState(activeSlug);
+  if (openedForSlug !== activeSlug) {
+    setOpenedForSlug(activeSlug);
+    if (activeGroup && collapsedGroups.has(activeGroup)) {
+      const next = new Set(collapsedGroups);
+      next.delete(activeGroup);
+      setCollapsedGroups(next);
+    }
+  }
+  const toggleGroup = (label: string) => {
+    const next = new Set(collapsedGroups);
+    if (!next.delete(label)) next.add(label);
+    saveCollapsedGroups(next);
+  };
 
   // "/" jumps to search from anywhere except another text field.
   useEffect(() => {
@@ -177,43 +213,42 @@ export function DocumentationNavigation({
           <div className="sidebar-nav-group" key={section.label}>
             <div className="nav-item sidebar-topline">
               {section.label}
-              <span className="nav-count">
-                {String(section.count).padStart(2, '0')}
-              </span>
+              <span className="nav-count">{formatCount(section.count)}</span>
             </div>
             <nav className="side-nav" aria-label={section.label}>
               <ul className="side-nav-list">
-                {section.entries.map((entry) => {
-                  // A grouped example titled like its group becomes the group's own link.
-                  const groupExample = entry.grouped
-                    ? entry.examples.find(
-                        (example) => example.title === entry.label,
-                      )
-                    : undefined;
+                {section.pages.map((example) => (
+                  <li key={example.slug}>{renderNavLink(example)}</li>
+                ))}
+                {section.groups.map((group) => {
+                  // Search shows every group with a match open.
+                  const open =
+                    Boolean(normalizedQuery) ||
+                    !collapsedGroups.has(group.label);
+                  const listId = `nav-group-${group.label.toLowerCase().replaceAll(' ', '-')}`;
 
                   return (
-                    <li
-                      key={`${entry.grouped ? 'group' : 'component'}-${entry.label}`}>
-                      {entry.grouped ? (
-                        <>
-                          {groupExample ? (
-                            renderNavLink(groupExample)
-                          ) : (
-                            <span className="nav-item">{entry.label}</span>
-                          )}
-                          <ul className="nav-sublist">
-                            {entry.examples
-                              .filter((example) => example !== groupExample)
-                              .map((example) => (
-                                <li key={example.slug}>
-                                  {renderNavLink(example)}
-                                </li>
-                              ))}
-                          </ul>
-                        </>
-                      ) : (
-                        renderNavLink(entry.examples[0])
-                      )}
+                    <li key={group.label}>
+                      <button
+                        aria-controls={listId}
+                        aria-expanded={open}
+                        className="nav-item nav-group-toggle"
+                        onClick={() => toggleGroup(group.label)}
+                        type="button">
+                        {group.label}
+                        <span className="nav-count">
+                          {formatCount(group.examples.length)}
+                        </span>
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="nav-group-chevron"
+                        />
+                      </button>
+                      <ul className="nav-sublist" hidden={!open} id={listId}>
+                        {group.examples.map((example) => (
+                          <li key={example.slug}>{renderNavLink(example)}</li>
+                        ))}
+                      </ul>
                     </li>
                   );
                 })}

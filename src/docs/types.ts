@@ -37,8 +37,40 @@ export type ExampleModule = {
 /** Docs page groups in navigation and Overview order; add a group here once. */
 export const exampleCategories = [
   { category: 'foundation', label: 'Foundations' },
-  { category: 'layout', label: 'Layout' },
   { category: 'component', label: 'Components' },
 ] as const;
+
+/**
+ * Component page groups in navigation and Overview order, listed by page
+ * title. Every component page belongs to exactly one group; `App.test.tsx`
+ * enforces it.
+ */
+export const componentGroups: readonly {
+  label: string;
+  titles: readonly string[];
+}[] = [
+  { label: 'Layout', titles: ['Flex', 'Grid'] },
+  { label: 'Buttons', titles: ['Button', 'Button Icon'] },
+  {
+    label: 'Forms',
+    titles: [
+      'Checkbox',
+      'Checkbox Group',
+      'Form',
+      'Input',
+      'Radio Group',
+      'Select',
+      'Switch',
+      'Textarea',
+    ],
+  },
+  { label: 'Navigation', titles: ['Link', 'Tabs'] },
+  { label: 'Feedback', titles: ['Alert', 'Spinner'] },
+  { label: 'Overlays', titles: ['Dialog', 'Dropdown', 'Tooltip'] },
+  { label: 'Data Display', titles: ['Avatar', 'Card', 'Icon'] },
+];
+
+export const componentGroupOf = (title: string) =>
+  componentGroups.find((group) => group.titles.includes(title));
 
 export type ExampleCategory = (typeof exampleCategories)[number]['category'];

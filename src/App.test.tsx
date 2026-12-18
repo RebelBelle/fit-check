@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { componentGroups, type ExampleModule } from './docs/types';
 
 // Contrast and target size need real layout, so the browser audit covers them
 (
@@ -148,5 +149,47 @@ describe('theme menu', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(trigger.textContent).toBe(label);
     expect(document.activeElement).toBe(trigger);
+  });
+});
+
+describe('navigation groups', () => {
+  const groupToggle = (label: string) =>
+    container.querySelector<HTMLButtonElement>(
+      `[aria-controls="nav-group-${label.toLowerCase()}"]`,
+    )!;
+  const groupList = (label: string) =>
+    container.querySelector<HTMLUListElement>(
+      `#nav-group-${label.toLowerCase()}`,
+    )!;
+
+  beforeEach(() => localStorage.clear());
+
+  it('puts every component page in exactly one group', () => {
+    const titles = Object.values(
+      import.meta.glob<ExampleModule>('./components/**/*.examples.tsx', {
+        eager: true,
+        import: 'default',
+      }),
+    ).map((example) => example.title);
+    const grouped = componentGroups.flatMap((group) => group.titles);
+
+    expect(grouped.toSorted()).toEqual(titles.toSorted());
+  });
+
+  it('collapses a group, remembers it, and reopens it for its own page', async () => {
+    await renderAt('');
+    expect(groupToggle('Forms').getAttribute('aria-expanded')).toBe('true');
+
+    await act(async () => groupToggle('Forms').click());
+    expect(groupList('Forms').hidden).toBe(true);
+    await act(async () => root.unmount());
+
+    await renderAt('');
+    expect(groupList('Forms').hidden).toBe(true);
+    await act(async () => {
+      window.location.hash = 'input';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(groupList('Forms').hidden).toBe(false);
   });
 });
