@@ -2117,6 +2117,12 @@ p {
     display: grid;
     gap: var(--app-space-2);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+
+    // A name's error spans the row, under the name and type.
+    .app-field-error {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 
   .new-component-status {
@@ -2153,6 +2159,12 @@ p {
 
   .app-field-hint {
     color: var(--app-color-ink-muted);
+    font-size: var(--app-font-size-sm);
+    margin: 0;
+  }
+
+  .app-field-error {
+    color: var(--app-color-danger);
     font-size: var(--app-font-size-sm);
     margin: 0;
   }

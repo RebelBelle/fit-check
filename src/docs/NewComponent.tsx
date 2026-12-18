@@ -39,6 +39,56 @@ const enumValue = (prop: DraftProp) => {
   return values.includes(prop.default.trim()) ? prop.default.trim() : values[0];
 };
 
+// What is wrong with a prop or slot name, shown under it as you type.
+const nameError = (name: string, allNames: readonly string[]) => {
+  const trimmed = name.trim();
+  if (!trimmed) return undefined;
+  if (!camelCaseName.test(trimmed))
+    return 'Use camelCase, such as iconPosition';
+  if (allNames.filter((other) => other === trimmed).length > 1)
+    return 'Another prop or slot has this name';
+  return undefined;
+};
+
+// A name input with its hint and, once it is wrong, its error.
+function NameInput({
+  id,
+  label,
+  hintId,
+  allNames,
+  placeholder,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  hintId: string;
+  allNames: readonly string[];
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const error = nameError(value, allNames);
+  return (
+    <>
+      <input
+        aria-describedby={error ? `${id}-error ${hintId}` : hintId}
+        aria-invalid={error ? true : undefined}
+        aria-label={`${label} Name`}
+        id={id}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        value={value}
+      />
+      {error && (
+        <p className="app-field-error" id={`${id}-error`}>
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
+
 const propIsDone = (prop: DraftProp) =>
   camelCaseName.test(prop.name.trim()) &&
   (prop.type !== 'enum' || enumValues(prop).length > 0);
@@ -177,6 +227,9 @@ export function NewComponentPage({
     }
     return [];
   });
+  const allNames = [...draft.props, ...draft.slots].map((item) =>
+    item.name.trim(),
+  );
   const stateCount = new Set([...draft.states, ...list(draft.newStates)]).size;
   const firstEnum = draft.props.find(
     (prop) => prop.type === 'enum' && enumValues(prop).length > 0,
@@ -255,16 +308,20 @@ export function NewComponentPage({
               open={openSection === 'props'}
               summary={plural(draft.props.length, 'prop')}
               title="Props">
+              <p className="app-field-hint" id="props-hint">
+                Name each prop in camelCase, such as iconPosition
+              </p>
               {draft.props.map((prop, index) => {
                 const label = `Prop ${index + 1}`;
                 return (
                   <div className="editor-row" key={index}>
                     <div className="editor-row-main">
-                      <input
-                        aria-label={`${label} Name`}
-                        onChange={(event) =>
-                          setProp(index, { name: event.target.value })
-                        }
+                      <NameInput
+                        allNames={allNames}
+                        hintId="props-hint"
+                        id={`prop-${index + 1}-name`}
+                        label={label}
+                        onChange={(name) => setProp(index, { name })}
                         placeholder="tone"
                         value={prop.name}
                       />
@@ -358,16 +415,20 @@ export function NewComponentPage({
               open={openSection === 'slots'}
               summary={plural(draft.slots.length, 'slot')}
               title="Slots">
+              <p className="app-field-hint" id="slots-hint">
+                Name each slot in camelCase, such as children
+              </p>
               {draft.slots.map((slot, index) => {
                 const label = `Slot ${index + 1}`;
                 return (
                   <div className="editor-row" key={index}>
                     <div className="editor-row-main">
-                      <input
-                        aria-label={`${label} Name`}
-                        onChange={(event) =>
-                          setSlot(index, { name: event.target.value })
-                        }
+                      <NameInput
+                        allNames={allNames}
+                        hintId="slots-hint"
+                        id={`slot-${index + 1}-name`}
+                        label={label}
+                        onChange={(name) => setSlot(index, { name })}
                         placeholder="children"
                         value={slot.name}
                       />
