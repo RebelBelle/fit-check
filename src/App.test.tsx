@@ -176,16 +176,17 @@ describe('navigation groups', () => {
     expect(grouped.toSorted()).toEqual(titles.toSorted());
   });
 
-  it('collapses a group, remembers it, and reopens it for its own page', async () => {
+  it('starts collapsed, remembers an opened group, and opens the current page group', async () => {
     await renderAt('');
-    expect(groupToggle('Forms').getAttribute('aria-expanded')).toBe('true');
-
-    await act(async () => groupToggle('Forms').click());
+    expect(groupToggle('Forms').getAttribute('aria-expanded')).toBe('false');
     expect(groupList('Forms').hidden).toBe(true);
+
+    await act(async () => groupToggle('Layout').click());
+    expect(groupList('Layout').hidden).toBe(false);
     await act(async () => root.unmount());
 
     await renderAt('');
-    expect(groupList('Forms').hidden).toBe(true);
+    expect(groupList('Layout').hidden).toBe(false);
     await act(async () => {
       window.location.hash = 'input';
       window.dispatchEvent(new HashChangeEvent('hashchange'));

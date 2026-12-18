@@ -1183,16 +1183,13 @@ p {
   font-weight: var(--app-font-weight-semibold);
   inline-size: 100%;
   text-align: start;
-
-  .nav-count {
-    padding-inline-end: 0;
-  }
 }
 
 .nav-group-chevron {
   block-size: var(--app-control-icon-size-sm);
   flex-shrink: 0;
   inline-size: var(--app-control-icon-size-sm);
+  margin-inline-start: auto;
 
   [aria-expanded='true'] > & {
     transform: rotate(90deg);

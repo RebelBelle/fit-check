@@ -47,12 +47,12 @@ function buildNavigationSections(
 }
 
 const formatCount = (count: number) => String(count).padStart(2, '0');
-const collapsedGroupsKey = 'fit-check-nav-collapsed';
+const openGroupsKey = 'fit-check-nav-open';
 
-function readCollapsedGroups() {
+function readOpenGroups() {
   try {
     const stored: unknown = JSON.parse(
-      localStorage.getItem(collapsedGroupsKey) ?? '[]',
+      localStorage.getItem(openGroupsKey) ?? '[]',
     );
     return new Set(Array.isArray(stored) ? stored.map(String) : []);
   } catch {
@@ -86,29 +86,24 @@ export function DocumentationNavigation({
   const activeGroup = componentGroupOf(
     examples.find((example) => example.slug === activeSlug)?.title ?? '',
   )?.label;
-  const [collapsedGroups, setCollapsedGroups] = useState(() => {
-    const stored = readCollapsedGroups();
-    if (activeGroup) stored.delete(activeGroup);
+  // Groups start collapsed; the current page's group always opens.
+  const [openGroups, setOpenGroups] = useState(() => {
+    const stored = readOpenGroups();
+    if (activeGroup) stored.add(activeGroup);
     return stored;
   });
-  const saveCollapsedGroups = (next: Set<string>) => {
-    setCollapsedGroups(next);
-    localStorage.setItem(collapsedGroupsKey, JSON.stringify([...next]));
-  };
-  // Opening a page opens its group, even one the reader collapsed earlier.
   const [openedForSlug, setOpenedForSlug] = useState(activeSlug);
   if (openedForSlug !== activeSlug) {
     setOpenedForSlug(activeSlug);
-    if (activeGroup && collapsedGroups.has(activeGroup)) {
-      const next = new Set(collapsedGroups);
-      next.delete(activeGroup);
-      setCollapsedGroups(next);
+    if (activeGroup && !openGroups.has(activeGroup)) {
+      setOpenGroups(new Set(openGroups).add(activeGroup));
     }
   }
   const toggleGroup = (label: string) => {
-    const next = new Set(collapsedGroups);
+    const next = new Set(openGroups);
     if (!next.delete(label)) next.add(label);
-    saveCollapsedGroups(next);
+    setOpenGroups(next);
+    localStorage.setItem(openGroupsKey, JSON.stringify([...next]));
   };
 
   // "/" jumps to search from anywhere except another text field.
@@ -213,7 +208,9 @@ export function DocumentationNavigation({
           <div className="sidebar-nav-group" key={section.label}>
             <div className="nav-item sidebar-topline">
               {section.label}
-              <span className="nav-count">{formatCount(section.count)}</span>
+              {section.groups.length > 0 ? (
+                <span className="nav-count">{formatCount(section.count)}</span>
+              ) : null}
             </div>
             <nav className="side-nav" aria-label={section.label}>
               <ul className="side-nav-list">
@@ -223,8 +220,7 @@ export function DocumentationNavigation({
                 {section.groups.map((group) => {
                   // Search shows every group with a match open.
                   const open =
-                    Boolean(normalizedQuery) ||
-                    !collapsedGroups.has(group.label);
+                    Boolean(normalizedQuery) || openGroups.has(group.label);
                   const listId = `nav-group-${group.label.toLowerCase().replaceAll(' ', '-')}`;
 
                   return (
@@ -236,9 +232,6 @@ export function DocumentationNavigation({
                         onClick={() => toggleGroup(group.label)}
                         type="button">
                         {group.label}
-                        <span className="nav-count">
-                          {formatCount(group.examples.length)}
-                        </span>
                         <ChevronRight
                           aria-hidden="true"
                           className="nav-group-chevron"
