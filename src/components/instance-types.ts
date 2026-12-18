@@ -17,6 +17,7 @@ export type ComponentInstance =
   | LinkInstance
   | RadioGroupInstance
   | SelectInstance
+  | SpinnerInstance
   | SwitchInstance
   | TabsInstance
   | TextareaInstance
@@ -277,6 +278,12 @@ export type SelectInstance = {
     hint?: string;
     error?: string;
   };
+};
+
+export type SpinnerInstance = {
+  component: 'spinner';
+  props: { label?: string };
+  slots: Record<string, never>;
 };
 
 export type SwitchInstance = {

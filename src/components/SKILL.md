@@ -1144,6 +1144,54 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, 
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`
 
+### Spinner
+
+Source: `src/components/spinner/Spinner.contract.json`\
+Purpose: Shows that content or a region is loading, with a rotating indicator and a spoken name.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- `label` (string; optional; default: "Loading") — Accessible name that says what is loading.
+
+Slots:
+
+- None declared.
+
+Behavior:
+
+- Rotates continuously while rendered; render it only while the wait lasts.
+- With reduced motion preferred, the rotation stops and the indicator stays visible.
+
+Accessibility:
+
+- Named Status: Renders a role=status region holding an icon exposed as role=img with the label as its name, so the loading state is not conveyed by motion alone. Meets `A11Y-14`; verified by test `src/components/spinner/Spinner.test.tsx › Spinner conformance › is a status region named Loading by default`.
+- Reduced Motion: The rotation is removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
+
+Composition:
+
+- Spinner uses Icon for its indicator, the same icon and loop as Button's loading spinner.
+
+Rules:
+
+- Spinner has no variants and no size prop.
+- The props list is selected; className and standard span attributes are forwarded.
+- Give a label that names what is loading when the area holds more than one thing.
+- Do not put a Spinner inside a Button; use the Button's loading prop.
+
+Layout:
+
+- Renders inline at the medium icon size.
+- Color inherits from surrounding text through currentColor.
+
+Requirements: `A11Y-13`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `motion.duration.loop`
+
 ### Switch
 
 Source: `src/components/switch/Switch.contract.json`\

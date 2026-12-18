@@ -151,6 +151,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Situation                                   | Use                                           | Source            |
 | ------------------------------------------- | --------------------------------------------- | ----------------- |
 | An action waits on a result                 | Button or Button Icon, `loading`              | BEH-01            |
+| Content or a region waits to load           | Spinner, `label`                              | Spinner contract  |
 | Grid needs 1 to 4 equal or weighted columns | Grid, `columns`                               | Grid contract     |
 | Grid needs more than 4 columns              | No clear match: closest are Grid and Flex     | Grid contract     |
 | A menu needs one submenu level              | Dropdown, item `submenu`                      | Dropdown contract |
@@ -183,6 +184,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
 | Status message that stays on the page      | Alert              | `info`, `success`, `warning`, `error` | `variant`                            |
+| Content is loading                         | Spinner            | none                                  | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
 | A decorative symbol                        | Icon               | `size`                                | `icon`                               |
@@ -199,6 +201,7 @@ When two components fit, use the lighter one.
 | Tooltip or Dialog                     | Tooltip       | Does not block the page                   |
 | Button or Link, to go somewhere       | Link          | Navigates; Button acts                    |
 | Alert or Dialog                       | Alert         | Does not block the page                   |
+| Button `loading` or Spinner           | `loading`     | Keeps the action and label in place       |
 | Field `error` or Alert, for one field | Field `error` | Sits next to the field                    |
 | Field `hint` or Tooltip               | `hint`        | Always visible, no interaction            |
 | Card or Form                          | Card          | Use Form only when fields submit together |
@@ -235,6 +238,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | `window.confirm(`                                                | Dialog `confirm` |
 | `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
 | `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Alert            |
+| `.spinner`, `.loader`, an icon with a spin animation             | Spinner          |
 | A kebab or "More" button that opens a list                       | Dropdown         |
 | `role="menu"` or `.menu`                                         | Dropdown         |
 | `title="…"` on an interactive element                            | Tooltip          |
@@ -255,7 +259,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 ## Open Questions
 
-1. Loading: Spinner is planned. Skeleton, progress, and wait-time thresholds are still undecided.
+1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
 3. Navigation: Link covers single links. Breadcrumbs and navigation menus are still undecided.
 4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
@@ -285,6 +289,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Link           | `src/components/link/Link.contract.json`                    | Navigates to another page or destination with a native anchor.                                                       |
 | Radio Group    | `src/components/radio-group/RadioGroup.contract.json`       | Collects one selection from a labeled set of radio options.                                                          |
 | Select         | `src/components/select/Select.contract.json`                | Provides a labeled native choice field with optional hint and error content.                                         |
+| Spinner        | `src/components/spinner/Spinner.contract.json`              | Shows that content or a region is loading, with a rotating indicator and a spoken name.                              |
 | Switch         | `src/components/switch/Switch.contract.json`                | Toggles a setting on or off using a labeled native checkbox with switch semantics.                                   |
 | Tabs           | `src/components/tabs/Tabs.contract.json`                    | Organizes related content into selectable sections with one panel visible at a time.                                 |
 | Textarea       | `src/components/textarea/Textarea.contract.json`            | Provides a labeled native multiline text field with optional hint and error content.                                 |

@@ -28,16 +28,13 @@ All initial components are implemented:
 - Link
 - Radio Group
 - Select
+- Spinner
 - Switch
 - Tabs
 - Textarea
 - Tooltip
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
-
-Planned next, in priority order:
-
-- Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED
 

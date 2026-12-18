@@ -16,6 +16,7 @@ import { Link } from './link';
 import { Radio } from './radio';
 import { RadioGroup } from './radio-group';
 import { Select } from './select';
+import { Spinner } from './spinner';
 import { Switch } from './switch';
 import { Tabs } from './tabs';
 import { Textarea } from './textarea';
@@ -73,6 +74,8 @@ export const generatedReactRenderers = {
     ),
   select: (props) =>
     createElement(Select, props as unknown as ComponentProps<typeof Select>),
+  spinner: (props) =>
+    createElement(Spinner, props as unknown as ComponentProps<typeof Spinner>),
   switch: (props) =>
     createElement(Switch, props as unknown as ComponentProps<typeof Switch>),
   tabs: (props) =>

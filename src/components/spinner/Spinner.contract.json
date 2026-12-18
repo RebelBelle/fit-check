@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "name": "Spinner",
+  "purpose": "Shows that content or a region is loading, with a rotating indicator and a spoken name.",
+  "useInstead": [
+    "Use Button or Button Icon with loading when an action waits on its result."
+  ],
+  "variants": [],
+  "slots": [],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "label",
+      "description": "Accessible name that says what is loading.",
+      "required": false,
+      "type": "string",
+      "default": "Loading"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Rotates continuously while rendered; render it only while the wait lasts.",
+    "With reduced motion preferred, the rotation stops and the indicator stays visible."
+  ],
+  "layout": [
+    "Renders inline at the medium icon size.",
+    "Color inherits from surrounding text through currentColor."
+  ],
+  "a11y": [
+    {
+      "id": "named-status",
+      "label": "Named Status",
+      "claim": "Renders a role=status region holding an icon exposed as role=img with the label as its name, so the loading state is not conveyed by motion alone.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/spinner/Spinner.test.tsx › Spinner conformance › is a status region named Loading by default"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "The rotation is removed under prefers-reduced-motion: reduce.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-13", "A11Y-14"],
+  "tokens": ["motion.duration.loop"],
+  "composition": [
+    "Spinner uses Icon for its indicator, the same icon and loop as Button's loading spinner."
+  ],
+  "rules": [
+    "Spinner has no variants and no size prop.",
+    "The props list is selected; className and standard span attributes are forwarded.",
+    "Give a label that names what is loading when the area holds more than one thing.",
+    "Do not put a Spinner inside a Button; use the Button's loading prop."
+  ]
+}
