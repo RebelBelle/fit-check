@@ -50,7 +50,7 @@ export const componentGroups: readonly {
   titles: readonly string[];
 }[] = [
   { label: 'Layout', titles: ['Flex', 'Grid'] },
-  { label: 'Buttons', titles: ['Button', 'Button Icon'] },
+  { label: 'Actions', titles: ['Button', 'Button Icon', 'Dropdown', 'Link'] },
   {
     label: 'Forms',
     titles: [
@@ -64,9 +64,11 @@ export const componentGroups: readonly {
       'Textarea',
     ],
   },
-  { label: 'Navigation', titles: ['Link', 'Tabs'] },
-  { label: 'Feedback', titles: ['Alert', 'Spinner'] },
-  { label: 'Overlays', titles: ['Dialog', 'Dropdown', 'Tooltip'] },
+  {
+    label: 'Feedback and Status',
+    titles: ['Alert', 'Dialog', 'Spinner', 'Tooltip'],
+  },
+  { label: 'Navigation', titles: ['Tabs'] },
   { label: 'Data Display', titles: ['Avatar', 'Card', 'Icon'] },
 ];
 
