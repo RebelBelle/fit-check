@@ -430,7 +430,10 @@ export function NewComponentPage({
                         })
                       }
                       type="button">
-                      <span className="app-chip-face">{titleCase(state)}</span>
+                      <span className="app-chip-face">
+                        {titleCase(state)}
+                        {on && <X aria-hidden="true" />}
+                      </span>
                     </button>
                   );
                 })}

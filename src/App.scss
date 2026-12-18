@@ -767,10 +767,11 @@ p {
 .requirements-filter {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--app-space-2);
 }
 
-// Quiet toggle chip: no fill at rest, a muted fill when pressed. The button is
-// the hit area; the face is the visible chip.
+// Toggle chip: an outlined pill at rest, filled with an ink edge when
+// pressed. The button is the hit area; the face is the visible chip.
 .app-chip {
   align-items: center;
   background: transparent;
@@ -794,17 +795,35 @@ p {
   &:focus-visible {
     outline: none;
   }
+
+  // Multi-select chips show an X when pressed: pressing again removes it.
+  svg {
+    block-size: var(--app-control-icon-size-sm);
+    flex-shrink: 0;
+    inline-size: var(--app-control-icon-size-sm);
+    margin-inline-end: calc(-1 * var(--app-space-1));
+  }
 }
 
 .app-chip-face {
   align-items: center;
-  border-radius: var(--app-radius-sm);
+  background: var(--app-color-surface);
+  border: 1px solid var(--app-color-border-strong);
+  border-radius: var(--app-radius-full);
   display: inline-flex;
   gap: var(--app-space-1);
-  padding: var(--app-space-2) var(--app-space-4);
+  min-block-size: var(--app-control-height-sm);
+  padding: 0 var(--app-space-3);
+
+  .app-chip:hover & {
+    background: var(--app-color-surface-hover);
+    border-color: var(--app-color-ink-muted);
+  }
 
   .app-chip[aria-pressed='true'] & {
     @include app-selected;
+
+    border-color: var(--app-color-ink);
   }
 
   .app-chip:focus-visible & {
@@ -2171,6 +2190,6 @@ p {
   .app-chip-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--app-space-1);
+    gap: var(--app-space-2);
   }
 }
