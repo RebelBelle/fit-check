@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
+import { Loader, LoaderCircle, LoaderPinwheel } from 'lucide-react';
 import spinnerContractData from './Spinner.contract.json';
 import { Spinner } from './index';
 import { validateComponentContract } from '../contracts.types';
@@ -17,6 +18,12 @@ const labels = ['Loading', 'Loading projects'];
 const playground: ContractPlaygroundOptions = {
   choices: {
     label: Object.fromEntries(labels.map((label) => [label, label])),
+    // The default first, then other loader icons a project might swap in.
+    icon: {
+      'loader circle': LoaderCircle,
+      loader: Loader,
+      'loader pinwheel': LoaderPinwheel,
+    },
   },
 };
 

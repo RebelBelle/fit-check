@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { ReactElement } from 'react';
+import type { ReactElement, SVGProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Spinner } from './Spinner';
@@ -20,6 +20,16 @@ describe('Spinner conformance', () => {
     expect(icon?.getAttribute('aria-label')).toBe('Loading');
     expect(icon?.hasAttribute('aria-hidden')).toBe(false);
     expect(icon?.classList.contains('icon-md')).toBe(true);
+  });
+
+  it('rotates a custom icon with the same label', () => {
+    const Custom = (props: SVGProps<SVGSVGElement>) => (
+      <svg data-custom="" {...props} />
+    );
+    const icon = render(<Spinner icon={Custom} />).querySelector('svg');
+    expect(icon?.hasAttribute('data-custom')).toBe(true);
+    expect(icon?.getAttribute('aria-label')).toBe('Loading');
+    expect(icon?.classList.contains('spinner-icon')).toBe(true);
   });
 
   it('sizes its indicator from the icon size scale', () => {

@@ -1158,6 +1158,7 @@ Props:
 
 - `size` (enum: sm | md | lg; optional; default: "md") — Selects the spinner size, from the icon size scale.
 - `label` (string; optional; default: "Loading") — Accessible name that says what is loading.
+- `icon` (component instance; optional) — SVG icon component that rotates, in place of the default LoaderCircle, such as another loader icon from the project's icon library.
 
 Slots:
 
@@ -1175,12 +1176,13 @@ Accessibility:
 
 Composition:
 
-- Spinner uses Icon for its indicator, the same icon and loop as Button's loading spinner.
+- Spinner uses Icon for its indicator. By default it is the same icon and loop as Button's loading spinner.
 
 Rules:
 
 - Sizes follow the icon size scale, not the control height scale.
 - The props list is selected; className and standard span attributes are forwarded.
+- JSON instances leave out icon, because a component function cannot be stored in JSON; they use the default icon.
 - Give a label that names what is loading when the area holds more than one thing.
 - Do not put a Spinner inside a Button; use the Button's loading prop.
 
