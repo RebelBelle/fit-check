@@ -113,17 +113,7 @@ Deterministic and agent-agnostic, in two steps:
 
 2. Scaffold from a contract: one command fills the contract's folder with a component stub (the contract's props, variants, and slots), styles, an example using the contract's variants, and `index.ts`, then runs registration, token build, and guidance generation. It never overwrites a file and adds no component token file; CI fails until the stub's states and controls are finished.
 
-## 12. Visual Contract Editor
-
-Lean: it connects existing pieces (contract validation, `npm run scaffold`, generated playgrounds, CI checks) instead of rebuilding them. Docs-only, available in the dev server. The UI says "component", not "contract", since most people know the former. Anyone can create for now; a Create permission may restrict it later.
-
-1. New Component draft page: New Component opens its own page, so the form never sits over another component, with the form in the side panel. Preview, Playground, and Accessibility show friendly empty states until the component exists. The form covers name, purpose, props (string, boolean, enum, bounded number), variants, slots, and states, with a live JSON preview validated by the existing contract validator and a Copy JSON button.
-2. Save and scaffold: a dev-only Vite middleware, like the token rebuild plugin, writes the contract to `src/components/<folder>/<Name>.contract.json`, refuses to overwrite, and runs `npm run scaffold`; the new component page appears without a restart.
-3. Guided finish: a scaffolded component's page shows a To Finish checklist built from the same checks CI runs (state previews, playground controls, accessibility claims, placeholder markup), so a human or agent sees what is left; it disappears when everything passes.
-
-Not in scope: editing existing contracts, visual styling controls, authoring accessibility claims in the form, Create permissions, and any production or hosted editing.
-
-## 13. Guardrails Against AI Guesswork
+## 12. Guardrails Against AI Guesswork
 
 Goal: wherever the system is silent, outdated, or contradicts itself, an agent finds an explicit answer or an explicit "stop and ask" instead of filling the gap itself. Every rule here is machine-readable, validated in CI, and carried into the generated `SKILL.md` and `AGENTS.md`.
 
@@ -185,14 +175,14 @@ Goal: wherever the system is silent, outdated, or contradicts itself, an agent f
    - Done: one command lists every token and component that references a given token, directly or through aliases, and step 4's review uses it.
    - Open: does it run in CI on token changes, or only on demand?
 
-## 14. Governance
+## 13. Governance
 
 Policy lives in `PRODUCT.md`; this section holds only the remaining work.
 
 1. Releases: add `CHANGELOG.md` with Added, Changed, Deprecated, Removed, and Fixed sections. Tag `0.1.0` for the current state. Add a release step to the `CONTRIBUTING.md` checklist: classify, bump `package.json`, update the changelog, tag. Decide the cadence: per change or batched.
 2. Affected surfaces: generated files update themselves, but authored ones (`DESIGN.md`, `CONTRIBUTING.md`, Foundations docs, future `figma/`) can fall behind an accepted change. Done: each changelog entry names the authored files it affects, and the release step confirms each one changed or is marked no change needed.
 
-## 15. Figma Parity (minimal)
+## 14. Figma Parity (minimal)
 
 One-way sync from code. Generate component sets, variants, properties, and variable bindings from contracts.
 
@@ -207,7 +197,7 @@ Non-goal: syncing from Figma to code.
 
 ## Later
 
-- Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
+- Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. A working draft is in PR #2 (`new-component-editor`). Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
 - A Create permission that limits who can add components.
 - A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
