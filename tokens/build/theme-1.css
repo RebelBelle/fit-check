@@ -23,6 +23,8 @@
   --product-disabled-surface: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-disabled-text: oklch(0.7200 0.0019 260.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-danger: oklch(0.5800 0.2200 27.00); /* tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-success: oklch(0.5500 0.1500 150.00); /* tokens/semantic.json › success */
+  --product-warning: oklch(0.6000 0.1500 65.00); /* tokens/semantic.json › warning */
   --product-radius-sm: 0.25rem; /* tokens/semantic.json › radius › sm → generated border-radius › sm from tokens/themes/theme-1.json › border-radius › base */
   --product-radius-md: 0.5rem; /* tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-1.json › border-radius › base */
   --product-radius-lg: 1.5rem; /* tokens/semantic.json › radius › lg → generated border-radius › lg from tokens/themes/theme-1.json › border-radius › base */
@@ -89,6 +91,18 @@
   --product-typography-font-family-base: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-1.json › font-family › sans */
   --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
   --product-typography-title-font-size: 1.25rem; /* tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-1.json › font-size › base */
+  --product-alert-background: oklch(1.0000 0.0000 260.00); /* tokens/components/alert.json › alert › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-alert-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/alert.json › alert › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-alert-border: oklch(0.8800 0.0008 260.00); /* tokens/components/alert.json › alert › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-alert-accent-width: 2px; /* tokens/components/alert.json › alert › accent-width → tokens/semantic.json › selection › indicator-width */
+  --product-alert-radius: 0.5rem; /* tokens/components/alert.json › alert › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-1.json › border-radius › base */
+  --product-alert-padding: 1.5rem; /* tokens/components/alert.json › alert › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-1.json › space › unit */
+  --product-alert-title-font-weight: 600; /* tokens/components/alert.json › alert › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
+  --product-alert-info-accent: oklch(0.5850 0.2371 295.00); /* tokens/components/alert.json › alert › info › accent → tokens/semantic.json › action › primary › background → generated color › brand › action from tokens/themes/theme-1.json › color › brand › seed */
+  --product-alert-success-accent: oklch(0.5500 0.1500 150.00); /* tokens/components/alert.json › alert › success › accent → tokens/semantic.json › success */
+  --product-alert-warning-accent: oklch(0.6000 0.1500 65.00); /* tokens/components/alert.json › alert › warning › accent → tokens/semantic.json › warning */
+  --product-alert-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/alert.json › alert › error › accent → tokens/semantic.json › danger → tokens/shared.json › color › danger */
+  --product-alert-gap: 0.5rem; /* tokens/components/alert.json › alert › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-1.json › space › unit */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width */

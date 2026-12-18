@@ -15,6 +15,7 @@
 
 All initial components are implemented:
 
+- Alert
 - Avatar
 - Button
 - Button (icon-only)
@@ -32,6 +33,11 @@ All initial components are implemented:
 - Tooltip
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
+
+Planned next, in priority order:
+
+- Link: native `<a>` for navigation, the alternative Button and Tabs point to.
+- Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED
 

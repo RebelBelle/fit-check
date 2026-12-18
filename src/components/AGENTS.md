@@ -138,10 +138,134 @@ Tests: `src/docs/contractOptions.test.ts › component contract state demonstrat
 **BEH-11 Touch input.** Components COULD verify hover-only behavior has a touch equivalent; Tooltip currently opens on focus but not on touch.
 Source: Tooltip behavior. Checked by: not yet audited.
 
+### requirements/selection.md
+
+# Component Selection
+
+Pick a component by situation or intent, not by name. These rules cover only shipped components and hold in every theme, because behavior never changes between themes (BEH-06). Each row is one rule. Contracts stay the source of truth; read the contract before you build.
+
+## By Situation
+
+Numbers appear only where a contract or requirement already sets them.
+
+| Situation                                   | Use                                           | Source            |
+| ------------------------------------------- | --------------------------------------------- | ----------------- |
+| An action waits on a result                 | Button or Button Icon, `loading`              | BEH-01            |
+| Grid needs 1 to 4 equal or weighted columns | Grid, `columns`                               | Grid contract     |
+| Grid needs more than 4 columns              | No clear match: closest are Grid and Flex     | Grid contract     |
+| A menu needs one submenu level              | Dropdown, item `submenu`                      | Dropdown contract |
+| A menu needs two or more submenu levels     | No clear match: closest are Dropdown and Tabs | Dropdown contract |
+
+## By Intent
+
+| Intent                                     | Component          | Variant                               | Key prop                             |
+| ------------------------------------------ | ------------------ | ------------------------------------- | ------------------------------------ |
+| Main action in an area                     | Button             | `primary`                             | `variant`                            |
+| Alternative or Cancel action               | Button             | `secondary`                           | `variant`                            |
+| Low-emphasis action in a toolbar or row    | Button             | `ghost`                               | `variant`                            |
+| Destructive action, no confirmation        | Button             | `danger`                              | `variant`                            |
+| Destructive action that needs confirmation | Dialog             | `confirm`                             | `footer` (holds the `danger` Button) |
+| Action shown as an icon only               | Button Icon        | none                                  | `label`                              |
+| Several actions from one trigger           | Dropdown           | `button` or `icon`                    | `items`                              |
+| Focused task that blocks the page          | Dialog             | `default`                             | `title`                              |
+| Toggle a setting that applies at once      | Switch             | `labelPosition` as needed             | `label`                              |
+| A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
+| Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
+| Pick one option, all visible               | Radio Group        | `orientation`                         | `legend`                             |
+| Pick one option from a long list           | Select             | none                                  | `label`                              |
+| Short free text                            | Input              | none                                  | `label`                              |
+| Multi-line free text                       | Textarea           | none                                  | `label`                              |
+| Fields submitted together                  | Form               | none                                  | `actions`                            |
+| Related content not submitted              | Card               | `orientation`                         | `title`                              |
+| Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
+| Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
+| Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
+| A field error                              | Field `error` prop | none                                  | `error`                              |
+| Status message that stays on the page      | Alert              | `info`, `success`, `warning`, `error` | `variant`                            |
+| A person or entity                         | Avatar             | `size`                                | `name`                               |
+| A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
+| A decorative symbol                        | Icon               | `size`                                | `icon`                               |
+| A symbol with meaning, not an action       | Icon               | `size`                                | `label`                              |
+| Items in a row or column                   | Flex               | `direction`                           | `gap`                                |
+| Items in responsive columns                | Grid               | none                                  | `columns`                            |
+
+## Tie-Breaker
+
+When two components fit, use the lighter one.
+
+| Both fit                              | Use           | Why                                       |
+| ------------------------------------- | ------------- | ----------------------------------------- |
+| Tooltip or Dialog                     | Tooltip       | Does not block the page                   |
+| Alert or Dialog                       | Alert         | Does not block the page                   |
+| Field `error` or Alert, for one field | Field `error` | Sits next to the field                    |
+| Field `hint` or Tooltip               | `hint`        | Always visible, no interaction            |
+| Card or Form                          | Card          | Use Form only when fields submit together |
+| Select or Dropdown, to set a value    | Select        | Native, with label and error              |
+| Switch or Checkbox, in a form         | Checkbox      | Supports `required`                       |
+| Input or Textarea                     | Input         | Single line by default                    |
+| Button or Button Icon                 | Button        | Visible text label                        |
+| Flex or Grid                          | Flex          | One axis, fewer rules                     |
+
+## No Stacking
+
+One attention-grabbing component per area. Never on neighbouring elements.
+
+| Rule                             | Detail                                                               |
+| -------------------------------- | -------------------------------------------------------------------- |
+| One `primary` Button per area    | Other actions use `secondary` or `ghost`                             |
+| Never `primary` next to `danger` | A confirm Dialog pairs `danger` with its built-in `secondary` Cancel |
+| One Dialog open at a time        | A Tooltip inside a Dialog is allowed (BEH-05)                        |
+| One Alert per area               | Combine related messages into one Alert                              |
+| One open Tooltip at a time       | Do not set `open` on neighbouring Tooltips                           |
+
+## No Clear Match
+
+If no row fits, say so and name the 2 closest components. Do not force one, and do not add a prop or variant to make one fit. See Open Questions for known gaps.
+
+## Spot a Fit in a Codebase
+
+| Signal                                                           | Use              |
+| ---------------------------------------------------------------- | ---------------- |
+| `<div onClick>` or `<a>` with no `href`                          | Button           |
+| `<button>` that holds only an `<svg>`                            | Button Icon      |
+| Copy such as Delete, Remove, Discard                             | Button `danger`  |
+| `window.confirm(`                                                | Dialog `confirm` |
+| `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
+| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Alert            |
+| A kebab or "More" button that opens a list                       | Dropdown         |
+| `role="menu"` or `.menu`                                         | Dropdown         |
+| `title="…"` on an interactive element                            | Tooltip          |
+| Raw `<input type="text">`, or a placeholder used as the label    | Input            |
+| Raw `<textarea>`                                                 | Textarea         |
+| Raw `<select>`                                                   | Select           |
+| A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox         |
+| Several checkboxes under one heading                             | Checkbox Group   |
+| `<input type="radio">`                                           | Radio Group      |
+| `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch           |
+| `role="tablist"`, or buttons that show and hide panels           | Tabs             |
+| `.card`, `.panel`, `.tile`                                       | Card             |
+| `<form>` with Submit and Cancel buttons                          | Form             |
+| `<img class="avatar">`, an initials circle                       | Avatar           |
+| Inline `<svg>` beside text                                       | Icon             |
+| A wrapper with `display: flex` and `gap`                         | Flex             |
+| A wrapper with `grid-template-columns`                           | Grid             |
+
+## Open Questions
+
+1. Loading: Spinner is planned. Skeleton, progress, and wait-time thresholds are still undecided.
+2. Radio Group or Select: no option count is decided for when to switch.
+3. Navigation: Link is planned. Button and Tabs already point to it.
+4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
+5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
+6. Searchable long list: no combobox. Closest are Select and Dropdown.
+7. Tags, badges, chips: none exist.
+8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?
+
 ## Component contract index
 
 | Component      | Contract                                                    | Purpose                                                                                                              |
 | -------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Alert          | `src/components/alert/Alert.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                     |
 | Avatar         | `src/components/avatar/Avatar.contract.json`                | Represents a person or entity with a profile image, initials, or a placeholder.                                      |
 | Button         | `src/components/button/Button.contract.json`                | Triggers an action in the current interface.                                                                         |
 | Button Icon    | `src/components/button/ButtonIcon.contract.json`            | Triggers an action through an icon-only native button with a required accessible label.                              |

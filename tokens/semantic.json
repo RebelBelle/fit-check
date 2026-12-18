@@ -43,6 +43,14 @@
     "text": { "$type": "color", "$value": "{color.neutral.400}" }
   },
   "danger": { "$type": "color", "$value": "{color.danger}" },
+  "success": {
+    "$type": "color",
+    "$value": { "colorSpace": "oklch", "components": [0.55, 0.15, 150] }
+  },
+  "warning": {
+    "$type": "color",
+    "$value": { "colorSpace": "oklch", "components": [0.6, 0.15, 65] }
+  },
   "radius": {
     "sm": { "$type": "dimension", "$value": "{border-radius.sm}" },
     "md": { "$type": "dimension", "$value": "{border-radius.md}" },
