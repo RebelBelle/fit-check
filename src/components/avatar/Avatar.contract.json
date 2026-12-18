@@ -49,7 +49,7 @@
     "When a display name is available and no image is shown, uses provided initials as-is (including an empty string) or generates initials from the first characters of up to two name parts.",
     "Falls back from a failed image to name-based content or a generic person icon.",
     "Uses a neutral accessible name when name is missing or blank.",
-    "Selects one of four background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.",
+    "Selects one of three brand background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.",
     "Loads images lazily and decodes them asynchronously.",
     "Disables AvatarGroup hover motion when reduced motion is preferred."
   ],
@@ -150,7 +150,6 @@
     "avatar.placeholder.background",
     "avatar.overflow.background",
     "avatar.accent.background",
-    "avatar.danger.background",
     "avatar.border-width",
     "avatar.border",
     "typography.font-weight.strong",

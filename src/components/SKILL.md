@@ -97,7 +97,7 @@ Behavior:
 - When a display name is available and no image is shown, uses provided initials as-is (including an empty string) or generates initials from the first characters of up to two name parts.
 - Falls back from a failed image to name-based content or a generic person icon.
 - Uses a neutral accessible name when name is missing or blank.
-- Selects one of four background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.
+- Selects one of three brand background tones deterministically from the accessible name; the placeholder background overrides the selected tone when no name or image is present.
 - Loads images lazily and decodes them asynchronously.
 - Disables AvatarGroup hover motion when reduced motion is preferred.
 
@@ -134,7 +134,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.danger.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
 ### Button
 

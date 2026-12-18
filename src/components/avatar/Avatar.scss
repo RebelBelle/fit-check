@@ -23,10 +23,6 @@
     background: var(--product-avatar-accent-background);
   }
 
-  &[data-tone='3'] {
-    background: var(--product-avatar-danger-background);
-  }
-
   &[data-placeholder] {
     background: var(--product-avatar-placeholder-background);
     color: var(--product-avatar-foreground);
