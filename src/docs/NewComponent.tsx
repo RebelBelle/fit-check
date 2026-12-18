@@ -3,6 +3,7 @@ import { Check, Minus, Plus, X } from 'lucide-react';
 import { componentContractsByExampleSlug } from './componentContracts';
 import {
   camelCaseName,
+  canBeRequired,
   checkDraft,
   list,
   newProp,
@@ -320,6 +321,18 @@ export function NewComponentPage({
                           value={prop.max}
                         />
                       </div>
+                    )}
+                    {canBeRequired(prop) && (
+                      <label className="app-check">
+                        <input
+                          checked={prop.required}
+                          onChange={(event) =>
+                            setProp(index, { required: event.target.checked })
+                          }
+                          type="checkbox"
+                        />
+                        Required
+                      </label>
                     )}
                   </div>
                 );

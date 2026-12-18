@@ -54,6 +54,25 @@ describe('New Component draft', () => {
     expect(contract.states).toEqual(['default', 'disabled', 'stale']);
   });
 
+  it('keeps a prop required only when it has no default', () => {
+    const required = draft.props.map((prop) => ({ ...prop, required: true }));
+    const contract = draftToContract({
+      ...draft,
+      props: [
+        ...required,
+        { ...newProp(), name: 'label', required: true },
+        { ...newProp(), name: 'title', required: true, default: 'Status' },
+      ],
+    });
+    expect(contract.props.map((prop) => prop.required)).toEqual([
+      false,
+      false,
+      true,
+      true,
+      false,
+    ]);
+  });
+
   it.each([
     [emptyDraft, 'Name your component to start'],
     [{ ...draft, name: 'status badge' }, 'Name uses Title Case words'],

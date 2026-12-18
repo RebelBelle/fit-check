@@ -126,6 +126,14 @@ function propDefault(prop: DraftProp) {
   return value;
 }
 
+/**
+ * Only a text or number prop with no default can be required: a default
+ * always makes a prop optional, and list and on/off props get one.
+ */
+export const canBeRequired = (prop: DraftProp) =>
+  (prop.type === 'string' || prop.type === 'number') &&
+  propDefault(prop) === undefined;
+
 /** Builds the contract JSON the scaffold reads. */
 export function draftToContract(draft: ComponentDraft) {
   const props = draft.props.map((prop) => {
@@ -133,7 +141,7 @@ export function draftToContract(draft: ComponentDraft) {
     return {
       name: prop.name.trim(),
       description: prop.description.trim(),
-      required: prop.required,
+      required: prop.required && canBeRequired(prop),
       type: propType(prop),
       ...(value === undefined ? {} : { default: value }),
     };
