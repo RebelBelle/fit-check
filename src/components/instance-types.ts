@@ -282,7 +282,7 @@ export type SelectInstance = {
 
 export type SpinnerInstance = {
   component: 'spinner';
-  props: { label?: string };
+  props: { size?: 'sm' | 'md' | 'lg'; label?: string };
   slots: Record<string, never>;
 };
 

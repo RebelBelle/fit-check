@@ -19,6 +19,14 @@ describe('Spinner conformance', () => {
     expect(icon?.getAttribute('role')).toBe('img');
     expect(icon?.getAttribute('aria-label')).toBe('Loading');
     expect(icon?.hasAttribute('aria-hidden')).toBe(false);
+    expect(icon?.classList.contains('icon-md')).toBe(true);
+  });
+
+  it('sizes its indicator from the icon size scale', () => {
+    const spinner = render(<Spinner size="lg" />);
+    expect(spinner.querySelector('svg')?.classList.contains('icon-lg')).toBe(
+      true,
+    );
   });
 
   it('names what is loading with its label', () => {

@@ -184,7 +184,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
 | Status message that stays on the page      | Alert              | `info`, `success`, `warning`, `error` | `variant`                            |
-| Content is loading                         | Spinner            | none                                  | `label`                              |
+| Content is loading                         | Spinner            | `size`                                | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
 | A decorative symbol                        | Icon               | `size`                                | `icon`                               |

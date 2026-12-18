@@ -1152,10 +1152,11 @@ Props coverage: `selected`
 
 Variants:
 
-- None declared.
+- `size`: sm | md | lg (default: `md`)
 
 Props:
 
+- `size` (enum: sm | md | lg; optional; default: "md") — Selects the spinner size, from the icon size scale.
 - `label` (string; optional; default: "Loading") — Accessible name that says what is loading.
 
 Slots:
@@ -1178,14 +1179,14 @@ Composition:
 
 Rules:
 
-- Spinner has no variants and no size prop.
+- Sizes follow the icon size scale, not the control height scale.
 - The props list is selected; className and standard span attributes are forwarded.
 - Give a label that names what is loading when the area holds more than one thing.
 - Do not put a Spinner inside a Button; use the Button's loading prop.
 
 Layout:
 
-- Renders inline at the medium icon size.
+- Renders inline at the selected icon size: small, medium (default), or large.
 - Color inherits from surrounding text through currentColor.
 
 Requirements: `A11Y-13`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)

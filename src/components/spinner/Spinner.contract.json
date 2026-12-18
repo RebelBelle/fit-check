@@ -5,10 +5,25 @@
   "useInstead": [
     "Use Button or Button Icon with loading when an action waits on its result."
   ],
-  "variants": [],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
   "slots": [],
   "propsCoverage": "selected",
   "props": [
+    {
+      "name": "size",
+      "description": "Selects the spinner size, from the icon size scale.",
+      "required": false,
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md"
+    },
     {
       "name": "label",
       "description": "Accessible name that says what is loading.",
@@ -23,7 +38,7 @@
     "With reduced motion preferred, the rotation stops and the indicator stays visible."
   ],
   "layout": [
-    "Renders inline at the medium icon size.",
+    "Renders inline at the selected icon size: small, medium (default), or large.",
     "Color inherits from surrounding text through currentColor."
   ],
   "a11y": [
@@ -53,7 +68,7 @@
     "Spinner uses Icon for its indicator, the same icon and loop as Button's loading spinner."
   ],
   "rules": [
-    "Spinner has no variants and no size prop.",
+    "Sizes follow the icon size scale, not the control height scale.",
     "The props list is selected; className and standard span attributes are forwarded.",
     "Give a label that names what is loading when the area holds more than one thing.",
     "Do not put a Spinner inside a Button; use the Button's loading prop."
