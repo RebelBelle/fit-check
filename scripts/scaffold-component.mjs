@@ -58,7 +58,7 @@ ${propsType(contract)}
 
 // Scaffolded from ${name}.contract.json: replace the placeholder markup with
 // the native element the component needs, then wire the remaining props.
-export function ${name}(${params.length ? `{ ${params.join(', ')} }` : ''}: ${name}Props) {
+export function ${name}(${params.length ? `{ ${params.join(', ')} }` : '_props'}: ${name}Props) {
   return (
     <div className="${prefix}"${dataAttributes.length ? ` ${dataAttributes.join(' ')}` : ''}>
       ${slots.map((slot) => `{${slot}}`).join('\n      ')}

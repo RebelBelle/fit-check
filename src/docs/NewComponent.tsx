@@ -24,6 +24,9 @@ import { SegmentedControl, ToggleControl } from './SegmentedControl';
 // What the design system already has, offered as picks so people choose
 // rather than invent.
 const contracts = Object.values(componentContractsByExampleSlug);
+// Names compared the way they become file names: Button Icon is ButtonIcon.
+const fileName = (name: string) => name.replace(/\s+/g, '').toLowerCase();
+const takenNames = new Set(contracts.map(({ name }) => fileName(name)));
 const knownStates = sharedStates(contracts);
 
 // focusVisible → Focus Visible
@@ -187,9 +190,41 @@ export function NewComponentPage({
   sidePanelToggles: ReactNode;
 }) {
   const [openSection, setOpenSection] = useState<SectionId | null>('props');
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
   const result = checkDraft(draft);
-  const set = (patch: Partial<ComponentDraft>) =>
+  const contract = 'contract' in result ? result.contract : null;
+  const problem =
+    'problem' in result
+      ? result.problem
+      : takenNames.has(fileName(draft.name))
+        ? `A component named ${draft.name.trim()} already exists`
+        : createError;
+  // Saves the contract and scaffolds it (dev server only), then opens the
+  // new component's page.
+  const create = async () => {
+    setCreating(true);
+    setCreateError(null);
+    try {
+      const response = await fetch('/__fit-check/components', {
+        body: JSON.stringify(contract),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      });
+      const body = (await response.json()) as { error?: string; slug?: string };
+      if (!response.ok) throw new Error(body.error ?? 'Could not create it');
+      window.location.hash = body.slug!;
+      window.location.reload();
+    } catch (error) {
+      setCreateError((error as Error).message);
+      setCreating(false);
+    }
+  };
+  // Any edit clears a refusal from the last Create Component.
+  const set = (patch: Partial<ComponentDraft>) => {
+    setCreateError(null);
     onChange({ ...draft, ...patch });
+  };
   const setProp = (index: number, patch: Partial<DraftProp>) =>
     set({
       props: draft.props.map((prop, i) =>
@@ -531,16 +566,25 @@ export function NewComponentPage({
           </div>
         </section>
       </div>
-      <p className="new-component-status" role="status">
-        <span
-          aria-hidden="true"
-          className="status-dot"
-          data-ready={'contract' in result || undefined}
-        />
-        {'contract' in result
-          ? 'Ready to create; copy the JSON from the Code panel'
-          : result.problem}
-      </p>
+      <div className="new-component-status">
+        <p role="status">
+          <span
+            aria-hidden="true"
+            className="status-dot"
+            data-ready={!problem || undefined}
+          />
+          {creating
+            ? 'Creating the component…'
+            : (problem ?? 'Ready to create')}
+        </p>
+        <button
+          className="btn btn-primary"
+          disabled={Boolean(problem) || creating}
+          onClick={create}
+          type="button">
+          Create Component
+        </button>
+      </div>
     </>
   );
 }
