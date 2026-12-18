@@ -15,6 +15,7 @@
 
 All initial components are implemented:
 
+- Alert
 - Avatar
 - Button
 - Button (icon-only)
@@ -35,7 +36,6 @@ Continue refining components as needed, following established token, accessibili
 
 Planned next, in priority order:
 
-- Alert: inline status message (info, success, warning, error) that stays on the page; the non-modal option Dialog points to.
 - Link: native `<a>` for navigation, the alternative Button and Tabs point to.
 - Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
 

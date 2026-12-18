@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "name": "Alert",
+  "purpose": "Shows an inline status message that stays on the page until the content changes.",
+  "useInstead": [
+    "Use Dialog when people must respond before they continue.",
+    "Use a field error for a problem with one form field."
+  ],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["info", "success", "warning", "error"],
+      "default": "info"
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "Optional short summary shown in bold above the message.",
+      "contentType": "text"
+    },
+    {
+      "name": "children",
+      "description": "The message.",
+      "required": true,
+      "contentType": "mixed"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "variant",
+      "description": "Selects the status the message conveys.",
+      "required": false,
+      "type": {
+        "enum": ["info", "success", "warning", "error"]
+      },
+      "default": "info"
+    }
+  ],
+  "states": ["withTitle"],
+  "behaviour": [
+    "Renders a status icon, then the optional title and the message.",
+    "Has no close button and no timeout; it stays until the content changes."
+  ],
+  "layout": [
+    "The icon sits at the start edge, aligned with the first line of text.",
+    "A colored bar on the start edge and the icon show the variant; the text stays in the default text color."
+  ],
+  "a11y": [
+    {
+      "id": "polite-status",
+      "label": "Polite Status",
+      "claim": "Uses role=\"status\", a polite live region, so a message added after page load is announced without interrupting.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/alert/Alert.test.tsx › Alert conformance › uses a polite status live region"
+      }
+    },
+    {
+      "id": "variant-name",
+      "label": "Variant Name",
+      "claim": "The icon has a distinct shape and an accessible name per variant (Info, Success, Warning, Error), so the status never relies on color alone.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/alert/Alert.test.tsx › Alert conformance › names the variant through its icon"
+      }
+    },
+    {
+      "id": "accent-contrast",
+      "label": "Accent Contrast",
+      "claim": "Every variant accent meets 3:1 against the alert background in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Write the title in Title Case and the message in sentence case; an error message has no terminal period.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-01", "A11Y-05", "A11Y-14", "A11Y-17"],
+  "tokens": [
+    "alert.background",
+    "alert.foreground",
+    "alert.border",
+    "alert.accent-width",
+    "alert.radius",
+    "alert.padding",
+    "alert.gap",
+    "alert.title.font-weight",
+    "alert.info.accent",
+    "alert.success.accent",
+    "alert.warning.accent",
+    "alert.error.accent",
+    "control.border-width"
+  ],
+  "composition": ["Alert uses Icon for its status icon."],
+  "rules": [
+    "Alert has no size prop and no dismiss action.",
+    "The props list is selected; className and standard div attributes are forwarded."
+  ]
+}

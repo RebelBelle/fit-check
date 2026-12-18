@@ -158,50 +158,53 @@ Numbers appear only where a contract or requirement already sets them.
 
 ## By Intent
 
-| Intent                                     | Component          | Variant                   | Key prop                             |
-| ------------------------------------------ | ------------------ | ------------------------- | ------------------------------------ |
-| Main action in an area                     | Button             | `primary`                 | `variant`                            |
-| Alternative or Cancel action               | Button             | `secondary`               | `variant`                            |
-| Low-emphasis action in a toolbar or row    | Button             | `ghost`                   | `variant`                            |
-| Destructive action, no confirmation        | Button             | `danger`                  | `variant`                            |
-| Destructive action that needs confirmation | Dialog             | `confirm`                 | `footer` (holds the `danger` Button) |
-| Action shown as an icon only               | Button Icon        | none                      | `label`                              |
-| Several actions from one trigger           | Dropdown           | `button` or `icon`        | `items`                              |
-| Focused task that blocks the page          | Dialog             | `default`                 | `title`                              |
-| Toggle a setting that applies at once      | Switch             | `labelPosition` as needed | `label`                              |
-| A choice that must be on before submit     | Checkbox           | none                      | `required`                           |
-| Pick any number of options                 | Checkbox Group     | `orientation`             | `legend`                             |
-| Pick one option, all visible               | Radio Group        | `orientation`             | `legend`                             |
-| Pick one option from a long list           | Select             | none                      | `label`                              |
-| Short free text                            | Input              | none                      | `label`                              |
-| Multi-line free text                       | Textarea           | none                      | `label`                              |
-| Fields submitted together                  | Form               | none                      | `actions`                            |
-| Related content not submitted              | Card               | `orientation`             | `title`                              |
-| Sections of one page, one shown at a time  | Tabs               | `indicator`               | `items`                              |
-| Short extra text on hover or focus         | Tooltip            | `placement`               | `content`                            |
-| Text that must stay visible                | Field `hint` prop  | none                      | `hint`                               |
-| A field error                              | Field `error` prop | none                      | `error`                              |
-| A person or entity                         | Avatar             | `size`                    | `name`                               |
-| A group of people                          | AvatarGroup        | none                      | `avatars`                            |
-| A decorative symbol                        | Icon               | `size`                    | `icon`                               |
-| A symbol with meaning, not an action       | Icon               | `size`                    | `label`                              |
-| Items in a row or column                   | Flex               | `direction`               | `gap`                                |
-| Items in responsive columns                | Grid               | none                      | `columns`                            |
+| Intent                                     | Component          | Variant                               | Key prop                             |
+| ------------------------------------------ | ------------------ | ------------------------------------- | ------------------------------------ |
+| Main action in an area                     | Button             | `primary`                             | `variant`                            |
+| Alternative or Cancel action               | Button             | `secondary`                           | `variant`                            |
+| Low-emphasis action in a toolbar or row    | Button             | `ghost`                               | `variant`                            |
+| Destructive action, no confirmation        | Button             | `danger`                              | `variant`                            |
+| Destructive action that needs confirmation | Dialog             | `confirm`                             | `footer` (holds the `danger` Button) |
+| Action shown as an icon only               | Button Icon        | none                                  | `label`                              |
+| Several actions from one trigger           | Dropdown           | `button` or `icon`                    | `items`                              |
+| Focused task that blocks the page          | Dialog             | `default`                             | `title`                              |
+| Toggle a setting that applies at once      | Switch             | `labelPosition` as needed             | `label`                              |
+| A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
+| Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
+| Pick one option, all visible               | Radio Group        | `orientation`                         | `legend`                             |
+| Pick one option from a long list           | Select             | none                                  | `label`                              |
+| Short free text                            | Input              | none                                  | `label`                              |
+| Multi-line free text                       | Textarea           | none                                  | `label`                              |
+| Fields submitted together                  | Form               | none                                  | `actions`                            |
+| Related content not submitted              | Card               | `orientation`                         | `title`                              |
+| Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
+| Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
+| Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
+| A field error                              | Field `error` prop | none                                  | `error`                              |
+| Status message that stays on the page      | Alert              | `info`, `success`, `warning`, `error` | `variant`                            |
+| A person or entity                         | Avatar             | `size`                                | `name`                               |
+| A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
+| A decorative symbol                        | Icon               | `size`                                | `icon`                               |
+| A symbol with meaning, not an action       | Icon               | `size`                                | `label`                              |
+| Items in a row or column                   | Flex               | `direction`                           | `gap`                                |
+| Items in responsive columns                | Grid               | none                                  | `columns`                            |
 
 ## Tie-Breaker
 
 When two components fit, use the lighter one.
 
-| Both fit                           | Use      | Why                                       |
-| ---------------------------------- | -------- | ----------------------------------------- |
-| Tooltip or Dialog                  | Tooltip  | Does not block the page                   |
-| Field `hint` or Tooltip            | `hint`   | Always visible, no interaction            |
-| Card or Form                       | Card     | Use Form only when fields submit together |
-| Select or Dropdown, to set a value | Select   | Native, with label and error              |
-| Switch or Checkbox, in a form      | Checkbox | Supports `required`                       |
-| Input or Textarea                  | Input    | Single line by default                    |
-| Button or Button Icon              | Button   | Visible text label                        |
-| Flex or Grid                       | Flex     | One axis, fewer rules                     |
+| Both fit                              | Use           | Why                                       |
+| ------------------------------------- | ------------- | ----------------------------------------- |
+| Tooltip or Dialog                     | Tooltip       | Does not block the page                   |
+| Alert or Dialog                       | Alert         | Does not block the page                   |
+| Field `error` or Alert, for one field | Field `error` | Sits next to the field                    |
+| Field `hint` or Tooltip               | `hint`        | Always visible, no interaction            |
+| Card or Form                          | Card          | Use Form only when fields submit together |
+| Select or Dropdown, to set a value    | Select        | Native, with label and error              |
+| Switch or Checkbox, in a form         | Checkbox      | Supports `required`                       |
+| Input or Textarea                     | Input         | Single line by default                    |
+| Button or Button Icon                 | Button        | Visible text label                        |
+| Flex or Grid                          | Flex          | One axis, fewer rules                     |
 
 ## No Stacking
 
@@ -212,6 +215,7 @@ One attention-grabbing component per area. Never on neighbouring elements.
 | One `primary` Button per area    | Other actions use `secondary` or `ghost`                             |
 | Never `primary` next to `danger` | A confirm Dialog pairs `danger` with its built-in `secondary` Cancel |
 | One Dialog open at a time        | A Tooltip inside a Dialog is allowed (BEH-05)                        |
+| One Alert per area               | Combine related messages into one Alert                              |
 | One open Tooltip at a time       | Do not set `open` on neighbouring Tooltips                           |
 
 ## No Clear Match
@@ -227,6 +231,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Copy such as Delete, Remove, Discard                             | Button `danger`  |
 | `window.confirm(`                                                | Dialog `confirm` |
 | `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
+| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Alert            |
 | A kebab or "More" button that opens a list                       | Dropdown         |
 | `role="menu"` or `.menu`                                         | Dropdown         |
 | `title="…"` on an interactive element                            | Tooltip          |
@@ -250,8 +255,8 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 1. Loading: Spinner is planned. Skeleton, progress, and wait-time thresholds are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
 3. Navigation: Link is planned. Button and Tabs already point to it.
-4. Status feedback: Alert is planned for inline messages. Toast and banner are still undecided.
-5. Non-modal surface: Alert is planned for messages. Other non-modal surfaces are still undecided.
+4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
+5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
 7. Tags, badges, chips: none exist.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?
@@ -260,6 +265,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 | Component      | Contract                                                    | Purpose                                                                                                              |
 | -------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Alert          | `src/components/alert/Alert.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                     |
 | Avatar         | `src/components/avatar/Avatar.contract.json`                | Represents a person or entity with a profile image, initials, or a placeholder.                                      |
 | Button         | `src/components/button/Button.contract.json`                | Triggers an action in the current interface.                                                                         |
 | Button Icon    | `src/components/button/ButtonIcon.contract.json`            | Triggers an action through an icon-only native button with a required accessible label.                              |
