@@ -60,15 +60,30 @@ describe('NewComponentPage', () => {
     expect(wireframe?.textContent).toBe('Status Badge · Danger');
   });
 
-  it('explains a prop name that is not camelCase under the name', () => {
+  it('formats a prop name as camelCase when you leave it', () => {
     const container = render({
       ...emptyDraft,
       props: [{ ...newProp(), name: 'Icon Position' }],
     });
+    const input = container.querySelector<HTMLInputElement>('#prop-1-name')!;
+    expect(input.getAttribute('aria-invalid')).toBeNull();
+
+    act(() => {
+      input.focus();
+      input.blur();
+    });
+    expect(input.value).toBe('iconPosition');
+  });
+
+  it('explains a prop name that formatting cannot fix', () => {
+    const container = render({
+      ...emptyDraft,
+      props: [{ ...newProp(), name: '2 columns' }],
+    });
     const input = container.querySelector('#prop-1-name');
     expect(input?.getAttribute('aria-invalid')).toBe('true');
     expect(container.querySelector('#prop-1-name-error')?.textContent).toBe(
-      'Use camelCase, such as iconPosition',
+      'Start with a letter',
     );
   });
 

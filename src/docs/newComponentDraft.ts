@@ -91,6 +91,28 @@ export const titleCaseName = /^[A-Z][A-Za-z0-9 ]*$/;
 /** A prop or slot name: camelCase, such as iconPosition. */
 export const camelCaseName = /^[a-z][A-Za-z0-9]*$/;
 
+// Words in any typed form: "icon position", "icon-position", "iconPosition".
+const words = (text: string) =>
+  text
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .split(/[^A-Za-z0-9]+/)
+    .filter(Boolean);
+const capitalize = (word: string) => word[0].toUpperCase() + word.slice(1);
+
+/** Formats a typed name as camelCase: "Icon position" → iconPosition. */
+export const toCamelCase = (text: string) =>
+  words(text)
+    .map((word, i) => (i === 0 ? word.toLowerCase() : capitalize(word)))
+    .join('');
+
+/** Formats a comma-separated list as camelCase items. */
+export const toCamelCaseList = (text: string) =>
+  list(text).map(toCamelCase).filter(Boolean).join(', ');
+
+/** Formats a typed component name as Title Case words: Status Badge. */
+export const toTitleCaseName = (text: string) =>
+  words(text).map(capitalize).join(' ');
+
 const orList = (names: readonly string[]) =>
   names.length < 2
     ? names.join('')

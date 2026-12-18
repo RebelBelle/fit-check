@@ -3,6 +3,9 @@ import { Check, Minus, Plus, X } from 'lucide-react';
 import { componentContractsByExampleSlug } from './componentContracts';
 import {
   camelCaseName,
+  toCamelCase,
+  toCamelCaseList,
+  toTitleCaseName,
   canBeRequired,
   checkDraft,
   list,
@@ -39,13 +42,13 @@ const enumValue = (prop: DraftProp) => {
   return values.includes(prop.default.trim()) ? prop.default.trim() : values[0];
 };
 
-// What is wrong with a prop or slot name, shown under it as you type.
+// What is wrong with a prop or slot name once it is formatted as camelCase
+// on blur, so the error shows only what formatting cannot fix.
 const nameError = (name: string, allNames: readonly string[]) => {
-  const trimmed = name.trim();
-  if (!trimmed) return undefined;
-  if (!camelCaseName.test(trimmed))
-    return 'Use camelCase, such as iconPosition';
-  if (allNames.filter((other) => other === trimmed).length > 1)
+  const formatted = toCamelCase(name);
+  if (!name.trim()) return undefined;
+  if (!camelCaseName.test(formatted)) return 'Start with a letter';
+  if (allNames.filter((other) => toCamelCase(other) === formatted).length > 1)
     return 'Another prop or slot has this name';
   return undefined;
 };
@@ -76,6 +79,7 @@ function NameInput({
         aria-invalid={error ? true : undefined}
         aria-label={`${label} Name`}
         id={id}
+        onBlur={() => onChange(toCamelCase(value))}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         value={value}
@@ -256,6 +260,7 @@ export function NewComponentPage({
           <input
             aria-label="Component Name"
             className="new-component-ghost"
+            onBlur={() => set({ name: toTitleCaseName(draft.name) })}
             onChange={(event) => set({ name: event.target.value })}
             placeholder="Name Your Component"
             value={draft.name}
@@ -309,7 +314,8 @@ export function NewComponentPage({
               summary={plural(draft.props.length, 'prop')}
               title="Props">
               <p className="app-field-hint" id="props-hint">
-                Name each prop in camelCase, such as iconPosition
+                Names become camelCase as you leave the field, such as
+                iconPosition
               </p>
               {draft.props.map((prop, index) => {
                 const label = `Prop ${index + 1}`;
@@ -352,6 +358,11 @@ export function NewComponentPage({
                         aria-label={`${label} Values`}
                         onChange={(event) =>
                           setProp(index, { values: event.target.value })
+                        }
+                        onBlur={() =>
+                          setProp(index, {
+                            values: toCamelCaseList(prop.values),
+                          })
                         }
                         placeholder="Values, such as neutral, danger"
                         value={prop.values}
@@ -416,7 +427,8 @@ export function NewComponentPage({
               summary={plural(draft.slots.length, 'slot')}
               title="Slots">
               <p className="app-field-hint" id="slots-hint">
-                Name each slot in camelCase, such as children
+                Names become camelCase as you leave the field, such as
+                mainContent
               </p>
               {draft.slots.map((slot, index) => {
                 const label = `Slot ${index + 1}`;
@@ -504,6 +516,9 @@ export function NewComponentPage({
                 <input
                   aria-describedby="component-new-states-hint"
                   id="component-new-states"
+                  onBlur={() =>
+                    set({ newStates: toCamelCaseList(draft.newStates) })
+                  }
                   onChange={(event) => set({ newStates: event.target.value })}
                   value={draft.newStates}
                 />

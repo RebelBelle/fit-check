@@ -6,6 +6,9 @@ import {
   newProp,
   newSlot,
   sharedStates,
+  toCamelCase,
+  toCamelCaseList,
+  toTitleCaseName,
   type ComponentDraft,
 } from './newComponentDraft';
 
@@ -71,6 +74,24 @@ describe('New Component draft', () => {
       true,
       false,
     ]);
+  });
+
+  it.each([
+    ['Icon Position', 'iconPosition'],
+    ['icon-position', 'iconPosition'],
+    ['icon_position', 'iconPosition'],
+    ['iconPosition', 'iconPosition'],
+    ['URL path', 'urlPath'],
+  ])('formats %s as camelCase', (typed, name) => {
+    expect(toCamelCase(typed)).toBe(name);
+  });
+
+  it('formats lists and component names', () => {
+    expect(toCamelCaseList('Focus Visible, , with-title')).toBe(
+      'focusVisible, withTitle',
+    );
+    expect(toTitleCaseName('status badge')).toBe('Status Badge');
+    expect(toTitleCaseName('statusBadge')).toBe('Status Badge');
   });
 
   it.each([
