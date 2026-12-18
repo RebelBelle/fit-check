@@ -201,7 +201,8 @@
   ],
   "composition": [
     "Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.",
-    "The default close control renders a decorative medium Icon."
+    "The default close control renders a decorative medium Icon.",
+    "The body can hold a Link to related help."
   ],
   "rules": [
     "The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.",

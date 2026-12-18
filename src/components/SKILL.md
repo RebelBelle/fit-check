@@ -53,6 +53,7 @@ Accessibility:
 Composition:
 
 - Alert uses Icon for its status icon.
+- The message can hold a Link to a related page.
 
 Rules:
 
@@ -308,6 +309,7 @@ Composition:
 
 - Card can compose with Avatar or CardImage in its image slot.
 - Card uses Button for its optional Cancel and Save footer actions.
+- Card can hold a Link in its title or body text.
 
 Rules:
 
@@ -539,6 +541,7 @@ Composition:
 
 - Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.
 - The default close control renders a decorative medium Icon.
+- The body can hold a Link to related help.
 
 Rules:
 
@@ -719,6 +722,7 @@ Composition:
 
 - Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.
 - Form uses Button for actions; use type="submit" for the primary action.
+- The description can hold a Link to related help.
 
 Rules:
 
@@ -947,6 +951,7 @@ Accessibility:
 Composition:
 
 - Link uses Icon for the new-tab icon.
+- Link can sit in the text of Alert, Card, Dialog, and Form.
 
 Rules:
 
