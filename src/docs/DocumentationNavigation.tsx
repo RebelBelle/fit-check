@@ -213,7 +213,9 @@ export function DocumentationNavigation({
           <div className="sidebar-nav-group" key={section.label}>
             <div className="nav-item sidebar-topline">
               {section.label}
-              <span className="nav-count">{formatCount(section.count)}</span>
+              {section.groups.length > 0 ? (
+                <span className="nav-count">{formatCount(section.count)}</span>
+              ) : null}
             </div>
             <nav className="side-nav" aria-label={section.label}>
               <ul className="side-nav-list">
@@ -236,9 +238,6 @@ export function DocumentationNavigation({
                         onClick={() => toggleGroup(group.label)}
                         type="button">
                         {group.label}
-                        <span className="nav-count">
-                          {formatCount(group.examples.length)}
-                        </span>
                         <ChevronRight
                           aria-hidden="true"
                           className="nav-group-chevron"
