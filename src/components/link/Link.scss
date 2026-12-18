@@ -15,3 +15,8 @@
     outline-offset: var(--product-control-focus-width);
   }
 }
+
+.link-icon {
+  margin-inline-start: var(--product-control-gap);
+  vertical-align: middle;
+}

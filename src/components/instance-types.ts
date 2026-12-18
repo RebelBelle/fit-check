@@ -234,7 +234,7 @@ export type InputInstance = {
 
 export type LinkInstance = {
   component: 'link';
-  props: { href: string };
+  props: { href: string; newTab?: boolean };
   slots: { children: string };
 };
 
