@@ -212,6 +212,7 @@ Non-goal: syncing from Figma to code.
 
 - Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
 - A Create permission that limits who can add components.
+- A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
