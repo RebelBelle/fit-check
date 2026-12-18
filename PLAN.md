@@ -25,6 +25,7 @@ All initial components are implemented:
 - Dialog (native `<dialog>`)
 - Dropdown
 - Input
+- Link
 - Radio Group
 - Select
 - Switch
@@ -36,7 +37,6 @@ Continue refining components as needed, following established token, accessibili
 
 Planned next, in priority order:
 
-- Link: native `<a>` for navigation, the alternative Button and Tabs point to.
 - Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED
@@ -212,6 +212,7 @@ Non-goal: syncing from Figma to code.
 
 - Visual styling controls in the New Component editor, so people can shape a component's look without editing SCSS.
 - A Create permission that limits who can add components.
+- A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.

@@ -53,6 +53,7 @@ Accessibility:
 Composition:
 
 - Alert uses Icon for its status icon.
+- The message can hold a Link to a related page.
 
 Rules:
 
@@ -308,6 +309,7 @@ Composition:
 
 - Card can compose with Avatar or CardImage in its image slot.
 - Card uses Button for its optional Cancel and Save footer actions.
+- Card can hold a Link in its title or body text.
 
 Rules:
 
@@ -539,6 +541,7 @@ Composition:
 
 - Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.
 - The default close control renders a decorative medium Icon.
+- The body can hold a Link to related help.
 
 Rules:
 
@@ -719,6 +722,7 @@ Composition:
 
 - Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.
 - Form uses Button for actions; use type="submit" for the primary action.
+- The description can hold a Link to related help.
 
 Rules:
 
@@ -910,6 +914,61 @@ Layout:
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
+
+### Link
+
+Source: `src/components/link/Link.contract.json`\
+Purpose: Navigates to another page or destination with a native anchor.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- `href` (string; required) — Destination URL the link navigates to.
+- `newTab` (boolean; optional; default: false) — Opens the destination in a new tab and says so with a labelled icon.
+
+Slots:
+
+- `children` (required; text; multiple) — The link text, which names the destination.
+
+Behavior:
+
+- Uses native anchor navigation, including opening in a new tab from the browser's own controls.
+- newTab sets target="_blank" and rel="noopener noreferrer", so the new page cannot reach this one.
+- Hover changes the text color; the underline stays in every state.
+
+Accessibility:
+
+- Native Anchor: Renders a native a element with an href, so it is focusable and Enter follows it. Meets `A11Y-01`; verified by test `src/components/link/Link.test.tsx › Link conformance › renders a native anchor with its href`.
+- Accessible Name: Takes its accessible name from its visible text. Meets `A11Y-02`; verified by test `src/components/link/Link.test.tsx › Link conformance › takes its accessible name from its visible text`.
+- New Tab Warning: With newTab, an icon labelled "Opens in a new tab" adds the warning to the accessible name, so the change of context is never a surprise. Meets `A11Y-14`; verified by test `src/components/link/Link.test.tsx › Link conformance › opens a new tab safely and says so`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Text Contrast: The link color and hover color meet 4.5:1 against the surface in every theme, and the underline keeps links distinguishable without color. Meets `A11Y-04`; verified by manual check.
+
+Composition:
+
+- Link uses Icon for the new-tab icon.
+- Link can sit in the text of Alert, Card, Dialog, and Form.
+
+Rules:
+
+- Link has no variants and no size prop.
+- The props list is selected; className and standard anchor attributes are forwarded.
+- Write link text in Title Case and name the destination, not "click here".
+
+States: `default`, `hover`, `focusVisible`
+
+Layout:
+
+- Renders inline and inherits the surrounding font size and weight, so it sits inside running text.
+- With newTab, a small icon follows the text, spaced by the control gap.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `link.foreground`, `link.hover`, `control.focus-width`, `control.focus`, `control.gap`
 
 ### Radio Group
 

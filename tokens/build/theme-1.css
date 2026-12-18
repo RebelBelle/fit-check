@@ -167,4 +167,6 @@
   --product-form-field-gap: 1rem; /* tokens/components/form.json › form › field › gap → tokens/semantic.json › layout › gap › lg → generated space › lg from tokens/themes/theme-1.json › space › unit */
   --product-form-header-gap: 0.5rem; /* tokens/components/form.json › form › header › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
   --product-form-actions-gap: 0.75rem; /* tokens/components/form.json › form › actions › gap → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-1.json › space › unit */
+  --product-link-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/link.json › link › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-link-hover: oklch(0.2600 0.0014 260.00); /* tokens/components/link.json › link › hover → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
 }

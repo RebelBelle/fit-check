@@ -103,7 +103,10 @@
     "alert.error.accent",
     "control.border-width"
   ],
-  "composition": ["Alert uses Icon for its status icon."],
+  "composition": [
+    "Alert uses Icon for its status icon.",
+    "The message can hold a Link to a related page."
+  ],
   "rules": [
     "Alert has no size prop and no dismiss action.",
     "The props list is selected; className and standard div attributes are forwarded."

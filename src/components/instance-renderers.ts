@@ -12,6 +12,7 @@ import { Flex } from './flex';
 import { Form } from './form';
 import { Grid } from './grid';
 import { Input } from './input';
+import { Link } from './link';
 import { Radio } from './radio';
 import { RadioGroup } from './radio-group';
 import { Select } from './select';
@@ -61,6 +62,8 @@ export const generatedReactRenderers = {
     createElement(Grid, props as unknown as ComponentProps<typeof Grid>),
   input: (props) =>
     createElement(Input, props as unknown as ComponentProps<typeof Input>),
+  link: (props) =>
+    createElement(Link, props as unknown as ComponentProps<typeof Link>),
   radio: (props) =>
     createElement(Radio, props as unknown as ComponentProps<typeof Radio>),
   radioGroup: (props) =>

@@ -1,0 +1,12 @@
+{
+  "link": {
+    "foreground": {
+      "$type": "color",
+      "$value": "{action.accent-ink}"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

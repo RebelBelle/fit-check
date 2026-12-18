@@ -120,7 +120,8 @@
   ],
   "composition": [
     "Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.",
-    "Form uses Button for actions; use type=\"submit\" for the primary action."
+    "Form uses Button for actions; use type=\"submit\" for the primary action.",
+    "The description can hold a Link to related help."
   ],
   "rules": [
     "Form has no variants, sizes, or layout prop.",

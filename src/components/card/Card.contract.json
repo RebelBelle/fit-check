@@ -129,7 +129,8 @@
   ],
   "composition": [
     "Card can compose with Avatar or CardImage in its image slot.",
-    "Card uses Button for its optional Cancel and Save footer actions."
+    "Card uses Button for its optional Cancel and Save footer actions.",
+    "Card can hold a Link in its title or body text."
   ],
   "rules": [
     "This contract covers Card and its CardImage helper.",
