@@ -17,6 +17,11 @@ const excluded = {
   Icon: 'Its required icon prop is a component function, which JSON cannot hold.',
 };
 
+// Props JSON instances leave out, with why; the component's default applies.
+const excludedProps = {
+  Spinner: { icon: 'A component function, which JSON cannot hold.' },
+};
+
 // Child keys that render as native elements rather than a component.
 const nativeChildren = new Set(['option', 'optgroup']);
 
@@ -98,6 +103,8 @@ function slotFor(slot, owner, children) {
 }
 
 function instanceType(name, key, definition, children) {
+  const skipped = excludedProps[definition.name] ?? {};
+  const props = definition.props.filter((prop) => !(prop.name in skipped));
   const slots = definition.slots.length
     ? `{ ${definition.slots
         .map(
@@ -108,7 +115,7 @@ function instanceType(name, key, definition, children) {
     : 'Record<string, never>';
   return `export type ${name}Instance = {
   component: ${literal(key)};
-  props: ${definition.props.length ? objectFor(definition.props) : 'Record<string, never>'};
+  props: ${props.length ? objectFor(props) : 'Record<string, never>'};
   slots: ${slots};
 };`;
 }

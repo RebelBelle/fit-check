@@ -241,7 +241,6 @@
     "control.focus-width",
     "control.focus-offset",
     "control.press-offset",
-    "motion.duration.loop",
     "motion.easing.spring",
     "motion.duration.medium",
     "motion.easing.overshoot",
@@ -251,7 +250,7 @@
   ],
   "composition": [
     "ButtonIcon composes Button with an icon and an accessible label.",
-    "The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.",
+    "The loading spinner is a Spinner hidden from assistive technology: small for sm and md buttons, medium for lg.",
     "The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading."
   ],
   "rules": [

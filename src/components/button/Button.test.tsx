@@ -80,7 +80,7 @@ describe('Button accessibility', () => {
 
     expect(icons).toHaveLength(2);
     for (const icon of icons) {
-      expect(icon.getAttribute('aria-hidden')).toBe('true');
+      expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
     }
   });
 });
@@ -114,7 +114,7 @@ describe('Button Icon accessibility', () => {
     expect(button.getAttribute('aria-label')).toBe('Edit project');
     expect(icons).toHaveLength(2);
     for (const icon of icons) {
-      expect(icon.getAttribute('aria-hidden')).toBe('true');
+      expect(icon.closest('[aria-hidden="true"]')).not.toBeNull();
     }
   });
 });

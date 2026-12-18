@@ -184,7 +184,7 @@ Accessibility:
 Composition:
 
 - ButtonIcon composes Button with an icon and an accessible label.
-- The loading spinner renders through a decorative Icon: small for sm and md buttons, medium for lg.
+- The loading spinner is a Spinner hidden from assistive technology: small for sm and md buttons, medium for lg.
 - The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading.
 
 Rules:
@@ -204,7 +204,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.duration.loop`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
+Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
 
 ### Button Icon
 
@@ -249,7 +249,7 @@ Accessibility:
 
 Composition:
 
-- Composes Button with a single Icon element and Tooltip with the label as its content.
+- Composes Button with a single Icon element and Tooltip with the label as its content; the loading spinner is Button's hidden Spinner.
 
 Rules:
 
@@ -1143,6 +1143,58 @@ Layout:
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`
+
+### Spinner
+
+Source: `src/components/spinner/Spinner.contract.json`\
+Purpose: Shows that content or a region is loading, with a rotating indicator and a spoken name.
+Props coverage: `selected`
+
+Variants:
+
+- `size`: sm | md | lg (default: `md`)
+
+Props:
+
+- `size` (enum: sm | md | lg; optional; default: "md") — Selects the spinner size, from the icon size scale.
+- `label` (string; optional; default: "Loading") — Accessible name that says what is loading.
+- `icon` (component instance; optional) — SVG icon component that rotates, in place of the default LoaderCircle, such as another loader icon from the project's icon library.
+
+Slots:
+
+- None declared.
+
+Behavior:
+
+- Rotates continuously while rendered; render it only while the wait lasts.
+- With reduced motion preferred, the rotation stops and the indicator stays visible.
+
+Accessibility:
+
+- Named Status: Renders a role=status region holding an icon exposed as role=img with the label as its name, so the loading state is not conveyed by motion alone. Meets `A11Y-14`; verified by test `src/components/spinner/Spinner.test.tsx › Spinner conformance › is a status region named Loading by default`.
+- Reduced Motion: The rotation is removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
+
+Composition:
+
+- Spinner uses Icon for its indicator.
+- Button and Button Icon show a Spinner while loading, hidden from assistive technology because aria-busy and the label already convey the state.
+
+Rules:
+
+- Sizes follow the icon size scale, not the control height scale.
+- The props list is selected; className and standard span attributes are forwarded.
+- JSON instances leave out icon, because a component function cannot be stored in JSON; they use the default icon.
+- Give a label that names what is loading when the area holds more than one thing.
+- Do not put a Spinner inside a Button; use the Button's loading prop.
+
+Layout:
+
+- Renders inline at the selected icon size: small, medium (default), or large.
+- Color inherits from surrounding text through currentColor.
+
+Requirements: `A11Y-13`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `motion.duration.loop`
 
 ### Switch
 

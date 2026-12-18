@@ -1,0 +1,19 @@
+.spinner {
+  display: inline-flex;
+}
+
+.spinner-icon {
+  animation: spinner-rotate var(--product-motion-duration-loop) linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner-icon {
+    animation: none;
+  }
+}

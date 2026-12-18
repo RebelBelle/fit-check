@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { scaffold } from './scaffold-component.mjs';
+import { renderComponent, scaffold } from './scaffold-component.mjs';
 
 const contract = {
   schemaVersion: 2,
@@ -76,4 +76,17 @@ test('never overwrites an existing file', async () => {
   } finally {
     await rm(folder, { recursive: true, force: true });
   }
+});
+
+test('scaffolds a component with no defaults or slots', () => {
+  const stub = renderComponent({
+    ...contract,
+    props: [],
+    slots: [],
+    variants: [],
+  });
+  expect(stub).toContain(
+    'export function StatusBadge(_props: StatusBadgeProps)',
+  );
+  expect(stub).not.toContain('ReactNode');
 });

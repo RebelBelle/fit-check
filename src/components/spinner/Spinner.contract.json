@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "name": "Spinner",
+  "purpose": "Shows that content or a region is loading, with a rotating indicator and a spoken name.",
+  "useInstead": [
+    "Use Button or Button Icon with loading when an action waits on its result."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "size",
+      "description": "Selects the spinner size, from the icon size scale.",
+      "required": false,
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md"
+    },
+    {
+      "name": "label",
+      "description": "Accessible name that says what is loading.",
+      "required": false,
+      "type": "string",
+      "default": "Loading"
+    },
+    {
+      "name": "icon",
+      "description": "SVG icon component that rotates, in place of the default LoaderCircle, such as another loader icon from the project's icon library.",
+      "required": false,
+      "type": {
+        "component": true
+      }
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Rotates continuously while rendered; render it only while the wait lasts.",
+    "With reduced motion preferred, the rotation stops and the indicator stays visible."
+  ],
+  "layout": [
+    "Renders inline at the selected icon size: small, medium (default), or large.",
+    "Color inherits from surrounding text through currentColor."
+  ],
+  "a11y": [
+    {
+      "id": "named-status",
+      "label": "Named Status",
+      "claim": "Renders a role=status region holding an icon exposed as role=img with the label as its name, so the loading state is not conveyed by motion alone.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/spinner/Spinner.test.tsx › Spinner conformance › is a status region named Loading by default"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "The rotation is removed under prefers-reduced-motion: reduce.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-13", "A11Y-14"],
+  "tokens": ["motion.duration.loop"],
+  "composition": [
+    "Spinner uses Icon for its indicator.",
+    "Button and Button Icon show a Spinner while loading, hidden from assistive technology because aria-busy and the label already convey the state."
+  ],
+  "rules": [
+    "Sizes follow the icon size scale, not the control height scale.",
+    "The props list is selected; className and standard span attributes are forwarded.",
+    "JSON instances leave out icon, because a component function cannot be stored in JSON; they use the default icon.",
+    "Give a label that names what is loading when the area holds more than one thing.",
+    "Do not put a Spinner inside a Button; use the Button's loading prop."
+  ]
+}

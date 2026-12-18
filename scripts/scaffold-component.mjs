@@ -49,16 +49,20 @@ export function renderComponent(contract) {
   const dataAttributes = defaulted
     .filter((prop) => variants.has(prop.name))
     .map((prop) => `data-${kebab(prop.name)}={${prop.name}}`);
-  return `import type { ReactNode } from 'react';
-import './${name}.scss';
+  const type = propsType(contract);
+  // With nothing to destructure, the props stay unused until they are wired.
+  const signature = params.length
+    ? `{ ${params.join(', ')} }: ${name}Props`
+    : `_props: ${name}Props`;
+  return `${/\bReactNode\b/.test(type) ? "import type { ReactNode } from 'react';\n" : ''}import './${name}.scss';
 
 export type ${name}Props = {
-${propsType(contract)}
+${type}
 };
 
 // Scaffolded from ${name}.contract.json: replace the placeholder markup with
 // the native element the component needs, then wire the remaining props.
-export function ${name}(${params.length ? `{ ${params.join(', ')} }` : ''}: ${name}Props) {
+${params.length ? '' : '// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Remove once the props are wired.\n'}export function ${name}(${signature}) {
   return (
     <div className="${prefix}"${dataAttributes.length ? ` ${dataAttributes.join(' ')}` : ''}>
       ${slots.map((slot) => `{${slot}}`).join('\n      ')}
