@@ -158,7 +158,7 @@ test('contract claims declare how they are verified', async () => {
 
 test('contracts that need an accessible name require their label or legend', async () => {
   // These take their name from other content: text, a person's name, or a heading.
-  const namedByContent = ['Avatar', 'Button', 'Dialog'];
+  const namedByContent = ['Avatar', 'Button', 'Dialog', 'Link'];
 
   for (const { source, contract } of await loadContracts()) {
     if (!contract.requirements?.includes('A11Y-02')) continue;

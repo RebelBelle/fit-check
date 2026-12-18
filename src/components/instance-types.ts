@@ -14,6 +14,7 @@ export type ComponentInstance =
   | FormInstance
   | GridInstance
   | InputInstance
+  | LinkInstance
   | RadioGroupInstance
   | SelectInstance
   | SwitchInstance
@@ -229,6 +230,12 @@ export type InputInstance = {
     className?: string;
   };
   slots: { label: string; hint?: string; error?: string };
+};
+
+export type LinkInstance = {
+  component: 'link';
+  props: { href: string };
+  slots: { children: string };
 };
 
 export type RadioGroupInstance = {

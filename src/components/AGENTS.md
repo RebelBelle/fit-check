@@ -178,6 +178,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Fields submitted together                  | Form               | none                                  | `actions`                            |
 | Related content not submitted              | Card               | `orientation`                         | `title`                              |
 | Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
+| Go to another page or destination          | Link               | none                                  | `href`                               |
 | Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
@@ -196,6 +197,7 @@ When two components fit, use the lighter one.
 | Both fit                              | Use           | Why                                       |
 | ------------------------------------- | ------------- | ----------------------------------------- |
 | Tooltip or Dialog                     | Tooltip       | Does not block the page                   |
+| Button or Link, to go somewhere       | Link          | Navigates; Button acts                    |
 | Alert or Dialog                       | Alert         | Does not block the page                   |
 | Field `error` or Alert, for one field | Field `error` | Sits next to the field                    |
 | Field `hint` or Tooltip               | `hint`        | Always visible, no interaction            |
@@ -227,6 +229,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Signal                                                           | Use              |
 | ---------------------------------------------------------------- | ---------------- |
 | `<div onClick>` or `<a>` with no `href`                          | Button           |
+| `<a href>`, or a button that only changes the page location      | Link             |
 | `<button>` that holds only an `<svg>`                            | Button Icon      |
 | Copy such as Delete, Remove, Discard                             | Button `danger`  |
 | `window.confirm(`                                                | Dialog `confirm` |
@@ -254,7 +257,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 1. Loading: Spinner is planned. Skeleton, progress, and wait-time thresholds are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
-3. Navigation: Link is planned. Button and Tabs already point to it.
+3. Navigation: Link covers single links. Breadcrumbs and navigation menus are still undecided.
 4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
 5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
@@ -279,6 +282,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Grid           | `src/components/grid/Grid.contract.json`                    | Arranges content in responsive columns with consistent gaps and item alignment.                                      |
 | Icon           | `src/components/icon/Icon.contract.json`                    | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                       |
 | Input          | `src/components/input/Input.contract.json`                  | Provides a labeled native input with optional hint and error content.                                                |
+| Link           | `src/components/link/Link.contract.json`                    | Navigates to another page or destination with a native anchor.                                                       |
 | Radio Group    | `src/components/radio-group/RadioGroup.contract.json`       | Collects one selection from a labeled set of radio options.                                                          |
 | Select         | `src/components/select/Select.contract.json`                | Provides a labeled native choice field with optional hint and error content.                                         |
 | Switch         | `src/components/switch/Switch.contract.json`                | Toggles a setting on or off using a labeled native checkbox with switch semantics.                                   |

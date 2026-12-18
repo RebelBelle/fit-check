@@ -25,6 +25,7 @@ All initial components are implemented:
 - Dialog (native `<dialog>`)
 - Dropdown
 - Input
+- Link
 - Radio Group
 - Select
 - Switch
@@ -36,7 +37,6 @@ Continue refining components as needed, following established token, accessibili
 
 Planned next, in priority order:
 
-- Link: native `<a>` for navigation, the alternative Button and Tabs point to.
 - Spinner: standalone loading indicator, reusing Button's loading spinner. Wait-time thresholds stay open.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED

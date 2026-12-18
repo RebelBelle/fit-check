@@ -12,6 +12,7 @@ import flexContractData from './flex/Flex.contract.json';
 import formContractData from './form/Form.contract.json';
 import gridContractData from './grid/Grid.contract.json';
 import inputContractData from './input/Input.contract.json';
+import linkContractData from './link/Link.contract.json';
 import radioGroupContractData from './radio-group/RadioGroup.contract.json';
 import selectContractData from './select/Select.contract.json';
 import switchContractData from './switch/Switch.contract.json';
@@ -37,6 +38,7 @@ export const instanceContracts = {
   form: validateComponentContract(formContractData),
   grid: validateComponentContract(gridContractData),
   input: validateComponentContract(inputContractData),
+  link: validateComponentContract(linkContractData),
   radioGroup: validateComponentContract(radioGroupContractData),
   select: validateComponentContract(selectContractData),
   switch: validateComponentContract(switchContractData),

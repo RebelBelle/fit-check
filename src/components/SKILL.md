@@ -911,6 +911,54 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, 
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
 
+### Link
+
+Source: `src/components/link/Link.contract.json`\
+Purpose: Navigates to another page or destination with a native anchor.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- `href` (string; required) — Destination URL the link navigates to.
+
+Slots:
+
+- `children` (required; text; multiple) — The link text, which names the destination.
+
+Behavior:
+
+- Uses native anchor navigation, including opening in a new tab from the browser's own controls.
+- Hover changes the text color; the underline stays in every state.
+
+Accessibility:
+
+- Native Anchor: Renders a native a element with an href, so it is focusable and Enter follows it. Meets `A11Y-01`; verified by test `src/components/link/Link.test.tsx › Link conformance › renders a native anchor with its href`.
+- Accessible Name: Takes its accessible name from its visible text. Meets `A11Y-02`; verified by test `src/components/link/Link.test.tsx › Link conformance › takes its accessible name from its visible text`.
+- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Text Contrast: The link color and hover color meet 4.5:1 against the surface in every theme, and the underline keeps links distinguishable without color. Meets `A11Y-04`; verified by manual check.
+
+Composition:
+
+Rules:
+
+- Link has no variants and no size prop.
+- The props list is selected; className and standard anchor attributes are forwarded.
+- Write link text in Title Case and name the destination, not "click here".
+
+States: `default`, `hover`, `focusVisible`
+
+Layout:
+
+- Renders inline and inherits the surrounding font size and weight, so it sits inside running text.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `link.foreground`, `link.hover`, `control.focus-width`, `control.focus`
+
 ### Radio Group
 
 Source: `src/components/radio-group/RadioGroup.contract.json`\

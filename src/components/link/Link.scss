@@ -1,0 +1,17 @@
+.link {
+  // The underline stays in every state, so a link never relies on color alone.
+  color: var(--product-link-foreground);
+  text-decoration: underline;
+
+  &:hover,
+  &.is-hovered {
+    color: var(--product-link-hover);
+  }
+
+  &:focus-visible,
+  &.is-focused {
+    outline: var(--product-control-focus-width) solid
+      var(--product-control-focus);
+    outline-offset: var(--product-control-focus-width);
+  }
+}
