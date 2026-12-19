@@ -71,7 +71,6 @@ function RadioExample({ theme }: { theme: ProductTheme }) {
 
 const radioExample: ExampleModule = {
   title: radioGroupContract.name,
-  group: 'Form',
   description: radioGroupContract.purpose,
   stateCoverage: contractStateCoverage(radioGroupContract, playground),
   Example: RadioExample,

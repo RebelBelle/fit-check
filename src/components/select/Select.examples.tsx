@@ -66,7 +66,6 @@ function SelectExample({ theme }: { theme: ProductTheme }) {
 
 const selectExample: ExampleModule = {
   title: selectContract.name,
-  group: 'Form',
   description: selectContract.purpose,
   stateCoverage: contractStateCoverage(selectContract, playground),
   Example: SelectExample,

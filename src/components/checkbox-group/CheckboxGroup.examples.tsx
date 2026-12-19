@@ -75,7 +75,6 @@ function CheckboxGroupExample({ theme }: { theme: ProductTheme }) {
 
 const checkboxGroupExample: ExampleModule = {
   title: checkboxGroupContract.name,
-  group: 'Form',
   description: checkboxGroupContract.purpose,
   stateCoverage: contractStateCoverage(checkboxGroupContract, playground),
   Example: CheckboxGroupExample,

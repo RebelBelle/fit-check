@@ -63,7 +63,6 @@ function InputExample({ theme }: { theme: ProductTheme }) {
 
 const inputExample: ExampleModule = {
   title: inputContract.name,
-  group: 'Form',
   description: inputContract.purpose,
   stateCoverage: contractStateCoverage(inputContract, playground),
   Example: InputExample,
