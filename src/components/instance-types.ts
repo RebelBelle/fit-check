@@ -3,6 +3,7 @@
 export type ComponentInstance =
   | AlertInstance
   | AvatarInstance
+  | BadgeInstance
   | ButtonInstance
   | ButtonIconInstance
   | CardInstance
@@ -18,6 +19,7 @@ export type ComponentInstance =
   | RadioGroupInstance
   | SelectInstance
   | SpinnerInstance
+  | StatusIndicatorInstance
   | SwitchInstance
   | TabsInstance
   | TextareaInstance
@@ -42,6 +44,12 @@ export type AvatarInstance = {
     size?: 'sm' | 'md' | 'lg';
   };
   slots: Record<string, never>;
+};
+
+export type BadgeInstance = {
+  component: 'badge';
+  props: { variant?: 'neutral' | 'accent' | 'outline' };
+  slots: { children: string };
 };
 
 export type ButtonInstance = {
@@ -284,6 +292,12 @@ export type SpinnerInstance = {
   component: 'spinner';
   props: { size?: 'sm' | 'md' | 'lg'; label?: string };
   slots: Record<string, never>;
+};
+
+export type StatusIndicatorInstance = {
+  component: 'statusIndicator';
+  props: { variant?: 'info' | 'success' | 'warning' | 'error' };
+  slots: { children: string };
 };
 
 export type SwitchInstance = {

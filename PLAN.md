@@ -12,9 +12,9 @@
 - Navigation groups: Components holds collapsible groups (Layout, Actions, Forms, Feedback and Status, Navigation, Data Display) listed once in `src/docs/types.ts`, in the Mantine model. All start collapsed, an opened group is remembered, the current page opens its group, and search opens every matching group. Only Components shows a page count. Sections can later become top tabs without regrouping.
 - SCSS styling architecture.
 
-## 2. Component Library — COMPLETED
+## 2. Component Library
 
-All initial components are implemented:
+All initial components are implemented (completed):
 
 - Alert
 - Avatar
@@ -36,6 +36,13 @@ All initial components are implemented:
 - Tooltip
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
+
+Next components, from the gaps in the Open Questions of `requirements/selection.md`, in this order:
+
+1. Badge / Tag / Chip: Badge (color labels) and Status Indicator (status dot and label) first; Chip (selectable or removable labels) later, beside Combobox.
+2. Combobox: searchable long lists. Today Select and Dropdown are the closest.
+3. Toast or Banner: status messages outside the inline Alert.
+4. Skeleton or Progress: loading states beyond Spinner.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED
 

@@ -1,0 +1,32 @@
+{
+  "status-indicator": {
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "info": {
+      "dot": {
+        "$type": "color",
+        "$value": "{info}"
+      }
+    },
+    "success": {
+      "dot": {
+        "$type": "color",
+        "$value": "{success}"
+      }
+    },
+    "warning": {
+      "dot": {
+        "$type": "color",
+        "$value": "{warning}"
+      }
+    },
+    "error": {
+      "dot": {
+        "$type": "color",
+        "$value": "{danger}"
+      }
+    }
+  }
+}

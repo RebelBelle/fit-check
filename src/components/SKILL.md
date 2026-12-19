@@ -137,6 +137,54 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-12`, `A11Y-13`, `A11Y-14`, 
 
 Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
+### Badge
+
+Source: `src/components/badge/Badge.contract.json`\
+Purpose: Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes.
+Props coverage: `selected`
+
+Variants:
+
+- `variant`: neutral | accent | outline (default: `neutral`)
+
+Props:
+
+- `variant` (enum: neutral | accent | outline; optional; default: "neutral") — Selects the pill style: gray fill, accent fill, or a gray outline.
+
+Slots:
+
+- `children` (required; text; multiple) — The label, one or two words.
+
+Behavior:
+
+- Renders the label in a tinted pill.
+- Is not interactive: it has no click, focus, selected, or dismiss behavior.
+
+Accessibility:
+
+- Label Contrast: The label meets 4.5:1 against the pill background, for every variant, in every theme. Meets `A11Y-04`; verified by manual check.
+- Label Text: Write the label in sentence case, one or two words, with no terminal period. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Badge can sit in a Card title, a heading, or beside a table cell value.
+
+Rules:
+
+- Badge has no size prop, no icon prop, and no dismiss action.
+- Badge never states a status; status labels use Status Indicator.
+- A selectable or removable label is a Chip, which is planned and does not exist yet.
+- The props list is selected; className and standard span attributes are forwarded.
+
+Layout:
+
+- Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.
+- Neutral is a gray pill, accent is tinted with the theme's brand color, and outline has a gray border and no fill, for a quieter label on busy surfaces.
+
+Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `control.border-width`
+
 ### Button
 
 Source: `src/components/button/Button.contract.json`\
@@ -1195,6 +1243,55 @@ Layout:
 Requirements: `A11Y-13`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `motion.duration.loop`
+
+### Status Indicator
+
+Source: `src/components/status-indicator/StatusIndicator.contract.json`\
+Purpose: Shows the status of an item as a colored dot and a short label.
+Props coverage: `selected`
+
+Variants:
+
+- `variant`: info | success | warning | error (default: `info`)
+
+Props:
+
+- `variant` (enum: info | success | warning | error; optional; default: "info") — Selects the status the dot shows.
+
+Slots:
+
+- `children` (required; text; multiple) — The status label, one or two words.
+
+Behavior:
+
+- Renders a colored dot, then the label.
+- Is not interactive and is not a live region; it does not announce changes.
+
+Accessibility:
+
+- Label Carries Meaning: The dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue. Meets `A11Y-14`; verified by test `src/components/status-indicator/StatusIndicator.test.tsx › Status Indicator conformance › hides the dot and keeps the label as text`.
+- Dot Contrast: Every variant dot meets 3:1 against the surface background in every theme. Meets `A11Y-05`; verified by manual check.
+- Label Text: Write the label in sentence case, one or two words, with no terminal period. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Status Indicator uses Icon for its dot.
+- It can sit in a table cell, a Card, or beside a heading.
+
+Rules:
+
+- Status Indicator has no size prop, no neutral variant, and no dismiss action.
+- Use Alert, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.
+- The props list is selected; className and standard span attributes are forwarded.
+
+Layout:
+
+- Renders inline at the surrounding text size, with no background or border, so it reads as text in a table cell, beside a Button, or beside a Badge.
+- The dot shows the variant; the label stays in the default text color.
+
+Requirements: `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `status-indicator.foreground`, `status-indicator.info.dot`, `status-indicator.success.dot`, `status-indicator.warning.dot`, `status-indicator.error.dot`
 
 ### Switch
 

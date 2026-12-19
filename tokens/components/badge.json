@@ -1,0 +1,46 @@
+{
+  "badge": {
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{control.sm.font-size}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{control.gap}"
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{control.min-target-size}"
+    },
+    "neutral": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.hover}"
+      }
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.accent-ink}"
+      }
+    },
+    "outline": {
+      "border": {
+        "$type": "color",
+        "$value": "{border.strong}"
+      }
+    }
+  }
+}

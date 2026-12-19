@@ -2,6 +2,7 @@
 import { createElement, type ComponentProps } from 'react';
 import { Alert } from './alert';
 import { Avatar } from './avatar';
+import { Badge } from './badge';
 import { Button, ButtonIcon } from './button';
 import { Card } from './card';
 import { Checkbox } from './checkbox';
@@ -17,6 +18,7 @@ import { Radio } from './radio';
 import { RadioGroup } from './radio-group';
 import { Select } from './select';
 import { Spinner } from './spinner';
+import { StatusIndicator } from './status-indicator';
 import { Switch } from './switch';
 import { Tabs } from './tabs';
 import { Textarea } from './textarea';
@@ -29,6 +31,8 @@ export const generatedReactRenderers = {
     createElement(Alert, props as unknown as ComponentProps<typeof Alert>),
   avatar: (props) =>
     createElement(Avatar, props as unknown as ComponentProps<typeof Avatar>),
+  badge: (props) =>
+    createElement(Badge, props as unknown as ComponentProps<typeof Badge>),
   button: (props) =>
     createElement(Button, props as unknown as ComponentProps<typeof Button>),
   buttonIcon: (props) =>
@@ -76,6 +80,11 @@ export const generatedReactRenderers = {
     createElement(Select, props as unknown as ComponentProps<typeof Select>),
   spinner: (props) =>
     createElement(Spinner, props as unknown as ComponentProps<typeof Spinner>),
+  statusIndicator: (props) =>
+    createElement(
+      StatusIndicator,
+      props as unknown as ComponentProps<typeof StatusIndicator>,
+    ),
   switch: (props) =>
     createElement(Switch, props as unknown as ComponentProps<typeof Switch>),
   tabs: (props) =>

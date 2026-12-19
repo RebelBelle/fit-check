@@ -65,10 +65,10 @@ export const componentGroups: readonly {
   },
   {
     label: 'Feedback and Status',
-    titles: ['Alert', 'Dialog', 'Spinner', 'Tooltip'],
+    titles: ['Alert', 'Dialog', 'Spinner', 'Status Indicator', 'Tooltip'],
   },
   { label: 'Navigation', titles: ['Tabs'] },
-  { label: 'Data Display', titles: ['Avatar', 'Card', 'Icon'] },
+  { label: 'Data Display', titles: ['Avatar', 'Badge', 'Card', 'Icon'] },
 ];
 
 export const componentGroupOf = (title: string) =>

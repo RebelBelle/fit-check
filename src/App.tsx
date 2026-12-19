@@ -495,8 +495,8 @@ function App() {
                       Accessibility
                     </div>
                     <p className="spec-intro">
-                      How {activeContract?.name} meets each accessibility rule,
-                      and how it is checked.
+                      How <strong>{activeContract?.name}</strong> meets each
+                      accessibility rule, and how it is checked.
                     </p>
                     <dl className="spec-sheet">
                       {accessibilityClaims.map((claim) => (

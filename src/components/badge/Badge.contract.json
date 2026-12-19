@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "name": "Badge",
+  "purpose": "Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes.",
+  "useInstead": [
+    "Use Status Indicator when the label states a status.",
+    "Use Alert for a message that needs a sentence.",
+    "Use Button or Link when people can act on the label."
+  ],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["neutral", "accent", "outline"],
+      "default": "neutral"
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The label, one or two words.",
+      "required": true,
+      "contentType": "text"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "variant",
+      "description": "Selects the pill style: gray fill, accent fill, or a gray outline.",
+      "required": false,
+      "type": {
+        "enum": ["neutral", "accent", "outline"]
+      },
+      "default": "neutral"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Renders the label in a tinted pill.",
+    "Is not interactive: it has no click, focus, selected, or dismiss behavior."
+  ],
+  "layout": [
+    "Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.",
+    "Neutral is a gray pill, accent is tinted with the theme's brand color, and outline has a gray border and no fill, for a quieter label on busy surfaces."
+  ],
+  "a11y": [
+    {
+      "id": "label-contrast",
+      "label": "Label Contrast",
+      "claim": "The label meets 4.5:1 against the pill background, for every variant, in every theme.",
+      "meets": ["A11Y-04"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "label-text",
+      "label": "Label Text",
+      "claim": "Write the label in sentence case, one or two words, with no terminal period.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-04", "A11Y-17"],
+  "tokens": [
+    "badge.foreground",
+    "badge.radius",
+    "badge.font-size",
+    "badge.padding-inline",
+    "badge.min-height",
+    "badge.neutral.background",
+    "badge.accent.background",
+    "badge.accent.foreground",
+    "badge.outline.border",
+    "control.border-width"
+  ],
+  "composition": [
+    "Badge can sit in a Card title, a heading, or beside a table cell value."
+  ],
+  "rules": [
+    "Badge has no size prop, no icon prop, and no dismiss action.",
+    "Badge never states a status; status labels use Status Indicator.",
+    "A selectable or removable label is a Chip, which is planned and does not exist yet.",
+    "The props list is selected; className and standard span attributes are forwarded."
+  ]
+}

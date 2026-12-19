@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "name": "Status Indicator",
+  "purpose": "Shows the status of an item as a colored dot and a short label.",
+  "useInstead": [
+    "Use Badge for a label that adds color without a status.",
+    "Use Alert for a status message that needs a sentence.",
+    "Use Spinner while something is loading."
+  ],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["info", "success", "warning", "error"],
+      "default": "info"
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The status label, one or two words.",
+      "required": true,
+      "contentType": "text"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "variant",
+      "description": "Selects the status the dot shows.",
+      "required": false,
+      "type": {
+        "enum": ["info", "success", "warning", "error"]
+      },
+      "default": "info"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Renders a colored dot, then the label.",
+    "Is not interactive and is not a live region; it does not announce changes."
+  ],
+  "layout": [
+    "Renders inline at the surrounding text size, with no background or border, so it reads as text in a table cell, beside a Button, or beside a Badge.",
+    "The dot shows the variant; the label stays in the default text color."
+  ],
+  "a11y": [
+    {
+      "id": "label-carries-meaning",
+      "label": "Label Carries Meaning",
+      "claim": "The dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/status-indicator/StatusIndicator.test.tsx \u203a Status Indicator conformance \u203a hides the dot and keeps the label as text"
+      }
+    },
+    {
+      "id": "dot-contrast",
+      "label": "Dot Contrast",
+      "claim": "Every variant dot meets 3:1 against the surface background in every theme.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "label-text",
+      "label": "Label Text",
+      "claim": "Write the label in sentence case, one or two words, with no terminal period.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-05", "A11Y-14", "A11Y-17"],
+  "tokens": [
+    "status-indicator.foreground",
+    "status-indicator.info.dot",
+    "status-indicator.success.dot",
+    "status-indicator.warning.dot",
+    "status-indicator.error.dot"
+  ],
+  "composition": [
+    "Status Indicator uses Icon for its dot.",
+    "It can sit in a table cell, a Card, or beside a heading."
+  ],
+  "rules": [
+    "Status Indicator has no size prop, no neutral variant, and no dismiss action.",
+    "Use Alert, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.",
+    "The props list is selected; className and standard span attributes are forwarded."
+  ]
+}

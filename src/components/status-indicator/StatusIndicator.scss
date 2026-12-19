@@ -1,0 +1,28 @@
+.status-indicator {
+  --status-indicator-dot: var(--product-status-indicator-info-dot);
+
+  align-items: center;
+  color: var(--product-status-indicator-foreground);
+  display: inline-flex;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &-success {
+    --status-indicator-dot: var(--product-status-indicator-success-dot);
+  }
+
+  &-warning {
+    --status-indicator-dot: var(--product-status-indicator-warning-dot);
+  }
+
+  &-error {
+    --status-indicator-dot: var(--product-status-indicator-error-dot);
+  }
+
+  &-dot {
+    color: var(--status-indicator-dot);
+    fill: currentcolor;
+    flex: none;
+    stroke: none;
+  }
+}
