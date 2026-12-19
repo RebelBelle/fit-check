@@ -145,11 +145,11 @@ Props coverage: `selected`
 
 Variants:
 
-- `variant`: neutral | info | success | warning | error (default: `neutral`)
+- `variant`: neutral | accent | info | success | warning | error (default: `neutral`)
 
 Props:
 
-- `variant` (enum: neutral | info | success | warning | error; optional; default: "neutral") — Selects the tone of the dot before the label.
+- `variant` (enum: neutral | accent | info | success | warning | error; optional; default: "neutral") — Selects the tone: a gray or accent pill, or a status dot before the label.
 
 Slots:
 
@@ -157,18 +157,18 @@ Slots:
 
 Behavior:
 
-- Renders a colored dot, then the label.
+- Renders the label; the info, success, warning, and error variants add a colored dot before it.
 - Is not interactive: it has no click, focus, selected, or dismiss behavior.
 
 Accessibility:
 
-- Label Carries Meaning: The dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue. Meets `A11Y-14`; verified by test `src/components/badge/Badge.test.tsx › Badge conformance › hides the dot and keeps the label as text`.
-- Label Contrast: The label meets 4.5:1 against the badge background in every theme. Meets `A11Y-04`; verified by manual check.
+- Label Carries Meaning: The status dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue. Meets `A11Y-14`; verified by test `src/components/badge/Badge.test.tsx › Badge conformance › hides the dot and keeps the label as text`.
+- Label Contrast: The label meets 4.5:1 against the badge background, for every variant, in every theme. Meets `A11Y-04`; verified by manual check.
 - Label Text: Write the label in sentence case, one or two words, with no terminal period. Meets `A11Y-17`; verified by manual check.
 
 Composition:
 
-- Badge uses Icon for its dot.
+- Badge uses Icon for its status dot.
 - Badge can sit in a Card title or beside a table cell value.
 
 Rules:
@@ -180,11 +180,11 @@ Rules:
 Layout:
 
 - Renders inline as a pill at the small control font size and sits on the text line.
-- The dot shows the variant; the label stays in the default text color.
+- Neutral is a gray pill and accent a brand-tinted pill, for labels such as New or Beta that add color without a status. Status variants keep the default background and show the status with the dot.
 
 Requirements: `A11Y-04`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `badge.background`, `badge.foreground`, `badge.border`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.neutral.dot`, `badge.info.dot`, `badge.success.dot`, `badge.warning.dot`, `badge.error.dot`, `control.border-width`
+Tokens: `badge.background`, `badge.foreground`, `badge.border`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.info.dot`, `badge.success.dot`, `badge.warning.dot`, `badge.error.dot`, `control.border-width`
 
 ### Button
 

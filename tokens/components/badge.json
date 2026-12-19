@@ -1,15 +1,68 @@
 {
   "badge": {
-    "background": { "$type": "color", "$value": "{surface.default}" },
-    "foreground": { "$type": "color", "$value": "{text.default}" },
-    "border": { "$type": "color", "$value": "{border.default}" },
-    "radius": { "$type": "dimension", "$value": "{radius.full}" },
-    "font-size": { "$type": "dimension", "$value": "{control.sm.font-size}" },
-    "padding-inline": { "$type": "dimension", "$value": "{control.gap}" },
-    "neutral": { "dot": { "$type": "color", "$value": "{text.muted}" } },
-    "info": { "dot": { "$type": "color", "$value": "{info}" } },
-    "success": { "dot": { "$type": "color", "$value": "{success}" } },
-    "warning": { "dot": { "$type": "color", "$value": "{warning}" } },
-    "error": { "dot": { "$type": "color", "$value": "{danger}" } }
+    "background": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{control.sm.font-size}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{control.gap}"
+    },
+    "neutral": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.hover}"
+      }
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.accent-ink}"
+      }
+    },
+    "info": {
+      "dot": {
+        "$type": "color",
+        "$value": "{info}"
+      }
+    },
+    "success": {
+      "dot": {
+        "$type": "color",
+        "$value": "{success}"
+      }
+    },
+    "warning": {
+      "dot": {
+        "$type": "color",
+        "$value": "{warning}"
+      }
+    },
+    "error": {
+      "dot": {
+        "$type": "color",
+        "$value": "{danger}"
+      }
+    }
   }
 }

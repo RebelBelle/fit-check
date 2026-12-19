@@ -20,6 +20,13 @@ describe('Badge conformance', () => {
     expect(badge.textContent).toBe('Active');
   });
 
+  it('shows no dot on the neutral and accent pills', () => {
+    expect(render(<Badge>Draft</Badge>).querySelector('svg')).toBeNull();
+    expect(
+      render(<Badge variant="accent">New</Badge>).querySelector('svg'),
+    ).toBeNull();
+  });
+
   it('is a non-interactive span with the neutral variant by default', () => {
     const badge = render(<Badge>Draft</Badge>);
     expect(badge.tagName).toBe('SPAN');

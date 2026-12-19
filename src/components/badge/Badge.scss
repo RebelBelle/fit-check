@@ -1,16 +1,30 @@
 .badge {
-  --badge-dot: var(--product-badge-neutral-dot);
+  --badge-background: var(--product-badge-background);
+  --badge-border: var(--product-badge-border);
+  --badge-foreground: var(--product-badge-foreground);
 
   align-items: center;
-  background: var(--product-badge-background);
-  border: var(--product-control-border-width) solid var(--product-badge-border);
+  background: var(--badge-background);
+  border: var(--product-control-border-width) solid var(--badge-border);
   border-radius: var(--product-badge-radius);
-  color: var(--product-badge-foreground);
+  color: var(--badge-foreground);
   display: inline-flex;
   font-size: var(--product-badge-font-size);
   padding-inline: var(--product-badge-padding-inline);
   vertical-align: middle;
   white-space: nowrap;
+
+  // Tinted pills: the border takes the fill so every variant has one size.
+  &-neutral {
+    --badge-background: var(--product-badge-neutral-background);
+    --badge-border: var(--product-badge-neutral-background);
+  }
+
+  &-accent {
+    --badge-background: var(--product-badge-accent-background);
+    --badge-border: var(--product-badge-accent-background);
+    --badge-foreground: var(--product-badge-accent-foreground);
+  }
 
   &-info {
     --badge-dot: var(--product-badge-info-dot);

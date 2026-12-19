@@ -15,6 +15,7 @@ const badgeContract = validateComponentContract(badgeContractData);
 // Label per variant, used by both the preview and the code sample.
 const labels: Record<BadgeVariant, string> = {
   neutral: 'Draft',
+  accent: 'New',
   info: 'In review',
   success: 'Active',
   warning: 'Expiring soon',

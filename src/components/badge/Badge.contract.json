@@ -3,13 +3,14 @@
   "name": "Badge",
   "purpose": "Shows a short, read-only label for a status or category beside the content it describes.",
   "useInstead": [
+    "Use a status variant, not accent, when the label states a status.",
     "Use Alert for a status message that needs a sentence.",
     "Use Button or Link when people can act on the label."
   ],
   "variants": [
     {
       "prop": "variant",
-      "values": ["neutral", "info", "success", "warning", "error"],
+      "values": ["neutral", "accent", "info", "success", "warning", "error"],
       "default": "neutral"
     }
   ],
@@ -25,38 +26,38 @@
   "props": [
     {
       "name": "variant",
-      "description": "Selects the tone of the dot before the label.",
+      "description": "Selects the tone: a gray or accent pill, or a status dot before the label.",
       "required": false,
       "type": {
-        "enum": ["neutral", "info", "success", "warning", "error"]
+        "enum": ["neutral", "accent", "info", "success", "warning", "error"]
       },
       "default": "neutral"
     }
   ],
   "states": [],
   "behaviour": [
-    "Renders a colored dot, then the label.",
+    "Renders the label; the info, success, warning, and error variants add a colored dot before it.",
     "Is not interactive: it has no click, focus, selected, or dismiss behavior."
   ],
   "layout": [
     "Renders inline as a pill at the small control font size and sits on the text line.",
-    "The dot shows the variant; the label stays in the default text color."
+    "Neutral is a gray pill and accent a brand-tinted pill, for labels such as New or Beta that add color without a status. Status variants keep the default background and show the status with the dot."
   ],
   "a11y": [
     {
       "id": "label-carries-meaning",
       "label": "Label Carries Meaning",
-      "claim": "The dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue.",
+      "claim": "The status dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue.",
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "test",
-        "ref": "src/components/badge/Badge.test.tsx › Badge conformance › hides the dot and keeps the label as text"
+        "ref": "src/components/badge/Badge.test.tsx \u203a Badge conformance \u203a hides the dot and keeps the label as text"
       }
     },
     {
       "id": "label-contrast",
       "label": "Label Contrast",
-      "claim": "The label meets 4.5:1 against the badge background in every theme.",
+      "claim": "The label meets 4.5:1 against the badge background, for every variant, in every theme.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "manual"
@@ -80,7 +81,9 @@
     "badge.radius",
     "badge.font-size",
     "badge.padding-inline",
-    "badge.neutral.dot",
+    "badge.neutral.background",
+    "badge.accent.background",
+    "badge.accent.foreground",
     "badge.info.dot",
     "badge.success.dot",
     "badge.warning.dot",
@@ -88,7 +91,7 @@
     "control.border-width"
   ],
   "composition": [
-    "Badge uses Icon for its dot.",
+    "Badge uses Icon for its status dot.",
     "Badge can sit in a Card title or beside a table cell value."
   ],
   "rules": [
