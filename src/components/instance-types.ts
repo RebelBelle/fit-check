@@ -3,6 +3,7 @@
 export type ComponentInstance =
   | AlertInstance
   | AvatarInstance
+  | BadgeInstance
   | ButtonInstance
   | ButtonIconInstance
   | CardInstance
@@ -42,6 +43,12 @@ export type AvatarInstance = {
     size?: 'sm' | 'md' | 'lg';
   };
   slots: Record<string, never>;
+};
+
+export type BadgeInstance = {
+  component: 'badge';
+  props: { variant?: 'neutral' | 'info' | 'success' | 'warning' | 'error' };
+  slots: { children: string };
 };
 
 export type ButtonInstance = {

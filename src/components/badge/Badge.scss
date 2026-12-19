@@ -1,0 +1,37 @@
+.badge {
+  --badge-dot: var(--product-badge-neutral-dot);
+
+  align-items: center;
+  background: var(--product-badge-background);
+  border: var(--product-control-border-width) solid var(--product-badge-border);
+  border-radius: var(--product-badge-radius);
+  color: var(--product-badge-foreground);
+  display: inline-flex;
+  font-size: var(--product-badge-font-size);
+  padding-inline: var(--product-badge-padding-inline);
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &-info {
+    --badge-dot: var(--product-badge-info-dot);
+  }
+
+  &-success {
+    --badge-dot: var(--product-badge-success-dot);
+  }
+
+  &-warning {
+    --badge-dot: var(--product-badge-warning-dot);
+  }
+
+  &-error {
+    --badge-dot: var(--product-badge-error-dot);
+  }
+
+  &-dot {
+    color: var(--badge-dot);
+    fill: currentcolor;
+    flex: none;
+    stroke: none;
+  }
+}

@@ -7,7 +7,8 @@ import { defineConfig, type Plugin } from 'vite';
 function rebuildTokensOnChange(): Plugin {
   return {
     name: 'fit-check-rebuild-tokens',
-    apply: 'serve',
+    apply: (_config, { command, mode }) =>
+      command === 'serve' && mode !== 'test',
     configureServer(server) {
       const { logger } = server.config;
       const rebuild = () =>

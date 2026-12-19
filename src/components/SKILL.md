@@ -137,6 +137,55 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-12`, `A11Y-13`, `A11Y-14`, 
 
 Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
+### Badge
+
+Source: `src/components/badge/Badge.contract.json`\
+Purpose: Shows a short, read-only label for a status or category beside the content it describes.
+Props coverage: `selected`
+
+Variants:
+
+- `variant`: neutral | info | success | warning | error (default: `neutral`)
+
+Props:
+
+- `variant` (enum: neutral | info | success | warning | error; optional; default: "neutral") — Selects the tone of the dot before the label.
+
+Slots:
+
+- `children` (required; text; multiple) — The label, one or two words.
+
+Behavior:
+
+- Renders a colored dot, then the label.
+- Is not interactive: it has no click, focus, selected, or dismiss behavior.
+
+Accessibility:
+
+- Label Carries Meaning: The dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue. Meets `A11Y-14`; verified by test `src/components/badge/Badge.test.tsx › Badge conformance › hides the dot and keeps the label as text`.
+- Label Contrast: The label meets 4.5:1 against the badge background in every theme. Meets `A11Y-04`; verified by manual check.
+- Label Text: Write the label in sentence case, one or two words, with no terminal period. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Badge uses Icon for its dot.
+- Badge can sit in a Card title or beside a table cell value.
+
+Rules:
+
+- Badge has no size prop, no icon prop, and no dismiss action.
+- A selectable or removable label is a Chip, which is planned and does not exist yet.
+- The props list is selected; className and standard span attributes are forwarded.
+
+Layout:
+
+- Renders inline as a pill at the small control font size and sits on the text line.
+- The dot shows the variant; the label stays in the default text color.
+
+Requirements: `A11Y-04`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `badge.background`, `badge.foreground`, `badge.border`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.neutral.dot`, `badge.info.dot`, `badge.success.dot`, `badge.warning.dot`, `badge.error.dot`, `control.border-width`
+
 ### Button
 
 Source: `src/components/button/Button.contract.json`\

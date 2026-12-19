@@ -274,6 +274,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | -------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Alert          | `src/components/alert/Alert.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                     |
 | Avatar         | `src/components/avatar/Avatar.contract.json`                | Represents a person or entity with a profile image, initials, or a placeholder.                                      |
+| Badge          | `src/components/badge/Badge.contract.json`                  | Shows a short, read-only label for a status or category beside the content it describes.                             |
 | Button         | `src/components/button/Button.contract.json`                | Triggers an action in the current interface.                                                                         |
 | Button Icon    | `src/components/button/ButtonIcon.contract.json`            | Triggers an action through an icon-only native button with a required accessible label.                              |
 | Card           | `src/components/card/Card.contract.json`                    | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions. |
