@@ -1,0 +1,23 @@
+.breadcrumb-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--product-control-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb-item {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--product-control-gap);
+}
+
+.breadcrumb-separator {
+  color: var(--product-text-muted);
+}
+
+.breadcrumb-current {
+  color: var(--product-text-default);
+}

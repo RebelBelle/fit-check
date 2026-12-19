@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "name": "Breadcrumb",
+  "purpose": "Shows where the current page sits in the site hierarchy, with links to each parent page.",
+  "useInstead": [
+    "Use Link for a single link to another page.",
+    "Use Tabs to switch between sections of one page."
+  ],
+  "variants": [],
+  "slots": [
+    {
+      "name": "items",
+      "description": "Ordered pages from the top level to the current page.",
+      "required": true,
+      "contentType": "component",
+      "components": [
+        {
+          "key": "breadcrumbItem",
+          "name": "Breadcrumb item",
+          "props": [
+            {
+              "name": "href",
+              "description": "Destination URL of a parent page. The last item is the current page and ignores it.",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "The page name.",
+              "required": true,
+              "contentType": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "label",
+      "description": "Names the navigation landmark for assistive technology.",
+      "required": false,
+      "type": "string",
+      "default": "Breadcrumb"
+    }
+  ],
+  "states": [],
+  "behaviour": [
+    "Every item before the last renders as a Link to its href.",
+    "The last item is the current page: plain text with aria-current=\"page\", not a link.",
+    "A decorative chevron separates the items."
+  ],
+  "layout": [
+    "Renders the items in one row that wraps onto more lines when space runs out.",
+    "Inherits the surrounding font size, like Link."
+  ],
+  "a11y": [
+    {
+      "id": "navigation-landmark",
+      "label": "Navigation Landmark",
+      "claim": "Renders a nav element named by the label prop, holding an ordered list of the items.",
+      "meets": ["A11Y-01", "A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › renders a named nav with an ordered list"
+      }
+    },
+    {
+      "id": "current-page",
+      "label": "Current Page",
+      "claim": "Marks the last item with aria-current=\"page\" and renders it as text, so it is announced as the current page and is not a link to itself.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › links parent pages and marks the current page"
+      }
+    },
+    {
+      "id": "decorative-separators",
+      "label": "Decorative Separators",
+      "claim": "The chevron separators are hidden from assistive technology, so only the page names are read.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › hides the separators from assistive technology"
+      }
+    },
+    {
+      "id": "text-contrast",
+      "label": "Text Contrast",
+      "claim": "The current page text meets 4.5:1 against the surface in every theme; the links use Link's colors.",
+      "meets": ["A11Y-04"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-01", "A11Y-02", "A11Y-04", "A11Y-14"],
+  "tokens": ["text.default", "text.muted", "control.gap"],
+  "composition": [
+    "Breadcrumb renders parent pages with Link, which owns their hover and focus states.",
+    "Breadcrumb uses Icon for the separators."
+  ],
+  "rules": [
+    "Breadcrumb has no variants and no size prop.",
+    "The props list is selected; className is forwarded to the nav element.",
+    "The required items slot lists pages in order; every item but the last needs an href.",
+    "Write page names in Title Case, matching each page's heading.",
+    "The contract does not define collapsing long trails; every item is shown."
+  ]
+}

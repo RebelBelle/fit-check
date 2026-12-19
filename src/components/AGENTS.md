@@ -261,7 +261,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
-3. Navigation: Link covers single links. Breadcrumbs and navigation menus are still undecided.
+3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
 4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
 5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
@@ -275,6 +275,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Alert            | `src/components/alert/Alert.contract.json`                      | Shows an inline status message that stays on the page until the content changes.                                       |
 | Avatar           | `src/components/avatar/Avatar.contract.json`                    | Represents a person or entity with a profile image, initials, or a placeholder.                                        |
 | Badge            | `src/components/badge/Badge.contract.json`                      | Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes. |
+| Breadcrumb       | `src/components/breadcrumb/Breadcrumb.contract.json`            | Shows where the current page sits in the site hierarchy, with links to each parent page.                               |
 | Button           | `src/components/button/Button.contract.json`                    | Triggers an action in the current interface.                                                                           |
 | Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action through an icon-only native button with a required accessible label.                                |
 | Card             | `src/components/card/Card.contract.json`                        | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.   |

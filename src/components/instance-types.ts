@@ -4,6 +4,7 @@ export type ComponentInstance =
   | AlertInstance
   | AvatarInstance
   | BadgeInstance
+  | BreadcrumbInstance
   | ButtonInstance
   | ButtonIconInstance
   | CardInstance
@@ -50,6 +51,15 @@ export type BadgeInstance = {
   component: 'badge';
   props: { variant?: 'neutral' | 'accent' | 'outline' };
   slots: { children: string };
+};
+
+export type BreadcrumbInstance = {
+  component: 'breadcrumb';
+  props: { label?: string };
+  slots: {
+    items:
+      BreadcrumbBreadcrumbItemInstance | BreadcrumbBreadcrumbItemInstance[];
+  };
 };
 
 export type ButtonInstance = {
@@ -345,6 +355,12 @@ export type TooltipInstance = {
     open?: boolean;
   };
   slots: { children: ComponentInstance };
+};
+
+export type BreadcrumbBreadcrumbItemInstance = {
+  component: 'breadcrumbItem';
+  props: { href?: string };
+  slots: { label: string };
 };
 
 export type CheckboxGroupCheckboxInstance = {

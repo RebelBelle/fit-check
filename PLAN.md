@@ -18,6 +18,7 @@ All initial components are implemented (completed):
 
 - Alert
 - Avatar
+- Breadcrumb
 - Button
 - Button (icon-only)
 - Card

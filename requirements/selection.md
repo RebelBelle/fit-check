@@ -119,7 +119,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
-3. Navigation: Link covers single links. Breadcrumbs and navigation menus are still undecided.
+3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
 4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
 5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.

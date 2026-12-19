@@ -185,6 +185,64 @@ Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components
 
 Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `control.border-width`
 
+### Breadcrumb
+
+Source: `src/components/breadcrumb/Breadcrumb.contract.json`\
+Purpose: Shows where the current page sits in the site hierarchy, with links to each parent page.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- `label` (string; optional; default: "Breadcrumb") — Names the navigation landmark for assistive technology.
+
+Slots:
+
+- `items` (required; component; multiple) — Ordered pages from the top level to the current page.
+  - **Breadcrumb item** (key `breadcrumbItem`)
+    Props:
+    - `href` (string; optional) — Destination URL of a parent page. The last item is the current page and ignores it.
+      Slots:
+    - `label` (required; text) — The page name.
+
+Behavior:
+
+- Every item before the last renders as a Link to its href.
+- The last item is the current page: plain text with aria-current="page", not a link.
+- A decorative chevron separates the items.
+
+Accessibility:
+
+- Navigation Landmark: Renders a nav element named by the label prop, holding an ordered list of the items. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › renders a named nav with an ordered list`.
+- Current Page: Marks the last item with aria-current="page" and renders it as text, so it is announced as the current page and is not a link to itself. Meets `A11Y-01`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › links parent pages and marks the current page`.
+- Decorative Separators: The chevron separators are hidden from assistive technology, so only the page names are read. Meets `A11Y-14`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › hides the separators from assistive technology`.
+- Text Contrast: The current page text meets 4.5:1 against the surface in every theme; the links use Link's colors. Meets `A11Y-04`; verified by manual check.
+
+Composition:
+
+- Breadcrumb renders parent pages with Link, which owns their hover and focus states.
+- Breadcrumb uses Icon for the separators.
+
+Rules:
+
+- Breadcrumb has no variants and no size prop.
+- The props list is selected; className is forwarded to the nav element.
+- The required items slot lists pages in order; every item but the last needs an href.
+- Write page names in Title Case, matching each page's heading.
+- The contract does not define collapsing long trails; every item is shown.
+
+Layout:
+
+- Renders the items in one row that wraps onto more lines when space runs out.
+- Inherits the surrounding font size, like Link.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `text.default`, `text.muted`, `control.gap`
+
 ### Button
 
 Source: `src/components/button/Button.contract.json`\

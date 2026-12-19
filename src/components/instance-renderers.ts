@@ -3,6 +3,7 @@ import { createElement, type ComponentProps } from 'react';
 import { Alert } from './alert';
 import { Avatar } from './avatar';
 import { Badge } from './badge';
+import { Breadcrumb } from './breadcrumb';
 import { Button, ButtonIcon } from './button';
 import { Card } from './card';
 import { Checkbox } from './checkbox';
@@ -33,6 +34,11 @@ export const generatedReactRenderers = {
     createElement(Avatar, props as unknown as ComponentProps<typeof Avatar>),
   badge: (props) =>
     createElement(Badge, props as unknown as ComponentProps<typeof Badge>),
+  breadcrumb: (props) =>
+    createElement(
+      Breadcrumb,
+      props as unknown as ComponentProps<typeof Breadcrumb>,
+    ),
   button: (props) =>
     createElement(Button, props as unknown as ComponentProps<typeof Button>),
   buttonIcon: (props) =>
