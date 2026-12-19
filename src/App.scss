@@ -1000,8 +1000,10 @@ p {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  isolation: isolate;
   min-height: 0;
   overflow-y: auto;
+  position: relative;
 
   @include app-focus-ring-room;
 }
@@ -1124,9 +1126,30 @@ p {
     color var(--app-motion-duration-fast) ease;
 }
 
+// The page link hover fill: one shape that slides between links, placed by
+// DocumentationNavigation
+.nav-hover {
+  background: var(--app-color-selected);
+  border-radius: var(--app-radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+
+  &-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: var(--app-motion-duration-medium);
+    transition-property:
+      opacity, inset-block-start, inset-inline-start, block-size, inline-size;
+    transition-timing-function: var(--app-motion-easing-out);
+  }
+}
+
 .nav-link {
   &:hover {
-    background: var(--app-color-selected);
     color: var(--app-color-ink);
   }
 
@@ -1526,6 +1549,19 @@ p {
   text-align: center;
 }
 
+// A section title with an optional action, such as Play Motion, on the right.
+.section-header {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-4);
+  justify-content: space-between;
+  margin-bottom: var(--app-space-4);
+
+  .section-kicker {
+    margin-bottom: 0;
+  }
+}
+
 .section-kicker {
   color: var(--app-color-ink-muted);
   display: block;
@@ -1577,8 +1613,14 @@ p {
 .spec-value {
   margin: 0;
 
+  // Full width shows more claims at once; only XL screens cap the line length
   p {
     margin: 0;
+    max-inline-size: none;
+
+    @media (width >= 1440px) {
+      max-inline-size: var(--app-prose-max-inline-size);
+    }
   }
 }
 
@@ -1818,7 +1860,7 @@ p {
 }
 
 .token-track {
-  background: var(--app-color-surface-hover);
+  background: var(--app-color-border);
   block-size: 0.75rem;
   border-radius: var(--app-radius-full);
   display: block;
@@ -1838,6 +1880,19 @@ p {
 @media (prefers-reduced-motion: no-preference) {
   .token-dot {
     transition-property: inset-inline-start;
+  }
+
+  // Duration and easing come inline from the offset token's motion
+  .token-dot-enter {
+    animation-fill-mode: both;
+    animation-name: app-token-enter;
+  }
+}
+
+@keyframes app-token-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--app-motion-demo-offset);
   }
 }
 

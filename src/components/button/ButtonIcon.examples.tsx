@@ -25,8 +25,7 @@ const tooltipPlacements = Object.fromEntries(
   ]),
 );
 
-// Every type previews as an inline field action, so each label and icon says
-// what that type does to the field.
+// Each type gets an icon and label that say what it does.
 const types: Record<string, { label: string; icon: LucideIcon; name: string }> =
   {
     button: { label: 'Copy', icon: Copy, name: 'Copy' },
@@ -47,7 +46,6 @@ const playground: ContractPlaygroundOptions = {
 function ButtonIconExample({ theme }: { theme: ProductTheme }) {
   // Tracks which type produced the message, so switching types clears it.
   const [status, setStatus] = useState<{ type: string; text: string }>();
-  const report = (type: string, text: string) => setStatus({ type, text });
 
   return (
     <ContractPlayground
@@ -56,43 +54,45 @@ function ButtonIconExample({ theme }: { theme: ProductTheme }) {
       theme={theme}
       layout="centered"
       {...playground}
-      render={(props) => (
-        <form
-          onReset={() => report('reset', 'Name reset to its starting value')}
-          onSubmit={(event) => {
-            event.preventDefault();
-            const name = new FormData(event.currentTarget).get('name');
-            report('submit', `Saved “${String(name)}”`);
-          }}>
-          <Flex direction="column" gap="sm">
-            <Flex alignItems="end" gap="sm">
+      render={(props) => {
+        const button = (
+          <ButtonIcon {...props}>
+            <Icon icon={typeOf(props).icon} />
+          </ButtonIcon>
+        );
+        // Submit and reset only act on a form, so those types preview inside
+        // one and report what the button did.
+        return props.type === 'button' ? (
+          button
+        ) : (
+          <form
+            onReset={() =>
+              setStatus({
+                type: 'reset',
+                text: 'Name reset to its starting value',
+              })
+            }
+            onSubmit={(event) => {
+              event.preventDefault();
+              const name = new FormData(event.currentTarget).get('name');
+              setStatus({ type: 'submit', text: `Saved “${String(name)}”` });
+            }}>
+            <Flex alignItems="start" direction="column" gap="md">
               <Input
                 defaultValue={startingName}
+                hint={
+                  status && status.type === props.type
+                    ? status.text
+                    : `Edit the name, then select ${props.label}`
+                }
                 label="Project Name"
                 name="name"
               />
-              <ButtonIcon
-                {...props}
-                // A plain button acts without submitting or resetting the form.
-                onClick={(event) => {
-                  if (props.type !== 'button') return;
-                  const name = new FormData(event.currentTarget.form!).get(
-                    'name',
-                  );
-                  void navigator.clipboard?.writeText(String(name));
-                  report('button', `Copied “${String(name)}”`);
-                }}>
-                <Icon icon={typeOf(props).icon} />
-              </ButtonIcon>
+              {button}
             </Flex>
-            <div role="status">
-              {status && status.type === props.type
-                ? status.text
-                : `Edit the name, then select ${props.label}`}
-            </div>
-          </Flex>
-        </form>
-      )}>
+          </form>
+        );
+      }}>
       {(values) => `<Icon icon={${typeOf(values).name}} />`}
     </ContractPlayground>
   );
