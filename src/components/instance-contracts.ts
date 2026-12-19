@@ -2,6 +2,7 @@
 import alertContractData from './alert/Alert.contract.json';
 import avatarContractData from './avatar/Avatar.contract.json';
 import badgeContractData from './badge/Badge.contract.json';
+import breadcrumbContractData from './breadcrumb/Breadcrumb.contract.json';
 import buttonContractData from './button/Button.contract.json';
 import buttonIconContractData from './button/ButtonIcon.contract.json';
 import cardContractData from './card/Card.contract.json';
@@ -31,6 +32,7 @@ export const instanceContracts = {
   alert: validateComponentContract(alertContractData),
   avatar: validateComponentContract(avatarContractData),
   badge: validateComponentContract(badgeContractData),
+  breadcrumb: validateComponentContract(breadcrumbContractData),
   button: validateComponentContract(buttonContractData),
   buttonIcon: validateComponentContract(buttonIconContractData),
   card: validateComponentContract(cardContractData),
