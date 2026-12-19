@@ -1,3 +1,5 @@
+@use '../../../tokens/build/breakpoints' as *;
+
 .layout-grid {
   display: grid;
   gap: var(--product-layout-gap-md);
@@ -12,13 +14,13 @@
   }
 }
 
-@media (width >= 48rem) {
+@media (width >= $product-breakpoint-tablet) {
   .layout-grid {
     grid-template-columns: var(--layout-grid-template-tablet);
   }
 }
 
-@media (width >= 64rem) {
+@media (width >= $product-breakpoint-desktop) {
   .layout-grid {
     grid-template-columns: var(--layout-grid-template-desktop);
   }

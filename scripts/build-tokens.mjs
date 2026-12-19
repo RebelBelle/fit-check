@@ -2,7 +2,7 @@
 // are emitted; foundation values resolve into them.
 import StyleDictionary from 'style-dictionary';
 import { fileHeader } from 'style-dictionary/utils';
-import { globSync, readFileSync, rmSync } from 'node:fs';
+import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const themes = globSync('tokens/themes/*.json')
   .map((file) => file.slice(file.lastIndexOf('/') + 1, -'.json'.length))
@@ -288,8 +288,10 @@ for (const theme of themes) {
           {
             destination: `${theme}.css`,
             format: 'css/variables-with-sources',
+            // Breakpoints build as Sass only, below
             filter: (token) =>
-              token.filePath === 'tokens/semantic.json' ||
+              (token.filePath === 'tokens/semantic.json' &&
+                token.path[0] !== 'breakpoint') ||
               token.filePath.includes('/components/'),
             options: {
               outputReferences: false,
@@ -315,4 +317,21 @@ for (const file of globSync('tokens/build/*.css')) {
   const theme = file.slice(file.lastIndexOf('/') + 1, -'.css'.length);
   if (!themes.includes(theme)) rmSync(file);
 }
+// Media queries can't read CSS variables, so breakpoints also build as Sass
+// variables. They must be literal values: a theme can't change a media query.
+const breakpoints = Object.entries(
+  JSON.parse(readFileSync('tokens/semantic.json', 'utf8')).breakpoint,
+)
+  .filter(([name]) => !name.startsWith('$'))
+  .map(([name, token]) => {
+    const { value, unit } = token.$value;
+    if (typeof value !== 'number') {
+      throw new Error(`breakpoint.${name} must be a literal dimension`);
+    }
+    return `$product-breakpoint-${name}: ${value}${unit};`;
+  });
+writeFileSync(
+  'tokens/build/breakpoints.scss',
+  `// Do not edit directly, this file was auto-generated.\n\n${breakpoints.join('\n')}\n`,
+);
 console.log(`Built themes: ${themes.join(', ')}`);
