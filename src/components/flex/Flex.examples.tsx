@@ -35,7 +35,6 @@ function FlexExample({ theme }: { theme: ProductTheme }) {
 }
 
 const flexExample: ExampleModule = {
-  category: 'layout',
   title: flexContract.name,
   description: flexContract.purpose,
   Example: FlexExample,

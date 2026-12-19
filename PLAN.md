@@ -8,7 +8,8 @@
 - Three-tier token architecture and token build pipeline.
 - Dynamic theme discovery and theme switching.
 - Assemble the component reference page: custom documentation shell, navigation, playground and example registration.
-- Navigation search: filters Foundations, Primitives, and Components by name as you type, stays pinned to the top of the sidebar, and opens with `/`.
+- Navigation search: filters Foundations and Components by page or group name as you type, stays pinned to the top of the sidebar, and opens with `/`.
+- Navigation groups: Components holds collapsible groups (Layout, Actions, Forms, Feedback and Status, Navigation, Data Display) listed once in `src/docs/types.ts`, in the Mantine model. All start collapsed, an opened group is remembered, the current page opens its group, and search opens every matching group. Only Components shows a page count. Sections can later become top tabs without regrouping.
 - SCSS styling architecture.
 
 ## 2. Component Library — COMPLETED

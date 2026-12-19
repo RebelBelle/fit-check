@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import { execFile } from 'node:child_process';
 import { defineConfig, type Plugin } from 'vite';
@@ -37,6 +38,8 @@ function rebuildTokensOnChange(): Plugin {
 export default defineConfig({
   plugins: [react(), rebuildTokensOnChange()],
   server: { port: 5177, strictPort: true },
+  // A cached transform of a test file can miss newly added components
+  test: { fsModuleCache: false },
   build: {
     // Component and docs SCSS imports are combined into this stable app stylesheet.
     rollupOptions: {

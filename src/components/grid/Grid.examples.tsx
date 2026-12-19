@@ -44,7 +44,6 @@ function GridExample({ theme }: { theme: ProductTheme }) {
 }
 
 const gridExample: ExampleModule = {
-  category: 'layout',
   title: gridContract.name,
   description: gridContract.purpose,
   Example: GridExample,
