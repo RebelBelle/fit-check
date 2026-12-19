@@ -198,7 +198,7 @@ Variants:
 Props:
 
 - `label` (string; optional; default: "Breadcrumb") — Names the navigation landmark for assistive technology.
-- `separator` (enum: chevron | slash; optional; default: "chevron") — Selects the decorative mark between items: a chevron or a slash.
+- `separator` (enum: chevron | slash; optional; default: "chevron") — Selects the decorative mark between items: a chevron icon or a slash character.
 
 Slots:
 
@@ -225,7 +225,7 @@ Accessibility:
 Composition:
 
 - Breadcrumb renders parent pages with Link, which owns their hover and focus states.
-- Breadcrumb uses Icon for the separators.
+- Breadcrumb uses Icon for the chevron separator; the slash is a text character.
 
 Rules:
 

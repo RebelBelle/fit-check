@@ -41,22 +41,24 @@ describe('Breadcrumb conformance', () => {
   });
 
   it('hides the separators from assistive technology', () => {
-    const nav = render(<Breadcrumb items={items} />);
-    const separators = [...nav.querySelectorAll('svg')];
-    expect(separators).toHaveLength(2);
-    separators.forEach((svg) =>
-      expect(svg.getAttribute('aria-hidden')).toBe('true'),
-    );
-    expect(nav.textContent).toBe('ProjectsFit CheckProject Settings');
+    for (const separator of ['chevron', 'slash'] as const) {
+      const nav = render(<Breadcrumb items={items} separator={separator} />);
+      const marks = [...nav.querySelectorAll('.breadcrumb-separator')];
+      expect(marks).toHaveLength(2);
+      marks.forEach((mark) =>
+        expect(mark.getAttribute('aria-hidden')).toBe('true'),
+      );
+    }
   });
 
-  it('draws a chevron by default or a slash', () => {
+  it('draws a chevron by default or a slash character', () => {
     const chevron = render(<Breadcrumb items={items} />);
     expect(chevron.querySelector('svg')?.classList).toContain(
       'lucide-chevron-right',
     );
     const slash = render(<Breadcrumb items={items} separator="slash" />);
     expect(slash.getAttribute('data-separator')).toBe('slash');
-    expect(slash.querySelector('svg')?.classList).toContain('lucide-slash');
+    expect(slash.querySelector('svg')).toBeNull();
+    expect(slash.querySelector('.breadcrumb-separator')?.textContent).toBe('/');
   });
 });

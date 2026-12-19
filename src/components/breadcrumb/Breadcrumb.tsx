@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import { ChevronRight, Slash } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Icon } from '../icon';
 import { Link } from '../link';
 import './Breadcrumb.scss';
@@ -13,12 +13,10 @@ export type BreadcrumbItem = {
 
 export type BreadcrumbSeparator = 'chevron' | 'slash';
 
-const separatorIcons = { chevron: ChevronRight, slash: Slash };
-
 export type BreadcrumbProps = HTMLAttributes<HTMLElement> & {
   /** Names the navigation landmark for assistive technology. */
   label?: string;
-  /** Selects the decorative mark between items: a chevron or a slash. */
+  /** Selects the decorative mark between items: a chevron icon or a slash character. */
   separator?: BreadcrumbSeparator;
   /** Ordered pages from the top level to the current page. */
   items: readonly BreadcrumbItem[];
@@ -44,11 +42,17 @@ export function Breadcrumb({
             {index < last ? (
               <>
                 <Link href={item.href ?? ''}>{item.label}</Link>
-                <Icon
-                  className="breadcrumb-separator"
-                  icon={separatorIcons[separator]}
-                  size="sm"
-                />
+                {separator === 'slash' ? (
+                  <span className="breadcrumb-separator" aria-hidden="true">
+                    /
+                  </span>
+                ) : (
+                  <Icon
+                    className="breadcrumb-separator"
+                    icon={ChevronRight}
+                    size="sm"
+                  />
+                )}
               </>
             ) : (
               <span className="breadcrumb-current" aria-current="page">

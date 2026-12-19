@@ -54,7 +54,7 @@
     },
     {
       "name": "separator",
-      "description": "Selects the decorative mark between items: a chevron or a slash.",
+      "description": "Selects the decorative mark between items: a chevron icon or a slash character.",
       "required": false,
       "type": {
         "enum": ["chevron", "slash"]
@@ -117,7 +117,7 @@
   "tokens": ["text.default", "text.muted", "control.gap"],
   "composition": [
     "Breadcrumb renders parent pages with Link, which owns their hover and focus states.",
-    "Breadcrumb uses Icon for the separators."
+    "Breadcrumb uses Icon for the chevron separator; the slash is a text character."
   ],
   "rules": [
     "Breadcrumb has one variant, separator, and no size prop.",
