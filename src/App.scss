@@ -1255,10 +1255,13 @@ p {
   gap: var(--app-space-2);
 }
 
+// Always as tall as the side panel toggles, so the gap to the heading is the
+// same on pages without them
 .page-intro {
   align-items: start;
   display: flex;
   justify-content: space-between;
+  min-block-size: var(--app-control-height-md);
 }
 
 .page-content {
