@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
   "name": "Badge",
-  "purpose": "Shows a short, read-only label for a status or category beside the content it describes.",
+  "purpose": "Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes.",
   "useInstead": [
-    "Use a status variant, not accent, when the label states a status.",
-    "Use Alert for a status message that needs a sentence.",
+    "Use Status Indicator when the label states a status.",
+    "Use Alert for a message that needs a sentence.",
     "Use Button or Link when people can act on the label."
   ],
   "variants": [
     {
       "prop": "variant",
-      "values": ["neutral", "accent", "info", "success", "warning", "error"],
+      "values": ["neutral", "accent"],
       "default": "neutral"
     }
   ],
@@ -26,38 +26,28 @@
   "props": [
     {
       "name": "variant",
-      "description": "Selects the tone: a gray or accent pill, or a status dot before the label.",
+      "description": "Selects the pill color: gray or the theme accent.",
       "required": false,
       "type": {
-        "enum": ["neutral", "accent", "info", "success", "warning", "error"]
+        "enum": ["neutral", "accent"]
       },
       "default": "neutral"
     }
   ],
   "states": [],
   "behaviour": [
-    "Renders the label; the info, success, warning, and error variants add a colored dot before it.",
+    "Renders the label in a tinted pill.",
     "Is not interactive: it has no click, focus, selected, or dismiss behavior."
   ],
   "layout": [
     "Renders inline as a pill at the small control font size and sits on the text line.",
-    "Neutral is a gray pill and accent a brand-tinted pill, for labels such as New or Beta that add color without a status. Status variants keep the default background and show the status with the dot."
+    "Neutral is a gray pill; accent is tinted with the theme's brand color."
   ],
   "a11y": [
     {
-      "id": "label-carries-meaning",
-      "label": "Label Carries Meaning",
-      "claim": "The status dot is decorative and hidden from assistive technology, so the label text alone conveys the status and color is never the only cue.",
-      "meets": ["A11Y-14"],
-      "verifiedBy": {
-        "type": "test",
-        "ref": "src/components/badge/Badge.test.tsx \u203a Badge conformance \u203a hides the dot and keeps the label as text"
-      }
-    },
-    {
       "id": "label-contrast",
       "label": "Label Contrast",
-      "claim": "The label meets 4.5:1 against the badge background, for every variant, in every theme.",
+      "claim": "The label meets 4.5:1 against the pill background, for both variants, in every theme.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "manual"
@@ -73,29 +63,22 @@
       }
     }
   ],
-  "requirements": ["A11Y-04", "A11Y-14", "A11Y-17"],
+  "requirements": ["A11Y-04", "A11Y-17"],
   "tokens": [
-    "badge.background",
     "badge.foreground",
-    "badge.border",
     "badge.radius",
     "badge.font-size",
     "badge.padding-inline",
     "badge.neutral.background",
     "badge.accent.background",
-    "badge.accent.foreground",
-    "badge.info.dot",
-    "badge.success.dot",
-    "badge.warning.dot",
-    "badge.error.dot",
-    "control.border-width"
+    "badge.accent.foreground"
   ],
   "composition": [
-    "Badge uses Icon for its status dot.",
-    "Badge can sit in a Card title or beside a table cell value."
+    "Badge can sit in a Card title, a heading, or beside a table cell value."
   ],
   "rules": [
     "Badge has no size prop, no icon prop, and no dismiss action.",
+    "Badge never states a status; status labels use Status Indicator.",
     "A selectable or removable label is a Chip, which is planned and does not exist yet.",
     "The props list is selected; className and standard span attributes are forwarded."
   ]

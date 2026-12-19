@@ -39,7 +39,7 @@ Continue refining components as needed, following established token, accessibili
 
 Next components, from the gaps in the Open Questions of `requirements/selection.md`, in this order:
 
-1. Badge / Tag / Chip: none exist yet.
+1. Badge / Tag / Chip: Badge (color labels) and Status Indicator (status dot and label) first; Chip (selectable or removable labels) later, beside Combobox.
 2. Combobox: searchable long lists. Today Select and Dropdown are the closest.
 3. Toast or Banner: status messages outside the inline Alert.
 4. Skeleton or Progress: loading states beyond Spinner.

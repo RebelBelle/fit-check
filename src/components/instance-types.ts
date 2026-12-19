@@ -19,6 +19,7 @@ export type ComponentInstance =
   | RadioGroupInstance
   | SelectInstance
   | SpinnerInstance
+  | StatusIndicatorInstance
   | SwitchInstance
   | TabsInstance
   | TextareaInstance
@@ -47,9 +48,7 @@ export type AvatarInstance = {
 
 export type BadgeInstance = {
   component: 'badge';
-  props: {
-    variant?: 'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'error';
-  };
+  props: { variant?: 'neutral' | 'accent' };
   slots: { children: string };
 };
 
@@ -293,6 +292,12 @@ export type SpinnerInstance = {
   component: 'spinner';
   props: { size?: 'sm' | 'md' | 'lg'; label?: string };
   slots: Record<string, never>;
+};
+
+export type StatusIndicatorInstance = {
+  component: 'statusIndicator';
+  props: { variant?: 'info' | 'success' | 'warning' | 'error' };
+  slots: { children: string };
 };
 
 export type SwitchInstance = {

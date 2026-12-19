@@ -17,6 +17,7 @@ import linkContractData from './link/Link.contract.json';
 import radioGroupContractData from './radio-group/RadioGroup.contract.json';
 import selectContractData from './select/Select.contract.json';
 import spinnerContractData from './spinner/Spinner.contract.json';
+import statusIndicatorContractData from './status-indicator/StatusIndicator.contract.json';
 import switchContractData from './switch/Switch.contract.json';
 import tabsContractData from './tabs/Tabs.contract.json';
 import textareaContractData from './textarea/Textarea.contract.json';
@@ -45,6 +46,7 @@ export const instanceContracts = {
   radioGroup: validateComponentContract(radioGroupContractData),
   select: validateComponentContract(selectContractData),
   spinner: validateComponentContract(spinnerContractData),
+  statusIndicator: validateComponentContract(statusIndicatorContractData),
   switch: validateComponentContract(switchContractData),
   tabs: validateComponentContract(tabsContractData),
   textarea: validateComponentContract(textareaContractData),
