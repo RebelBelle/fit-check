@@ -41,7 +41,6 @@ function TextareaExample({ theme }: { theme: ProductTheme }) {
 
 const textareaExample: ExampleModule = {
   title: textareaContract.name,
-  group: 'Form',
   description: textareaContract.purpose,
   stateCoverage: contractStateCoverage(textareaContract, playground),
   Example: TextareaExample,

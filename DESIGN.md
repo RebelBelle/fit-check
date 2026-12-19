@@ -48,10 +48,6 @@ typography:
     fontFamily: 'Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '0.8125rem'
     fontWeight: 600
-  label-strong:
-    fontFamily: 'Archivo Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
-    fontSize: '0.8125rem'
-    fontWeight: 700
   eyebrow:
     fontFamily: 'DM Mono, monospace'
     fontSize: '0.8125rem'
@@ -110,7 +106,7 @@ components:
   segment-active:
     backgroundColor: '{colors.chalk}'
     textColor: '{colors.charcoal}'
-    typography: '{typography.label-strong}'
+    typography: '{typography.label-selected}'
   nav-link:
     textColor: '{colors.ash}'
     typography: '{typography.label}'
@@ -123,6 +119,12 @@ components:
     width: '3rem'
   toggle-on:
     backgroundColor: '{colors.charcoal}'
+  nav-parent:
+    textColor: '{colors.charcoal}'
+    typography: '{typography.label-selected}'
+    rounded: '{rounded.sm}'
+    padding: '0.5rem'
+    height: '2.125rem'
   nav-link-active:
     backgroundColor: '{colors.mist}'
     textColor: '{colors.charcoal}'
@@ -195,7 +197,7 @@ Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text,
 - Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.
 - Inverted Graphite header and code panels; Oat sidebar with a Mist active item.
 - Near-square corners and soft warm shadows.
-- Albert Sans headings, Archivo interface text, DM Mono for eyebrows and code.
+- Albert Sans headings, Archivo interface text, DM Mono for eyebrows, counts and code.
 
 ## Colors
 
@@ -208,13 +210,13 @@ Eight warm, low-chroma grays, one coral and one error brick, each defined once a
 ### Neutral
 
 - **Chalk**: panels, buttons, fields, the selected segment, and marks on an accent fill.
-- **Mist**: the page, hover fills, segmented and toggle tracks, and the sidebar's active item.
+- **Mist**: the page, hover fills, segmented and toggle tracks, and the sidebar's active item and link hover.
 - **Oat**: the sidebar, hairline borders, and the Selected fill for menus, chips and pressed buttons. Text on Graphite.
 - **Stone**: control outlines, the focus edge and text selection. Secondary text and outlines on Graphite.
-- **Ash**: Ink Muted, the one secondary text role: body copy, nav links, labels, placeholders, icons and meta.
+- **Ash**: Ink Muted, the one secondary text role: body copy, page links, labels, placeholders, icons and meta.
 - **Iron**: hover, raised and selected states in the header, and header and code panel borders.
 - **Graphite**: the header, code panels and the theme menu.
-- **Charcoal**: Ink (headings and primary text) and the accent (toggle on, check badge, active-page dot, focus halo).
+- **Charcoal**: Ink (headings, sidebar parents and primary text) and the accent (toggle on, check badge, active-page dot, focus halo).
 
 The header remaps the same roles onto Graphite (Surface to Graphite, raised and selected to Iron, Ink to Oat, Ink Muted to Stone), so header controls need no extra rules.
 
@@ -245,23 +247,23 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 ### Hierarchy
 
 - **Display**: the page title, one per page.
-- **Page Description**: the light one-line paragraph under every page title, capped at 60% width above 900px.
+- **Page Description**: the light one-line paragraph under every page title, full width on most screens and capped at 60% from 1440px.
 - **Title**: panel and section titles.
 - **Body** and **Body Strong**: descriptions and notes in Ink Muted, capped at 60% width; semibold for list-row titles.
-- **Label**, **Label Selected**, **Label Strong**: regular for nav, buttons, chips and meta; semibold for the current selection; bold for legends, the selected segment and the active tab.
-- **Eyebrow**: sidebar group names and uppercase section kickers.
-- **Count**: numbers beside sidebar groups, the only text below 0.8125rem. Counts beside a label ("Must · 9") use the interface font after an Ink Muted middle dot.
+- **Label**, **Label Selected**: regular for page links, buttons, chips and meta; semibold for the current selection, control legends and sidebar parents.
+- **Eyebrow**: uppercase section kickers and the row labels of the Accessibility list.
+- **Count**: the page total beside Components in the sidebar, with token values and key hints the only text below 0.8125rem. Counts beside a label ("Must · 9") use the interface font after an Ink Muted middle dot.
 - **Code**: code panels.
 
 ### Named Rules
 
-**The Comfortable Reading Rule.** Most interface text is 0.8125rem (13px), the smallest size for words. Only count badges go smaller. Prefer 0.875rem for anything people read rather than scan.
+**The Comfortable Reading Rule.** Most interface text is 0.8125rem (13px), the smallest size for words. Only counts, token values and key hints go smaller. Prefer 0.875rem for anything people read rather than scan.
 
-**The Weight Means Current Rule.** Extra weight marks headings, legends and the current selection. Unselected navigation and options stay regular.
+**The Weight Means Current Rule.** Extra weight marks headings, legends, sidebar parents and the current selection. Unselected page links and options stay regular.
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Every page follows breadcrumb, title over description, then sections led by mono eyebrows.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Playgrounds and the Accessibility list respond to the main column's own width, so an open side panel stacks them too. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Every page follows breadcrumb, title over description, then sections led by mono eyebrows, with an optional small button at the end of the eyebrow row.
 
 ## Elevation & Depth
 
@@ -283,7 +285,7 @@ Near-square corners: `md` on panels and code blocks, `sm` on buttons, fields, se
 
 ## Components
 
-Snappy and layered. A state change builds in two beats: a fill grows from the center, then a mark draws into place. Only small marks, dots and thumbs overshoot; exits clear faster than entrances. Color changes use `--app-motion-duration-fast` with `ease`; presses scale to 0.96 on `--app-motion-easing-bounce`; the side panel and theme menu open over `--app-motion-duration-medium`. All transform motion sits behind `prefers-reduced-motion: no-preference`.
+Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color changes use `--app-motion-duration-fast` with `ease`; presses scale to 0.96 on `--app-motion-easing-bounce`; the side panel, theme menu and sliding nav hover run over `--app-motion-duration-medium`. All transform motion sits behind `prefers-reduced-motion: no-preference`.
 
 ### Buttons
 
@@ -297,12 +299,13 @@ Snappy and layered. A state change builds in two beats: a fill grows from the ce
 
 ### Segmented Controls and Toggles
 
-- **Segments:** a Mist tray of equal-width options in balanced rows; the selected one is a raised Chalk segment with a bold Ink label.
+- **Segments:** a Mist tray of equal-width options in balanced rows; the selected one is a raised Chalk segment with a semibold Ink label.
 - **Toggles:** the same tray as a 3rem track with one raised square-ish thumb, no On/Off text; on turns the track Charcoal. Used for every on/off playground setting.
 
 ### Navigation
 
-- **Style:** an Oat column of regular Ink Muted links under DM Mono eyebrows with plain counts.
+- **Page links:** regular Ink Muted on an Oat column; one shared Mist hover fill slides between them.
+- **Parents:** Overview, section labels and collapsible component groups in semibold Ink with no hover fill, so only page links read as rows. Groups start collapsed behind a chevron; the current page's group opens.
 - **Active:** Mist fill, Ink, semibold, a 2px Coral bar on the inline-start edge and a small Charcoal dot after the label.
 
 ### Chips
@@ -318,7 +321,7 @@ Snappy and layered. A state change builds in two beats: a fill grows from the ce
 
 - **Panels:** Surface Raised, `md` corners, Panel shadow, 1rem padding.
 - **Menus:** inherit the inverted header and grow from their trigger; the chosen option takes the Selected fill and a check badge.
-- **Tabs:** text tabs over a hairline; the active tab gets a 2px Ink underline and a bold label.
+- **Tabs:** text tabs over a hairline; the active tab gets a 2px Ink underline and a semibold label.
 - **Code panel:** Graphite, a header row with a violet mark and mono language label, DM Mono body.
 
 ## Do's and Don'ts
@@ -328,14 +331,14 @@ Snappy and layered. A state change builds in two beats: a fill grows from the ce
 - **Do** keep Coral to the logo and the active-page bar; use `--app-color-accent` for "on" marks, `--app-color-focus` for focus, and the Selected fill for selection.
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element `app-focus-ring` on `:focus-visible`, and scroll containers `app-focus-ring-room`.
-- **Do** keep bouncy motion short and behind `prefers-reduced-motion`, and build state changes in layers.
+- **Do** keep bouncy motion short and behind `prefers-reduced-motion`.
 - **Do** use `--app-*` roles, space, control-height and motion tokens in the docs shell, and keep product components on `--product-*` tokens.
 - **Do** build new docs controls from the shared button variants and field style.
 
 ### Don't:
 
 - **Don't** push the warm grays into beige or terracotta: keep shell neutrals at chroma 0.011 or less.
-- **Don't** set interface text below 0.8125rem (counts excepted) or lighter than Ink Muted.
+- **Don't** set interface text below 0.8125rem (counts, token values and key hints excepted) or lighter than Ink Muted.
 - **Don't** use Brick for anything but an invalid field's border.
 - **Don't** use neon colors or glows.
 - **Don't** set text in Coral.

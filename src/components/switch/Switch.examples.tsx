@@ -40,7 +40,6 @@ function SwitchExample({ theme }: { theme: ProductTheme }) {
 
 const switchExample: ExampleModule = {
   title: switchContract.name,
-  group: 'Form',
   description: switchContract.purpose,
   stateCoverage: contractStateCoverage(switchContract, playground),
   Example: SwitchExample,

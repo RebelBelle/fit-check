@@ -1756,7 +1756,11 @@ p {
     margin: 0;
   }
 
+  // Stacked, the sidebar sits on the Mist page, so its selected item steps
+  // back to Oat.
   .sidebar {
+    --app-color-selected: #{$app-oat};
+
     align-items: stretch;
     background: var(--app-color-page);
     border-bottom: 1px solid var(--app-color-border);
@@ -1792,8 +1796,9 @@ p {
     min-width: 0;
   }
 
+  // :not([hidden]) keeps collapsed groups closed; display would override it.
   .side-nav-list,
-  .nav-sublist {
+  .nav-sublist:not([hidden]) {
     align-items: stretch;
     display: flex;
     flex-direction: column;

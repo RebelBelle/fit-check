@@ -85,7 +85,6 @@ function FormExample({ theme }: { theme: ProductTheme }) {
 
 const formExample: ExampleModule = {
   title: formContract.name,
-  group: 'Form',
   description: formContract.purpose,
   stateCoverage: contractStateCoverage(formContract, playground),
   Example: FormExample,

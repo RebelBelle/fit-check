@@ -347,6 +347,7 @@ function App() {
   };
   // On phone the side panel stacks below the content, so bring it into view
   // when it opens or switches; otherwise the press looks like it did nothing.
+  // 640px mirrors $app-breakpoint-sm in App.scss; keep the two in step.
   useEffect(() => {
     if (!contractPanelOpen || !window.matchMedia('(width <= 640px)').matches)
       return;

@@ -28,7 +28,6 @@ export type StateCoverage = {
 export type ExampleModule = {
   title: string;
   category?: ExampleCategory;
-  group?: string;
   description: string;
   stateCoverage?: StateCoverage;
   Example?: (props: { theme: ProductTheme }) => React.JSX.Element;
