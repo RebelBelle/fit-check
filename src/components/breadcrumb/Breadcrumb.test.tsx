@@ -49,4 +49,14 @@ describe('Breadcrumb conformance', () => {
     );
     expect(nav.textContent).toBe('ProjectsFit CheckProject Settings');
   });
+
+  it('draws a chevron by default or a slash', () => {
+    const chevron = render(<Breadcrumb items={items} />);
+    expect(chevron.querySelector('svg')?.classList).toContain(
+      'lucide-chevron-right',
+    );
+    const slash = render(<Breadcrumb items={items} separator="slash" />);
+    expect(slash.getAttribute('data-separator')).toBe('slash');
+    expect(slash.querySelector('svg')?.classList).toContain('lucide-slash');
+  });
 });

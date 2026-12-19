@@ -55,7 +55,7 @@ export type BadgeInstance = {
 
 export type BreadcrumbInstance = {
   component: 'breadcrumb';
-  props: { label?: string };
+  props: { label?: string; separator?: 'chevron' | 'slash' };
   slots: {
     items:
       BreadcrumbBreadcrumbItemInstance | BreadcrumbBreadcrumbItemInstance[];

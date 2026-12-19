@@ -6,7 +6,13 @@
     "Use Link for a single link to another page.",
     "Use Tabs to switch between sections of one page."
   ],
-  "variants": [],
+  "variants": [
+    {
+      "prop": "separator",
+      "values": ["chevron", "slash"],
+      "default": "chevron"
+    }
+  ],
   "slots": [
     {
       "name": "items",
@@ -45,13 +51,22 @@
       "required": false,
       "type": "string",
       "default": "Breadcrumb"
+    },
+    {
+      "name": "separator",
+      "description": "Selects the decorative mark between items: a chevron or a slash.",
+      "required": false,
+      "type": {
+        "enum": ["chevron", "slash"]
+      },
+      "default": "chevron"
     }
   ],
   "states": [],
   "behaviour": [
     "Every item before the last renders as a Link to its href.",
     "The last item is the current page: plain text with aria-current=\"page\", not a link.",
-    "A decorative chevron separates the items."
+    "A decorative separator, a chevron or a slash, sits between the items."
   ],
   "layout": [
     "Renders the items in one row that wraps onto more lines when space runs out.",
@@ -81,7 +96,7 @@
     {
       "id": "decorative-separators",
       "label": "Decorative Separators",
-      "claim": "The chevron separators are hidden from assistive technology, so only the page names are read.",
+      "claim": "The separators are hidden from assistive technology, so only the page names are read.",
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "test",
@@ -105,7 +120,7 @@
     "Breadcrumb uses Icon for the separators."
   ],
   "rules": [
-    "Breadcrumb has no variants and no size prop.",
+    "Breadcrumb has one variant, separator, and no size prop.",
     "The props list is selected; className is forwarded to the nav element.",
     "The required items slot lists pages in order; every item but the last needs an href.",
     "Write page names in Title Case, matching each page's heading.",
