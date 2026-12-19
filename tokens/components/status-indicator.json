@@ -4,10 +4,6 @@
       "$type": "color",
       "$value": "{text.default}"
     },
-    "font-size": {
-      "$type": "dimension",
-      "$value": "{control.sm.font-size}"
-    },
     "info": {
       "dot": {
         "$type": "color",

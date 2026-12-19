@@ -179,7 +179,6 @@
   --product-link-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/link.json › link › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-link-hover: oklch(0.2600 0.0014 260.00); /* tokens/components/link.json › link › hover → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-status-indicator-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/status-indicator.json › status-indicator › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
-  --product-status-indicator-font-size: 0.75rem; /* tokens/components/status-indicator.json › status-indicator › font-size → tokens/semantic.json › control › sm › font-size → generated font-size › xs from tokens/themes/theme-1.json › font-size › base */
   --product-status-indicator-info-dot: oklch(0.5500 0.1500 250.00); /* tokens/components/status-indicator.json › status-indicator › info › dot → tokens/semantic.json › info */
   --product-status-indicator-success-dot: oklch(0.5500 0.1500 150.00); /* tokens/components/status-indicator.json › status-indicator › success › dot → tokens/semantic.json › success */
   --product-status-indicator-warning-dot: oklch(0.6000 0.1500 65.00); /* tokens/components/status-indicator.json › status-indicator › warning › dot → tokens/semantic.json › warning */

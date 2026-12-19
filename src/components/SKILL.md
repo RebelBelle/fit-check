@@ -1286,12 +1286,12 @@ Rules:
 
 Layout:
 
-- Renders inline at the small control font size, with no background or border, so it reads as text.
+- Renders inline at the surrounding text size, with no background or border, so it reads as text in a table cell, beside a Button, or beside a Badge.
 - The dot shows the variant; the label stays in the default text color.
 
 Requirements: `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `status-indicator.foreground`, `status-indicator.font-size`, `status-indicator.info.dot`, `status-indicator.success.dot`, `status-indicator.warning.dot`, `status-indicator.error.dot`
+Tokens: `status-indicator.foreground`, `status-indicator.info.dot`, `status-indicator.success.dot`, `status-indicator.warning.dot`, `status-indicator.error.dot`
 
 ### Switch
 
