@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { Play } from 'lucide-react';
+import { Play, Square } from 'lucide-react';
 import semanticTokens from '../../tokens/semantic.json';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
@@ -147,45 +147,48 @@ export function TypographyPage({ theme }: { theme: ProductTheme }) {
   );
 }
 
-function PlayButton({ onPlay }: { onPlay: () => void }) {
+function MotionButton({
+  playing,
+  onClick,
+}: {
+  playing?: boolean;
+  onClick: () => void;
+}) {
   return (
-    <button className="btn btn-sm" onClick={onPlay} type="button">
-      <Play aria-hidden="true" />
-      Play Motion
+    <button className="btn btn-sm" onClick={onClick} type="button">
+      {playing ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
+      {playing ? 'Stop Motion' : 'Play Motion'}
     </button>
   );
 }
 
-// Each play sends the dot to the other end of its track
 function TrackDot({
-  plays,
+  motion,
   duration,
   easing,
 }: {
-  plays: number;
+  motion?: 'travel' | 'loop';
   duration: string;
   easing: string;
 }) {
   return (
     <span className="token-track">
       <span
-        className={`token-dot${plays % 2 ? ' token-dot-end' : ''}`}
+        className={`token-dot${motion ? ` token-dot-${motion}` : ''}`}
         style={{
-          transitionDuration: `var(${duration})`,
-          transitionTimingFunction: `var(${easing})`,
+          animationDuration: duration,
+          animationTimingFunction: easing,
         }}
       />
     </span>
   );
 }
 
-const motionDefaults = {
-  duration: '--product-motion-duration-medium',
-  easing: '--product-motion-easing-spring',
-};
+const spring = 'var(--product-motion-easing-spring)';
 
 export function MotionPage({ theme }: { theme: ProductTheme }) {
-  const [durationPlays, setDurationPlays] = useState(0);
+  // Duration includes a loop, so its button toggles; easing replays
+  const [playing, setPlaying] = useState(false);
   const [easingPlays, setEasingPlays] = useState(0);
   const offsets = tokens.filter(
     (token) => token.path.startsWith('motion.') && token.type === 'dimension',
@@ -194,50 +197,60 @@ export function MotionPage({ theme }: { theme: ProductTheme }) {
     <ProductThemeScope theme={theme} key={theme}>
       <Section
         title="Duration"
-        action={<PlayButton onPlay={() => setDurationPlays((n) => n + 1)} />}>
+        action={
+          <MotionButton
+            onClick={() => setPlaying((value) => !value)}
+            playing={playing}
+          />
+        }>
         <ul className="token-list">
-          {ofType('duration').map((token) => (
-            <li className="token-row" key={token.path}>
-              <TokenName token={token} />
-              <TrackDot
-                duration={token.variable}
-                easing={motionDefaults.easing}
-                plays={durationPlays}
-              />
-            </li>
-          ))}
+          {ofType('duration').map((token) => {
+            const loop = token.path.endsWith('.loop');
+            return (
+              <li className="token-row" key={token.path}>
+                <TokenName token={token} />
+                <TrackDot
+                  duration={`var(${token.variable})`}
+                  easing={loop ? 'linear' : spring}
+                  motion={playing ? (loop ? 'loop' : 'travel') : undefined}
+                />
+              </li>
+            );
+          })}
         </ul>
       </Section>
       <Section
         title="Easing and Offset"
-        action={<PlayButton onPlay={() => setEasingPlays((n) => n + 1)} />}>
+        action={<MotionButton onClick={() => setEasingPlays((n) => n + 1)} />}>
         <ul className="token-list">
           {ofType('cubicBezier').map((token) => (
             <li className="token-row" key={token.path}>
               <TokenName token={token} />
               <TrackDot
-                duration="--product-motion-duration-slow"
-                easing={token.variable}
-                plays={easingPlays}
+                duration="var(--product-motion-duration-slow)"
+                easing={`var(${token.variable})`}
+                key={easingPlays}
+                motion={easingPlays ? 'travel' : undefined}
               />
             </li>
           ))}
           {offsets.map((token) => (
             <li className="token-row" key={token.path}>
               <TokenName token={token} />
-              <span className="token-track">
+              <span>
                 {/* A new key restarts the entrance on every play */}
                 <span
-                  className={`token-dot${easingPlays ? ' token-dot-enter' : ''}`}
+                  className={`token-panel${easingPlays ? ' token-panel-enter' : ''}`}
                   key={easingPlays}
                   style={
                     {
                       '--app-motion-demo-offset': `var(${token.variable})`,
-                      animationDuration: `var(${motionDefaults.duration})`,
-                      animationTimingFunction: `var(${motionDefaults.easing})`,
+                      animationDuration: 'var(--product-motion-duration-slow)',
+                      animationTimingFunction: spring,
                     } as CSSProperties
-                  }
-                />
+                  }>
+                  Fades in as it rises
+                </span>
               </span>
             </li>
           ))}

@@ -27,6 +27,14 @@ $app-font-fallback: (
   sans-serif
 );
 
+// Viewport breakpoints for media queries, and main-column widths for
+// container queries. CSS variables don't work in @media, so these are Sass
+$app-breakpoint-sm: 640px;
+$app-breakpoint-md: 900px;
+$app-breakpoint-xl: 1440px;
+$app-container-sm: 30rem;
+$app-container-md: 44rem;
+
 // Docs-shell keyboard focus: a 1px accent edge with a soft halo. The edge is
 // an outline drawn over the border, so bordered and borderless controls look
 // the same. Inset for controls that sit flush inside a clipped container.
@@ -1300,7 +1308,7 @@ p {
 
 // Stacks preview above controls when main column is too narrow
 // for both, at any viewport width or with a side panel open.
-@container (width <= 44rem) {
+@container (width <= #{$app-container-md}) {
   .playground {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1434,7 +1442,7 @@ p {
   grid-template-columns: repeat(var(--segment-columns), minmax(0, 1fr));
   padding: var(--app-space-1);
 
-  @container (width >= 30rem) {
+  @container (width >= #{$app-container-sm}) {
     grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
   }
 }
@@ -1597,7 +1605,7 @@ p {
 
   // Stacks label above value when the main column is narrow, including
   // with a side panel open.
-  @container (width <= 44rem) {
+  @container (width <= #{$app-container-md}) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1618,7 +1626,7 @@ p {
     margin: 0;
     max-inline-size: none;
 
-    @media (width >= 1440px) {
+    @media (width >= #{$app-breakpoint-xl}) {
       max-inline-size: var(--app-prose-max-inline-size);
     }
   }
@@ -1678,7 +1686,7 @@ p {
   }
 }
 
-@media (width <= 900px) {
+@media (width <= #{$app-breakpoint-md}) {
   .page-description {
     max-inline-size: unset;
   }
@@ -1704,7 +1712,7 @@ p {
   }
 }
 
-@media (width <= 640px) {
+@media (width <= #{$app-breakpoint-sm}) {
   .sidebar,
   .topbar,
   .main-content,
@@ -1877,15 +1885,36 @@ p {
   position: absolute;
 }
 
+// Motion demos run as animations, so every play starts from the same place
 @media (prefers-reduced-motion: no-preference) {
-  .token-dot {
-    transition-property: inset-inline-start;
+  .token-dot-travel,
+  .token-panel-enter {
+    animation-fill-mode: both;
   }
 
-  // Duration and easing come inline from the offset token's motion
-  .token-dot-enter {
-    animation-fill-mode: both;
+  .token-dot-travel,
+  .token-dot-loop {
+    animation-name: app-token-travel;
+  }
+
+  .token-dot-loop {
+    animation-iteration-count: infinite;
+  }
+
+  .token-panel-enter {
     animation-name: app-token-enter;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token-dot-travel {
+    inset-inline-start: calc(100% - var(--app-space-3));
+  }
+}
+
+@keyframes app-token-travel {
+  to {
+    inset-inline-start: calc(100% - var(--app-space-3));
   }
 }
 
@@ -1896,8 +1925,15 @@ p {
   }
 }
 
-.token-dot-end {
-  inset-inline-start: calc(100% - var(--app-space-3));
+.token-panel {
+  background: var(--app-color-surface-raised);
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
+  box-shadow: var(--app-shadow-panel);
+  color: var(--app-color-ink-muted);
+  display: inline-block;
+  font-size: var(--app-font-size-sm);
+  padding: var(--app-space-2) var(--app-space-3);
 }
 
 // Lift on interaction: only genuinely interactive surfaces rise on hover.
