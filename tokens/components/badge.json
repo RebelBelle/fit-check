@@ -16,6 +16,10 @@
       "$type": "dimension",
       "$value": "{control.gap}"
     },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{control.min-target-size}"
+    },
     "neutral": {
       "background": {
         "$type": "color",

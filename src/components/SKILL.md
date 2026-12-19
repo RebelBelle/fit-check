@@ -178,12 +178,12 @@ Rules:
 
 Layout:
 
-- Renders inline as a pill at the small control font size and sits on the text line.
+- Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.
 - Neutral is a gray pill; accent is tinted with the theme's brand color.
 
 Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`
+Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`
 
 ### Button
 

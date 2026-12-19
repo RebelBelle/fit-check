@@ -117,6 +117,7 @@
   --product-badge-radius: 9999px; /* tokens/components/badge.json › badge › radius → tokens/semantic.json › radius › full */
   --product-badge-font-size: 0.75rem; /* tokens/components/badge.json › badge › font-size → tokens/semantic.json › control › sm › font-size → generated font-size › xs from tokens/themes/theme-1.json › font-size › base */
   --product-badge-padding-inline: 0.5rem; /* tokens/components/badge.json › badge › padding-inline → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-1.json › space › unit */
+  --product-badge-min-height: 1.5rem; /* tokens/components/badge.json › badge › min-height → tokens/semantic.json › control › min-target-size */
   --product-badge-neutral-background: oklch(0.9700 0.0002 260.00); /* tokens/components/badge.json › badge › neutral › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-badge-accent-background: oklch(0.9700 0.0158 295.00); /* tokens/components/badge.json › badge › accent › background → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
   --product-badge-accent-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/badge.json › badge › accent › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */

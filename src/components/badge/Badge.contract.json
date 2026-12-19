@@ -40,7 +40,7 @@
     "Is not interactive: it has no click, focus, selected, or dismiss behavior."
   ],
   "layout": [
-    "Renders inline as a pill at the small control font size and sits on the text line.",
+    "Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.",
     "Neutral is a gray pill; accent is tinted with the theme's brand color."
   ],
   "a11y": [
@@ -69,6 +69,7 @@
     "badge.radius",
     "badge.font-size",
     "badge.padding-inline",
+    "badge.min-height",
     "badge.neutral.background",
     "badge.accent.background",
     "badge.accent.foreground"
