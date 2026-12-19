@@ -1594,6 +1594,11 @@ p {
 .spec-intro {
   color: var(--app-color-ink-muted);
   margin: 0 0 var(--app-space-2);
+
+  strong {
+    color: var(--app-color-ink);
+    font-weight: var(--app-font-weight-semibold);
+  }
 }
 
 .spec-sheet {
