@@ -62,7 +62,6 @@
 
 - One `*.examples.tsx` per component, colocated in its component folder and registered by glob using the filename stem.
 - Add each new component page to one group in `componentGroups` in `src/docs/types.ts`; `App.test.tsx` fails until it is listed.
-- Do not build a shared playground template until a second component example exists.
 - In component examples, define prop values once and reuse them in both the live preview and the Code sample; do not hardcode the same value in multiple places.
 
 ## UI Text
