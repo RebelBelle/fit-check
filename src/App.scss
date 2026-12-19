@@ -261,6 +261,11 @@ h3 {
   font-size: var(--app-font-size-xl);
   font-weight: var(--app-font-weight-light);
   letter-spacing: -0.01em;
+  max-inline-size: none;
+
+  @media (width >= #{$app-breakpoint-xl}) {
+    max-inline-size: var(--app-prose-max-inline-size);
+  }
 }
 
 p {
@@ -1687,10 +1692,6 @@ p {
 }
 
 @media (width <= #{$app-breakpoint-md}) {
-  .page-description {
-    max-inline-size: unset;
-  }
-
   .workbench,
   .workbench-contract-open,
   .workbench-contract-closing {
