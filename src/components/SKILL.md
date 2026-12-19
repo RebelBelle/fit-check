@@ -145,11 +145,11 @@ Props coverage: `selected`
 
 Variants:
 
-- `variant`: neutral | accent (default: `neutral`)
+- `variant`: neutral | accent | outline (default: `neutral`)
 
 Props:
 
-- `variant` (enum: neutral | accent; optional; default: "neutral") — Selects the pill color: gray or the theme accent.
+- `variant` (enum: neutral | accent | outline; optional; default: "neutral") — Selects the pill style: gray fill, accent fill, or a gray outline.
 
 Slots:
 
@@ -162,7 +162,7 @@ Behavior:
 
 Accessibility:
 
-- Label Contrast: The label meets 4.5:1 against the pill background, for both variants, in every theme. Meets `A11Y-04`; verified by manual check.
+- Label Contrast: The label meets 4.5:1 against the pill background, for every variant, in every theme. Meets `A11Y-04`; verified by manual check.
 - Label Text: Write the label in sentence case, one or two words, with no terminal period. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -179,11 +179,11 @@ Rules:
 Layout:
 
 - Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.
-- Neutral is a gray pill; accent is tinted with the theme's brand color.
+- Neutral is a gray pill, accent is tinted with the theme's brand color, and outline has a gray border and no fill, for a quieter label on busy surfaces.
 
 Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`
+Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `control.border-width`
 
 ### Button
 

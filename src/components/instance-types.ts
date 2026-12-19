@@ -48,7 +48,7 @@ export type AvatarInstance = {
 
 export type BadgeInstance = {
   component: 'badge';
-  props: { variant?: 'neutral' | 'accent' };
+  props: { variant?: 'neutral' | 'accent' | 'outline' };
   slots: { children: string };
 };
 

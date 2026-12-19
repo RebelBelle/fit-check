@@ -16,6 +16,7 @@ const badgeContract = validateComponentContract(badgeContractData);
 const labels: Record<BadgeVariant, string> = {
   neutral: 'Draft',
   accent: 'New',
+  outline: 'Author',
 };
 
 const labelFor = (values: Readonly<Record<string, unknown>>) =>

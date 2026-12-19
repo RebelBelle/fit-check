@@ -1,10 +1,10 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import './Badge.scss';
 
-export type BadgeVariant = 'neutral' | 'accent';
+export type BadgeVariant = 'neutral' | 'accent' | 'outline';
 
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  /** Selects the pill color: gray or the theme accent. */
+  /** Selects the pill style: gray fill, accent fill, or a gray outline. */
   variant?: BadgeVariant;
   /** The label, one or two words. */
   children: ReactNode;

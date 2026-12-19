@@ -35,6 +35,12 @@
         "$type": "color",
         "$value": "{action.accent-ink}"
       }
+    },
+    "outline": {
+      "border": {
+        "$type": "color",
+        "$value": "{border.strong}"
+      }
     }
   }
 }

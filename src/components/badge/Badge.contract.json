@@ -10,7 +10,7 @@
   "variants": [
     {
       "prop": "variant",
-      "values": ["neutral", "accent"],
+      "values": ["neutral", "accent", "outline"],
       "default": "neutral"
     }
   ],
@@ -26,10 +26,10 @@
   "props": [
     {
       "name": "variant",
-      "description": "Selects the pill color: gray or the theme accent.",
+      "description": "Selects the pill style: gray fill, accent fill, or a gray outline.",
       "required": false,
       "type": {
-        "enum": ["neutral", "accent"]
+        "enum": ["neutral", "accent", "outline"]
       },
       "default": "neutral"
     }
@@ -41,13 +41,13 @@
   ],
   "layout": [
     "Renders inline as a pill at the small control font size, at least the minimum target height so the label has room above and below, and sits on the text line.",
-    "Neutral is a gray pill; accent is tinted with the theme's brand color."
+    "Neutral is a gray pill, accent is tinted with the theme's brand color, and outline has a gray border and no fill, for a quieter label on busy surfaces."
   ],
   "a11y": [
     {
       "id": "label-contrast",
       "label": "Label Contrast",
-      "claim": "The label meets 4.5:1 against the pill background, for both variants, in every theme.",
+      "claim": "The label meets 4.5:1 against the pill background, for every variant, in every theme.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "manual"
@@ -72,7 +72,9 @@
     "badge.min-height",
     "badge.neutral.background",
     "badge.accent.background",
-    "badge.accent.foreground"
+    "badge.accent.foreground",
+    "badge.outline.border",
+    "control.border-width"
   ],
   "composition": [
     "Badge can sit in a Card title, a heading, or beside a table cell value."

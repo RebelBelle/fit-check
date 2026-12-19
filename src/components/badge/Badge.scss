@@ -1,9 +1,13 @@
 .badge {
   --badge-background: var(--product-badge-neutral-background);
+  --badge-border: transparent;
   --badge-foreground: var(--product-badge-foreground);
 
   align-items: center;
   background: var(--badge-background);
+
+  // Every variant has a border, so all three are the same size.
+  border: var(--product-control-border-width) solid var(--badge-border);
   border-radius: var(--product-badge-radius);
   color: var(--badge-foreground);
   display: inline-flex;
@@ -16,5 +20,10 @@
   &-accent {
     --badge-background: var(--product-badge-accent-background);
     --badge-foreground: var(--product-badge-accent-foreground);
+  }
+
+  &-outline {
+    --badge-background: transparent;
+    --badge-border: var(--product-badge-outline-border);
   }
 }
