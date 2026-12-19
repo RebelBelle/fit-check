@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { ChevronDown, ChevronRight, Search, X } from 'lucide-react';
 import type { ProductTheme } from '../theming/types';
 import {
@@ -72,6 +72,8 @@ export function DocumentationNavigation({
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const hoverRef = useRef<HTMLSpanElement>(null);
   const normalizedQuery = query.trim().toLowerCase();
   // A page matches on its own title or its group's name, so "forms" finds every form control.
   const sections = buildNavigationSections(
@@ -125,6 +127,38 @@ export function DocumentationNavigation({
     document.addEventListener('keydown', focusSearch);
     return () => document.removeEventListener('keydown', focusSearch);
   }, []);
+  // One shared hover fill slides to the page link under the pointer
+  const moveHover = (event: PointerEvent) => {
+    const links = linksRef.current;
+    const hover = hoverRef.current;
+    const target = event.target as Element;
+    const link = target.closest('.nav-link:not(.nav-link-parent)');
+    if (!links || !hover) return;
+    if (!link) {
+      // Gaps between links keep the fill in place; parents hide it
+      if (target.closest('.nav-item, .nav-link-parent')) hideHover();
+      return;
+    }
+    const box = link.getBoundingClientRect();
+    const area = links.getBoundingClientRect();
+    const appearing = !hover.classList.contains('nav-hover-visible');
+    // A new fill fades in where it is, instead of sliding from the last link
+    if (appearing) hover.style.transitionProperty = 'opacity';
+    Object.assign(hover.style, {
+      blockSize: `${box.height}px`,
+      inlineSize: `${box.width}px`,
+      insetBlockStart: `${box.top - area.top + links.scrollTop}px`,
+      insetInlineStart: `${box.left - area.left}px`,
+    });
+    hover.classList.add('nav-hover-visible');
+    if (appearing) {
+      void hover.offsetWidth;
+      hover.style.transitionProperty = '';
+    }
+  };
+  const hideHover = () =>
+    hoverRef.current?.classList.remove('nav-hover-visible');
+
   const activeTitle =
     examples.find((example) => example.slug === activeSlug)?.title ??
     'Overview';
@@ -189,7 +223,12 @@ export function DocumentationNavigation({
           </kbd>
         )}
       </div>
-      <div className="sidebar-links">
+      <div
+        className="sidebar-links"
+        onPointerLeave={hideHover}
+        onPointerOver={moveHover}
+        ref={linksRef}>
+        <span aria-hidden="true" className="nav-hover" ref={hoverRef} />
         {normalizedQuery ? null : (
           <a
             className={`nav-link nav-link-parent${activeSlug === '' ? ' nav-link-active' : ''}`}

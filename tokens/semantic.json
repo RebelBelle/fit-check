@@ -64,6 +64,17 @@
     "lg": { "$type": "dimension", "$value": "{border-radius.lg}" },
     "full": { "$type": "dimension", "$value": { "value": 9999, "unit": "px" } }
   },
+  "breakpoint": {
+    "$description": "Viewport widths for media queries. Built as Sass variables, since CSS variables don't work in @media.",
+    "tablet": {
+      "$type": "dimension",
+      "$value": { "value": 48, "unit": "rem" }
+    },
+    "desktop": {
+      "$type": "dimension",
+      "$value": { "value": 64, "unit": "rem" }
+    }
+  },
   "motion": {
     "duration": {
       "fast": { "$type": "duration", "$value": { "value": 180, "unit": "ms" } },

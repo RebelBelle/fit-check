@@ -27,6 +27,14 @@ $app-font-fallback: (
   sans-serif
 );
 
+// Viewport breakpoints for media queries, and main-column widths for
+// container queries. CSS variables don't work in @media, so these are Sass
+$app-breakpoint-sm: 640px;
+$app-breakpoint-md: 900px;
+$app-breakpoint-xl: 1440px;
+$app-container-sm: 30rem;
+$app-container-md: 44rem;
+
 // Docs-shell keyboard focus: a 1px accent edge with a soft halo. The edge is
 // an outline drawn over the border, so bordered and borderless controls look
 // the same. Inset for controls that sit flush inside a clipped container.
@@ -253,6 +261,11 @@ h3 {
   font-size: var(--app-font-size-xl);
   font-weight: var(--app-font-weight-light);
   letter-spacing: -0.01em;
+  max-inline-size: none;
+
+  @media (width >= #{$app-breakpoint-xl}) {
+    max-inline-size: var(--app-prose-max-inline-size);
+  }
 }
 
 p {
@@ -1000,8 +1013,10 @@ p {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  isolation: isolate;
   min-height: 0;
   overflow-y: auto;
+  position: relative;
 
   @include app-focus-ring-room;
 }
@@ -1124,9 +1139,30 @@ p {
     color var(--app-motion-duration-fast) ease;
 }
 
+// The page link hover fill: one shape that slides between links, placed by
+// DocumentationNavigation
+.nav-hover {
+  background: var(--app-color-selected);
+  border-radius: var(--app-radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+
+  &-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: var(--app-motion-duration-medium);
+    transition-property:
+      opacity, inset-block-start, inset-inline-start, block-size, inline-size;
+    transition-timing-function: var(--app-motion-easing-out);
+  }
+}
+
 .nav-link {
   &:hover {
-    background: var(--app-color-selected);
     color: var(--app-color-ink);
   }
 
@@ -1219,10 +1255,13 @@ p {
   gap: var(--app-space-2);
 }
 
+// Always as tall as the side panel toggles, so the gap to the heading is the
+// same on pages without them
 .page-intro {
   align-items: start;
   display: flex;
   justify-content: space-between;
+  min-block-size: var(--app-control-height-md);
 }
 
 .page-content {
@@ -1277,7 +1316,7 @@ p {
 
 // Stacks preview above controls when main column is too narrow
 // for both, at any viewport width or with a side panel open.
-@container (width <= 44rem) {
+@container (width <= #{$app-container-md}) {
   .playground {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1411,7 +1450,7 @@ p {
   grid-template-columns: repeat(var(--segment-columns), minmax(0, 1fr));
   padding: var(--app-space-1);
 
-  @container (width >= 30rem) {
+  @container (width >= #{$app-container-sm}) {
     grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
   }
 }
@@ -1526,6 +1565,19 @@ p {
   text-align: center;
 }
 
+// A section title with an optional action, such as Play Motion, on the right.
+.section-header {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-4);
+  justify-content: space-between;
+  margin-bottom: var(--app-space-4);
+
+  .section-kicker {
+    margin-bottom: 0;
+  }
+}
+
 .section-kicker {
   color: var(--app-color-ink-muted);
   display: block;
@@ -1561,7 +1613,7 @@ p {
 
   // Stacks label above value when the main column is narrow, including
   // with a side panel open.
-  @container (width <= 44rem) {
+  @container (width <= #{$app-container-md}) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1577,8 +1629,14 @@ p {
 .spec-value {
   margin: 0;
 
+  // Full width shows more claims at once; only XL screens cap the line length
   p {
     margin: 0;
+    max-inline-size: none;
+
+    @media (width >= #{$app-breakpoint-xl}) {
+      max-inline-size: var(--app-prose-max-inline-size);
+    }
   }
 }
 
@@ -1636,11 +1694,7 @@ p {
   }
 }
 
-@media (width <= 900px) {
-  .page-description {
-    max-inline-size: unset;
-  }
-
+@media (width <= #{$app-breakpoint-md}) {
   .workbench,
   .workbench-contract-open,
   .workbench-contract-closing {
@@ -1662,7 +1716,7 @@ p {
   }
 }
 
-@media (width <= 640px) {
+@media (width <= #{$app-breakpoint-sm}) {
   .sidebar,
   .topbar,
   .main-content,
@@ -1818,7 +1872,7 @@ p {
 }
 
 .token-track {
-  background: var(--app-color-surface-hover);
+  background: var(--app-color-border);
   block-size: 0.75rem;
   border-radius: var(--app-radius-full);
   display: block;
@@ -1835,14 +1889,55 @@ p {
   position: absolute;
 }
 
+// Motion demos run as animations, so every play starts from the same place
 @media (prefers-reduced-motion: no-preference) {
-  .token-dot {
-    transition-property: inset-inline-start;
+  .token-dot-travel,
+  .token-panel-enter {
+    animation-fill-mode: both;
+  }
+
+  .token-dot-travel,
+  .token-dot-loop {
+    animation-name: app-token-travel;
+  }
+
+  .token-dot-loop {
+    animation-iteration-count: infinite;
+  }
+
+  .token-panel-enter {
+    animation-name: app-token-enter;
   }
 }
 
-.token-dot-end {
-  inset-inline-start: calc(100% - var(--app-space-3));
+@media (prefers-reduced-motion: reduce) {
+  .token-dot-travel {
+    inset-inline-start: calc(100% - var(--app-space-3));
+  }
+}
+
+@keyframes app-token-travel {
+  to {
+    inset-inline-start: calc(100% - var(--app-space-3));
+  }
+}
+
+@keyframes app-token-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--app-motion-demo-offset);
+  }
+}
+
+.token-panel {
+  background: var(--app-color-surface-raised);
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
+  box-shadow: var(--app-shadow-panel);
+  color: var(--app-color-ink-muted);
+  display: inline-block;
+  font-size: var(--app-font-size-sm);
+  padding: var(--app-space-2) var(--app-space-3);
 }
 
 // Lift on interaction: only genuinely interactive surfaces rise on hover.
