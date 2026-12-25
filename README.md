@@ -15,7 +15,7 @@
 
 ## The Idea
 
-Design systems were written for people. People read the docs, ask a teammate, and notice when something looks off. Coding agents fill the gaps with a guess: a slightly different button, a prop that doesn't exist, a hex color from nowhere.
+Design systems were written for people. People read the docs, ask a teammate, and notice when something looks off. Coding agents fill the gaps with a guess: a slightly different button, a prop that doesn't exist, a hard-coded hex color where a token belongs, a one-off card that almost matches the real one.
 
 Fit Check writes down what teams usually keep in their heads. Every component has a contract for what it can do, rules for what it must do, and checks that catch what doesn't fit. People and agents work from the same source.
 
