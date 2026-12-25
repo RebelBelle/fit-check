@@ -10,7 +10,7 @@
 - [Tokens](#tokens)
 - [Contracts](#contracts)
 - [AI Readiness](#ai-readiness)
-- [Running a Design System](#running-a-design-system)
+- [Governance](#governance)
 - [Run It](#run-it)
 
 ## Why I Built It
@@ -39,13 +39,13 @@ component    button.primary.background ─► --product-button-primary-backgroun
 - **Themes are discovered, not registered.** Add a JSON file and it appears in the picker. Every theme has the same shape.
 - **No raw values in components.** Stylelint rejects hex colors, pixel sizes, and hand-written easing curves.
 
-| Theme 1                                                                                                             | Theme 2, with the requirements panel open                                                                     |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| ![Button playground with a violet button and variant, size, and state controls](public/screenshots/playground.webp) | ![The same page with a green button and a panel of accessibility rules](public/screenshots/requirements.webp) |
+![The Button page: changing variant, size, icon, and state updates the preview, then the code and requirements panels open](public/screenshots/demo.webp)
 
 ## Contracts
 
 Every component has a platform-agnostic [JSON contract](src/components/button/Button.contract.json). It is the source of truth, and the rest follows from it:
+
+![A JSON contract drives the component stub, conformance test, UI as data, documentation site, and agent guidance. Written requirements also feed the docs and guidance, and CI checks the results](public/screenshots/contract-flow.webp)
 
 - **Docs.** Playground controls and accessibility notes come from the contract.
 - **Scaffolding.** `npm run scaffold` turns a new contract into a component stub. CI fails until it is finished.
@@ -58,13 +58,13 @@ Every component has a platform-agnostic [JSON contract](src/components/button/Bu
 - **Explicit limits.** Contracts say what exists, and [working rules](AGENTS.md) tell agents to stop and ask rather than invent.
 - **Measured, not assumed.** In a [small evaluation](evals/results.md), agents scored full marks with and without the generated guidance, and were no faster with it. Three small tasks prove little, and the write-up says so.
 
-## Running a Design System
+## Governance
 
 A library becomes a system through the decisions around it.
 
 - **Accessible by default.** Native elements first, visible focus, reduced motion, and WCAG 2.2 AA as the target. Automated axe checks cover component options, and rules that need a human are marked as manual.
 - **Versioning.** [Contributing](CONTRIBUTING.md) defines what is breaking, minor, or a patch, down to token changes.
-- **Governance.** [One owner approves](PRODUCT.md#governance) changes to contracts, tokens, and the public API. Agents propose.
+- **Ownership.** [One owner approves](PRODUCT.md#governance) changes to contracts, tokens, and the public API. Agents propose.
 - **A public roadmap.** [PLAN.md](PLAN.md) separates what is built from what comes next: component lifecycle status, token deprecation, contrast checks, and Figma parity.
 
 ## Run It
