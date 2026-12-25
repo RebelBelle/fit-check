@@ -12,7 +12,7 @@ Frontend engineers and AI coding agents using reusable React components to build
 
 ## Product Purpose
 
-Fit-Check is a private, AI-friendly design system. It provides token-driven components with explicit contracts, accessible behavior, enforceable rules, and generated documentation that coding agents can follow reliably.
+Fit-Check is an AI-friendly design system. It provides token-driven components with explicit contracts, accessible behavior, enforceable rules, and generated documentation that coding agents can follow reliably.
 
 ## Positioning
 
