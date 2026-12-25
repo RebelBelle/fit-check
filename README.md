@@ -1,28 +1,23 @@
 # Fit Check
 
-**Your coding agent can build a page in minutes. Fit Check is how you make sure it still looks like your product.**
+**A design system built for people and coding agents alike.**
 
 ![Fit Check documentation site showing the Overview page with foundation and component cards](public/screenshots/overview.webp)
 
 ## Contents
 
-- [Why I Built It](#why-i-built-it)
+- [The Idea](#the-idea)
 - [Tokens](#tokens)
 - [Contracts](#contracts)
 - [AI Readiness](#ai-readiness)
 - [Governance](#governance)
 - [Run It](#run-it)
 
-## Why I Built It
+## The Idea
 
-Ask an agent for a page and you get one, fast. Ask for five and they drift: a slightly different button, a prop that doesn't exist, a hex color from nowhere. Each slip is small, and someone has to catch every one by hand.
+Design systems were written for people. People read the docs, ask a teammate, and notice when something looks off. Coding agents fill the gaps with a guess: a slightly different button, a prop that doesn't exist, a hex color from nowhere.
 
-The goal is a starter kit for building a site or app with coding agents. You start with accessible components and add your brand. Written rules tell the agent what exists, and automated checks catch what doesn't fit. Every page gets a fit check.
-
-> **Today:** 25 components with contracts, rules, and checks, working inside this repository. It can't be installed yet.<br>
-> **Next:** a kit you can start your own project from.
-
-The idea is that neither a new teammate nor an agent has to guess:
+Fit Check writes down what teams usually keep in their heads. Every component has a contract for what it can do, rules for what it must do, and checks that catch what doesn't fit. People and agents work from the same source.
 
 | Question                            | Answer                                            |
 | ----------------------------------- | ------------------------------------------------- |
@@ -62,7 +57,6 @@ Every component has a platform-agnostic [JSON contract](src/components/button/Bu
 
 - **Generated agent guidance.** [`SKILL.md`](src/components/SKILL.md) and [`AGENTS.md`](src/components/AGENTS.md) are built from the contracts and requirements, so they cannot go stale unnoticed.
 - **Explicit limits.** Contracts say what exists, and [working rules](AGENTS.md) tell agents to stop and ask rather than invent.
-- **Measured, not assumed.** In a [small evaluation](evals/results.md), agents scored full marks with and without the generated guidance, and were no faster with it. Three small tasks prove little, and the write-up says so.
 
 ## Governance
 
@@ -71,7 +65,6 @@ A library becomes a system through the decisions around it.
 - **Accessible by default.** Native elements first, visible focus, reduced motion, and WCAG 2.2 AA as the target. Automated axe checks cover component options, and rules that need a human are marked as manual.
 - **Versioning.** [Contributing](CONTRIBUTING.md) defines what is breaking, minor, or a patch, down to token changes.
 - **Ownership.** [One owner approves](PRODUCT.md#governance) changes to contracts, tokens, and the public API. Agents propose.
-- **A public roadmap.** [PLAN.md](PLAN.md) separates what is built from what comes next: component lifecycle status, token deprecation, contrast checks, and Figma parity.
 
 ## Run It
 
