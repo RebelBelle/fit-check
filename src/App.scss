@@ -1659,16 +1659,44 @@ p {
   color: var(--app-color-ink-muted);
 }
 
-.overview-panel {
-  background: var(--app-color-surface-raised);
-  border-radius: var(--app-radius-md);
-  box-shadow: var(--app-shadow-panel);
-  padding: var(--app-space-4);
+// Overview's two top-level headings, set above the group kickers
+.overview-intro {
+  margin-bottom: var(--app-space-4);
+
+  h2 {
+    color: var(--app-color-ink);
+    font-family: var(--app-font-family-display);
+    font-size: var(--app-font-size-xl);
+    font-weight: var(--app-font-weight-bold);
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--app-space-1);
+  }
+
+  // Wraps only on wide screens, like the page description
+  p {
+    max-inline-size: none;
+
+    @media (width >= #{$app-breakpoint-xl}) {
+      max-inline-size: var(--app-prose-max-inline-size);
+    }
+  }
+}
+
+.overview-components {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-6);
+
+  .overview-intro {
+    margin-bottom: 0;
+  }
 }
 
 .overview-component-link {
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
+  background: var(--app-color-surface-raised);
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-panel);
   display: flex;
   flex-direction: column;
   gap: var(--app-space-1);
