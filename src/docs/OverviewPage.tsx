@@ -20,7 +20,7 @@ function OverviewPanel({
   theme: ProductTheme;
 }) {
   return (
-    <ProductThemeScope className="overview-panel" theme={theme}>
+    <ProductThemeScope theme={theme}>
       <Grid columns={{ base: 1, tablet: 2, desktop: 3 }} gap="md">
         {pages.map((example) => (
           <a
@@ -81,9 +81,9 @@ export function OverviewPage({
           <div className="overview-intro">
             <h2 id="overview-components">Components</h2>
             <p>
-              The building blocks, grouped by the job they do. Each one comes
-              with a playground to try it and the rules it has to follow, so
-              design and code can point at the same thing.
+              The building blocks, grouped by job. Each one comes with a
+              playground to try it and the rules it has to follow, so design and
+              code can point at the same thing.
             </p>
           </div>
           {componentSections(examples).map(({ id, label, pages }) => (

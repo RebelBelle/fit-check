@@ -1672,8 +1672,13 @@ p {
     margin: 0 0 var(--app-space-1);
   }
 
+  // Wraps only on wide screens, like the page description
   p {
-    max-inline-size: var(--app-prose-max-inline-size);
+    max-inline-size: none;
+
+    @media (width >= #{$app-breakpoint-xl}) {
+      max-inline-size: var(--app-prose-max-inline-size);
+    }
   }
 }
 
@@ -1687,16 +1692,11 @@ p {
   }
 }
 
-.overview-panel {
+.overview-component-link {
   background: var(--app-color-surface-raised);
+  border: 1px solid transparent;
   border-radius: var(--app-radius-md);
   box-shadow: var(--app-shadow-panel);
-  padding: var(--app-space-4);
-}
-
-.overview-component-link {
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
   display: flex;
   flex-direction: column;
   gap: var(--app-space-1);
