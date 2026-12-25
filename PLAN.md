@@ -206,7 +206,7 @@ Non-goal: syncing from Figma to code.
 
 ## Later
 
-- Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. A working draft is in PR #2 (`new-component-editor`). Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
+- Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
 - A Create permission that limits who can add components.
 - A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
