@@ -1,6 +1,6 @@
 # Fit Check
 
-**One design system, any brand, readable by people and coding agents.** Fit Check is a React component library where the specification is data, the rules run in CI, and a rebrand never touches a component.
+**Your coding agent can build a page in minutes. Fit Check is how you make sure it still looks like your product.**
 
 ![Fit Check documentation site showing the Overview page with foundation and component cards](public/screenshots/overview.webp)
 
@@ -15,15 +15,21 @@
 
 ## Why I Built It
 
-Coding agents build UI fast, and guess just as fast: a made-up prop, a hardcoded hex value, a component that almost fits. Fit Check asks what a design system needs so that neither a new teammate nor an agent has to guess.
+Ask an agent for a page and you get one, fast. Ask for five and they drift: a slightly different button, a prop that doesn't exist, a hex color from nowhere. Each slip is small, and someone has to catch every one by hand.
 
-| Question                             | Answer                                            |
-| ------------------------------------ | ------------------------------------------------- |
-| What can this component do?          | Its JSON contract: props, variants, states, slots |
-| Which component do I use?            | [A selection table](requirements/selection.md)    |
-| What must it always do?              | Numbered MUST and SHOULD requirements             |
-| What stops the rules from drifting?  | CI: tests, linting, and stale-output checks       |
-| What changes when the brand changes? | One theme file                                    |
+The goal is a starter kit for building a site or app with coding agents. You start with accessible components and add your brand. Written rules tell the agent what exists, and automated checks catch what doesn't fit. Every page gets a fit check.
+
+> **Today:** 25 components with contracts, rules, and checks, working inside this repository. It can't be installed yet.<br>
+> **Next:** a kit you can start your own project from.
+
+The idea is that neither a new teammate nor an agent has to guess:
+
+| Question                            | Answer                                            |
+| ----------------------------------- | ------------------------------------------------- |
+| What can this component do?         | Its JSON contract: props, variants, states, slots |
+| Which component do I use?           | [A selection table](requirements/selection.md)    |
+| What must it always do?             | Numbered MUST and SHOULD requirements             |
+| What stops the rules from drifting? | CI: tests, linting, and stale-output checks       |
 
 ## Tokens
 
