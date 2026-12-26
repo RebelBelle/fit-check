@@ -187,6 +187,8 @@ Numbers appear only where a contract or requirement already sets them.
 | Content is loading                         | Spinner            | `size`                                | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
+| A category or note, not a status           | Badge              | `neutral`, `accent`, `outline`        | `variant`                            |
+| The status of one item                     | Status Indicator   | `info`, `success`, `warning`, `error` | `variant`                            |
 | A decorative symbol                        | Icon               | `size`                                | `icon`                               |
 | A symbol with meaning, not an action       | Icon               | `size`                                | `label`                              |
 | Items in a row or column                   | Flex               | `direction`                           | `gap`                                |
