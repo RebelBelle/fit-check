@@ -118,8 +118,10 @@ export function OverviewPage({
       </section>
       <div className="page-content">
         <ProductThemeScope theme={theme}>
-          <Grid columns={{ base: 1, desktop: [1, 1] }} gap="lg">
-            <Flex className="overview-text" direction="column" gap="lg">
+          <Grid
+            className="overview-columns"
+            columns={{ base: 1, desktop: [1, 1] }}>
+            <Flex className="overview-text" direction="column">
               <div className="overview-hero">
                 <div className="overview-headline">
                   <h2>

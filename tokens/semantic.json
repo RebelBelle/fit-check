@@ -210,7 +210,7 @@
     "gap": {
       "sm": { "$type": "dimension", "$value": "{space.sm}" },
       "md": { "$type": "dimension", "$value": "{space.md}" },
-      "lg": { "$type": "dimension", "$value": "{space.lg}" }
+      "lg": { "$type": "dimension", "$value": "{space.xl}" }
     }
   },
   "elevation": {
