@@ -57,7 +57,7 @@ Sized to one owner, with coding agents as the main contributors.
 
 - **One owner.** Agents propose and implement changes; the owner approves any change to contracts, requirements, tokens, themes, or the public API.
 - **Checks are the first reviewer.** Human review covers what checks cannot judge: purpose, naming, and fit.
-- **Every change is visible.** Each release has a version and a changelog entry. Breaking changes and deprecations are announced before they land.
+- **Every change is visible.** Each release will have a version and a changelog entry (`PLAN.md` step 13). Breaking changes and deprecations are announced before they land.
 - **Deprecate before removing.** A deprecated component, prop, or token keeps working, is marked in its contract and docs, and names its replacement until a breaking release removes it.
 - **No silent forks.** When a component almost fits, use it as is, extend the contract, or build a documented one-off outside the system.
 

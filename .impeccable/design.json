@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T01:51:44+00:00",
+  "generatedAt": "2026-12-26T03:58:32+00:00",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -94,9 +94,13 @@
         "displayName": "Page Description",
         "purpose": "The page's one-line description, a light paragraph directly under the title on every page; not a heading. Full width below 1440px, capped at 60% from there."
       },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "The Foundations and Components headings on the Overview page, each over a short intro."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel and section titles."
+        "purpose": "Side-panel titles."
       },
       "body": {
         "displayName": "Body",
@@ -136,7 +140,7 @@
       {
         "name": "panel",
         "value": "0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)",
-        "purpose": "Static panels and dropdown menus at rest."
+        "purpose": "Static panels, dropdown menus and Overview cards at rest."
       },
       {
         "name": "lift",
@@ -270,10 +274,10 @@
     {
       "name": "Overview Card Link",
       "kind": "card",
-      "refersTo": "panel",
-      "description": "Linked card listing a component on the Overview page.",
+      "refersTo": "card-link",
+      "description": "Linked raised card, one per page, on the Overview page.",
       "html": "<a class=\"ds-card-link\" href=\"#\"><strong>Button</strong><span>Triggers an action in the current interface.</span></a>",
-      "css": ".ds-card-link { border: 1px solid var(--app-color-border, oklch(93.5% 0.008 74deg)); border-radius: var(--app-radius-sm, 0.125rem); color: var(--app-color-ink, oklch(24% 0.009 50deg)); display: flex; flex-direction: column; gap: 0.25rem; font: 400 0.875rem \"Archivo Variable\", system-ui, sans-serif; padding: 1rem; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); width: 16rem; } .ds-card-link strong { font-weight: 700; } .ds-card-link span { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font-size: 0.8125rem; line-height: 1.5; } .ds-card-link:hover { box-shadow: var(--app-shadow-lift, 0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)); transform: translateY(-2px); background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); border-color: var(--app-color-border-strong, oklch(80% 0.01 65deg)); } .ds-card-link:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
+      "css": ".ds-card-link { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border: 1px solid transparent; border-radius: var(--app-radius-md, 0.25rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); display: flex; flex-direction: column; gap: 0.25rem; font: 400 0.875rem \"Archivo Variable\", system-ui, sans-serif; padding: 1rem; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); width: 16rem; } .ds-card-link strong { font-weight: 700; } .ds-card-link span { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font-size: 0.8125rem; line-height: 1.5; } .ds-card-link:hover { box-shadow: var(--app-shadow-lift, 0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)); transform: translateY(-2px); background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); border-color: var(--app-color-border-strong, oklch(80% 0.01 65deg)); } .ds-card-link:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Tabs",

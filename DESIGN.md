@@ -25,6 +25,11 @@ typography:
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: '-0.01em'
+  section-title:
+    fontFamily: 'Albert Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontSize: '1.25rem'
+    fontWeight: 700
+    letterSpacing: '-0.03em'
   title:
     fontFamily: 'Albert Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '1rem'
@@ -171,6 +176,13 @@ components:
     backgroundColor: '{colors.chalk}'
     rounded: '{rounded.md}'
     padding: '1rem'
+  card-link:
+    backgroundColor: '{colors.chalk}'
+    textColor: '{colors.charcoal}'
+    rounded: '{rounded.md}'
+    padding: '1rem'
+  card-link-hover:
+    backgroundColor: '{colors.mist}'
   code-panel:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.oat}'
@@ -248,8 +260,9 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 
 - **Display**: the page title, one per page.
 - **Page Description**: the light one-line paragraph under every page title, full width on most screens and capped at 60% from 1440px.
-- **Title**: panel and section titles.
-- **Body** and **Body Strong**: descriptions and notes in Ink Muted, capped at 60% width; semibold for list-row titles.
+- **Section Title**: the Foundations and Components headings on the Overview page, each over a short intro.
+- **Title**: side-panel titles.
+- **Body** and **Body Strong**: descriptions and notes in Ink Muted, capped at 60% width (Overview intros and Accessibility values only from 1440px); semibold for list-row titles.
 - **Label**, **Label Selected**: regular for page links, buttons, chips and meta; semibold for the current selection, control legends and sidebar parents.
 - **Eyebrow**: uppercase section kickers and the row labels of the Accessibility list.
 - **Count**: the page total beside Components in the sidebar, with token values and key hints the only text below 0.8125rem. Counts beside a label ("Must · 9") use the interface font after an Ink Muted middle dot.
@@ -263,7 +276,7 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Playgrounds and the Accessibility list respond to the main column's own width, so an open side panel stacks them too. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Every page follows breadcrumb, title over description, then sections led by mono eyebrows, with an optional small button at the end of the eyebrow row.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Playgrounds and the Accessibility list respond to the main column's own width, so an open side panel stacks them too. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Every page follows breadcrumb, title over description, then sections led by mono eyebrows (on Overview, component-group eyebrows sit under a Section Title), with an optional small button at the end of the eyebrow row.
 
 ## Elevation & Depth
 
@@ -272,7 +285,7 @@ Soft shadows tinted with Charcoal separate surfaces instead of borders. Static p
 ### Shadow Vocabulary
 
 - **Low** (`--app-shadow-low`): selected segment and toggle thumb.
-- **Panel** (`--app-shadow-panel`): static panels and menus at rest.
+- **Panel** (`--app-shadow-panel`): static panels, menus and Overview cards at rest.
 - **Lift** (`--app-shadow-lift`): interactive cards on hover, with a 2px rise.
 
 ### Named Rules
@@ -320,6 +333,7 @@ Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color c
 ### Panels, Menus, Tabs and Code
 
 - **Panels:** Surface Raised, `md` corners, Panel shadow, 1rem padding.
+- **Overview cards:** linked panels, one per page, set directly on the Mist page with no outer container; hover adds a Mist fill, a Border Strong outline and the Lift shadow.
 - **Menus:** inherit the inverted header and grow from their trigger; the chosen option takes the Selected fill and a check badge.
 - **Tabs:** text tabs over a hairline; the active tab gets a 2px Ink underline and a semibold label.
 - **Code panel:** Graphite, a header row with a violet mark and mono language label, DM Mono body.
