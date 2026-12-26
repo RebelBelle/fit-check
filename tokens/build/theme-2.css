@@ -92,18 +92,6 @@
   --product-typography-font-family-base: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-2.json › font-family › sans */
   --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
   --product-typography-title-font-size: 1.25rem; /* tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-2.json › font-size › base */
-  --product-alert-background: oklch(1.0000 0.0000 260.00); /* tokens/components/alert.json › alert › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-alert-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/alert.json › alert › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-alert-border: oklch(0.8800 0.0008 260.00); /* tokens/components/alert.json › alert › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-2.json › color › neutral › seed */
-  --product-alert-accent-width: 2px; /* tokens/components/alert.json › alert › accent-width → tokens/semantic.json › selection › indicator-width */
-  --product-alert-radius: 0.5rem; /* tokens/components/alert.json › alert › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
-  --product-alert-padding: 1.5rem; /* tokens/components/alert.json › alert › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */
-  --product-alert-title-font-weight: 600; /* tokens/components/alert.json › alert › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
-  --product-alert-info-accent: oklch(0.5500 0.1500 250.00); /* tokens/components/alert.json › alert › info › accent → tokens/semantic.json › info */
-  --product-alert-success-accent: oklch(0.5500 0.1500 150.00); /* tokens/components/alert.json › alert › success › accent → tokens/semantic.json › success */
-  --product-alert-warning-accent: oklch(0.6000 0.1500 65.00); /* tokens/components/alert.json › alert › warning › accent → tokens/semantic.json › warning */
-  --product-alert-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/alert.json › alert › error › accent → tokens/semantic.json › danger */
-  --product-alert-gap: 0.5rem; /* tokens/components/alert.json › alert › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-2.json › space › unit */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width */
@@ -140,6 +128,18 @@
   --product-button-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/button.json › button › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-button-accent-ink: oklch(0.4200 0.0814 172.00); /* tokens/components/button.json › button › accent-ink → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-2.json › color › brand › seed */
   --product-button-radius: 0.5rem; /* tokens/components/button.json › button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
+  --product-callout-background: oklch(1.0000 0.0000 260.00); /* tokens/components/callout.json › callout › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-callout-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/callout.json › callout › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-callout-border: oklch(0.8800 0.0008 260.00); /* tokens/components/callout.json › callout › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-callout-accent-width: 2px; /* tokens/components/callout.json › callout › accent-width → tokens/semantic.json › selection › indicator-width */
+  --product-callout-radius: 0.5rem; /* tokens/components/callout.json › callout › radius → tokens/semantic.json › radius › md → generated border-radius › md from tokens/themes/theme-2.json › border-radius › base */
+  --product-callout-padding: 1.5rem; /* tokens/components/callout.json › callout › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */
+  --product-callout-title-font-weight: 600; /* tokens/components/callout.json › callout › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
+  --product-callout-info-accent: oklch(0.5500 0.1500 250.00); /* tokens/components/callout.json › callout › info › accent → tokens/semantic.json › info */
+  --product-callout-success-accent: oklch(0.5500 0.1500 150.00); /* tokens/components/callout.json › callout › success › accent → tokens/semantic.json › success */
+  --product-callout-warning-accent: oklch(0.6000 0.1500 65.00); /* tokens/components/callout.json › callout › warning › accent → tokens/semantic.json › warning */
+  --product-callout-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/callout.json › callout › error › accent → tokens/semantic.json › danger */
+  --product-callout-gap: 0.5rem; /* tokens/components/callout.json › callout › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-2.json › space › unit */
   --product-card-shadow: 0px 4px 10px 0px oklch(0.2600 0.0014 260.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0014 260.00 / 0.08); /* tokens/components/card.json › card › shadow → tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed) */
   --product-card-radius: 1.5rem; /* tokens/components/card.json › card › radius → tokens/semantic.json › radius › lg → generated border-radius › lg from tokens/themes/theme-2.json › border-radius › base */
   --product-card-padding: 1.5rem; /* tokens/components/card.json › card › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */

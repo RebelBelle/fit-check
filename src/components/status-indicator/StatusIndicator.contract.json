@@ -4,7 +4,7 @@
   "purpose": "Shows the status of an item as a colored dot and a short label.",
   "useInstead": [
     "Use Badge for a label that adds color without a status.",
-    "Use Alert for a status message that needs a sentence.",
+    "Use Callout for a status message that needs a sentence.",
     "Use Spinner while something is loading."
   ],
   "variants": [
@@ -87,7 +87,7 @@
   ],
   "rules": [
     "Status Indicator has no size prop, no neutral variant, and no dismiss action.",
-    "Use Alert, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.",
+    "Use Callout, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.",
     "The props list is selected; className and standard span attributes are forwarded."
   ]
 }

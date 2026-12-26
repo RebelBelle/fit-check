@@ -4,7 +4,7 @@
   "purpose": "Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes.",
   "useInstead": [
     "Use Status Indicator when the label states a status.",
-    "Use Alert for a message that needs a sentence.",
+    "Use Callout for a message that needs a sentence.",
     "Use Button or Link when people can act on the label."
   ],
   "variants": [

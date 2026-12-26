@@ -1,0 +1,48 @@
+.callout {
+  --callout-accent: var(--product-callout-info-accent);
+
+  background: var(--product-callout-background);
+  border: var(--product-control-border-width) solid
+    var(--product-callout-border);
+  border-inline-start: var(--product-callout-accent-width) solid
+    var(--callout-accent);
+  border-radius: var(--product-callout-radius);
+  color: var(--product-callout-foreground);
+  display: flex;
+  gap: var(--product-callout-gap);
+  padding: var(--product-callout-padding);
+  text-align: start;
+
+  &-success {
+    --callout-accent: var(--product-callout-success-accent);
+  }
+
+  &-warning {
+    --callout-accent: var(--product-callout-warning-accent);
+  }
+
+  &-error {
+    --callout-accent: var(--product-callout-error-accent);
+  }
+
+  &-icon {
+    color: var(--callout-accent);
+    flex: none;
+  }
+
+  &-content {
+    min-width: 0;
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  &-title {
+    font-weight: var(--product-callout-title-font-weight);
+  }
+}

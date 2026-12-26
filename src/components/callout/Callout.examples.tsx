@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
-import alertContractData from './Alert.contract.json';
-import { Alert, type AlertProps, type AlertVariant } from './index';
+import calloutContractData from './Callout.contract.json';
+import { Callout, type CalloutProps, type CalloutVariant } from './index';
 import { Link } from '../link';
 import { validateComponentContract } from '../contracts.types';
 import {
@@ -11,12 +11,12 @@ import {
 import type { ProductTheme } from '../../theming/types';
 import type { ExampleModule } from '../../docs/types';
 
-const alertContract = validateComponentContract(alertContractData);
+const calloutContract = validateComponentContract(calloutContractData);
 
 // Copy per variant, used by both the preview and the code sample. Each
 // message ends with a Link, the usual way to point to a related page.
 const copy: Record<
-  AlertVariant,
+  CalloutVariant,
   { title: string; message: string; link: { href: string; text: string } }
 > = {
   info: {
@@ -42,7 +42,7 @@ const copy: Record<
 };
 
 const copyFor = (values: Readonly<Record<string, unknown>>) =>
-  copy[(values.variant as AlertVariant | undefined) ?? 'info'];
+  copy[(values.variant as CalloutVariant | undefined) ?? 'info'];
 
 const playground: ContractPlaygroundOptions = {
   contentStates: {
@@ -53,22 +53,22 @@ const playground: ContractPlaygroundOptions = {
   },
 };
 
-function AlertExample({ theme }: { theme: ProductTheme }) {
+function CalloutExample({ theme }: { theme: ProductTheme }) {
   return (
     <ContractPlayground
-      contract={alertContract}
+      contract={calloutContract}
       theme={theme}
       {...playground}
       render={(props) => {
         const { message, link } = copyFor(props);
         return (
-          <Alert {...(props as Omit<AlertProps, 'children'>)}>
+          <Callout {...(props as Omit<CalloutProps, 'children'>)}>
             {message}{' '}
             {/* The preview stays on this page; the code sample shows the real href. */}
             <Link href={link.href} onClick={(event) => event.preventDefault()}>
               {link.text}
             </Link>
-          </Alert>
+          </Callout>
         );
       }}>
       {(values) => {
@@ -79,11 +79,11 @@ function AlertExample({ theme }: { theme: ProductTheme }) {
   );
 }
 
-const alertExample: ExampleModule = {
-  title: alertContract.name,
-  description: alertContract.purpose,
-  stateCoverage: contractStateCoverage(alertContract, playground),
-  Example: AlertExample,
+const calloutExample: ExampleModule = {
+  title: calloutContract.name,
+  description: calloutContract.purpose,
+  stateCoverage: contractStateCoverage(calloutContract, playground),
+  Example: CalloutExample,
 };
 
-export default alertExample;
+export default calloutExample;
