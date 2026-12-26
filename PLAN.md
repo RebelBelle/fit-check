@@ -16,11 +16,12 @@
 
 All initial components are implemented (completed):
 
-- Alert
 - Avatar
+- Badge
 - Breadcrumb
 - Button
 - Button (icon-only)
+- Callout
 - Card
 - Checkbox
 - Checkbox Group
@@ -31,6 +32,7 @@ All initial components are implemented (completed):
 - Radio Group
 - Select
 - Spinner
+- Status Indicator
 - Switch
 - Tabs
 - Textarea
@@ -38,12 +40,21 @@ All initial components are implemented (completed):
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
 
-Next components, from the gaps in the Open Questions of `requirements/selection.md`, in this order:
+Next components, from the gaps in the Open Questions of `requirements/selection.md` and a review of other design systems, in this order:
 
-1. Badge / Tag / Chip: Badge (color labels) and Status Indicator (status dot and label) first; Chip (selectable or removable labels) later, beside Combobox.
-2. Combobox: searchable long lists. Today Select and Dropdown are the closest.
-3. Toast or Banner: status messages outside the inline Alert.
-4. Skeleton or Progress: loading states beyond Spinner.
+1. Combobox: searchable long lists. Today Select and Dropdown are the closest.
+2. Toast or Banner: status messages outside the inline Callout.
+   - Toast wraps Callout, so one place styles both. Toast adds only its own behavior, such as position, motion, timing, and dismissal, and must not announce a message twice.
+3. Skeleton or Progress: loading states beyond Spinner.
+4. Table: compare rows of data.
+5. Accordion: show and hide secondary content.
+6. Chip: selectable or removable labels, used beside Combobox.
+
+Lower priority, not yet ordered:
+
+- Popover: non-modal surface for interactive content.
+- Pagination: split long data sets into pages; goes with Table.
+- Side Navigation: a navigation menu for an app's side panel.
 
 ## 3. Contracts and Generated Artifacts — COMPLETED
 

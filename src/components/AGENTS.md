@@ -187,6 +187,8 @@ Numbers appear only where a contract or requirement already sets them.
 | Content is loading                         | Spinner            | `size`                                | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
+| A category or note, not a status           | Badge              | `neutral`, `accent`, `outline`        | `variant`                            |
+| The status of one item                     | Status Indicator   | `info`, `success`, `warning`, `error` | `variant`                            |
 | A decorative symbol                        | Icon               | `size`                                | `icon`                               |
 | A symbol with meaning, not an action       | Icon               | `size`                                | `label`                              |
 | Items in a row or column                   | Flex               | `direction`                           | `gap`                                |
@@ -265,7 +267,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
 5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
-7. Tags, badges, chips: none exist.
+7. Chips: Badge is read-only. Selectable or removable labels are still undecided.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?
 
 ## Component contract index
