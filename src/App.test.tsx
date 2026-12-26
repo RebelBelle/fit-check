@@ -100,6 +100,31 @@ describe('docs shell accessibility', () => {
   });
 });
 
+describe('overview', () => {
+  it('pauses and resumes the motion', async () => {
+    await renderAt('');
+    await act(async () => button('Pause Motion').click());
+    expect(button('Play Motion')).toBeDefined();
+    await act(async () => button('Play Motion').click());
+    expect(button('Pause Motion')).toBeDefined();
+  });
+
+  it('links each card name to a page', async () => {
+    await renderAt('');
+    const hrefs = [...container.querySelectorAll('.overview-card a')].map(
+      (link) => link.getAttribute('href'),
+    );
+    expect(hrefs).toEqual([
+      '#colors',
+      '#motion',
+      '#typography',
+      ...componentGroups.map(
+        (group) => `#${group.titles[0].toLowerCase().replaceAll(' ', '')}`,
+      ),
+    ]);
+  });
+});
+
 describe('theme menu', () => {
   it('opens, moves, and closes from the keyboard', async () => {
     await renderAt('');

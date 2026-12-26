@@ -1,38 +1,93 @@
+import { AvatarGroup, Avatar } from '../components/avatar';
+import { Button } from '../components/button';
+import { Callout } from '../components/callout';
+import { Card, CardImage } from '../components/card';
+import { Checkbox } from '../components/checkbox';
+import { Flex } from '../components/flex';
 import { Grid } from '../components/grid';
+import { Input } from '../components/input';
+import { Spinner } from '../components/spinner';
+import { StatusIndicator } from '../components/status-indicator';
+import { Switch } from '../components/switch';
+import { Tabs } from '../components/tabs';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { RegisteredExample } from './DocumentationNavigation';
+import { DriftingColumns } from './DriftingColumns';
 import { componentGroups } from './types';
 
-// Foundations, then one section per component group, in navigation order.
-const componentSections = (examples: RegisteredExample[]) =>
-  componentGroups.map((group) => ({
-    id: group.label.toLowerCase().replaceAll(' ', '-'),
-    label: group.label,
-    pages: examples.filter((example) => group.titles.includes(example.title)),
-  }));
+type OverviewLink = { label: string; slug: string };
 
-function OverviewPanel({
-  pages,
-  theme,
+const previewColumns = [
+  <>
+    <Flex gap="sm" wrap>
+      <Button>Save Details</Button>
+      <Button variant="outline">Preview</Button>
+    </Flex>
+    <Card image={<CardImage />} title="Project Summary">
+      Three components updated this week.
+    </Card>
+    <Switch label="Email me weekly updates" />
+    <Callout title="Contract Passed" variant="success">
+      Props match the component.
+    </Callout>
+  </>,
+  <>
+    <Input label="Project Name" />
+    <Flex wrap>
+      <StatusIndicator variant="success">Passing</StatusIndicator>
+      <StatusIndicator variant="warning">In review</StatusIndicator>
+    </Flex>
+    <Tabs
+      items={['Design', 'Code', 'Rules'].map((label) => ({
+        value: label,
+        label,
+        content: null,
+      }))}
+      label="Project Views"
+    />
+    <Flex alignItems="center">
+      <AvatarGroup
+        avatars={['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Kim Lee'].map(
+          (name) => ({ name }),
+        )}
+        maxVisible={3}
+      />
+      <Spinner />
+    </Flex>
+    <Checkbox defaultChecked label="Keyboard works" />
+    <Checkbox defaultChecked label="Focus is visible" />
+    <Flex alignItems="center" gap="sm" wrap>
+      <Button variant="secondary">Cancel</Button>
+      <Button variant="danger">Remove</Button>
+      <Avatar name="Fit Check" />
+    </Flex>
+  </>,
+];
+
+function OverviewCard({
+  title,
+  description,
+  links,
 }: {
-  pages: RegisteredExample[];
-  theme: ProductTheme;
+  title: string;
+  description: string;
+  links: OverviewLink[];
 }) {
+  const headingId = `overview-${title.toLowerCase()}`;
+
   return (
-    <ProductThemeScope theme={theme}>
-      <Grid columns={{ base: 1, tablet: 2, desktop: 3 }} gap="md">
-        {pages.map((example) => (
-          <a
-            className="overview-component-link"
-            href={`#${example.slug}`}
-            key={example.slug}>
-            <strong>{example.title}</strong>
-            <span>{example.description}</span>
-          </a>
+    <section className="overview-card" aria-labelledby={headingId}>
+      <h2 id={headingId}>{title}</h2>
+      <p>{description}</p>
+      <ul>
+        {links.map(({ label, slug }) => (
+          <li key={slug}>
+            <a href={`#${slug}`}>{label}</a>
+          </li>
         ))}
-      </Grid>
-    </ProductThemeScope>
+      </ul>
+    </section>
   );
 }
 
@@ -43,6 +98,15 @@ export function OverviewPage({
   examples: RegisteredExample[];
   theme: ProductTheme;
 }) {
+  const foundationLinks = examples
+    .filter((example) => example.category === 'foundation')
+    .map((example) => ({ label: example.title, slug: example.slug }));
+  // A group has no page of its own, so it opens its first page.
+  const componentLinks = componentGroups.map((group) => ({
+    label: group.label,
+    slug: examples.find((example) => example.title === group.titles[0])!.slug,
+  }));
+
   return (
     <>
       <div className="page-intro">
@@ -52,53 +116,35 @@ export function OverviewPage({
       </div>
       <section className="page-heading">
         <h1>Overview</h1>
-        <p className="page-description">
-          Explore the foundations, layout, and UI components used across the
-          system.
-        </p>
       </section>
-      <div className="page-content">
-        <section
-          className="page-section"
-          aria-labelledby="overview-foundations">
-          <div className="overview-intro">
-            <h2 id="overview-foundations">Foundations</h2>
+      <ProductThemeScope className="overview" theme={theme}>
+        <Grid
+          alignItems="center"
+          columns={{ base: 1, desktop: [1, 1] }}
+          gap="lg">
+          <div className="overview-hero">
+            <h2>A design system built for people and coding agents alike.</h2>
             <p>
-              The choices everything else inherits: color, type, and motion.
-              Settle them once here, and no component has to make them up.
+              Every component has a contract for what it can do, rules for what
+              it must do, and checks that catch what doesn’t fit. People and
+              agents work from the same source.
             </p>
           </div>
-          <OverviewPanel
-            pages={examples.filter(
-              (example) => example.category === 'foundation',
-            )}
-            theme={theme}
+          <DriftingColumns columns={previewColumns} />
+        </Grid>
+        <Grid columns={{ base: 1, desktop: 2 }}>
+          <OverviewCard
+            title="Foundations"
+            description="The choices everything else inherits: color, type, and motion. Settle them once here, and no component has to make them up."
+            links={foundationLinks}
           />
-        </section>
-        <section
-          className="overview-components"
-          aria-labelledby="overview-components">
-          <div className="overview-intro">
-            <h2 id="overview-components">Components</h2>
-            <p>
-              The building blocks, grouped by job. Each one comes with a
-              playground to try it and the rules it has to follow, so design and
-              code can point at the same thing.
-            </p>
-          </div>
-          {componentSections(examples).map(({ id, label, pages }) => (
-            <section
-              className="page-section"
-              aria-labelledby={`overview-${id}`}
-              key={id}>
-              <h3 className="section-kicker" id={`overview-${id}`}>
-                {label}
-              </h3>
-              <OverviewPanel pages={pages} theme={theme} />
-            </section>
-          ))}
-        </section>
-      </div>
+          <OverviewCard
+            title="Components"
+            description="The building blocks, grouped by job. Each one comes with a playground to try it and the rules it has to follow, so design and code can point at the same thing."
+            links={componentLinks}
+          />
+        </Grid>
+      </ProductThemeScope>
     </>
   );
 }
