@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T03:58:32+00:00",
+  "generatedAt": "2026-12-26T23:15:59+00:00",
   "title": "Design System: Fit Check",
   "extensions": {
     "colorMeta": {
@@ -92,11 +92,11 @@
       },
       "page-description": {
         "displayName": "Page Description",
-        "purpose": "The page's one-line description, a light paragraph directly under the title on every page; not a heading. Full width below 1440px, capped at 60% from there."
+        "purpose": "The page's one-line description, a light paragraph directly under the title on each page except Overview; not a heading. Full width below 1440px, capped at 60% from there."
       },
       "section-title": {
         "displayName": "Section Title",
-        "purpose": "The Foundations and Components headings on the Overview page, each over a short intro."
+        "purpose": "The Foundations and Components accent block headings on Overview."
       },
       "title": {
         "displayName": "Title",
@@ -129,6 +129,10 @@
       "code": {
         "displayName": "Code",
         "purpose": "Code panels."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The Overview's one statement, beside the logo tag."
       }
     },
     "shadows": [
@@ -140,12 +144,7 @@
       {
         "name": "panel",
         "value": "0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)",
-        "purpose": "Static panels, dropdown menus and Overview cards at rest."
-      },
-      {
-        "name": "lift",
-        "value": "0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)",
-        "purpose": "Interactive cards on hover, together with a 2px rise."
+        "purpose": "Static panels, dropdown menus and the preview motion button."
       }
     ],
     "motion": [
@@ -157,7 +156,7 @@
       {
         "name": "bounce",
         "value": "var(--app-motion-duration-fast) (150ms) var(--app-motion-easing-bounce) (cubic-bezier(0.34, 1.56, 0.64, 1))",
-        "purpose": "Press scale on buttons, chips, menu options, toggles, segments, nav links and tabs, and hover lift on cards, behind prefers-reduced-motion."
+        "purpose": "Press scale on buttons, chips, menu options, toggles, segments, nav links and tabs, behind prefers-reduced-motion."
       },
       {
         "name": "soft-expand",
@@ -173,6 +172,11 @@
         "name": "nav-hover",
         "value": "var(--app-motion-duration-medium) (220ms) var(--app-motion-easing-out)",
         "purpose": "One shared hover fill slides between sidebar page links; it jumps without motion under prefers-reduced-motion."
+      },
+      {
+        "name": "drift",
+        "value": "var(--app-motion-duration-drift) (48s) and -drift-slow (56s) linear infinite",
+        "purpose": "Overview preview columns drift in alternating directions; pausable, and paused at first under reduced motion."
       }
     ],
     "breakpoints": [
@@ -183,6 +187,14 @@
       {
         "name": "md",
         "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "wide",
+        "value": "80rem"
       },
       {
         "name": "xl",
@@ -267,17 +279,17 @@
       "name": "Panel",
       "kind": "card",
       "refersTo": "panel",
-      "description": "Raised white panel that holds previews, inspectors and overview cards.",
+      "description": "Raised white panel that holds previews and inspectors.",
       "html": "<section class=\"ds-panel\"><span class=\"ds-kicker\">Preview</span><p class=\"ds-panel-body\">Component preview sits here.</p></section>",
       "css": ".ds-panel { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border-radius: var(--app-radius-md, 0.25rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)); padding: 1rem; width: 20rem; } .ds-kicker { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); display: block; font: 400 0.8125rem 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-panel-body { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font: 400 0.875rem/1.6 \"Archivo Variable\", system-ui, sans-serif; margin: 0.75rem 0 0; }"
     },
     {
-      "name": "Overview Card Link",
-      "kind": "card",
-      "refersTo": "card-link",
-      "description": "Linked raised card, one per page, on the Overview page.",
-      "html": "<a class=\"ds-card-link\" href=\"#\"><strong>Button</strong><span>Triggers an action in the current interface.</span></a>",
-      "css": ".ds-card-link { background: var(--app-color-surface-raised, oklch(99.8% 0.002 85deg)); border: 1px solid transparent; border-radius: var(--app-radius-md, 0.25rem); box-shadow: var(--app-shadow-panel, 0 1px 2px oklch(24% 0.009 50deg / 5%), 0 4px 14px oklch(24% 0.009 50deg / 6%)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); display: flex; flex-direction: column; gap: 0.25rem; font: 400 0.875rem \"Archivo Variable\", system-ui, sans-serif; padding: 1rem; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1); width: 16rem; } .ds-card-link strong { font-weight: 700; } .ds-card-link span { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); font-size: 0.8125rem; line-height: 1.5; } .ds-card-link:hover { box-shadow: var(--app-shadow-lift, 0 2px 4px oklch(24% 0.009 50deg / 6%), 0 10px 24px oklch(24% 0.009 50deg / 9%)); transform: translateY(-2px); background: var(--app-color-surface-hover, oklch(96.5% 0.006 80deg)); border-color: var(--app-color-border-strong, oklch(80% 0.01 65deg)); } .ds-card-link:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); outline-offset: -1px; box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
+      "name": "Accent Block",
+      "kind": "custom",
+      "refersTo": "accent-block",
+      "description": "A titled block of related information behind a pale Coral line, with a row of links, on the Overview page.",
+      "html": "<section class=\"ds-accent\"><h2>Foundations</h2><p>The choices everything else inherits.</p><a href=\"#\">Colors</a></section>",
+      "css": ".ds-accent { border-inline-start: 3px solid var(--app-color-brand-soft, oklch(66% 0.22 32deg / 35%)); color: var(--app-color-ink, oklch(24% 0.009 50deg)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--app-space-3, 0.75rem); padding-inline-start: var(--app-space-6, 1.5rem); font: 400 0.875rem/1.6 \"Archivo Variable\", system-ui, sans-serif; } .ds-accent h2 { font: 700 1.25rem \"Albert Sans Variable\", system-ui, sans-serif; letter-spacing: -0.03em; margin: 0; } .ds-accent p { color: var(--app-color-ink-muted, oklch(47% 0.011 58deg)); margin: 0; } .ds-accent a { color: inherit; font-weight: 700; padding-block: var(--app-space-1, 0.25rem); text-underline-offset: 0.25em; } .ds-accent a:focus-visible { outline: 1px solid var(--app-color-focus, oklch(80% 0.01 65deg)); box-shadow: var(--app-focus-ring, 0 0 0 3px oklch(24% 0.009 50deg / 8%)); }"
     },
     {
       "name": "Tabs",
@@ -313,7 +325,7 @@
   ],
   "narrative": {
     "northStar": "The Workbench",
-    "overview": "\n**Creative North Star: \"The Workbench\"**\n\nFit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme, **Ink Rail**, is a warm monochrome shell of eight grays, so the product component on the bench, in whichever theme is selected, is the only real color on the page. The header and code panels sit on Graphite, a soft charcoal that frames the bench without the hard contrast of near-black.\n\nThe mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo. Controls feel snappy, with instant feedback and small, bouncy transitions inside `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. Dark mode is planned and must stay possible.",
+    "overview": "\n**Creative North Star: \"The Workbench\"**\n\nFit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme, **Ink Rail**, is a warm monochrome shell of eight grays, so the product component on the bench, in whichever theme is selected, is the only real color on the page. The header and code panels sit on Graphite, a soft charcoal that frames the bench without the hard contrast of near-black.\n\nThe mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo. Coral echoes softly as a pale line and a tilted logo tag on Overview. Controls feel snappy, with instant feedback and small, bouncy transitions inside `prefers-reduced-motion`.\n\nRejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. Dark mode is planned and must stay possible.",
     "keyCharacteristics": [
       "Warm monochrome shell from eight named grays; the accent is the ink itself, and focus is a soft Stone edge.",
       "Inverted Graphite header and code panels; Oat sidebar with a Mist active item.",
@@ -323,7 +335,7 @@
     "rules": [
       {
         "name": "The One Brand Color Rule",
-        "body": "Coral is used only in the logo and the active-page bar. Focus, \"on\" marks and selection stay neutral, so nothing competes with the product theme being previewed.",
+        "body": "Coral is used only in the logo, the active-page bar and accents that echo the logo. Focus, \"on\" marks and selection stay neutral, so nothing competes with the product theme being previewed.",
         "section": "colors"
       },
       {
@@ -345,15 +357,10 @@
         "name": "The Weight Means Current Rule",
         "body": "Extra weight marks headings, legends, sidebar parents and the current selection. Unselected page links and options stay regular.",
         "section": "typography"
-      },
-      {
-        "name": "The Earned Lift Rule",
-        "body": "Only surfaces that can be acted on rise on hover. Static panels never lift.",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep Coral to the logo and the active-page bar; use `--app-color-accent` for \"on\" marks, `--app-color-focus` for focus, and the Selected fill for selection.",
+      "Do keep Coral to the logo, the active-page bar and logo-echo accents; use `--app-color-accent` for \"on\" marks, `--app-color-focus` for focus, and the Selected fill for selection.",
       "Do keep every text color at 4.5:1 or better against its background.",
       "Do give every interactive element `app-focus-ring` on `:focus-visible`, and scroll containers `app-focus-ring-room`.",
       "Do keep bouncy motion short and behind `prefers-reduced-motion`.",
@@ -369,5 +376,10 @@
       "Don't let docs styling leak into product previews.",
       "Don't hard-code the shell as light-only; dark mode is planned."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d1539a147382a6cabe85c56a5a59b85474746edadad2b231aa19dbe9c06bd036"
   }
 }
