@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "name": "Alert",
+  "name": "Callout",
   "purpose": "Shows an inline status message that stays on the page until the content changes.",
   "useInstead": [
     "Use Dialog when people must respond before they continue.",
@@ -55,7 +55,7 @@
       "meets": ["A11Y-01"],
       "verifiedBy": {
         "type": "test",
-        "ref": "src/components/alert/Alert.test.tsx › Alert conformance › uses a polite status live region"
+        "ref": "src/components/callout/Callout.test.tsx › Callout conformance › uses a polite status live region"
       }
     },
     {
@@ -65,13 +65,13 @@
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "test",
-        "ref": "src/components/alert/Alert.test.tsx › Alert conformance › names the variant through its icon"
+        "ref": "src/components/callout/Callout.test.tsx › Callout conformance › names the variant through its icon"
       }
     },
     {
       "id": "accent-contrast",
       "label": "Accent Contrast",
-      "claim": "Every variant accent meets 3:1 against the alert background in every theme.",
+      "claim": "Every variant accent meets 3:1 against the callout background in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -89,26 +89,26 @@
   ],
   "requirements": ["A11Y-01", "A11Y-05", "A11Y-14", "A11Y-17"],
   "tokens": [
-    "alert.background",
-    "alert.foreground",
-    "alert.border",
-    "alert.accent-width",
-    "alert.radius",
-    "alert.padding",
-    "alert.gap",
-    "alert.title.font-weight",
-    "alert.info.accent",
-    "alert.success.accent",
-    "alert.warning.accent",
-    "alert.error.accent",
+    "callout.background",
+    "callout.foreground",
+    "callout.border",
+    "callout.accent-width",
+    "callout.radius",
+    "callout.padding",
+    "callout.gap",
+    "callout.title.font-weight",
+    "callout.info.accent",
+    "callout.success.accent",
+    "callout.warning.accent",
+    "callout.error.accent",
     "control.border-width"
   ],
   "composition": [
-    "Alert uses Icon for its status icon.",
+    "Callout uses Icon for its status icon.",
     "The message can hold a Link to a related page."
   ],
   "rules": [
-    "Alert has no size prop and no dismiss action.",
+    "Callout has no size prop and no dismiss action.",
     "The props list is selected; className and standard div attributes are forwarded."
   ]
 }

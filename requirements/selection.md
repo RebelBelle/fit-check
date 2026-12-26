@@ -41,7 +41,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
-| Status message that stays on the page      | Alert              | `info`, `success`, `warning`, `error` | `variant`                            |
+| Status message that stays on the page      | Callout            | `info`, `success`, `warning`, `error` | `variant`                            |
 | Content is loading                         | Spinner            | `size`                                | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
@@ -56,20 +56,20 @@ Numbers appear only where a contract or requirement already sets them.
 
 When two components fit, use the lighter one.
 
-| Both fit                              | Use           | Why                                       |
-| ------------------------------------- | ------------- | ----------------------------------------- |
-| Tooltip or Dialog                     | Tooltip       | Does not block the page                   |
-| Button or Link, to go somewhere       | Link          | Navigates; Button acts                    |
-| Alert or Dialog                       | Alert         | Does not block the page                   |
-| Button `loading` or Spinner           | `loading`     | Keeps the action and label in place       |
-| Field `error` or Alert, for one field | Field `error` | Sits next to the field                    |
-| Field `hint` or Tooltip               | `hint`        | Always visible, no interaction            |
-| Card or Form                          | Card          | Use Form only when fields submit together |
-| Select or Dropdown, to set a value    | Select        | Native, with label and error              |
-| Switch or Checkbox, in a form         | Checkbox      | Supports `required`                       |
-| Input or Textarea                     | Input         | Single line by default                    |
-| Button or Button Icon                 | Button        | Visible text label                        |
-| Flex or Grid                          | Flex          | One axis, fewer rules                     |
+| Both fit                                | Use           | Why                                       |
+| --------------------------------------- | ------------- | ----------------------------------------- |
+| Tooltip or Dialog                       | Tooltip       | Does not block the page                   |
+| Button or Link, to go somewhere         | Link          | Navigates; Button acts                    |
+| Callout or Dialog                       | Callout       | Does not block the page                   |
+| Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |
+| Field `error` or Callout, for one field | Field `error` | Sits next to the field                    |
+| Field `hint` or Tooltip                 | `hint`        | Always visible, no interaction            |
+| Card or Form                            | Card          | Use Form only when fields submit together |
+| Select or Dropdown, to set a value      | Select        | Native, with label and error              |
+| Switch or Checkbox, in a form           | Checkbox      | Supports `required`                       |
+| Input or Textarea                       | Input         | Single line by default                    |
+| Button or Button Icon                   | Button        | Visible text label                        |
+| Flex or Grid                            | Flex          | One axis, fewer rules                     |
 
 ## No Stacking
 
@@ -80,7 +80,7 @@ One attention-grabbing component per area. Never on neighbouring elements.
 | One `primary` Button per area    | Other actions use `secondary` or `ghost`                             |
 | Never `primary` next to `danger` | A confirm Dialog pairs `danger` with its built-in `secondary` Cancel |
 | One Dialog open at a time        | A Tooltip inside a Dialog is allowed (BEH-05)                        |
-| One Alert per area               | Combine related messages into one Alert                              |
+| One Callout per area             | Combine related messages into one Callout                            |
 | One open Tooltip at a time       | Do not set `open` on neighbouring Tooltips                           |
 
 ## No Clear Match
@@ -97,7 +97,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Copy such as Delete, Remove, Discard                             | Button `danger`  |
 | `window.confirm(`                                                | Dialog `confirm` |
 | `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
-| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Alert            |
+| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout          |
 | `.spinner`, `.loader`, an icon with a spin animation             | Spinner          |
 | A kebab or "More" button that opens a list                       | Dropdown         |
 | `role="menu"` or `.menu`                                         | Dropdown         |
@@ -122,8 +122,8 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
 3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
-4. Status feedback: Alert covers inline messages. Toast and banner are still undecided.
-5. Non-modal surface: Alert covers messages. Other non-modal surfaces are still undecided.
+4. Status feedback: Callout covers inline messages. Toast and banner are still undecided.
+5. Non-modal surface: Callout covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
 7. Chips: Badge is read-only. Selectable or removable labels are still undecided.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?

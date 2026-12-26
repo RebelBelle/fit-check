@@ -101,7 +101,7 @@
   ],
   "composition": [
     "Link uses Icon for the new-tab icon.",
-    "Link can sit in the text of Alert, Card, Dialog, and Form."
+    "Link can sit in the text of Callout, Card, Dialog, and Form."
   ],
   "rules": [
     "Link has no variants and no size prop.",
