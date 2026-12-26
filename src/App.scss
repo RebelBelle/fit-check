@@ -1865,22 +1865,11 @@ p {
   }
 }
 
-// Small screens get a short area to scroll by touch, with no motion
+// Small screens get the same motion in a shorter area
 @media (width < #{$app-breakpoint-lg}) {
   .drifting-window {
     block-size: 20rem;
-    overflow-y: auto;
-    pointer-events: auto;
     position: static;
-  }
-
-  .drifting .drifting-column {
-    animation: none;
-  }
-
-  .drifting-set + .drifting-set,
-  .drifting-toggle {
-    display: none;
   }
 }
 

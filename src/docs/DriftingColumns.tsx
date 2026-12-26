@@ -3,8 +3,7 @@ import { Pause, Play } from 'lucide-react';
 
 /**
  * Columns of decorative content that drift in alternating directions, with a
- * pause button. Small screens get a short area to scroll instead. The content is
- * inert: it can't be clicked, focused, or read.
+ * pause button. The content is inert: it can't be clicked, focused, or read.
  */
 export function DriftingColumns({ columns }: { columns: ReactNode[] }) {
   const [playing, setPlaying] = useState(
@@ -15,10 +14,9 @@ export function DriftingColumns({ columns }: { columns: ReactNode[] }) {
 
   return (
     <div className="drifting" data-playing={playing}>
-      {/* Small screens scroll this by touch, so only the columns are inert. */}
-      <div className="drifting-window" aria-hidden="true" tabIndex={-1}>
+      <div className="drifting-window" aria-hidden="true" inert>
         {columns.map((content, index) => (
-          <div className="drifting-column" inert key={index}>
+          <div className="drifting-column" key={index}>
             {/* Two copies, so the loop has no seam. */}
             <div className="drifting-set">{content}</div>
             <div className="drifting-set">{content}</div>
