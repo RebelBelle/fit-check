@@ -111,8 +111,8 @@ describe('overview', () => {
 
   it('links each card name to a page', async () => {
     await renderAt('');
-    const hrefs = [...container.querySelectorAll('.overview-card a')].map(
-      (link) => link.getAttribute('href'),
+    const hrefs = [...container.querySelectorAll('.app-card a')].map((link) =>
+      link.getAttribute('href'),
     );
     expect(hrefs).toEqual([
       '#colors',

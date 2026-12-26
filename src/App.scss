@@ -1670,11 +1670,10 @@ p {
   display: flex;
   flex-direction: column;
   gap: var(--app-space-6);
-  margin-top: var(--app-space-4);
 }
 
 .overview-hero,
-.overview-card {
+.app-card {
   font-family: var(--app-font-family-body);
 
   h2 {
@@ -1701,7 +1700,8 @@ p {
   }
 }
 
-.overview-card {
+// A titled panel for related information, with an optional row of links
+.app-card {
   background: var(--app-color-surface-raised);
   border-radius: var(--app-radius-md);
   box-shadow: var(--app-shadow-panel);

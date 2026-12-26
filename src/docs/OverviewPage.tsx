@@ -6,7 +6,6 @@ import { Checkbox } from '../components/checkbox';
 import { Flex } from '../components/flex';
 import { Grid } from '../components/grid';
 import { Input } from '../components/input';
-import { Spinner } from '../components/spinner';
 import { StatusIndicator } from '../components/status-indicator';
 import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
@@ -53,7 +52,6 @@ const previewColumns = [
         )}
         maxVisible={3}
       />
-      <Spinner />
     </Flex>
     <Checkbox defaultChecked label="Keyboard works" />
     <Checkbox defaultChecked label="Focus is visible" />
@@ -77,7 +75,7 @@ function OverviewCard({
   const headingId = `overview-${title.toLowerCase()}`;
 
   return (
-    <section className="overview-card" aria-labelledby={headingId}>
+    <section className="app-card" aria-labelledby={headingId}>
       <h2 id={headingId}>{title}</h2>
       <p>{description}</p>
       <ul>
@@ -117,34 +115,36 @@ export function OverviewPage({
       <section className="page-heading">
         <h1>Overview</h1>
       </section>
-      <ProductThemeScope className="overview" theme={theme}>
-        <Grid
-          alignItems="center"
-          columns={{ base: 1, desktop: [1, 1] }}
-          gap="lg">
-          <div className="overview-hero">
-            <h2>A design system built for people and coding agents alike.</h2>
-            <p>
-              Every component has a contract for what it can do, rules for what
-              it must do, and checks that catch what doesn’t fit. People and
-              agents work from the same source.
-            </p>
-          </div>
-          <DriftingColumns columns={previewColumns} />
-        </Grid>
-        <Grid columns={{ base: 1, desktop: 2 }}>
-          <OverviewCard
-            title="Foundations"
-            description="The choices everything else inherits: color, type, and motion. Settle them once here, and no component has to make them up."
-            links={foundationLinks}
-          />
-          <OverviewCard
-            title="Components"
-            description="The building blocks, grouped by job. Each one comes with a playground to try it and the rules it has to follow, so design and code can point at the same thing."
-            links={componentLinks}
-          />
-        </Grid>
-      </ProductThemeScope>
+      <div className="page-content">
+        <ProductThemeScope className="overview" theme={theme}>
+          <Grid
+            alignItems="center"
+            columns={{ base: 1, desktop: [1, 1] }}
+            gap="lg">
+            <div className="overview-hero">
+              <h2>A design system built for people and coding agents alike.</h2>
+              <p>
+                Every component has a contract for what it can do, rules for
+                what it must do, and checks that catch what doesn’t fit. People
+                and agents work from the same source.
+              </p>
+            </div>
+            <DriftingColumns columns={previewColumns} />
+          </Grid>
+          <Grid columns={{ base: 1, desktop: 2 }}>
+            <OverviewCard
+              title="Foundations"
+              description="The choices everything else inherits: color, type, and motion. Settle them once here, and no component has to make them up."
+              links={foundationLinks}
+            />
+            <OverviewCard
+              title="Components"
+              description="The building blocks, grouped by job. Each one comes with a playground to try it and the rules it has to follow, so design and code can point at the same thing."
+              links={componentLinks}
+            />
+          </Grid>
+        </ProductThemeScope>
+      </div>
     </>
   );
 }
