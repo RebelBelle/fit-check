@@ -1673,6 +1673,24 @@ p {
   gap: var(--app-space-12);
 }
 
+// Large screens sit the Overview on the bottom edge, scrolling only when the
+// text is taller than the screen
+@media (width >= #{$app-breakpoint-lg}) {
+  .overview-scope {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .overview-columns.layout-grid {
+    flex: 1 0 auto;
+  }
+
+  .overview-text.layout-flex {
+    align-self: end;
+  }
+}
+
 .overview-text.layout-flex {
   gap: var(--app-space-8);
   max-inline-size: 34rem;
@@ -1766,21 +1784,20 @@ p {
 
 // Decorative motion, hidden where it would push the cards down the page
 .drifting {
-  align-self: start;
+  align-self: stretch;
   min-inline-size: 0;
   position: relative;
-
-  @media (width < #{$app-breakpoint-lg}) {
-    display: none;
-  }
 }
 
+// Out of flow, so the previews take the height the text leaves them
 .drifting-window {
   align-items: start;
-  block-size: 34rem;
+  block-size: min(32rem, 100%);
   display: grid;
   gap: var(--app-space-6);
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  inset-block-end: 0;
+  inset-inline: 0;
   mask-image: linear-gradient(
     transparent,
     #{$app-charcoal} 14%,
@@ -1790,6 +1807,7 @@ p {
   overflow: hidden;
   padding-inline: var(--app-space-2);
   pointer-events: none;
+  position: absolute;
 
   @media (width < #{$app-breakpoint-wide}) {
     grid-template-columns: minmax(0, 1fr);
@@ -1844,6 +1862,25 @@ p {
 
   &:focus-visible {
     @include app-focus-ring;
+  }
+}
+
+// Small screens get a short area to scroll by touch, with no motion
+@media (width < #{$app-breakpoint-lg}) {
+  .drifting-window {
+    block-size: 20rem;
+    overflow-y: auto;
+    pointer-events: auto;
+    position: static;
+  }
+
+  .drifting .drifting-column {
+    animation: none;
+  }
+
+  .drifting-set + .drifting-set,
+  .drifting-toggle {
+    display: none;
   }
 }
 

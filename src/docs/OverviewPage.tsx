@@ -117,7 +117,7 @@ export function OverviewPage({
         <h1>Overview</h1>
       </section>
       <div className="page-content">
-        <ProductThemeScope theme={theme}>
+        <ProductThemeScope className="overview-scope" theme={theme}>
           <Grid
             className="overview-columns"
             columns={{ base: 1, desktop: [1, 1] }}>
