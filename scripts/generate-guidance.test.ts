@@ -46,6 +46,28 @@ test('all authored component contracts validate before guidance generation', asy
   }
 });
 
+test('every contract has a row in the component selection table', async () => {
+  const selection = await readFile(
+    resolve(projectRoot, 'requirements/selection.md'),
+    'utf8',
+  );
+  const byIntent = selection.split('## By Intent')[1].split('\n## ')[0];
+  const listed = new Set(
+    byIntent.split('\n').map((row) => row.split('|')[2]?.trim()),
+  );
+  const names = await Promise.all(
+    (await listContractFiles(projectRoot)).map(
+      async (path: string) =>
+        (JSON.parse(await readFile(path, 'utf8')) as ComponentContract).name,
+    ),
+  );
+
+  expect(
+    names.filter((name) => !listed.has(name)),
+    'Add a By Intent row to requirements/selection.md, then run npm run generate',
+  ).toEqual([]);
+});
+
 test('contract validation reports malformed JSON with its source path', async () => {
   const root = await mkdtemp(join(tmpdir(), 'fit-check-invalid-contract-'));
   const contractPath = join(root, 'Broken.contract.json');

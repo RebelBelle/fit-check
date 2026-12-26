@@ -217,6 +217,6 @@ if (
     stdio: 'ignore',
   });
   console.log(
-    'Next: run npm run check; failing tests list the states and controls left to finish.',
+    'Next: add a By Intent row to requirements/selection.md, run npm run generate, then npm run check; failing tests list what is left to finish.',
   );
 }
