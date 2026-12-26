@@ -14,29 +14,7 @@
 
 ## 2. Component Library
 
-All initial components are implemented (completed):
-
-- Avatar
-- Badge
-- Breadcrumb
-- Button
-- Button (icon-only)
-- Callout
-- Card
-- Checkbox
-- Checkbox Group
-- Dialog (native `<dialog>`)
-- Dropdown
-- Input
-- Link
-- Radio Group
-- Select
-- Spinner
-- Status Indicator
-- Switch
-- Tabs
-- Textarea
-- Tooltip
+All initial components are implemented (completed); `src/components/SKILL.md` lists them.
 
 Continue refining components as needed, following established token, accessibility and implementation patterns.
 
