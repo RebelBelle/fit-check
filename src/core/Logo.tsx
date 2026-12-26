@@ -5,6 +5,32 @@ interface LogoProps {
   title: string;
 }
 
+// The garment tag with its check, drawn on a 72 by 72 grid.
+function TagShapes() {
+  return (
+    <>
+      <path
+        style={{ fill: 'var(--app-logo-accent, #FF4B2B)' }}
+        fillRule="evenodd"
+        d="M10 0H72V72H0V10Z M31.4 10.6a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0Z"
+      />
+      <polygon
+        style={{ fill: 'var(--app-logo-check, #F6F1E4)' }}
+        points="10.3,43.3 19.6,34 29,43.3 52.4,19.9 61.7,29.3 29,62.1"
+      />
+    </>
+  );
+}
+
+/** The logo's tag on its own, as decoration. */
+export function LogoTag({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 72 72" className={className} aria-hidden="true">
+      <TagShapes />
+    </svg>
+  );
+}
+
 export function Logo({ className, title }: LogoProps) {
   const titleId = useId();
 
@@ -36,16 +62,7 @@ export function Logo({ className, title }: LogoProps) {
       />
 
       <g transform="translate(204 12)">
-        <path
-          style={{ fill: 'var(--app-logo-accent, #FF4B2B)' }}
-          fillRule="evenodd"
-          d="M10 0H72V72H0V10Z M31.4 10.6a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0Z"
-        />
-
-        <polygon
-          style={{ fill: 'var(--app-logo-check, #F6F1E4)' }}
-          points="10.3,43.3 19.6,34 29,43.3 52.4,19.9 61.7,29.3 29,62.1"
-        />
+        <TagShapes />
       </g>
 
       <polygon

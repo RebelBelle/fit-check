@@ -14,7 +14,7 @@ $app-iron: oklch(37% 0.01 50deg);
 $app-graphite: oklch(30% 0.01 50deg);
 $app-charcoal: oklch(24% 0.009 50deg);
 
-// The one brand color in the shell, used only by the logo.
+// The one brand color in the shell: the logo, and pale accents that echo it.
 $app-coral: oklch(66% 0.22 32deg);
 
 // Errors only
@@ -131,6 +131,8 @@ $app-container-md: 44rem;
   --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-color-danger: #{$app-brick};
+  --app-color-brand-soft: #{color.change($app-coral, $alpha: 0.35)};
+  --app-tag-size: 4.5rem;
   --app-opacity-disabled: 50%;
   --app-control-height-sm: 1.75rem;
   --app-control-height-md: 2.125rem;
@@ -1664,16 +1666,14 @@ p {
   color: var(--app-color-ink-muted);
 }
 
-// Overview: an intro beside drifting component previews, then two cards. The
-// docs text keeps the shell font inside the product theme scope.
-.overview {
-  display: flex;
-  flex-direction: column;
-  gap: var(--app-space-6);
+// Overview: a narrow text column beside drifting component previews. The docs
+// text keeps the shell font inside the product theme scope.
+.overview-text {
+  max-inline-size: 31rem;
 }
 
 .overview-hero,
-.app-card {
+.app-accent-block {
   font-family: var(--app-font-family-body);
 
   h2 {
@@ -1687,28 +1687,47 @@ p {
   }
 }
 
-.overview-hero {
+.overview-hero p {
+  font-size: var(--app-font-size-lg);
+  line-height: 1.6;
+}
+
+.overview-headline {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-4);
+  margin-bottom: var(--app-space-4);
+
   h2 {
     font-size: var(--app-font-size-headline);
     line-height: 1.15;
-    margin: 0 0 var(--app-space-4);
-  }
-
-  p {
-    font-size: var(--app-font-size-lg);
-    line-height: 1.6;
+    margin: 0;
   }
 }
 
-// A titled panel for related information, with an optional row of links
-.app-card {
-  background: var(--app-color-surface-raised);
-  border-radius: var(--app-radius-md);
-  box-shadow: var(--app-shadow-panel);
+.overview-tag {
+  --app-logo-accent: #{$app-coral};
+  --app-logo-check: #{$app-chalk};
+
+  block-size: var(--app-tag-size);
+  flex: none;
+  inline-size: var(--app-tag-size);
+  rotate: 8deg;
+
+  @media (width <= #{$app-breakpoint-sm}) {
+    block-size: var(--app-control-height-lg);
+    inline-size: var(--app-control-height-lg);
+  }
+}
+
+// A titled block of related information behind a pale brand line, with an
+// optional row of links
+.app-accent-block {
+  border-inline-start: 3px solid var(--app-color-brand-soft);
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-3);
-  padding: var(--app-space-6);
+  gap: var(--app-space-2);
+  padding-inline-start: var(--app-space-4);
 
   h2 {
     font-size: var(--app-font-size-xl);
@@ -1750,7 +1769,7 @@ p {
 
 .drifting-window {
   align-items: start;
-  block-size: 32rem;
+  block-size: 36rem;
   display: grid;
   gap: var(--app-space-6);
   grid-template-columns: repeat(2, minmax(0, 1fr));

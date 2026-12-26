@@ -9,6 +9,7 @@ import { Input } from '../components/input';
 import { StatusIndicator } from '../components/status-indicator';
 import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
+import { LogoTag } from '../core/Logo';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 import type { RegisteredExample } from './DocumentationNavigation';
@@ -63,7 +64,7 @@ const previewColumns = [
   </>,
 ];
 
-function OverviewCard({
+function OverviewSection({
   title,
   description,
   links,
@@ -75,7 +76,7 @@ function OverviewCard({
   const headingId = `overview-${title.toLowerCase()}`;
 
   return (
-    <section className="app-card" aria-labelledby={headingId}>
+    <section className="app-accent-block" aria-labelledby={headingId}>
       <h2 id={headingId}>{title}</h2>
       <p>{description}</p>
       <ul>
@@ -116,32 +117,34 @@ export function OverviewPage({
         <h1>Overview</h1>
       </section>
       <div className="page-content">
-        <ProductThemeScope className="overview" theme={theme}>
-          <Grid
-            alignItems="center"
-            columns={{ base: 1, desktop: [1, 1] }}
-            gap="lg">
-            <div className="overview-hero">
-              <h2>A design system built for people and coding agents alike.</h2>
-              <p>
-                Every component has a contract for what it can do, rules for
-                what it must do, and checks that catch what doesn’t fit. People
-                and agents work from the same source.
-              </p>
-            </div>
+        <ProductThemeScope theme={theme}>
+          <Grid columns={{ base: 1, desktop: [1, 1] }} gap="lg">
+            <Flex className="overview-text" direction="column" gap="lg">
+              <div className="overview-hero">
+                <div className="overview-headline">
+                  <h2>
+                    A design system built for people and coding agents alike.
+                  </h2>
+                  <LogoTag className="overview-tag" />
+                </div>
+                <p>
+                  Every component has a contract for what it can do, rules for
+                  what it must do, and checks that catch what doesn’t fit.
+                  People and agents work from the same source.
+                </p>
+              </div>
+              <OverviewSection
+                title="Foundations"
+                description="The choices everything else inherits: color, type, and motion. Settle them once here, and no component has to make them up."
+                links={foundationLinks}
+              />
+              <OverviewSection
+                title="Components"
+                description="The building blocks, grouped by job. Each one comes with a playground to try it and the rules it has to follow, so design and code can point at the same thing."
+                links={componentLinks}
+              />
+            </Flex>
             <DriftingColumns columns={previewColumns} />
-          </Grid>
-          <Grid columns={{ base: 1, desktop: 2 }}>
-            <OverviewCard
-              title="Foundations"
-              description="The choices everything else inherits: color, type, and motion. Settle them once here, and no component has to make them up."
-              links={foundationLinks}
-            />
-            <OverviewCard
-              title="Components"
-              description="The building blocks, grouped by job. Each one comes with a playground to try it and the rules it has to follow, so design and code can point at the same thing."
-              links={componentLinks}
-            />
           </Grid>
         </ProductThemeScope>
       </div>
