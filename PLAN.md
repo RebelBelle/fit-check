@@ -72,6 +72,7 @@ Documentation stays independent of its design source throughout.
 7. Write `requirements/` rules using MUST/SHOULD/COULD statements, including general behavior and accessibility requirements for shipped components, based on the completed audit. Files: `requirements/accessibility.md`, `requirements/behavior.md`.
 8. Implement automated enforcement for abstractions, token usage (including the token tier rule), accessible labels, and required examples, based on the written rules. Include token tier, theme shape, product-only token, Icon, required example, and per-option axe tests.
 9. Document component versioning rules in `CONTRIBUTING.md`: prop removal/change is breaking; adding an element or variant is minor; rebinding a token is a patch.
+10. Overview page: an intro beside drifting component previews with a pause button, with Foundations and Components links beneath the intro.
 
 ## 7. Validation - COMPLETED
 

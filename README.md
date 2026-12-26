@@ -2,7 +2,7 @@
 
 **A design system built for people and coding agents alike.**
 
-![Fit Check documentation site showing the Overview page with foundation and component cards](public/screenshots/overview.webp)
+![Fit Check documentation site showing the Overview page with component previews and links to Foundations and Components](public/screenshots/overview.webp)
 
 ## Contents
 

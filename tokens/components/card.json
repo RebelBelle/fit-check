@@ -1,5 +1,9 @@
 {
   "card": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
     "shadow": {
       "$type": "shadow",
       "$value": "{elevation.md}"

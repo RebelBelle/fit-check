@@ -435,7 +435,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
+Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 
 ### Checkbox
 

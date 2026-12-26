@@ -14,7 +14,7 @@ $app-iron: oklch(37% 0.01 50deg);
 $app-graphite: oklch(30% 0.01 50deg);
 $app-charcoal: oklch(24% 0.009 50deg);
 
-// The one brand color in the shell, used only by the logo.
+// The one brand color in the shell: the logo, and pale accents that echo it.
 $app-coral: oklch(66% 0.22 32deg);
 
 // Errors only
@@ -31,6 +31,8 @@ $app-font-fallback: (
 // container queries. CSS variables don't work in @media, so these are Sass
 $app-breakpoint-sm: 640px;
 $app-breakpoint-md: 900px;
+$app-breakpoint-lg: 64rem;
+$app-breakpoint-wide: 80rem;
 $app-breakpoint-xl: 1440px;
 $app-container-sm: 30rem;
 $app-container-md: 44rem;
@@ -129,6 +131,8 @@ $app-container-md: 44rem;
   --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-color-danger: #{$app-brick};
+  --app-color-brand-soft: #{color.change($app-coral, $alpha: 0.35)};
+  --app-tag-size: 4.5rem;
   --app-opacity-disabled: 50%;
   --app-control-height-sm: 1.75rem;
   --app-control-height-md: 2.125rem;
@@ -155,6 +159,7 @@ $app-container-md: 44rem;
   --app-font-size-lg: 1rem;
   --app-font-size-xl: 1.25rem;
   --app-font-size-2xl: 2.75rem;
+  --app-font-size-headline: 2rem;
   --app-font-weight-light: 300;
   --app-font-weight-regular: 400;
   --app-font-weight-semibold: 600;
@@ -165,6 +170,7 @@ $app-container-md: 44rem;
   --app-space-4: 1rem;
   --app-space-5: 1.25rem;
   --app-space-6: 1.5rem;
+  --app-space-8: 2rem;
   --app-space-12: 3rem;
   --app-space-hairline: 0.125rem;
   --app-preview-max-inline-size: 40rem;
@@ -179,6 +185,8 @@ $app-container-md: 44rem;
   --app-motion-duration-instant: 1ms;
   --app-motion-duration-fast: 150ms;
   --app-motion-duration-medium: 220ms;
+  --app-motion-duration-drift: 48s;
+  --app-motion-duration-drift-slow: 56s;
   --app-motion-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --app-motion-easing-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -1242,7 +1250,7 @@ p {
   min-width: 0;
   outline: none;
   overflow: hidden;
-  padding: var(--app-space-6);
+  padding: var(--app-space-4) var(--app-space-8) var(--app-space-8);
 }
 
 .breadcrumbs {
@@ -1267,8 +1275,8 @@ p {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--app-space-6);
-  margin-top: var(--app-space-6);
+  gap: var(--app-space-8);
+  margin-top: var(--app-space-8);
   min-height: 0;
   min-width: 0;
   overflow-y: auto;
@@ -1659,70 +1667,215 @@ p {
   color: var(--app-color-ink-muted);
 }
 
-// Overview's two top-level headings, set above the group kickers
-.overview-intro {
-  margin-bottom: var(--app-space-4);
+// Overview: a narrow text column beside drifting component previews. The docs
+// text keeps the shell font inside the product theme scope.
+.overview-columns.layout-grid {
+  gap: var(--app-space-12);
+}
+
+// Large screens sit the Overview on the bottom edge, scrolling only when the
+// text is taller than the screen
+@media (width >= #{$app-breakpoint-lg}) {
+  .overview-scope {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .overview-columns.layout-grid {
+    flex: 1 0 auto;
+  }
+
+  .overview-text.layout-flex {
+    align-self: end;
+  }
+}
+
+.overview-text.layout-flex {
+  gap: var(--app-space-8);
+  max-inline-size: 34rem;
+}
+
+.overview-hero,
+.app-accent-block {
+  font-family: var(--app-font-family-body);
 
   h2 {
     color: var(--app-color-ink);
-    font-family: var(--app-font-family-display);
-    font-size: var(--app-font-size-xl);
-    font-weight: var(--app-font-weight-bold);
-    letter-spacing: -0.03em;
-    margin: 0 0 var(--app-space-1);
   }
 
-  // Wraps only on wide screens, like the page description
   p {
+    color: var(--app-color-ink-muted);
+    margin: 0;
     max-inline-size: none;
+  }
+}
 
-    @media (width >= #{$app-breakpoint-xl}) {
-      max-inline-size: var(--app-prose-max-inline-size);
+.overview-hero p {
+  font-size: var(--app-font-size-lg);
+  line-height: 1.6;
+}
+
+.overview-headline {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-4);
+  margin-bottom: var(--app-space-6);
+
+  h2 {
+    font-size: var(--app-font-size-headline);
+    line-height: 1.15;
+    margin: 0;
+  }
+}
+
+.overview-tag {
+  --app-logo-accent: #{$app-coral};
+  --app-logo-check: #{$app-chalk};
+
+  block-size: var(--app-tag-size);
+  flex: none;
+  inline-size: var(--app-tag-size);
+  margin-inline-end: var(--app-space-1);
+  rotate: 8deg;
+
+  @media (width <= #{$app-breakpoint-sm}) {
+    block-size: var(--app-control-height-lg);
+    inline-size: var(--app-control-height-lg);
+  }
+}
+
+// A titled block of related information behind a pale brand line, with an
+// optional row of links
+.app-accent-block {
+  border-inline-start: 3px solid var(--app-color-brand-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  padding-inline-start: var(--app-space-6);
+
+  h2 {
+    font-size: var(--app-font-size-xl);
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-space-1) var(--app-space-4);
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0;
+  }
+
+  a {
+    color: var(--app-color-ink);
+    display: inline-block;
+    font-weight: var(--app-font-weight-bold);
+    padding-block: var(--app-space-1);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    &:focus-visible {
+      @include app-focus-ring;
     }
   }
 }
 
-.overview-components {
-  display: flex;
-  flex-direction: column;
-  gap: var(--app-space-6);
+// Decorative motion, hidden where it would push the cards down the page
+.drifting {
+  align-self: stretch;
+  min-inline-size: 0;
+  position: relative;
+}
 
-  .overview-intro {
-    margin-bottom: 0;
+// Out of flow, so the previews take the height the text leaves them
+.drifting-window {
+  align-items: start;
+  block-size: min(32rem, 100%);
+  display: grid;
+  gap: var(--app-space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  inset-block-end: 0;
+  inset-inline: 0;
+  mask-image: linear-gradient(
+    transparent,
+    #{$app-charcoal} 14%,
+    #{$app-charcoal} 86%,
+    transparent
+  );
+  overflow: hidden;
+  padding-inline: var(--app-space-2);
+  pointer-events: none;
+  position: absolute;
+
+  @media (width < #{$app-breakpoint-wide}) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .drifting-column + .drifting-column {
+      display: none;
+    }
   }
 }
 
-.overview-component-link {
-  background: var(--app-color-surface-raised);
-  border: 1px solid transparent;
-  border-radius: var(--app-radius-md);
-  box-shadow: var(--app-shadow-panel);
+.drifting-column {
+  animation: app-drift var(--app-motion-duration-drift) linear infinite;
+
+  & + & {
+    animation-direction: reverse;
+    animation-duration: var(--app-motion-duration-drift-slow);
+  }
+}
+
+.drifting[data-playing='false'] .drifting-column {
+  animation-play-state: paused;
+}
+
+.drifting-set {
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-1);
-  padding: var(--app-space-4);
-  text-decoration: none;
-  transition:
-    background-color var(--app-motion-duration-fast) ease,
-    border-color var(--app-motion-duration-fast) ease;
+  gap: var(--app-space-6);
+  padding-block-end: var(--app-space-6);
+}
 
-  &:hover {
-    background: var(--app-color-surface-hover);
-    border-color: var(--app-color-border-strong);
+.drifting-toggle {
+  align-items: center;
+  background: var(--app-color-surface-raised);
+  block-size: var(--app-control-height-md);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--app-shadow-panel);
+  color: var(--app-color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  inline-size: var(--app-control-height-md);
+  inset-block-end: var(--app-space-2);
+  inset-inline-end: var(--app-space-2);
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+
+  svg {
+    block-size: var(--app-control-icon-size-sm);
+    inline-size: var(--app-control-icon-size-sm);
   }
 
   &:focus-visible {
     @include app-focus-ring;
   }
+}
 
-  strong {
-    font-weight: var(--app-font-weight-bold);
+// Small screens get the same motion in a shorter area
+@media (width < #{$app-breakpoint-lg}) {
+  .drifting-window {
+    block-size: 20rem;
+    position: static;
   }
+}
 
-  span {
-    color: var(--app-color-ink-muted);
-    font-size: var(--app-font-size-sm);
-    line-height: 1.5;
+@keyframes app-drift {
+  to {
+    transform: translateY(-50%);
   }
 }
 
@@ -1977,11 +2130,6 @@ p {
   padding: var(--app-space-2) var(--app-space-3);
 }
 
-// Lift on interaction: only genuinely interactive surfaces rise on hover.
-.overview-component-link:hover {
-  box-shadow: var(--app-shadow-lift);
-}
-
 // Snappy, bouncy press feedback for interactive docs controls.
 @media (prefers-reduced-motion: no-preference) {
   .btn,
@@ -1991,8 +2139,7 @@ p {
   .segment,
   .nav-link,
   .nav-group-toggle,
-  .contract-tab,
-  .overview-component-link {
+  .contract-tab {
     transition:
       background-color var(--app-motion-duration-fast) ease,
       border-color var(--app-motion-duration-fast) ease,
@@ -2019,13 +2166,5 @@ p {
   .nav-link:active,
   .contract-tab:active {
     transform: scale(0.96);
-  }
-
-  .overview-component-link:hover {
-    transform: translateY(-2px);
-  }
-
-  .overview-component-link:active {
-    transform: translateY(0) scale(0.98);
   }
 }
