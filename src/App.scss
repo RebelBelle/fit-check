@@ -104,6 +104,30 @@ $app-container-md: 44rem;
   padding: var(--app-space-1);
 }
 
+@mixin app-square($size) {
+  block-size: $size;
+  inline-size: $size;
+}
+
+// Strips native button chrome
+@mixin app-button-reset {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+// Small secondary text: meta lines, notes and labels
+@mixin app-meta-text {
+  color: var(--app-color-ink-muted);
+  font-size: var(--app-font-size-sm);
+}
+
+@mixin app-outlined($background: var(--app-color-surface)) {
+  background: $background;
+  border: 1px solid var(--app-color-border);
+  border-radius: var(--app-radius-sm);
+}
+
 /*
  * Stable documentation identity, independent of the product theme previewed below.
  * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
@@ -179,9 +203,6 @@ $app-container-md: 44rem;
   --app-shadow-panel:
     0 1px 2px #{color.change($app-charcoal, $alpha: 0.05)},
     0 4px 14px #{color.change($app-charcoal, $alpha: 0.06)};
-  --app-shadow-lift:
-    0 2px 4px #{color.change($app-charcoal, $alpha: 0.06)},
-    0 10px 24px #{color.change($app-charcoal, $alpha: 0.09)};
   --app-motion-duration-instant: 1ms;
   --app-motion-duration-fast: 150ms;
   --app-motion-duration-medium: 220ms;
@@ -350,8 +371,7 @@ p {
   gap: var(--app-space-3);
 
   &-label {
-    color: var(--app-color-ink-muted);
-    font-size: var(--app-font-size-sm);
+    @include app-meta-text;
   }
 }
 
@@ -377,9 +397,9 @@ p {
     padding: 0 var(--app-space-3);
 
     > svg {
-      block-size: var(--app-control-icon-size);
+      @include app-square(var(--app-control-icon-size));
+
       flex-shrink: 0;
-      inline-size: var(--app-control-icon-size);
     }
 
     &:hover:not(:disabled) {
@@ -420,8 +440,7 @@ p {
       inline-size: var(--app-control-height-sm);
 
       > svg {
-        block-size: var(--app-control-icon-size-sm);
-        inline-size: var(--app-control-icon-size-sm);
+        @include app-square(var(--app-control-icon-size-sm));
       }
     }
   }
@@ -496,10 +515,9 @@ p {
   }
 
   .text-link {
-    background: none;
-    border: 0;
+    @include app-button-reset;
+
     color: var(--app-color-accent);
-    cursor: pointer;
     font: inherit;
     padding: 0;
     text-decoration: underline;
@@ -534,16 +552,15 @@ p {
   }
 
   svg {
+    @include app-square(0.9rem);
+
     color: var(--app-color-ink-muted);
-    height: 0.9rem;
-    width: 0.9rem;
   }
 }
 
 .app-dropdown-menu {
-  background: var(--app-color-surface-raised);
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
+  @include app-outlined(var(--app-color-surface-raised));
+
   box-shadow: var(--app-shadow-panel);
   min-width: 100%;
   padding: var(--app-space-1);
@@ -561,12 +578,11 @@ p {
 }
 
 .app-dropdown-option {
+  @include app-button-reset;
+
   align-items: center;
-  background: transparent;
-  border: 0;
   border-radius: var(--app-radius-sm);
   color: var(--app-color-ink);
-  cursor: pointer;
   display: flex;
   font: inherit;
   font-size: var(--app-font-size-sm);
@@ -591,19 +607,18 @@ p {
 
 // An accent badge with a white check, like the logo, marks the chosen option.
 .app-dropdown-check {
+  @include app-square(1rem);
+
   align-items: center;
   background: var(--app-color-accent);
-  block-size: 1rem;
   border-radius: var(--app-radius-full);
   color: var(--app-color-on-accent);
   display: inline-flex;
   flex: 0 0 auto;
-  inline-size: 1rem;
   justify-content: center;
 
   svg {
-    block-size: 0.625rem;
-    inline-size: 0.625rem;
+    @include app-square(0.625rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -687,11 +702,10 @@ p {
 }
 
 .contract-tab {
-  background: transparent;
-  border: 0;
+  @include app-button-reset;
+
   border-bottom: 2px solid transparent;
   color: var(--app-color-ink-muted);
-  cursor: pointer;
   font-size: var(--app-font-size-sm);
   margin-bottom: -1px;
   min-height: var(--app-control-height-lg);
@@ -754,8 +768,8 @@ p {
 }
 
 .requirements-summary {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-sm);
+  @include app-meta-text;
+
   max-inline-size: none;
 }
 
@@ -771,11 +785,10 @@ p {
 // Quiet toggle chip: no fill at rest, a muted fill when pressed. The button is
 // the hit area; the face is the visible chip.
 .app-chip {
+  @include app-button-reset;
+
   align-items: center;
-  background: transparent;
-  border: 0;
   color: var(--app-color-ink-muted);
-  cursor: pointer;
   display: inline-flex;
   font: inherit;
   font-size: var(--app-font-size-sm);
@@ -831,9 +844,8 @@ p {
 }
 
 .requirements-list {
-  background: var(--app-color-surface);
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
+  @include app-outlined;
+
   list-style: none;
   margin: 0;
   overflow: hidden;
@@ -846,14 +858,13 @@ p {
 
 // Row spacing matches the sidebar navigation items.
 .requirement-row {
+  @include app-button-reset;
+
   align-items: center;
-  background: transparent;
-  border: 0;
 
   // Matches the list's inner corners so the inset focus ring isn't clipped.
   border-radius: calc(var(--app-radius-sm) - 1px);
   color: var(--app-color-ink);
-  cursor: pointer;
   display: grid;
   font: inherit;
   gap: var(--app-space-2);
@@ -871,9 +882,9 @@ p {
   }
 
   svg {
-    block-size: var(--app-space-4);
+    @include app-square(var(--app-space-4));
+
     color: var(--app-color-ink-muted);
-    inline-size: var(--app-space-4);
     transition: transform var(--app-motion-duration-fast) ease;
   }
 
@@ -892,22 +903,17 @@ p {
   font-weight: var(--app-font-weight-semibold);
 }
 
-.requirement-method {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-sm);
-}
-
+.requirement-method,
 .requirement-id {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-sm);
+  @include app-meta-text;
 }
 
 .requirement-body {
   padding: 0 var(--app-space-4) var(--app-space-2);
 
   p {
-    color: var(--app-color-ink-muted);
-    font-size: var(--app-font-size-sm);
+    @include app-meta-text;
+
     max-inline-size: none;
   }
 }
@@ -1029,9 +1035,9 @@ p {
 }
 
 .sidebar-search-icon {
-  block-size: 1rem;
+  @include app-square(1rem);
+
   color: var(--app-color-ink-muted);
-  inline-size: 1rem;
   inset-inline-start: var(--app-space-3);
   pointer-events: none;
   position: absolute;
@@ -1071,8 +1077,8 @@ p {
 }
 
 .sidebar-search-empty {
-  color: var(--app-color-ink-muted);
-  font-size: var(--app-font-size-sm);
+  @include app-meta-text;
+
   margin: 0;
   padding: var(--app-space-2);
 }
@@ -1084,8 +1090,8 @@ p {
   gap: var(--app-space-2);
 
   svg {
-    block-size: 1rem;
-    inline-size: 1rem;
+    @include app-square(1rem);
+
     margin-inline-start: auto;
     transition: transform var(--app-motion-duration-fast) ease;
   }
@@ -1187,14 +1193,14 @@ p {
 }
 
 .nav-symbol {
+  @include app-square(0.35rem);
+
   align-items: center;
   background-color: var(--app-color-accent);
   border-radius: var(--app-radius-full);
   display: inline-flex;
-  height: 0.35rem;
   justify-content: center;
   opacity: 0;
-  width: 0.35rem;
 }
 
 .nav-count {
@@ -1219,19 +1225,18 @@ p {
 
 // A collapsible group header in the sidebar, styled like the links it opens.
 .app-shell .nav-group-toggle {
-  background: none;
-  border: 0;
+  @include app-button-reset;
+
   color: var(--app-color-ink);
-  cursor: pointer;
   font-weight: var(--app-font-weight-semibold);
   inline-size: 100%;
   text-align: start;
 }
 
 .nav-group-chevron {
-  block-size: var(--app-control-icon-size-sm);
+  @include app-square(var(--app-control-icon-size-sm));
+
   flex-shrink: 0;
-  inline-size: var(--app-control-icon-size-sm);
   margin-inline-start: auto;
 
   [aria-expanded='true'] > & {
@@ -1254,11 +1259,11 @@ p {
 }
 
 .breadcrumbs {
+  @include app-meta-text;
+
   align-items: center;
   background-color: var(--app-color-page);
-  color: var(--app-color-ink-muted);
   display: flex;
-  font-size: var(--app-font-size-sm);
   gap: var(--app-space-2);
 }
 
@@ -1430,13 +1435,13 @@ p {
 }
 
 .toggle-thumb {
+  @include app-square(1.35rem);
+
   background: var(--app-color-surface-raised);
-  block-size: 1.35rem;
   border: 1px solid var(--app-color-border);
   border-radius: var(--app-radius-lg);
   box-shadow: var(--app-shadow-low);
   display: block;
-  inline-size: 1.35rem;
 }
 
 // The segmented control's own width decides whether all options fit on one row.
@@ -1631,9 +1636,9 @@ p {
 }
 
 .spec-label {
-  color: var(--app-color-ink-muted);
+  @include app-meta-text;
+
   font-family: var(--app-font-family-code);
-  font-size: var(--app-font-size-sm);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1653,12 +1658,12 @@ p {
 }
 
 .spec-meta {
+  @include app-meta-text;
+
   align-items: baseline;
-  color: var(--app-color-ink-muted);
   display: flex;
   flex-wrap: wrap;
   font-family: var(--app-font-family-code);
-  font-size: var(--app-font-size-sm);
   gap: var(--app-space-1) var(--app-space-4);
   margin-top: var(--app-space-1);
 }
@@ -1730,18 +1735,17 @@ p {
 }
 
 .overview-tag {
+  @include app-square(var(--app-tag-size));
+
   --app-logo-accent: #{$app-coral};
   --app-logo-check: #{$app-chalk};
 
-  block-size: var(--app-tag-size);
   flex: none;
-  inline-size: var(--app-tag-size);
   margin-inline-end: var(--app-space-1);
   rotate: 8deg;
 
   @media (width <= #{$app-breakpoint-sm}) {
-    block-size: var(--app-control-height-lg);
-    inline-size: var(--app-control-height-lg);
+    @include app-square(var(--app-control-height-lg));
   }
 }
 
@@ -1839,16 +1843,16 @@ p {
 }
 
 .drifting-toggle {
+  @include app-square(var(--app-control-height-md));
+
   align-items: center;
   background: var(--app-color-surface-raised);
-  block-size: var(--app-control-height-md);
   border: 0;
   border-radius: 50%;
   box-shadow: var(--app-shadow-panel);
   color: var(--app-color-ink);
   cursor: pointer;
   display: inline-flex;
-  inline-size: var(--app-control-height-md);
   inset-block-end: var(--app-space-2);
   inset-inline-end: var(--app-space-2);
   justify-content: center;
@@ -1856,8 +1860,7 @@ p {
   position: absolute;
 
   svg {
-    block-size: var(--app-control-icon-size-sm);
-    inline-size: var(--app-control-icon-size-sm);
+    @include app-square(var(--app-control-icon-size-sm));
   }
 
   &:focus-visible {
@@ -2017,9 +2020,8 @@ p {
 }
 
 .token-swatch {
-  background: var(--app-color-surface);
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
+  @include app-outlined;
+
   overflow: hidden;
 }
 
@@ -2070,11 +2072,11 @@ p {
 }
 
 .token-dot {
+  @include app-square(var(--app-space-3));
+
   background: var(--app-color-accent);
-  block-size: var(--app-space-3);
   border-radius: var(--app-radius-full);
   display: block;
-  inline-size: var(--app-space-3);
   inset-inline-start: 0;
   position: absolute;
 }
@@ -2120,9 +2122,8 @@ p {
 }
 
 .token-panel {
-  background: var(--app-color-surface-raised);
-  border: 1px solid var(--app-color-border);
-  border-radius: var(--app-radius-sm);
+  @include app-outlined(var(--app-color-surface-raised));
+
   box-shadow: var(--app-shadow-panel);
   color: var(--app-color-ink-muted);
   display: inline-block;
