@@ -2,24 +2,26 @@
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Alert } from './Alert';
+import { Callout } from './Callout';
 
-// Alert conforms to its contract and to A11Y-01 and A11Y-14.
+// Callout conforms to its contract and to A11Y-01 and A11Y-14.
 const render = (element: ReactElement) => {
   const host = document.createElement('div');
   host.innerHTML = renderToStaticMarkup(element);
   return host.firstElementChild as HTMLElement;
 };
 
-describe('Alert conformance', () => {
+describe('Callout conformance', () => {
   it('uses a polite status live region', () => {
-    expect(render(<Alert>Saved</Alert>).getAttribute('role')).toBe('status');
+    expect(render(<Callout>Saved</Callout>).getAttribute('role')).toBe(
+      'status',
+    );
   });
 
   it('names the variant through its icon', () => {
     const names = (['info', 'success', 'warning', 'error'] as const).map(
       (variant) =>
-        render(<Alert variant={variant}>Message</Alert>)
+        render(<Callout variant={variant}>Message</Callout>)
           .querySelector('[role="img"]')
           ?.getAttribute('aria-label'),
     );
@@ -27,12 +29,12 @@ describe('Alert conformance', () => {
   });
 
   it('renders the title above the message only when provided', () => {
-    const alert = render(<Alert title="Changes saved">Message</Alert>);
-    expect(alert.querySelector('.alert-title')?.textContent).toBe(
+    const callout = render(<Callout title="Changes saved">Message</Callout>);
+    expect(callout.querySelector('.callout-title')?.textContent).toBe(
       'Changes saved',
     );
     expect(
-      render(<Alert>Message</Alert>).querySelector('.alert-title'),
+      render(<Callout>Message</Callout>).querySelector('.callout-title'),
     ).toBeNull();
   });
 });

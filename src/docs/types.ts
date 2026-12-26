@@ -65,7 +65,7 @@ export const componentGroups: readonly {
   },
   {
     label: 'Feedback and Status',
-    titles: ['Alert', 'Dialog', 'Spinner', 'Status Indicator', 'Tooltip'],
+    titles: ['Callout', 'Dialog', 'Spinner', 'Status Indicator', 'Tooltip'],
   },
   { label: 'Navigation', titles: ['Breadcrumb', 'Tabs'] },
   { label: 'Data Display', titles: ['Avatar', 'Badge', 'Card', 'Icon'] },

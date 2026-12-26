@@ -1,5 +1,5 @@
 {
-  "alert": {
+  "callout": {
     "background": {
       "$type": "color",
       "$value": "{surface.default}"

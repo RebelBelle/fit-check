@@ -19,58 +19,6 @@ Use this guide to locate the authored contract for a component. Read the linked 
 
 ## Contract catalog
 
-### Alert
-
-Source: `src/components/alert/Alert.contract.json`\
-Purpose: Shows an inline status message that stays on the page until the content changes.
-Props coverage: `selected`
-
-Variants:
-
-- `variant`: info | success | warning | error (default: `info`)
-
-Props:
-
-- `variant` (enum: info | success | warning | error; optional; default: "info") — Selects the status the message conveys.
-
-Slots:
-
-- `title` (optional; text; multiple) — Optional short summary shown in bold above the message.
-- `children` (required; mixed; multiple) — The message.
-
-Behavior:
-
-- Renders a status icon, then the optional title and the message.
-- Has no close button and no timeout; it stays until the content changes.
-
-Accessibility:
-
-- Polite Status: Uses role="status", a polite live region, so a message added after page load is announced without interrupting. Meets `A11Y-01`; verified by test `src/components/alert/Alert.test.tsx › Alert conformance › uses a polite status live region`.
-- Variant Name: The icon has a distinct shape and an accessible name per variant (Info, Success, Warning, Error), so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/alert/Alert.test.tsx › Alert conformance › names the variant through its icon`.
-- Accent Contrast: Every variant accent meets 3:1 against the alert background in every theme. Meets `A11Y-05`; verified by manual check.
-- Message Text: Write the title in Title Case and the message in sentence case; an error message has no terminal period. Meets `A11Y-17`; verified by manual check.
-
-Composition:
-
-- Alert uses Icon for its status icon.
-- The message can hold a Link to a related page.
-
-Rules:
-
-- Alert has no size prop and no dismiss action.
-- The props list is selected; className and standard div attributes are forwarded.
-
-States: `withTitle`
-
-Layout:
-
-- The icon sits at the start edge, aligned with the first line of text.
-- A colored bar on the start edge and the icon show the variant; the text stays in the default text color.
-
-Requirements: `A11Y-01`, `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
-
-Tokens: `alert.background`, `alert.foreground`, `alert.border`, `alert.accent-width`, `alert.radius`, `alert.padding`, `alert.gap`, `alert.title.font-weight`, `alert.info.accent`, `alert.success.accent`, `alert.warning.accent`, `alert.error.accent`, `control.border-width`
-
 ### Avatar
 
 Source: `src/components/avatar/Avatar.contract.json`\
@@ -374,6 +322,58 @@ Layout:
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `button.radius`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `control.md.height`
+
+### Callout
+
+Source: `src/components/callout/Callout.contract.json`\
+Purpose: Shows an inline status message that stays on the page until the content changes.
+Props coverage: `selected`
+
+Variants:
+
+- `variant`: info | success | warning | error (default: `info`)
+
+Props:
+
+- `variant` (enum: info | success | warning | error; optional; default: "info") — Selects the status the message conveys.
+
+Slots:
+
+- `title` (optional; text; multiple) — Optional short summary shown in bold above the message.
+- `children` (required; mixed; multiple) — The message.
+
+Behavior:
+
+- Renders a status icon, then the optional title and the message.
+- Has no close button and no timeout; it stays until the content changes.
+
+Accessibility:
+
+- Polite Status: Uses role="status", a polite live region, so a message added after page load is announced without interrupting. Meets `A11Y-01`; verified by test `src/components/callout/Callout.test.tsx › Callout conformance › uses a polite status live region`.
+- Variant Name: The icon has a distinct shape and an accessible name per variant (Info, Success, Warning, Error), so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/callout/Callout.test.tsx › Callout conformance › names the variant through its icon`.
+- Accent Contrast: Every variant accent meets 3:1 against the callout background in every theme. Meets `A11Y-05`; verified by manual check.
+- Message Text: Write the title in Title Case and the message in sentence case; an error message has no terminal period. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Callout uses Icon for its status icon.
+- The message can hold a Link to a related page.
+
+Rules:
+
+- Callout has no size prop and no dismiss action.
+- The props list is selected; className and standard div attributes are forwarded.
+
+States: `withTitle`
+
+Layout:
+
+- The icon sits at the start edge, aligned with the first line of text.
+- A colored bar on the start edge and the icon show the variant; the text stays in the default text color.
+
+Requirements: `A11Y-01`, `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `callout.background`, `callout.foreground`, `callout.border`, `callout.accent-width`, `callout.radius`, `callout.padding`, `callout.gap`, `callout.title.font-weight`, `callout.info.accent`, `callout.success.accent`, `callout.warning.accent`, `callout.error.accent`, `control.border-width`
 
 ### Card
 
@@ -1058,7 +1058,7 @@ Accessibility:
 Composition:
 
 - Link uses Icon for the new-tab icon.
-- Link can sit in the text of Alert, Card, Dialog, and Form.
+- Link can sit in the text of Callout, Card, Dialog, and Form.
 
 Rules:
 
@@ -1340,7 +1340,7 @@ Composition:
 Rules:
 
 - Status Indicator has no size prop, no neutral variant, and no dismiss action.
-- Use Alert, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.
+- Use Callout, not Status Indicator, for a status change that people must notice; Status Indicator does not announce changes.
 - The props list is selected; className and standard span attributes are forwarded.
 
 Layout:
