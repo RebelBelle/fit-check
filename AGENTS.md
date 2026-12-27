@@ -6,6 +6,7 @@
 - Before adding a file, folder, dependency, prop, variant, or utility class, state why it is needed now. If the task didn't name it, don't add it.
 - If a task needs more than ~10 files, stop and explain.
 - Run `npm run lint` and `npm run format` before finishing. Format should only change files you edited; if it touches others, stop and ask.
+- Never add a `Co-Authored-By` line to a commit message; the `commit-msg` hook strips it.
 
 ## Side Quests
 
