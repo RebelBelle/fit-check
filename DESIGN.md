@@ -25,6 +25,12 @@ typography:
     fontWeight: 300
     lineHeight: 1.25
     letterSpacing: '-0.01em'
+  headline:
+    fontFamily: 'Albert Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
+    fontSize: '2rem'
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: '-0.03em'
   section-title:
     fontFamily: 'Albert Sans Variable, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif'
     fontSize: '1.25rem'
@@ -78,6 +84,7 @@ spacing:
   '4': '1rem'
   '5': '1.25rem'
   '6': '1.5rem'
+  '8': '2rem'
   '12': '3rem'
   hairline: '0.125rem'
 components:
@@ -176,13 +183,9 @@ components:
     backgroundColor: '{colors.chalk}'
     rounded: '{rounded.md}'
     padding: '1rem'
-  card-link:
-    backgroundColor: '{colors.chalk}'
+  accent-block:
     textColor: '{colors.charcoal}'
-    rounded: '{rounded.md}'
-    padding: '1rem'
-  card-link-hover:
-    backgroundColor: '{colors.mist}'
+    padding: '0 0 0 1.5rem'
   code-panel:
     backgroundColor: '{colors.graphite}'
     textColor: '{colors.oat}'
@@ -200,7 +203,7 @@ This file describes the **documentation identity** only: the workbench shell, na
 
 Fit Check is a well-lit bench where components are laid out to pick up, turn over and test. The theme, **Ink Rail**, is a warm monochrome shell of eight grays, so the product component on the bench, in whichever theme is selected, is the only real color on the page. The header and code panels sit on Graphite, a soft charcoal that frames the bench without the hard contrast of near-black.
 
-The mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo. Controls feel snappy, with instant feedback and small, bouncy transitions inside `prefers-reduced-motion`.
+The mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo. Coral echoes softly as a pale line and a tilted logo tag on Overview. Controls feel snappy, with instant feedback and small, bouncy transitions inside `prefers-reduced-motion`.
 
 Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. Dark mode is planned and must stay possible.
 
@@ -217,7 +220,7 @@ Eight warm, low-chroma grays, one coral and one error brick, each defined once a
 
 ### Primary
 
-- **Coral**: the logo and the 2px bar on the active nav item, nothing else.
+- **Coral**: the logo, the 2px bar on the active nav item, and the Overview's logo tag. At 35% opacity (`--app-color-brand-soft`) it is the 3px line of an accent block.
 
 ### Neutral
 
@@ -242,7 +245,7 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 
 ### Named Rules
 
-**The One Brand Color Rule.** Coral is used only in the logo and the active-page bar. Focus, "on" marks and selection stay neutral, so nothing competes with the product theme being previewed.
+**The One Brand Color Rule.** Coral is used only in the logo, the active-page bar and accents that echo the logo. Focus, "on" marks and selection stay neutral, so nothing competes with the product theme being previewed.
 
 **The Few Grays Rule.** The shell uses only the eight named grays, plus Brick for errors. A new need maps to an existing gray through a role.
 
@@ -259,10 +262,11 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 ### Hierarchy
 
 - **Display**: the page title, one per page.
-- **Page Description**: the light one-line paragraph under every page title, full width on most screens and capped at 60% from 1440px.
-- **Section Title**: the Foundations and Components headings on the Overview page, each over a short intro.
+- **Headline**: the Overview's one statement, beside the logo tag, over a 1rem Ink Muted paragraph.
+- **Page Description**: the light one-line paragraph under each page title except Overview, full width on most screens and capped at 60% from 1440px.
+- **Section Title**: the Foundations and Components accent block headings on Overview.
 - **Title**: side-panel titles.
-- **Body** and **Body Strong**: descriptions and notes in Ink Muted, capped at 60% width (Overview intros and Accessibility values only from 1440px); semibold for list-row titles.
+- **Body** and **Body Strong**: descriptions and notes in Ink Muted, capped at 60% width (Accessibility values only from 1440px; Overview text is bounded by its column); semibold for list-row titles.
 - **Label**, **Label Selected**: regular for page links, buttons, chips and meta; semibold for the current selection, control legends and sidebar parents.
 - **Eyebrow**: uppercase section kickers and the row labels of the Accessibility list.
 - **Count**: the page total beside Components in the sidebar, with token values and key hints the only text below 0.8125rem. Counts beside a label ("Must · 9") use the interface font after an Ink Muted middle dot.
@@ -276,7 +280,7 @@ Code panels use Graphite, Iron borders and Oat text, with soft mid-chroma syntax
 
 ## Layout
 
-A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Playgrounds and the Accessibility list respond to the main column's own width, so an open side panel stacks them too. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Every page follows breadcrumb, title over description, then sections led by mono eyebrows (on Overview, component-group eyebrows sit under a Section Title), with an optional small button at the end of the eyebrow row.
+A three-column workbench: a sticky topbar, a 13.5rem sidebar, a main column capped at 77rem, and an optional 25rem side panel on the right. The sidebar search and side-panel headers stay fixed while their bodies scroll. Below 900px the sidebar narrows and the side panel drops below the content; below 640px everything stacks and navigation collapses behind a full-width Browse toggle. Playgrounds and the Accessibility list respond to the main column's own width, so an open side panel stacks them too. The main column pads 1rem above and 2rem elsewhere, with 2rem between sections. Overview is a text column (34rem at most) beside two columns of component previews, one below 80rem; from 64rem its content sits on the bottom edge, and below that the previews stack under the text in a 20rem window. Spacing uses the numbered 0.25rem scale (the number is the multiple), and controls share three heights (`--app-control-height-sm`, `-md`, `-lg`). Use 0.75rem for list-row and compact padding. Other pages follow breadcrumb, title over description, then sections led by mono eyebrows, with an optional small button at the end of the eyebrow row.
 
 ## Elevation & Depth
 
@@ -285,20 +289,15 @@ Soft shadows tinted with Charcoal separate surfaces instead of borders. Static p
 ### Shadow Vocabulary
 
 - **Low** (`--app-shadow-low`): selected segment and toggle thumb.
-- **Panel** (`--app-shadow-panel`): static panels, menus and Overview cards at rest.
-- **Lift** (`--app-shadow-lift`): interactive cards on hover, with a 2px rise.
-
-### Named Rules
-
-**The Earned Lift Rule.** Only surfaces that can be acted on rise on hover. Static panels never lift.
+- **Panel** (`--app-shadow-panel`): static panels, menus and the preview motion button.
 
 ## Shapes
 
-Near-square corners: `md` on panels and code blocks, `sm` on buttons, fields, segments, nav links and menus, `lg` on the toggle thumb, full pills for dots and badges. Borders are 1px Oat hairlines; the sidebar has none. Focus is a 1px Stone edge plus a 3px Charcoal halo at 8% (`app-focus-ring`), Oat in the header.
+Near-square corners: `md` on panels and code blocks, `sm` on buttons, fields, segments, nav links and menus, `lg` on the toggle thumb, full pills for dots, badges and the round motion button. Borders are 1px Oat hairlines; the sidebar has none. Focus is a 1px Stone edge plus a 3px Charcoal halo at 8% (`app-focus-ring`), Oat in the header.
 
 ## Components
 
-Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color changes use `--app-motion-duration-fast` with `ease`; presses scale to 0.96 on `--app-motion-easing-bounce`; the side panel, theme menu and sliding nav hover run over `--app-motion-duration-medium`. All transform motion sits behind `prefers-reduced-motion: no-preference`.
+Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color changes use `--app-motion-duration-fast` with `ease`; presses scale to 0.96 on `--app-motion-easing-bounce`; the side panel, theme menu and sliding nav hover run over `--app-motion-duration-medium`. Overview previews drift in alternating directions (`--app-motion-duration-drift`, `-drift-slow`) with a pause button, and start paused under reduced motion. All transform motion sits behind `prefers-reduced-motion: no-preference`.
 
 ### Buttons
 
@@ -333,7 +332,8 @@ Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color c
 ### Panels, Menus, Tabs and Code
 
 - **Panels:** Surface Raised, `md` corners, Panel shadow, 1rem padding.
-- **Overview cards:** linked panels, one per page, set directly on the Mist page with no outer container; hover adds a Mist fill, a Border Strong outline and the Lift shadow.
+- **Accent blocks:** a heading, short paragraph and bold underlined Ink links behind a pale Coral line, with no fill or shadow.
+- **Drifting previews:** inert, faded at top and bottom, never interactive.
 - **Menus:** inherit the inverted header and grow from their trigger; the chosen option takes the Selected fill and a check badge.
 - **Tabs:** text tabs over a hairline; the active tab gets a 2px Ink underline and a semibold label.
 - **Code panel:** Graphite, a header row with a violet mark and mono language label, DM Mono body.
@@ -342,7 +342,7 @@ Snappy and quiet. Only small marks, thumbs and the theme menu overshoot. Color c
 
 ### Do:
 
-- **Do** keep Coral to the logo and the active-page bar; use `--app-color-accent` for "on" marks, `--app-color-focus` for focus, and the Selected fill for selection.
+- **Do** keep Coral to the logo, the active-page bar and logo-echo accents; use `--app-color-accent` for "on" marks, `--app-color-focus` for focus, and the Selected fill for selection.
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element `app-focus-ring` on `:focus-visible`, and scroll containers `app-focus-ring-room`.
 - **Do** keep bouncy motion short and behind `prefers-reduced-motion`.
