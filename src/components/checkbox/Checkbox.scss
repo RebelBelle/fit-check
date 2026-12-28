@@ -34,7 +34,7 @@
 }
 
 .form-check-input {
-  --focus-edge: var(--product-form-choice-border-width);
+  --focus-edge: 1;
 
   appearance: none;
   background-color: var(--product-control-background);

@@ -58,7 +58,7 @@
     --switch-travel: calc(
       var(--switch-track-width) - var(--switch-track-height)
     );
-    --focus-edge: var(--product-control-border-width);
+    --focus-edge: 1;
 
     align-items: center;
     background: var(--product-control-track-background);

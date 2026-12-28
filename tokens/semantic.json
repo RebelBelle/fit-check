@@ -149,14 +149,14 @@
       "$value": { "value": 0, "unit": "px" }
     },
     "focus-ring-strength": {
-      "$description": "A ring on focused form controls, from 0 (none) to 1 (solid)",
+      "$description": "1 swaps the glow for a ring around the resting border; 0 (default) keeps the glow",
       "$type": "number",
       "$value": 0
     },
     "focus-ring-offset": {
       "$description": "Gap between a form control and its focus ring",
       "$type": "dimension",
-      "$value": { "value": 0, "unit": "px" }
+      "$value": "{control.focus-offset}"
     },
     "focus-glow-strength": {
       "$description": "How much of the field border color the focus glow keeps, from 0 (no glow) to 1",
