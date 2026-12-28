@@ -121,7 +121,7 @@ export function Playground({
         className="playground"
         data-contract-driven={contractDriven || undefined}>
         <div className="playground-canvas">
-          <div className="section-kicker">Preview</div>
+          <h2 className="section-heading">Preview</h2>
           <ProductThemeScope className="preview-theme-scope" theme={theme}>
             <div
               className={
@@ -136,7 +136,7 @@ export function Playground({
 
         <div className="playground-inspector">
           <div className="inspector-heading">
-            <div className="section-kicker">Playground</div>
+            <h2 className="section-heading">Playground</h2>
             <div className="inspector-heading-actions">
               <button
                 aria-label="Reset Preview"

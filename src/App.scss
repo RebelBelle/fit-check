@@ -1598,23 +1598,12 @@ p {
   justify-content: space-between;
   margin-bottom: var(--app-space-4);
 
-  .section-kicker {
+  .section-heading {
     margin-bottom: 0;
   }
 }
 
-.section-kicker {
-  color: var(--app-color-ink-muted);
-  display: block;
-  font-family: var(--app-font-family-code);
-  font-size: var(--app-font-size-sm);
-  font-weight: unset;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--app-space-4);
-  text-transform: uppercase;
-}
-
-// Component page section titles, a step above the spec row labels.
+// Section and panel titles, a step above the row labels under them.
 .section-heading {
   color: var(--app-color-ink);
   font-size: var(--app-font-size-xl);
