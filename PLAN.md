@@ -27,6 +27,18 @@ Next components, from the gaps in the Open Questions of `requirements/selection.
 5. Accordion: show and hide secondary content.
 6. Chip: selectable or removable labels, used beside Combobox.
 
+Toast has shipped a first version and is not finished. Still missing:
+
+- Swipe to dismiss.
+- Collapsed stacking, and a limit on how many toasts show at once.
+- A `toast()` function, so any code can send one without holding the list.
+- Other placements.
+- Showing above an open modal Dialog.
+- A keyboard shortcut to reach the toasts.
+- A loading state that turns into success or error.
+- A neutral variant, with no status.
+- Timers that resume with the time left instead of restarting.
+
 Lower priority, not yet ordered:
 
 - Popover: non-modal surface for interactive content.
