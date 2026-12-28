@@ -236,8 +236,8 @@ Accessibility:
 - Disabled State: Disabled buttons use the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button loading state › keeps an explicitly disabled button disabled`.
 - Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.
 - Decorative Icons: The loading spinner and an icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: Variant boundaries and the focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: Variant boundaries and the focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: Every size uses the shared control heights, which stay above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
@@ -265,7 +265,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `control.sm.font-size`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`, `button.shadow`
+Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `control.sm.font-size`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`, `button.shadow`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Button Icon
 
@@ -307,7 +307,7 @@ Accessibility:
 - Required Label: The required label prop sets aria-label, so the icon-only button always has a name. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › names the button with its required label`.
 - One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
 - Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
 - Target Size: Always renders at the medium control height as a square, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
@@ -330,7 +330,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.radius`, `button.shadow`
+Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.radius`, `button.shadow`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Callout
 
@@ -718,8 +718,8 @@ Accessibility:
 - Submenus: ArrowRight opens a submenu; ArrowLeft or Escape returns focus to its parent item. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › opens a submenu with ArrowRight and returns to its parent with ArrowLeft or Escape`.
 - Escape: Escape from the main menu closes it and returns focus to the trigger. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › closes on Escape from the main menu and returns focus to the trigger`.
 - Decorative Icons: Item icons and the trigger chevron are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › hides item icons and the trigger chevron from assistive technology`.
-- Trigger Focus: The trigger, including a custom trigger, shows a :focus-visible ring built from the shared focus tokens, offset like other buttons. Meets `A11Y-03`; verified by manual check.
-- Item Focus: Menu items show a :focus-visible ring built from the shared focus tokens, inset so the menu edge never clips it. Meets `A11Y-03`; verified by manual check.
+- Trigger Focus: The trigger, including a custom trigger, shows the shared focus edge and soft glow on :focus-visible, like other buttons; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
+- Item Focus: Menu items show the shared focus edge and soft glow on :focus-visible, inset so the menu edge never clips them; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
 - Target Size: The trigger and menu items match the medium control height, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, menus fade in place instead of growing from the trigger. Meets `A11Y-13`; verified by manual check.
 
@@ -743,7 +743,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.focus-offset`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`, `dropdown.radius`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`, `dropdown.radius`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Flex
 
@@ -1061,7 +1061,7 @@ Accessibility:
 - Native Anchor: Renders a native a element with an href, so it is focusable and Enter follows it. Meets `A11Y-01`; verified by test `src/components/link/Link.test.tsx › Link conformance › renders a native anchor with its href`.
 - Accessible Name: Takes its accessible name from its visible text. Meets `A11Y-02`; verified by test `src/components/link/Link.test.tsx › Link conformance › takes its accessible name from its visible text`.
 - New Tab Warning: With newTab, an icon labelled "Opens in a new tab" adds the warning to the accessible name, so the change of context is never a surprise. Meets `A11Y-14`; verified by test `src/components/link/Link.test.tsx › Link conformance › opens a new tab safely and says so`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
+- Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
 - Text Contrast: The link color and hover color meet 4.5:1 against the surface in every theme, and the underline keeps links distinguishable without color. Meets `A11Y-04`; verified by manual check.
 
 Composition:
@@ -1084,7 +1084,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `link.foreground`, `link.hover`, `control.focus-width`, `control.focus`, `control.gap`
+Tokens: `link.foreground`, `link.hover`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Radio Group
 
@@ -1475,8 +1475,8 @@ Accessibility:
 - Tab Sequence: Exposes selection with aria-selected and places only the selected tab in the tab sequence. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › keeps only the selected tab in the tab sequence`.
 - Arrow Keys: Left and Right Arrow move and wrap, skipping disabled tabs; Home and End jump to the ends. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › moves with arrows, wraps, skips disabled tabs, and jumps with Home and End`.
 - Panel Focus: Every panel has tabIndex=0, so keyboard users can reach panel content after the tab list. Meets `A11Y-11`; verified by test `src/components/tabs/Tabs.test.tsx › Tabs conformance › makes every panel focusable`.
-- Focus Indicator: Tabs and panels show a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The selected indicator and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: Tabs and panels show the shared focus edge and soft glow on :focus-visible; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The selected indicator and focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Reduced Motion: The selected indicator moves without sliding under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
@@ -1498,7 +1498,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-11`, `A11Y-13`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.foreground`, `border.default`, `control.border-width`, `control.gap`, `layout.gap.lg`, `selection.indicator-width`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `surface.hover`, `control.radius`
+Tokens: `control.foreground`, `border.default`, `control.border-width`, `control.gap`, `layout.gap.lg`, `selection.indicator-width`, `control.focus`, `control.focus-width`, `control.disabled.foreground`, `typography.font-weight.strong`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `surface.hover`, `control.radius`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Textarea
 

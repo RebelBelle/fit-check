@@ -12,9 +12,11 @@
 }
 
 .button {
+  --button-shadow: var(--product-button-shadow);
+
   align-items: center;
   border: var(--product-button-border-width) solid transparent;
-  box-shadow: var(--product-button-shadow);
+  box-shadow: var(--button-shadow);
   cursor: pointer;
   display: inline-flex;
   font: inherit;
@@ -42,13 +44,6 @@
     transform var(--product-motion-duration-medium)
       var(--product-motion-easing-overshoot);
   white-space: nowrap;
-
-  &:focus-visible,
-  &.is-focused {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-    outline-offset: var(--product-control-focus-offset);
-  }
 
   // Pressing sinks quickly, without overshoot.
   &:active:not(:disabled),
@@ -134,8 +129,9 @@
   }
 
   &.button-ghost {
+    --button-shadow: 0 0 transparent;
+
     background: transparent;
-    box-shadow: none;
     color: var(--product-button-ghost-foreground);
 
     &:hover,
@@ -147,8 +143,10 @@
 
   &.button:is(:disabled, .is-disabled) {
     background: var(--product-control-disabled-background);
+
+    --button-shadow: 0 0 transparent;
+
     border-color: transparent;
-    box-shadow: none;
     color: var(--product-control-disabled-foreground);
     cursor: not-allowed;
     transform: none;

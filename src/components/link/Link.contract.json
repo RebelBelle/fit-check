@@ -75,7 +75,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -97,7 +97,12 @@
     "link.hover",
     "control.focus-width",
     "control.focus",
-    "control.gap"
+    "control.gap",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength"
   ],
   "composition": [
     "Link uses Icon for the new-tab icon.",

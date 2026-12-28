@@ -7,13 +7,6 @@
   &.is-hovered {
     color: var(--product-link-hover);
   }
-
-  &:focus-visible,
-  &.is-focused {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-    outline-offset: var(--product-control-focus-width);
-  }
 }
 
 .link-icon {

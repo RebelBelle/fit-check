@@ -156,7 +156,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Tabs and panels show a :focus-visible ring built from the shared focus tokens.",
+      "claim": "Tabs and panels show the shared focus edge and soft glow on :focus-visible; a theme can swap both for a ring.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -165,7 +165,7 @@
     {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
-      "claim": "The selected indicator and focus ring meet 3:1 against adjacent colors in every theme.",
+      "claim": "The selected indicator and focus edge meet 3:1 against adjacent colors in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -218,7 +218,12 @@
     "motion.easing.spring",
     "motion.easing.overshoot",
     "surface.hover",
-    "control.radius"
+    "control.radius",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength"
   ],
   "composition": [
     "Renders native buttons as tabs and div elements as tab panels; it does not compose another React component."

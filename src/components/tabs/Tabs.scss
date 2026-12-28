@@ -105,12 +105,6 @@
         var(--product-motion-easing-overshoot);
     }
 
-    &:focus-visible {
-      outline: var(--product-control-focus-width) solid
-        var(--product-control-focus);
-      outline-offset: calc(var(--product-control-focus-width) * -1);
-    }
-
     &:disabled {
       color: var(--product-control-disabled-foreground);
       cursor: not-allowed;
@@ -122,12 +116,6 @@
 
     &[hidden] {
       display: none;
-    }
-
-    &:focus-visible {
-      outline: var(--product-control-focus-width) solid
-        var(--product-control-focus);
-      outline-offset: var(--product-control-focus-width);
     }
   }
 }
