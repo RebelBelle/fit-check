@@ -8,6 +8,20 @@
     scale(0.92);
   --dialog-hidden-filter: blur(calc(var(--product-overlay-blur) * 2));
 
+  // A close button with a negative inset sits outside the dialog, so the
+  // screen margin grows to keep it in view.
+  --dialog-space-block: max(
+    var(--product-dialog-viewport-margin),
+    -1 * var(--product-dialog-close-inset-block-start)
+  );
+  --dialog-space-inline: max(
+    var(--product-dialog-viewport-margin),
+    -1 * var(--product-dialog-close-inset-inline-end)
+  );
+  --dialog-inner-radius: calc(
+    var(--product-dialog-radius) - var(--product-dialog-border-width)
+  );
+
   background: var(--product-dialog-background);
   border: var(--product-dialog-border-width) solid var(--product-dialog-border);
   border-radius: var(--product-dialog-radius);
@@ -16,21 +30,13 @@
   display: flex;
   filter: var(--dialog-hidden-filter);
   flex-direction: column;
-  inline-size: calc(
-    100vw - var(--product-dialog-viewport-margin) - var(
-        --product-dialog-viewport-margin
-      )
-  );
+  inline-size: calc(100vw - 2 * var(--dialog-space-inline));
   inset: 0;
   margin: auto;
-  max-block-size: calc(
-    100vh - var(--product-dialog-viewport-margin) - var(
-        --product-dialog-viewport-margin
-      )
-  );
+  max-block-size: calc(100vh - 2 * var(--dialog-space-block));
   min-inline-size: 0;
   opacity: 0;
-  overflow: hidden;
+  overflow: visible; // lets a theme place the close button outside
   padding: 0;
   position: fixed;
   transform: var(--dialog-hidden-transform);
@@ -101,37 +107,94 @@
     max-inline-size: var(--product-dialog-max-width-lg);
   }
 
+  // The same colors at both ends read as solid.
   &-header {
-    align-items: flex-start;
-    display: flex;
-    gap: var(--product-dialog-gap);
-    justify-content: space-between;
-    padding: var(--product-dialog-padding);
+    background: linear-gradient(
+        135deg,
+        var(--product-dialog-header-background),
+        var(--product-dialog-header-background-end)
+      )
+      border-box;
+    border-block-end: var(--product-dialog-header-divider-width) solid
+      var(--product-dialog-divider);
+    border-start-end-radius: var(--dialog-inner-radius);
+    border-start-start-radius: var(--dialog-inner-radius);
+    display: grid;
+    padding: var(--product-dialog-header-padding);
   }
 
   &-title {
-    color: var(--product-dialog-foreground);
+    color: var(--product-dialog-header-foreground);
     font-size: var(--product-dialog-title-font-size);
+    font-weight: var(--product-dialog-title-font-weight);
+    justify-self: var(--product-dialog-title-align);
     margin: 0;
+    text-align: var(--product-dialog-title-align);
   }
 
-  &-close {
-    flex: none;
+  // Equal room on both sides of the close button keeps a centered title
+  // centered.
+  &-header:has(&-close) &-title {
+    --dialog-close-size: var(--product-button-md-height);
+    --dialog-close-gap: var(--product-dialog-close-inset-inline-end);
+    --dialog-close-edge: calc(
+      var(--dialog-close-size) + var(--dialog-close-gap)
+    );
+    --dialog-close-past: calc(
+      var(--dialog-close-edge) - var(--product-dialog-header-padding)
+    );
+    --dialog-close-room: calc(
+      var(--dialog-close-past) + var(--product-dialog-gap)
+    );
+    --dialog-title-max: calc(100% - 2 * var(--dialog-close-room));
+
+    max-inline-size: min(100%, var(--dialog-title-max));
   }
 
+  &-header &-close {
+    inset-block-start: var(--product-dialog-close-inset-block-start);
+    inset-inline-end: var(--product-dialog-close-inset-inline-end);
+    position: absolute;
+
+    &:not(:hover, .is-hovered) {
+      background: var(--product-dialog-close-background);
+      color: var(--product-dialog-close-foreground);
+    }
+  }
+
+  // The header already spaces the body from the title, so the body only pads
+  // its top when there is a divider between them.
   &-body {
     flex: 1;
     min-block-size: 0;
     overflow-y: auto;
-    padding: 0 var(--product-dialog-padding) var(--product-dialog-padding);
+    padding: var(--product-dialog-body-padding);
+    padding-block-start: min(
+      var(--product-dialog-body-padding),
+      var(--product-dialog-header-divider-width) * 1000
+    );
   }
 
   &-footer {
+    background: linear-gradient(
+        135deg,
+        var(--product-dialog-footer-background),
+        var(--product-dialog-footer-background-end)
+      )
+      border-box;
+    border-block-start: var(--product-dialog-footer-divider-width) solid
+      var(--product-dialog-divider);
+    border-end-end-radius: var(--dialog-inner-radius);
+    border-end-start-radius: var(--dialog-inner-radius);
     display: flex;
     flex-wrap: wrap;
     gap: var(--product-dialog-gap);
-    justify-content: flex-end;
-    padding: var(--product-dialog-padding);
+    justify-content: var(--product-dialog-footer-align);
+    padding: var(--product-dialog-footer-padding);
+
+    > * {
+      flex-grow: var(--product-dialog-footer-button-grow);
+    }
   }
 }
 
