@@ -80,6 +80,23 @@
       "$type": "color",
       "$value": "{text.default}"
     },
+    "shadow": {
+      "$type": "shadow",
+      "$description": "No shadow by default. Ghost and disabled buttons never have one",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0
+          },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ]
+    },
     "accent-ink": {
       "$type": "color",
       "$value": "{action.accent-ink}"

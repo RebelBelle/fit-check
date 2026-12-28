@@ -279,7 +279,8 @@
     "button.md.height",
     "button.md.radius",
     "button.lg.height",
-    "button.lg.radius"
+    "button.lg.radius",
+    "button.shadow"
   ],
   "composition": [
     "ButtonIcon composes Button with an icon and an accessible label.",

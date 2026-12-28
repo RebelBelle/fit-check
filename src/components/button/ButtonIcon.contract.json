@@ -210,7 +210,8 @@
     "button.sm.radius",
     "button.md.height",
     "button.md.radius",
-    "button.lg.radius"
+    "button.lg.radius",
+    "button.shadow"
   ],
   "composition": [
     "Composes Button with a single Icon element and Tooltip with the label as its content; the loading spinner is Button's hidden Spinner."
