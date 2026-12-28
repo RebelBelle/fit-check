@@ -1,8 +1,16 @@
 {
   "action": {
     "primary": {
-      "background": { "$type": "color", "$value": "{color.brand.action}" },
-      "hover": { "$type": "color", "$value": "{color.brand.action-hover}" },
+      "background": { "$type": "color", "$value": "{color.brand.primary}" },
+      "background-end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-end}"
+      },
+      "hover": { "$type": "color", "$value": "{color.brand.primary-hover}" },
+      "hover-end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-hover-end}"
+      },
       "foreground": { "$type": "color", "$value": "{color.neutral.0}" }
     },
     "danger": {

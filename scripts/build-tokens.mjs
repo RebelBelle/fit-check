@@ -73,11 +73,9 @@ const dimensionScales = [
   },
 ];
 
-// The action step is the lightest shade of each seed that keeps white text at
-// WCAG AA, so filled buttons stay as bright as the hue allows. Blues and
-// purples land lighter than greens. Action hover sits a fixed amount darker.
-const actionContrast = 4.6;
-const actionHoverDrop = 0.06;
+// A theme sets its primary colors exactly. The build never changes them; it
+// warns when the button text would be below WCAG AA on one of them.
+const minTextContrast = 4.5;
 
 const toLinearSrgb = ([lightness, chroma, hue]) => {
   const radians = (hue * Math.PI) / 180;
@@ -98,9 +96,35 @@ const inSrgbGamut = (color) =>
     (channel) => channel >= -1e-6 && channel <= 1 + 1e-6,
   );
 
-const contrastWithWhite = (color) => {
-  const [r, g, b] = toLinearSrgb(color);
-  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+const luminance = (color) => {
+  const [r, g, b] = toLinearSrgb(color).map((channel) =>
+    Math.min(1, Math.max(0, channel)),
+  );
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (first, second) => {
+  const [light, dark] = [luminance(first), luminance(second)].sort(
+    (a, b) => b - a,
+  );
+  return (light + 0.05) / (dark + 0.05);
+};
+
+const warnLowContrast = (theme, css) => {
+  const color = (name) =>
+    new RegExp(`--product-action-primary-${name}: oklch\\(([^)]+)\\)`)
+      .exec(css)[1]
+      .split(' ')
+      .map(Number);
+  const text = color('foreground');
+  for (const name of ['background', 'background-end', 'hover', 'hover-end']) {
+    const ratio = contrast(text, color(name));
+    if (ratio < minTextContrast) {
+      console.warn(
+        `Warning: ${theme} action.primary.${name} gives button text ${ratio.toFixed(2)}:1, below ${minTextContrast}:1`,
+      );
+    }
+  }
 };
 
 const scaleStep = ([seedLightness, seedChroma, hue], lightness) => {
@@ -137,24 +161,6 @@ StyleDictionary.registerPreprocessor({
         step,
         scaleStep(seed.$value.components, lightness),
       ]);
-      let action = scaleStep(seed.$value.components, 0);
-      for (let lightness = 0.8; lightness > 0; lightness -= 0.005) {
-        const candidate = scaleStep(seed.$value.components, lightness);
-        if (contrastWithWhite(candidate) >= actionContrast) {
-          action = candidate.with(0, Number(lightness.toFixed(3)));
-          break;
-        }
-      }
-      steps.push(
-        ['action', action],
-        [
-          'action-hover',
-          scaleStep(
-            seed.$value.components,
-            Number((action[0] - actionHoverDrop).toFixed(3)),
-          ),
-        ],
-      );
       for (const [step, components] of steps) {
         scale[step] = {
           $type: 'color',
@@ -300,11 +306,11 @@ for (const theme of themes) {
   });
   await sd.buildAllPlatforms();
 
-  const bad = readFileSync(`tokens/build/${theme}.css`, 'utf8').match(
-    /\[object Object\]|\bundefined\b|\bNaN\b|\{[\w.-]+\}/,
-  );
+  const css = readFileSync(`tokens/build/${theme}.css`, 'utf8');
+  const bad = css.match(/\[object Object\]|\bundefined\b|\bNaN\b|\{[\w.-]+\}/);
 
   if (bad) throw new Error(`${theme}.css contains "${bad[0]}"`);
+  warnLowContrast(theme, css);
 }
 // Remove output for deleted themes only after every theme built, so a token
 // typo leaves the previous CSS in place instead of an unstyled page.

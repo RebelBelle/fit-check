@@ -1,6 +1,34 @@
 {
   "color": {
     "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.545, 0.1057, 172]
+        }
+      },
+      "primary-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.545, 0.1057, 172]
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.485, 0.094, 172]
+        }
+      },
+      "primary-hover-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.485, 0.094, 172]
+        }
+      },
       "seed": {
         "$type": "color",
         "$value": {
