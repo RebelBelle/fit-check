@@ -27,19 +27,19 @@ const copy: Record<
   { title: string; message: string; action: string }
 > = {
   info: {
-    title: 'Update Available',
-    message: 'Reload to get the latest version.',
-    action: 'Reload',
+    title: 'Invite Sent',
+    message: 'Sam will get an email shortly.',
+    action: 'View Invite',
   },
   success: {
-    title: 'Project Archived',
-    message: 'You can restore it at any time.',
+    title: 'Changes Saved',
+    message: 'Your profile is up to date.',
     action: 'Undo',
   },
   warning: {
-    title: 'Connection Unstable',
-    message: 'Changes may take longer to save.',
-    action: 'Check Status',
+    title: 'Storage Almost Full',
+    message: 'Remove old files to keep uploading.',
+    action: 'Manage Storage',
   },
   error: {
     title: 'Upload Failed',
@@ -53,8 +53,8 @@ const copyFor = (values: Readonly<Record<string, unknown>>) =>
 
 const playground: ContractPlaygroundOptions = {
   values: { onDismiss: noop },
-  // Off at first, so Show Toast demonstrates the timeout
-  initial: { withAction: false },
+  // Saving is the common case. Action starts off, so Show Toast times out
+  initial: { variant: 'success', withAction: false },
   exclude: {
     duration: 'Timing is behavior; Show Toast demonstrates the default.',
   },
