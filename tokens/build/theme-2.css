@@ -212,6 +212,8 @@
   --product-dialog-close-inset-inline-end: 0.5rem; /* tokens/components/dialog.json › dialog › close › inset-inline-end → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-2.json › space › unit */
   --product-dialog-close-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › close › background */
   --product-dialog-close-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-dialog-close-outside: 0; /* tokens/components/dialog.json › dialog › close › outside */
+  --product-dialog-close-outside-foreground: oklch(1.0000 0.0000 0.00); /* tokens/components/dialog.json › dialog › close › outside-foreground */
   --product-dropdown-radius: 1.5rem; /* tokens/components/dropdown.json › dropdown › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-2.json › border-radius › lg */
   --product-form-choice-radius: 9999px; /* tokens/components/form.json › form › choice › radius → tokens/semantic.json › radius › full */
   --product-form-choice-border-width: 1px; /* tokens/components/form.json › form › choice › border-width → tokens/components/form.json › form › field › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-2.json › border-width › control */

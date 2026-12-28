@@ -165,7 +165,7 @@
       "inset-block-start": {
         "$type": "dimension",
         "$value": "{container.margin}",
-        "$description": "Negative moves the close button above the dialog"
+        "$description": "Position inside the dialog; negative straddles the edge"
       },
       "inset-inline-end": {
         "$type": "dimension",
@@ -182,6 +182,18 @@
       "foreground": {
         "$type": "color",
         "$value": "{text.muted}"
+      },
+      "outside": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "1 puts the close button above the dialog, on the backdrop; 0 keeps it in the header"
+      },
+      "outside-foreground": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0]
+        }
       }
     }
   }

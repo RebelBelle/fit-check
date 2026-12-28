@@ -8,15 +8,32 @@
     scale(0.92);
   --dialog-hidden-filter: blur(calc(var(--product-overlay-blur) * 2));
 
-  // A close button with a negative inset sits outside the dialog, so the
-  // screen margin grows to keep it in view.
+  // close.outside is 0 or 1: it switches the close button between its inset in
+  // the header and a place above the dialog.
+  --dialog-close-outside: var(--product-dialog-close-outside);
+  --dialog-close-inside: calc(1 - var(--dialog-close-outside));
+  --dialog-close-above: calc(
+    var(--product-button-md-height) + var(--product-dialog-gap)
+  );
+  --dialog-inset-top: var(--product-dialog-close-inset-block-start);
+  --dialog-inset-end: var(--product-dialog-close-inset-inline-end);
+  --dialog-kept-top: calc(var(--dialog-close-inside) * var(--dialog-inset-top));
+  --dialog-lift: calc(var(--dialog-close-outside) * var(--dialog-close-above));
+  --dialog-close-top: calc(var(--dialog-kept-top) - var(--dialog-lift));
+  --dialog-close-end: calc(
+    var(--dialog-close-inside) * var(--dialog-inset-end)
+  );
+  --dialog-close-share: calc(var(--product-dialog-close-outside) * 100%);
+
+  // A close button past the dialog's edge grows the screen margin to stay in
+  // view.
   --dialog-space-block: max(
     var(--product-dialog-viewport-margin),
-    -1 * var(--product-dialog-close-inset-block-start)
+    -1 * var(--dialog-close-top)
   );
   --dialog-space-inline: max(
     var(--product-dialog-viewport-margin),
-    -1 * var(--product-dialog-close-inset-inline-end)
+    -1 * var(--dialog-close-end)
   );
   --dialog-inner-radius: calc(
     var(--product-dialog-radius) - var(--product-dialog-border-width)
@@ -152,13 +169,26 @@
   }
 
   &-header &-close {
-    inset-block-start: var(--product-dialog-close-inset-block-start);
-    inset-inline-end: var(--product-dialog-close-inset-inline-end);
+    inset-block-start: var(--dialog-close-top);
+    inset-inline-end: var(--dialog-close-end);
     position: absolute;
 
     &:not(:hover, .is-hovered) {
       background: var(--product-dialog-close-background);
-      color: var(--product-dialog-close-foreground);
+      color: color-mix(
+        in oklab,
+        var(--product-dialog-close-outside-foreground) var(--dialog-close-share),
+        var(--product-dialog-close-foreground)
+      );
+    }
+
+    // On the backdrop the focus ring takes the outside color to stay visible.
+    &:focus-visible {
+      outline-color: color-mix(
+        in oklab,
+        var(--product-dialog-close-outside-foreground) var(--dialog-close-share),
+        var(--product-control-focus)
+      );
     }
   }
 
