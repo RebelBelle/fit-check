@@ -68,6 +68,132 @@
       "font-size": {
         "$type": "dimension",
         "$value": "{typography.title.font-size}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "align": {
+        "$type": "keyword",
+        "$value": "start",
+        "$description": "start or center"
+      }
+    },
+    "header": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.padding}"
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{dialog.foreground}"
+      }
+    },
+    "body": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.padding}"
+      }
+    },
+    "footer": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.padding}"
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "align": {
+        "$type": "keyword",
+        "$value": "end",
+        "$description": "start, center, or end"
+      },
+      "button-grow": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "1 stretches footer buttons to fill the row; 0 keeps their own width"
+      },
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      }
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{border.default}"
+    },
+    "close": {
+      "inset-block-start": {
+        "$type": "dimension",
+        "$value": "{container.margin}",
+        "$description": "Position inside the dialog; negative straddles the edge"
+      },
+      "inset-inline-end": {
+        "$type": "dimension",
+        "$value": "{layout.gap.sm}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.muted}"
+      },
+      "outside": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "1 puts the close button above the dialog, on the backdrop; 0 keeps it in the header"
+      },
+      "outside-foreground": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0]
+        }
       }
     }
   }
