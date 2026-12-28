@@ -195,6 +195,7 @@ Non-goal: syncing from Figma to code.
 
 ## Later
 
+- Show `requirements/selection.md` in the docs site, so people get the guidance agents already have: a "When to Use" section on each component page first, then a searchable "Which Component?" page. Both read from the existing files, with no second copy.
 - Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
 - A Create permission that limits who can add components.
 - A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
