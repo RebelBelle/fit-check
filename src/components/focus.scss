@@ -25,8 +25,12 @@
     transparent
   );
 
-  // Forced-colors mode drops the glow and keeps the outline.
   outline: var(--focus-width) solid var(--focus-tone);
+
+  // Forced-colors mode drops the glow, so the outline takes the full width.
+  @media (forced-colors: active) {
+    --focus-width: var(--product-control-focus-width);
+  }
 }
 
 .button:focus-visible,
