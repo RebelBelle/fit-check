@@ -3,9 +3,10 @@
 // Raw values live only in primitives and :root tokens
 /* stylelint-disable function-disallowed-list -- token definitions */
 
-// Primitives: eight warm grays and one coral, named hues with no job. Roles
+// Primitives: nine warm grays and one coral, named hues with no job. Roles
 // below point at these; nothing else in the shell should use them directly.
 $app-chalk: oklch(99.8% 0.002 85deg);
+$app-paper: oklch(98.2% 0.004 80deg);
 $app-mist: oklch(96.5% 0.006 80deg);
 $app-oat: oklch(93.5% 0.008 74deg);
 $app-stone: oklch(80% 0.01 65deg);
@@ -133,7 +134,7 @@ $app-container-md: 44rem;
  * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
  */
 :root {
-  --app-color-page: #{$app-mist};
+  --app-color-page: #{$app-paper};
   --app-color-surface: #{$app-chalk};
   --app-color-surface-raised: #{$app-chalk};
   --app-color-surface-hover: #{$app-mist};
