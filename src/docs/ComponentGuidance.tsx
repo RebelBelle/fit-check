@@ -4,7 +4,7 @@ import {
   getUseCases,
   pages,
   parseUseInstead,
-} from './componentGuidance';
+} from './guidanceData';
 
 const slugOf = new Map(pages.map((page) => [page.name, page.slug]));
 // Longest first, so "Button Icon" wins over "Button".

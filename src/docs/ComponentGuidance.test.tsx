@@ -3,7 +3,7 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { describe, expect, it } from 'vitest';
 import { Composition, WhenToUse } from './ComponentGuidance';
-import { compositionOf, pages, parseUseInstead } from './componentGuidance';
+import { compositionOf, pages, parseUseInstead } from './guidanceData';
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
