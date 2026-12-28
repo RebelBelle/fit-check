@@ -23,6 +23,7 @@
   justify-content: center;
   line-height: 1;
   position: relative;
+  text-decoration: none; // with href, the button is a link
 
   // Releasing a press springs back with a slight overshoot.
   transition:

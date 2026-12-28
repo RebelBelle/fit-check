@@ -62,6 +62,7 @@ export type ButtonInstance = {
   props: {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
+    href?: string;
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     loading?: boolean;

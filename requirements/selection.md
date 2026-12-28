@@ -61,7 +61,7 @@ When two components fit, use the lighter one.
 | Both fit                                | Use           | Why                                       |
 | --------------------------------------- | ------------- | ----------------------------------------- |
 | Tooltip or Dialog                       | Tooltip       | Does not block the page                   |
-| Button or Link, to go somewhere         | Link          | Navigates; Button acts                    |
+| Button or Link, to go somewhere         | Link          | Navigates; give Button `href` for a CTA   |
 | Callout or Dialog                       | Callout       | Does not block the page                   |
 | Callout or Toast                        | Callout       | Stays beside what it describes            |
 | Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |

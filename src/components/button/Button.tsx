@@ -1,4 +1,10 @@
-import type { ButtonHTMLAttributes, ReactElement, ReactNode, Ref } from 'react';
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactElement,
+  ReactNode,
+  Ref,
+} from 'react';
 import { Spinner } from '../spinner';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
@@ -7,16 +13,32 @@ export type ButtonVariant =
   'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  ref?: Ref<HTMLButtonElement>;
+type ButtonLook = {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  loading?: boolean;
   /** One decorative icon beside the label, normally an Icon; sized by the button. */
   icon?: ReactNode;
   /** Places the icon before or after the label. */
   iconPosition?: 'start' | 'end';
 };
+
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+  ButtonLook & {
+    ref?: Ref<HTMLButtonElement>;
+    loading?: boolean;
+    href?: undefined;
+  };
+
+// A link that looks like a button. Links have no disabled or loading state.
+export type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
+  ButtonLook & {
+    ref?: Ref<HTMLAnchorElement>;
+    /** Destination; renders a link instead of a button. */
+    href: string;
+    type?: never;
+    disabled?: never;
+    loading?: never;
+  };
 
 export type ButtonIconProps = Omit<
   ButtonProps,
@@ -41,16 +63,33 @@ export function Button({
   icon,
   iconPosition = 'start',
   children,
-  ref,
-  onClick,
   ...props
-}: ButtonProps) {
+}: ButtonProps | ButtonLinkProps) {
+  const classes = `button button-${variant} button-${size} ${className}`.trim();
+  const label = (
+    <>
+      {iconPosition === 'start' && icon}
+      {children}
+      {iconPosition === 'end' && icon}
+    </>
+  );
+
+  if (props.href !== undefined) {
+    return (
+      <a {...props} className={classes}>
+        {label}
+      </a>
+    );
+  }
+
+  const { ref, onClick, ...buttonProps } = props;
+
   return (
     <button
-      className={`button button-${variant} button-${size} ${loading ? 'is-loading' : ''} ${className}`.trim()}
+      className={loading ? `${classes} is-loading` : classes}
       ref={ref}
       type={type}
-      {...props}
+      {...buttonProps}
       aria-busy={loading || undefined}
       disabled={disabled}
       // Loading blocks pointer events in CSS; this also blocks Enter and
@@ -64,11 +103,7 @@ export function Button({
       }}>
       {loading ? (
         <>
-          <span className="button-loading-content">
-            {iconPosition === 'start' && icon}
-            {children}
-            {iconPosition === 'end' && icon}
-          </span>
+          <span className="button-loading-content">{label}</span>
           {/* Hidden: aria-busy and the label already say the button is busy. */}
           <Spinner
             aria-hidden
@@ -77,11 +112,7 @@ export function Button({
           />
         </>
       ) : (
-        <>
-          {iconPosition === 'start' && icon}
-          {children}
-          {iconPosition === 'end' && icon}
-        </>
+        label
       )}
     </button>
   );

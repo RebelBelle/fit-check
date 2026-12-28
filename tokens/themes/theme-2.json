@@ -37,6 +37,43 @@
         }
       }
     },
+    "status": {
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.55, 0.15, 250]
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.55, 0.15, 150]
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.15, 65]
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.22, 27]
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.52, 0.22, 27]
+        }
+      }
+    },
     "neutral": {
       "seed": {
         "$type": "color",
@@ -67,6 +104,15 @@
       "$value": {
         "value": 1.5,
         "unit": "rem"
+      }
+    }
+  },
+  "border-width": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
       }
     }
   },

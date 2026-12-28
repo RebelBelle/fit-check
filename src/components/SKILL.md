@@ -195,7 +195,7 @@ Tokens: `text.default`, `text.muted`, `control.gap`
 ### Button
 
 Source: `src/components/button/Button.contract.json`\
-Purpose: Triggers an action in the current interface.
+Purpose: Triggers an action or, with href, navigates while looking like a button.
 Props coverage: `selected`
 
 Variants:
@@ -207,6 +207,7 @@ Props:
 
 - `variant` (enum: primary | secondary | outline | ghost | danger; optional; default: "primary") — Selects the button visual treatment and emphasis level.
 - `size` (enum: sm | md | lg; optional; default: "md") — Selects the button size.
+- `href` (string; optional) — Destination. Renders a link that looks like a button, which has no disabled or loading state.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form-submission behavior.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy and overlays a spinner on its label without changing its width or variant styling.
@@ -220,13 +221,14 @@ Slots:
 Behavior:
 
 - Uses standard button activation and form behavior.
+- With href, renders a native link with standard link behavior and keeps the link role.
 - Disabled buttons cannot be activated.
 - Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.
 - Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled.
 
 Accessibility:
 
-- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button`.
+- Native Element: Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button`.
 - Accessible Name: Takes its accessible name from its visible label. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › takes its accessible name from its visible label`.
 - Disabled State: Disabled buttons use the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button loading state › keeps an explicitly disabled button disabled`.
 - Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.

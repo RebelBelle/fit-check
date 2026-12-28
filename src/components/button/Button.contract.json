@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "name": "Button",
-  "purpose": "Triggers an action in the current interface.",
+  "purpose": "Triggers an action or, with href, navigates while looking like a button.",
   "useInstead": [
-    "Use a link when the action navigates to another destination."
+    "Use Link for navigation in text; give Button an href only when navigation is a main call to action."
   ],
   "variants": [
     {
@@ -53,6 +53,12 @@
       "default": "md"
     },
     {
+      "name": "href",
+      "description": "Destination. Renders a link that looks like a button, which has no disabled or loading state.",
+      "required": false,
+      "type": "string"
+    },
+    {
       "name": "type",
       "description": "Controls native form-submission behavior.",
       "required": false,
@@ -96,6 +102,7 @@
   ],
   "behaviour": [
     "Uses standard button activation and form behavior.",
+    "With href, renders a native link with standard link behavior and keeps the link role.",
     "Disabled buttons cannot be activated.",
     "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.",
     "Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled."
@@ -107,8 +114,8 @@
   "a11y": [
     {
       "id": "native-button",
-      "label": "Native Button",
-      "claim": "Renders a native button, so Enter and Space activate it.",
+      "label": "Native Element",
+      "claim": "Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it.",
       "meets": ["A11Y-01"],
       "verifiedBy": {
         "type": "test",

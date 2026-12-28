@@ -42,6 +42,20 @@ describe('Button loading state', () => {
   });
 });
 
+describe('Button with href', () => {
+  it('renders a link that looks like a button', () => {
+    const markup = renderToStaticMarkup(
+      <Button href="/start" variant="outline">
+        Get Started
+      </Button>,
+    );
+
+    expect(markup).toBe(
+      '<a href="/start" class="button button-outline button-md">Get Started</a>',
+    );
+  });
+});
+
 describe('Button accessibility', () => {
   it('renders a native button that defaults to type button', () => {
     const button = render(<Button>Save changes</Button>);

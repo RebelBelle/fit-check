@@ -18,7 +18,7 @@ Tests: `src/docs/accessibility.test.tsx › accessibility of every example › $
 Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
 Tests: `scripts/component-rules.test.ts › stylelint flags hardcoded values in component styles`.
 
-**A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt. A theme MAY set a primary color below this as a brand choice; the token build warns.
+**A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt. A theme MAY set a primary or status color below this as a brand choice; the token build warns.
 Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: Avatar test (initials against every background tone in every theme); other components _Manual_.
 Tests: `src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme`.
 

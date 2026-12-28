@@ -73,10 +73,8 @@ const dimensionScales = [
   },
 ];
 
-// A theme sets its primary colors exactly. The build never changes them; it
-// warns when the button text would be below WCAG AA on one of them.
-const minTextContrast = 4.5;
-
+// A theme sets its primary and status colors exactly. The build never changes
+// them; it warns when one is below its WCAG AA contrast with white.
 const toLinearSrgb = ([lightness, chroma, hue]) => {
   const radians = (hue * Math.PI) / 180;
   const a = chroma * Math.cos(radians);
@@ -110,18 +108,32 @@ const contrast = (first, second) => {
   return (light + 0.05) / (dark + 0.05);
 };
 
+// White text sits on the primary and danger colors (WCAG 4.5:1). The other
+// status colors mark icons, dots, and edges on white (3:1).
+const contrastTargets = {
+  'action-primary-background': 4.5,
+  'action-primary-background-end': 4.5,
+  'action-primary-hover': 4.5,
+  'action-primary-hover-end': 4.5,
+  'action-danger-hover': 4.5,
+  danger: 4.5,
+  info: 3,
+  success: 3,
+  warning: 3,
+};
+
 const warnLowContrast = (theme, css) => {
   const color = (name) =>
-    new RegExp(`--product-action-primary-${name}: oklch\\(([^)]+)\\)`)
+    new RegExp(`--product-${name}: oklch\\(([^)]+)\\)`)
       .exec(css)[1]
       .split(' ')
       .map(Number);
-  const text = color('foreground');
-  for (const name of ['background', 'background-end', 'hover', 'hover-end']) {
-    const ratio = contrast(text, color(name));
-    if (ratio < minTextContrast) {
+  const white = color('action-primary-foreground');
+  for (const [name, target] of Object.entries(contrastTargets)) {
+    const ratio = contrast(white, color(name));
+    if (ratio < target) {
       console.warn(
-        `Warning: ${theme} action.primary.${name} gives button text ${ratio.toFixed(2)}:1, below ${minTextContrast}:1`,
+        `Warning: ${theme} --product-${name} has ${ratio.toFixed(2)}:1 contrast with white, below ${target}:1`,
       );
     }
   }
