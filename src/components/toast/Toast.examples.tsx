@@ -8,6 +8,7 @@ import {
   type ToastVariant,
 } from './index';
 import { Button } from '../button';
+import { Flex } from '../flex';
 import { validateComponentContract } from '../contracts.types';
 import {
   ContractPlayground,
@@ -84,18 +85,22 @@ function ToastPreview(props: Omit<ToastProps, 'children' | 'onDismiss'>) {
 
   return (
     <>
-      <Toast
-        {...props}
-        key={replay}
-        duration={Infinity}
-        onDismiss={() => setReplay((current) => current + 1)}>
-        {message}
-      </Toast>
-      <Button
-        variant="secondary"
-        onClick={() => setToasts((current) => [...current, nextId.current++])}>
-        Show Toast
-      </Button>
+      <Flex alignItems="center" direction="column" gap="lg">
+        <Toast
+          {...props}
+          key={replay}
+          duration={Infinity}
+          onDismiss={() => setReplay((current) => current + 1)}>
+          {message}
+        </Toast>
+        <Button
+          variant="secondary"
+          onClick={() =>
+            setToasts((current) => [...current, nextId.current++])
+          }>
+          Show Toast
+        </Button>
+      </Flex>
       <ToastRegion>
         {toasts.map((id) => (
           <Toast
