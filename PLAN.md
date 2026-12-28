@@ -38,6 +38,7 @@ Toast has shipped a first version and is not finished. Still missing:
 - A loading state that turns into success or error.
 - A neutral variant, with no status.
 - Timers that resume with the time left instead of restarting.
+- Auto-dismiss time: a playground control to try it, and a decision on the default. Today it is the `duration` prop, 5 seconds.
 
 Lower priority, not yet ordered:
 
