@@ -318,7 +318,7 @@ test('a new theme file builds every variable without component changes', () => {
       readFileSync(resolve(dir, 'tokens/themes/theme-1.json'), 'utf8'),
     );
     theme.color.brand.seed.$value.components = [0.6, 0.18, 30];
-    theme['border-radius'].base.$value.value = 0;
+    theme['border-radius'].lg.$value.value = 0;
     writeFileSync(
       resolve(dir, 'tokens/themes/theme-new.json'),
       JSON.stringify(theme),
@@ -341,7 +341,8 @@ test('a new theme file builds every variable without component changes', () => {
         themes['tokens/build/theme-1.css'].get(name)?.value,
     );
     expect(changed).toContain('--product-button-primary-background');
-    expect(changed).toContain('--product-radius-md');
+    expect(changed).toContain('--product-card-radius');
+    expect(changed).not.toContain('--product-button-radius');
     expect(
       readFileSync(resolve(dir, 'tokens/build/theme-new.css'), 'utf8'),
     ).toContain(".product-theme-scope[data-product-theme='theme-new'] {");

@@ -71,11 +71,6 @@ const dimensionScales = [
     target: 'font-size',
     steps: { xs: 0.75, sm: 0.875, md: 1, lg: 1.25, xl: 1.5 },
   },
-  {
-    base: 'border-radius.base',
-    target: 'border-radius',
-    steps: { sm: 0.5, md: 1, lg: 3 },
-  },
 ];
 
 // The action step is the lightest shade of each seed that keeps white text at

@@ -13,8 +13,20 @@ type CardBaseProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 // Footer actions belong to vertical cards; a horizontal card has none.
 export type CardProps = CardBaseProps &
   (
-    | { orientation?: 'vertical'; onCancel?: () => void; onSave?: () => void }
-    | { orientation: 'horizontal'; onCancel?: never; onSave?: never }
+    | {
+        orientation?: 'vertical';
+        onCancel?: () => void;
+        onSave?: () => void;
+        cancelLabel?: string;
+        saveLabel?: string;
+      }
+    | {
+        orientation: 'horizontal';
+        onCancel?: never;
+        onSave?: never;
+        cancelLabel?: never;
+        saveLabel?: never;
+      }
   );
 
 type CardImageProps =
@@ -119,6 +131,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       titleActions,
       onCancel,
       onSave,
+      cancelLabel = 'Cancel',
+      saveLabel = 'Save',
       className,
       children,
       ...props
@@ -152,10 +166,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         {orientation === 'vertical' && (onCancel || onSave) && (
           <div className="card-footer">
             <Button variant="secondary" onClick={onCancel}>
-              Cancel
+              {cancelLabel}
             </Button>
             <Button variant="primary" onClick={onSave}>
-              Save
+              {saveLabel}
             </Button>
           </div>
         )}

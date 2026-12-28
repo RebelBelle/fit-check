@@ -401,7 +401,7 @@ Behavior:
 
 - Renders optional media before the body and, in vertical cards only, optional footer actions after it.
 - Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
-- When either optional callback is provided, renders both Cancel and Save buttons; each button calls its matching callback when provided.
+- When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
 - CardImage renders generated decorative artwork when src is omitted or empty.
 
@@ -415,7 +415,7 @@ Accessibility:
 Composition:
 
 - Card can compose with Avatar or CardImage in its image slot.
-- Card uses Button for its optional Cancel and Save footer actions.
+- Card uses Button for its optional footer actions.
 - Card can hold a Link in its title or body text.
 
 Rules:
