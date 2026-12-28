@@ -34,6 +34,8 @@
 }
 
 .form-check-input {
+  --focus-edge: 1;
+
   appearance: none;
   background-color: var(--product-control-background);
   block-size: var(--form-check-size);
@@ -50,6 +52,8 @@
     border-color var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
     transform var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    box-shadow var(--product-motion-duration-fast)
       var(--product-motion-easing-spring);
 
   // The fill scales up from the center when checked.
@@ -75,12 +79,6 @@
   .is-active &:not(:disabled) {
     border-color: var(--product-form-choice-border-hover);
     transform: translateY(var(--product-control-press-offset));
-  }
-
-  &:focus-visible {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-    outline-offset: var(--product-form-choice-border-width);
   }
 
   &:checked {
@@ -149,12 +147,6 @@
 .form-check.is-hovered .form-check-input,
 .form-check-group.is-hovered .form-check-input {
   border-color: var(--product-form-choice-border-hover);
-}
-
-.form-check.is-focused .form-check-input,
-.form-check-group.is-focused .form-check-input {
-  outline: var(--product-control-focus-width) solid var(--product-control-focus);
-  outline-offset: var(--product-form-choice-border-width);
 }
 
 .form-check-options {

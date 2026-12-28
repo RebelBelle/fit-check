@@ -243,7 +243,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "On :focus-visible, the radio takes the shared focus color with a solid edge and a soft glow.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -252,7 +252,7 @@
     {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
-      "claim": "The radio border, selected dot, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "claim": "The radio border, selected dot, and focus edge meet 3:1 against adjacent colors in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -288,7 +288,7 @@
     {
       "id": "forced-colors",
       "label": "Forced Colors",
-      "claim": "The radio border, selected dot, and focus ring stay visible under forced-colors: active.",
+      "claim": "The radio border, selected dot, and focus outline stay visible under forced-colors: active.",
       "meets": ["A11Y-18"],
       "verifiedBy": {
         "type": "manual"

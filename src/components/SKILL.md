@@ -494,12 +494,12 @@ Accessibility:
 - Required Marker: The visible required asterisk is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
 - Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › marks errors invalid and links them in a polite live region`.
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the checkbox invalid. Meets `A11Y-09`; verified by test `src/components/checkbox/Checkbox.test.tsx › Checkbox conformance › links a hint without marking the checkbox invalid`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The box border, checkmark, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the box takes the shared focus color with a solid edge and a soft glow. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The box border, checkmark, and focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: The label wraps the box, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the fill and checkmark fade in place instead of moving or drawing. Meets `A11Y-13`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The box border, checkmark, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
+- Forced Colors: The box border, checkmark, and focus outline stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -520,7 +520,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `form.choice.border-width`, `form.choice.border-hover`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.press-offset`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `form.choice.border-width`, `form.choice.border-hover`
 
 ### Checkbox Group
 
@@ -1007,8 +1007,8 @@ Accessibility:
 - Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › marks errors invalid and links them in a polite live region`.
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the input invalid. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › links a hint without marking the input invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › uses the native disabled attribute`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -1029,7 +1029,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus-glow-blur`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Link
 
@@ -1145,12 +1145,12 @@ Accessibility:
 - Required Marker: The visible required asterisk beside the legend is hidden from assistive technology. Meets `A11Y-08`; verified by test `scripts/component-rules.test.ts › required markers are hidden from assistive technology`.
 - Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › marks the fieldset invalid and links an error in a polite live region`.
 - Disabled State: Disabled uses the fieldset's native disabled attribute, which disables every radio. Meets `A11Y-01`; verified by test `src/components/radio-group/RadioGroup.test.tsx › Radio Group conformance › uses the fieldset's native disabled attribute`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The radio border, selected dot, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the radio takes the shared focus color with a solid edge and a soft glow. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The radio border, selected dot, and focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: Each option row is at least 24px tall, so every input keeps a 24px target zone at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the selected dot fades in place instead of moving. Meets `A11Y-13`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The radio border, selected dot, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
+- Forced Colors: The radio border, selected dot, and focus outline stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -1235,8 +1235,8 @@ Accessibility:
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the select invalid. Meets `A11Y-09`; verified by test `src/components/select/Select.test.tsx › Select conformance › links a hint without marking the select invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/select/Select.test.tsx › Select conformance › uses the native disabled attribute`.
 - Decorative Caret: The caret icon is hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/select/Select.test.tsx › Select conformance › hides the decorative caret from assistive technology`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -1258,7 +1258,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`, `form.label.font-weight`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Spinner
 
@@ -1400,12 +1400,12 @@ Accessibility:
 - Visible Label: A visible label wraps and names the native input. Meets `A11Y-02`; verified by test `src/components/switch/Switch.test.tsx › Switch conformance › names the switch with its visible label`.
 - Decorative Track: The track and thumb are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/switch/Switch.test.tsx › Switch conformance › hides the decorative track and thumb from assistive technology`.
 - Hint: A hint is linked with aria-describedby in a polite live region. Verified by test `src/components/switch/Switch.test.tsx › Switch conformance › links a hint in a polite live region`.
-- Focus Indicator: Shows a :focus-visible ring on the track, built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The track, thumb, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the track gains a solid edge in the shared focus color and a soft glow. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The track, thumb, and focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: The label wraps the track, so the whole row is the target, at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, the thumb moves without sliding; only the track color fades. Meets `A11Y-13`; verified by manual check.
 - Hint Text: Hint text comes from the consumer and should follow the UI text rules. Meets `A11Y-17`; verified by manual check.
-- Forced Colors: The track, thumb, and focus ring stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
+- Forced Colors: The track, thumb, and focus outline stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
 
 Composition:
 
@@ -1427,7 +1427,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.border-width`, `control.focus-width`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.border-width`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Tabs
 
@@ -1544,8 +1544,8 @@ Accessibility:
 - Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › marks errors invalid and links them in a polite live region`.
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the textarea invalid. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › links a hint without marking the textarea invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › uses the native disabled attribute`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -1567,7 +1567,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.label.font-weight`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Toast
 

@@ -139,6 +139,30 @@
       "$value": { "value": 3, "unit": "px" }
     },
     "focus": { "$type": "color", "$value": "{focus.ring}" },
+    "focus-glow-width": {
+      "$type": "dimension",
+      "$value": { "value": 0.25, "unit": "rem" }
+    },
+    "focus-glow-blur": {
+      "$description": "Softens the glow's edge into a shadow; 0 keeps it crisp",
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
+    "focus-ring-strength": {
+      "$description": "1 swaps the glow for a ring around the resting border; 0 (default) keeps the glow",
+      "$type": "number",
+      "$value": 0
+    },
+    "focus-ring-offset": {
+      "$description": "Gap between a form control and its focus ring",
+      "$type": "dimension",
+      "$value": "{control.focus-offset}"
+    },
+    "focus-glow-strength": {
+      "$description": "How much of the field border color the focus glow keeps, from 0 (no glow) to 1",
+      "$type": "number",
+      "$value": 0.3
+    },
     "disabled": {
       "background": { "$type": "color", "$value": "{disabled.surface}" },
       "foreground": { "$type": "color", "$value": "{disabled.text}" },

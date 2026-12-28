@@ -58,6 +58,7 @@
     --switch-travel: calc(
       var(--switch-track-width) - var(--switch-track-height)
     );
+    --focus-edge: 1;
 
     align-items: center;
     background: var(--product-control-track-background);
@@ -70,6 +71,8 @@
       background-color var(--product-motion-duration-fast)
         var(--product-motion-easing-spring),
       transform var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      box-shadow var(--product-motion-duration-fast)
         var(--product-motion-easing-spring);
   }
 
@@ -96,35 +99,28 @@
     transform: translateX(var(--switch-travel));
   }
 
-  &-input:focus-visible + &-track,
-  &.is-focused &-track {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-    outline-offset: var(--product-control-focus-width);
-  }
-
   &:hover &-input:not(:disabled) + &-track,
-  &.is-hovered &-track {
+  .is-hovered &-track {
     background: var(--product-control-track-background-hover);
   }
 
   &-input:checked:not(:disabled):hover + &-track,
-  &.is-hovered &-input:checked + &-track {
+  .is-hovered &-input:checked + &-track {
     background: var(--product-action-primary-hover);
   }
 
   &-input:active:not(:disabled) + &-track,
-  &.is-active &-track {
+  .is-active &-track {
     transform: translateY(var(--product-control-press-offset));
   }
 
   &-input:active:not(:disabled) + &-track &-thumb,
-  &.is-active &-thumb {
+  .is-active &-thumb {
     inline-size: calc(var(--switch-thumb) + var(--switch-stretch));
   }
 
   &-input:checked:active:not(:disabled) + &-track &-thumb,
-  &.is-active &-input:checked + &-track &-thumb {
+  .is-active &-input:checked + &-track &-thumb {
     transform: translateX(calc(var(--switch-travel) - var(--switch-stretch)));
   }
 
@@ -178,7 +174,7 @@
   .switch-input:checked + .switch-track,
   .switch:hover .switch-input:checked + .switch-track,
   .switch .switch-input:checked:not(:disabled):hover + .switch-track,
-  .switch.is-hovered .switch-input:checked + .switch-track {
+  .is-hovered .switch-input:checked + .switch-track {
     background: Highlight;
     border-color: Highlight;
   }
