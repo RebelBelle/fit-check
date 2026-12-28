@@ -56,6 +56,24 @@ describe('Button with href', () => {
   });
 });
 
+describe('Button Icon with href', () => {
+  it('renders a link and says when it opens a new tab', () => {
+    const link = document.createElement('div');
+    link.innerHTML = renderToStaticMarkup(
+      <ButtonIcon href="/docs" label="Open Docs" newTab>
+        <Icon icon={Pencil} />
+      </ButtonIcon>,
+    );
+    const anchor = link.querySelector('a')!;
+
+    expect(anchor.getAttribute('aria-label')).toBe(
+      'Open Docs (opens in a new tab)',
+    );
+    expect(anchor.getAttribute('target')).toBe('_blank');
+    expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+});
+
 describe('Button accessibility', () => {
   it('renders a native button that defaults to type button', () => {
     const button = render(<Button>Save changes</Button>);

@@ -75,6 +75,8 @@ export type ButtonIconInstance = {
   component: 'buttonIcon';
   props: {
     label: string;
+    href?: string;
+    newTab?: boolean;
     disabled?: boolean;
     loading?: boolean;
     type?: 'button' | 'submit' | 'reset';

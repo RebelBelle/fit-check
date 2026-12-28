@@ -40,10 +40,7 @@ export type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
     loading?: never;
   };
 
-export type ButtonIconProps = Omit<
-  ButtonProps,
-  'aria-label' | 'children' | 'size' | 'variant'
-> & {
+type ButtonIconOwnProps = {
   label: string;
   children: ReactElement;
   tooltip?: {
@@ -52,6 +49,17 @@ export type ButtonIconProps = Omit<
     onOpenChange?: (open: boolean) => void;
   };
 };
+
+type ButtonIconFixed = 'aria-label' | 'children' | 'size' | 'variant';
+
+export type ButtonIconProps = ButtonIconOwnProps &
+  (
+    | (Omit<ButtonProps, ButtonIconFixed> & { newTab?: never })
+    | (Omit<ButtonLinkProps, ButtonIconFixed> & {
+        /** Opens the destination in a new tab and adds that to the name. */
+        newTab?: boolean;
+      })
+  );
 
 export function Button({
   variant = 'primary',
@@ -123,13 +131,18 @@ export function ButtonIcon({
   children,
   className = '',
   tooltip,
+  newTab = false,
   ...props
 }: ButtonIconProps) {
+  // The tooltip shows the whole name, so it is seen as well as announced.
+  const name = newTab ? `${label} (opens in a new tab)` : label;
+
   return (
-    <Tooltip content={label} {...tooltip}>
+    <Tooltip content={name} {...tooltip}>
       <Button
         {...props}
-        aria-label={label}
+        {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })}
+        aria-label={name}
         className={`button-icon ${className}`.trim()}
         size="md"
         variant="ghost">

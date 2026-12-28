@@ -266,7 +266,7 @@ Tokens: `button.primary.background`, `button.primary.background-end`, `button.pr
 ### Button Icon
 
 Source: `src/components/button/ButtonIcon.contract.json`\
-Purpose: Triggers an action through an icon-only native button with a required accessible label.
+Purpose: Triggers an action or, with href, navigates, through an icon only, with a required accessible label.
 Props coverage: `selected`
 
 Variants:
@@ -276,6 +276,8 @@ Variants:
 Props:
 
 - `label` (string; required) — Required accessible name for the button and text used by its tooltip.
+- `href` (string; optional) — Destination. Renders a link that looks like the icon button, which has no disabled or loading state.
+- `newTab` (boolean; optional; default: false; requires `href`) — Opens the destination in a new tab and adds that to the name and tooltip.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy, overlays a spinner on its icon without changing its size, and suppresses pointer events while loading.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form behavior.
@@ -288,15 +290,16 @@ Slots:
 
 Behavior:
 
-- Composes a native Button fixed to the ghost variant and medium size; ButtonIcon does not expose variant or size props.
+- Composes Button fixed to the ghost variant and medium size; ButtonIcon does not expose variant or size props.
 - Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.
 - The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.
 - Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events and keyboard activation without applying disabled styling.
 - Forwards supported native button attributes such as name, value, form, and onClick.
+- With href, renders a native link and keeps the link role; with newTab, it opens in a new tab with rel=noopener noreferrer.
 
 Accessibility:
 
-- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button`.
+- Native Element: Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button`.
 - Required Label: The required label prop sets aria-label, so the icon-only button always has a name. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › names the button with its required label`.
 - One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
 - Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
