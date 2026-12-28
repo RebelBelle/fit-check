@@ -115,13 +115,13 @@ fieldset.form-group {
 
   &:hover,
   &.is-hovered,
-  .is-hovered > & {
+  .is-hovered & {
     --input-border: var(--product-control-border-hover);
   }
 
   &:focus-visible,
   &.is-focused,
-  .is-focused > & {
+  .is-focused & {
     // With the ring on, the field keeps its resting border.
     --input-border: color-mix(
       in oklab,
@@ -159,7 +159,7 @@ fieldset.form-group {
 // theme can instead keep the resting border and show a ring around it.
 .form-input:focus-visible,
 .form-input.is-focused,
-.is-focused > .form-input,
+.is-focused .form-input,
 .form-check-input:focus-visible,
 .form-check.is-focused .form-check-input,
 .form-check-group.is-focused .form-check-input,
@@ -167,7 +167,7 @@ fieldset.form-group {
 .form-radio.is-focused .form-radio-input,
 .form-radio-group.is-focused .form-radio-input,
 .switch-input:focus-visible + .switch-track,
-.switch.is-focused .switch-track {
+.is-focused .switch-track {
   // The ring replaces the solid edge and the glow.
   --focus-soft: calc(1 - var(--product-control-focus-ring-strength));
   --focus-line: var(--product-form-field-border-width);
