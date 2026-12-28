@@ -1,3 +1,16 @@
+// Registered so the primary gradient's two colors can transition.
+@property --button-fill-start {
+  inherits: false;
+  initial-value: transparent;
+  syntax: '<color>';
+}
+
+@property --button-fill-end {
+  inherits: false;
+  initial-value: transparent;
+  syntax: '<color>';
+}
+
 .button {
   align-items: center;
   border: var(--product-control-border-width) solid transparent;
@@ -10,10 +23,15 @@
   justify-content: center;
   line-height: 1;
   position: relative;
+  text-decoration: none; // with href, the button is a link
 
   // Releasing a press springs back with a slight overshoot.
   transition:
     background-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    --button-fill-start var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    --button-fill-end var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
     border-color var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
@@ -58,13 +76,23 @@
     padding: 0 var(--product-control-lg-padding-inline);
   }
 
+  // A theme with one primary color sets both ends alike, so it reads as solid.
   &.button-primary {
-    background: var(--product-button-primary-background);
+    --button-fill-start: var(--product-button-primary-background);
+    --button-fill-end: var(--product-button-primary-background-end);
+
+    background: linear-gradient(
+        135deg,
+        var(--button-fill-start),
+        var(--button-fill-end)
+      )
+      border-box;
     color: var(--product-button-primary-foreground);
 
     &:hover,
     &.is-hovered {
-      background: var(--product-button-primary-hover);
+      --button-fill-start: var(--product-button-primary-hover);
+      --button-fill-end: var(--product-button-primary-hover-end);
     }
   }
 

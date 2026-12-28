@@ -207,6 +207,8 @@ Props:
 
 - `variant` (enum: primary | secondary | outline | ghost | danger; optional; default: "primary") — Selects the button visual treatment and emphasis level.
 - `size` (enum: sm | md | lg; optional; default: "md") — Selects the button size.
+- `href` (string; optional) — Destination. Renders a link that looks like a button, which has no disabled or loading state.
+- `newTab` (boolean; optional; requires `href`) — Opens the destination in a new tab and says so with a labelled icon.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form-submission behavior.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy and overlays a spinner on its label without changing its width or variant styling.
@@ -220,13 +222,16 @@ Slots:
 Behavior:
 
 - Uses standard button activation and form behavior.
+- With href, renders a native link with standard link behavior and keeps the link role.
+- newTab sets target="_blank" and adds rel="noopener noreferrer" to any rel passed in.
 - Disabled buttons cannot be activated.
 - Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.
 - Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled.
 
 Accessibility:
 
-- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button`.
+- Native Element: Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button`.
+- New Tab Warning: With newTab, an icon labelled "Opens in a new tab" adds the warning to the accessible name. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button with href › opens a new tab safely and says so`.
 - Accessible Name: Takes its accessible name from its visible label. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › takes its accessible name from its visible label`.
 - Disabled State: Disabled buttons use the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button loading state › keeps an explicitly disabled button disabled`.
 - Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.
@@ -240,6 +245,7 @@ Composition:
 
 - ButtonIcon composes Button with an icon and an accessible label.
 - The loading spinner is a Spinner hidden from assistive technology: small for sm and md buttons, medium for lg.
+- With href and newTab, Button uses Icon for the new-tab icon.
 - The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading.
 
 Rules:
@@ -259,12 +265,12 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.hover`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
+Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
 
 ### Button Icon
 
 Source: `src/components/button/ButtonIcon.contract.json`\
-Purpose: Triggers an action through an icon-only native button with a required accessible label.
+Purpose: Triggers an action through an icon-only button with a required accessible label.
 Props coverage: `selected`
 
 Variants:
@@ -274,6 +280,8 @@ Variants:
 Props:
 
 - `label` (string; required) — Required accessible name for the button and text used by its tooltip.
+- `href` (string; optional) — Destination. Renders a link that looks like the icon button, which has no disabled or loading state.
+- `newTab` (boolean; optional; default: false; requires `href`) — Opens the destination in a new tab and adds that to the name and tooltip.
 - `disabled` (boolean; optional; default: false) — Prevents the button from being activated.
 - `loading` (boolean; optional; default: false) — Marks the button busy, overlays a spinner on its icon without changing its size, and suppresses pointer events while loading.
 - `type` (enum: button | submit | reset; optional; default: "button") — Controls native form behavior.
@@ -286,15 +294,16 @@ Slots:
 
 Behavior:
 
-- Composes a native Button fixed to the ghost variant and medium size; ButtonIcon does not expose variant or size props.
+- Composes Button fixed to the ghost variant and medium size; ButtonIcon does not expose variant or size props.
 - Always wraps the button in Tooltip and uses label as tooltip content; when tooltip settings are omitted, the tooltip uses automatic placement and opens on hover or focus.
 - The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.
 - Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events and keyboard activation without applying disabled styling.
 - Forwards supported native button attributes such as name, value, form, and onClick.
+- With href, renders a native link and keeps the link role; with newTab, it opens in a new tab with rel=noopener noreferrer alongside any rel passed in.
 
 Accessibility:
 
-- Native Button: Renders a native button, so Enter and Space activate it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button`.
+- Native Element: Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › renders a native button`.
 - Required Label: The required label prop sets aria-label, so the icon-only button always has a name. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › names the button with its required label`.
 - One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
 - Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
@@ -401,7 +410,7 @@ Behavior:
 
 - Renders optional media before the body and, in vertical cards only, optional footer actions after it.
 - Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
-- When either optional callback is provided, renders both Cancel and Save buttons; each button calls its matching callback when provided.
+- When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
 - CardImage renders generated decorative artwork when src is omitted or empty.
 
@@ -415,7 +424,7 @@ Accessibility:
 Composition:
 
 - Card can compose with Avatar or CardImage in its image slot.
-- Card uses Button for its optional Cancel and Save footer actions.
+- Card uses Button for its optional footer actions.
 - Card can hold a Link in its title or body text.
 
 Rules:
@@ -1044,7 +1053,7 @@ Slots:
 Behavior:
 
 - Uses native anchor navigation, including opening in a new tab from the browser's own controls.
-- newTab sets target="_blank" and rel="noopener noreferrer", so the new page cannot reach this one.
+- newTab sets target="_blank" and rel="noopener noreferrer" alongside any rel passed in, so the new page cannot reach this one.
 - Hover changes the text color; the underline stays in every state.
 
 Accessibility:

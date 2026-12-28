@@ -52,6 +52,11 @@ describe('Card footer actions', () => {
         '.card-footer',
       ),
     ).not.toBeNull();
+    expect(
+      render(
+        <Card onSave={noop} cancelLabel="Back" saveLabel="Publish" />,
+      ).querySelector('.card-footer')?.textContent,
+    ).toBe('BackPublish');
     const horizontal = {
       orientation: 'horizontal',
       onSave: noop,

@@ -29,7 +29,7 @@ Tests: `src/docs/accessibility.test.tsx › accessibility of every example › $
 Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
 Tests: `scripts/component-rules.test.ts › stylelint flags hardcoded values in component styles`.
 
-**A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt.
+**A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt. A theme MAY set a primary or status color below this as a brand choice; the token build warns.
 Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: Avatar test (initials against every background tone in every theme); other components _Manual_.
 Tests: `src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme`.
 
@@ -162,6 +162,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Intent                                     | Component          | Variant                               | Key prop                             |
 | ------------------------------------------ | ------------------ | ------------------------------------- | ------------------------------------ |
 | Main action in an area, only one per area  | Button             | `primary`                             | `variant`                            |
+| Goes to a page and looks like a button     | Button             | `primary`                             | `href`                               |
 | Alternative or Cancel action               | Button             | `secondary`                           | `variant`                            |
 | Low-emphasis action in a toolbar or row    | Button             | `ghost`                               | `variant`                            |
 | Destructive action, no confirmation        | Button             | `danger`                              | `variant`                            |
@@ -203,7 +204,7 @@ When two components fit, use the lighter one.
 | Both fit                                | Use           | Why                                       |
 | --------------------------------------- | ------------- | ----------------------------------------- |
 | Tooltip or Dialog                       | Tooltip       | Does not block the page                   |
-| Button or Link, to go somewhere         | Link          | Navigates; Button acts                    |
+| Button or Link, to go somewhere         | Link          | A button look takes Button `href`         |
 | Callout or Dialog                       | Callout       | Does not block the page                   |
 | Callout or Toast                        | Callout       | Stays beside what it describes            |
 | Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |
@@ -282,7 +283,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Badge            | `src/components/badge/Badge.contract.json`                      | Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes. |
 | Breadcrumb       | `src/components/breadcrumb/Breadcrumb.contract.json`            | Shows where the current page sits in the site hierarchy, with links to each parent page.                               |
 | Button           | `src/components/button/Button.contract.json`                    | Triggers an action in the current interface.                                                                           |
-| Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action through an icon-only native button with a required accessible label.                                |
+| Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action through an icon-only button with a required accessible label.                                       |
 | Callout          | `src/components/callout/Callout.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                       |
 | Card             | `src/components/card/Card.contract.json`                        | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.   |
 | Checkbox         | `src/components/checkbox/Checkbox.contract.json`                | Provides a native checkbox with a visible label and optional hint or error content.                                    |

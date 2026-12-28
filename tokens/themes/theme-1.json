@@ -1,11 +1,76 @@
 {
   "color": {
     "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.585, 0.2371, 295]
+        }
+      },
+      "primary-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.585, 0.2371, 295]
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.525, 0.2172, 295]
+        }
+      },
+      "primary-hover-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.525, 0.2172, 295]
+        }
+      },
       "seed": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
           "components": [0.58, 0.24, 295]
+        }
+      }
+    },
+    "status": {
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.55, 0.15, 250]
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.55, 0.15, 150]
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.15, 65]
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.22, 27]
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.52, 0.22, 27]
         }
       }
     },
@@ -20,11 +85,34 @@
     }
   },
   "border-radius": {
-    "base": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "md": {
       "$type": "dimension",
       "$value": {
         "value": 0.5,
         "unit": "rem"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    }
+  },
+  "border-width": {
+    "control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
       }
     }
   },

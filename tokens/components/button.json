@@ -5,9 +5,17 @@
         "$type": "color",
         "$value": "{action.primary.background}"
       },
+      "background-end": {
+        "$type": "color",
+        "$value": "{action.primary.background-end}"
+      },
       "hover": {
         "$type": "color",
         "$value": "{action.primary.hover}"
+      },
+      "hover-end": {
+        "$type": "color",
+        "$value": "{action.primary.hover-end}"
       },
       "foreground": {
         "$type": "color",

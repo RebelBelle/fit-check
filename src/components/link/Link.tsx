@@ -18,7 +18,10 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       ref={ref}
       className={className ? `link ${className}` : 'link'}
       {...props}
-      {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })}>
+      {...(newTab && {
+        target: '_blank',
+        rel: [props.rel, 'noopener noreferrer'].filter(Boolean).join(' '),
+      })}>
       {children}
       {newTab && (
         <Icon

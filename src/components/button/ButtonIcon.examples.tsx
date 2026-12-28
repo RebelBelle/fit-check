@@ -27,6 +27,8 @@ const playground: ContractPlaygroundOptions = {
   choices: { tooltip: tooltipPlacements },
   choiceLegends: { tooltip: 'Tooltip Placement' },
   exclude: {
+    href: 'Renders the same look as a link.',
+    newTab: 'Changes where a link opens and its name, not its look.',
     type: 'Native form behavior; it does not change how the button looks.',
   },
 };

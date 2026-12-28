@@ -36,7 +36,7 @@ semantic     action.primary.background
 component    button.primary.background ─► --product-button-primary-background
 ```
 
-- **Themes are seeds and bases.** A theme picks a few colors and base sizes. The build generates the color, spacing, size, type, and radius steps.
+- **Themes are seeds and bases.** A theme picks a few colors, base sizes, and three corner radii. The build generates the color, spacing, size, and type steps. It also sets the control border width and the status colors. The primary color (or gradient) and status colors are used exactly as set; the build warns when one is below its WCAG contrast with white.
 - **Themes are discovered, not registered.** Add a JSON file and it appears in the picker. Every theme has the same shape.
 - **No raw values in components.** Stylelint rejects hex colors, pixel sizes, and hand-written easing curves.
 

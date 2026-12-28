@@ -39,7 +39,9 @@ function DialogExample({ theme }: { theme: ProductTheme }) {
       {...playground}
       render={(props, { setState }) => (
         <>
-          <Button onClick={() => setState('open')}>Open Dialog</Button>
+          <Button variant="secondary" onClick={() => setState('open')}>
+            Open Dialog
+          </Button>
           <Dialog
             {...props}
             footer={

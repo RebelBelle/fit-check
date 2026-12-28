@@ -3,7 +3,7 @@
   "name": "Button",
   "purpose": "Triggers an action in the current interface.",
   "useInstead": [
-    "Use a link when the action navigates to another destination.",
+    "Use Link when it looks like text; when it looks like a button and goes to a page, add href to Button.",
     "Use Dialog when a destructive action needs confirmation.",
     "Use Button Icon when the action shows only an icon.",
     "Use Dropdown when one trigger opens several actions."
@@ -56,6 +56,19 @@
       "default": "md"
     },
     {
+      "name": "href",
+      "description": "Destination. Renders a link that looks like a button, which has no disabled or loading state.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "newTab",
+      "description": "Opens the destination in a new tab and says so with a labelled icon.",
+      "required": false,
+      "type": "boolean",
+      "requires": "href"
+    },
+    {
       "name": "type",
       "description": "Controls native form-submission behavior.",
       "required": false,
@@ -99,6 +112,8 @@
   ],
   "behaviour": [
     "Uses standard button activation and form behavior.",
+    "With href, renders a native link with standard link behavior and keeps the link role.",
+    "newTab sets target=\"_blank\" and adds rel=\"noopener noreferrer\" to any rel passed in.",
     "Disabled buttons cannot be activated.",
     "Loading keeps the label in layout to preserve button width, overlays an animated spinner, and suppresses pointer events and keyboard activation without applying disabled styling, so a busy action, including a form submit, cannot run twice.",
     "Pressing sinks the button quickly and releasing springs it back with a slight overshoot; entering loading fades the label out as the spinner fades in. With reduced motion preferred, transitions and the spinner animation are disabled."
@@ -110,12 +125,22 @@
   "a11y": [
     {
       "id": "native-button",
-      "label": "Native Button",
-      "claim": "Renders a native button, so Enter and Space activate it.",
+      "label": "Native Element",
+      "claim": "Renders a native button, so Enter and Space activate it, or with href a native link, so Enter follows it.",
       "meets": ["A11Y-01"],
       "verifiedBy": {
         "type": "test",
         "ref": "src/components/button/Button.test.tsx › Button accessibility › renders a native button that defaults to type button"
+      }
+    },
+    {
+      "id": "new-tab-warning",
+      "label": "New Tab Warning",
+      "claim": "With newTab, an icon labelled \"Opens in a new tab\" adds the warning to the accessible name.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/button/Button.test.tsx › Button with href › opens a new tab safely and says so"
       }
     },
     {
@@ -210,7 +235,9 @@
   ],
   "tokens": [
     "button.primary.background",
+    "button.primary.background-end",
     "button.primary.hover",
+    "button.primary.hover-end",
     "button.primary.foreground",
     "button.danger.background",
     "button.danger.hover",
@@ -254,6 +281,7 @@
   "composition": [
     "ButtonIcon composes Button with an icon and an accessible label.",
     "The loading spinner is a Spinner hidden from assistive technology: small for sm and md buttons, medium for lg.",
+    "With href and newTab, Button uses Icon for the new-tab icon.",
     "The icon is sized by the button (small for sm and md, medium for lg), spaced from the label by the control gap, and hidden with the label while loading."
   ],
   "rules": [

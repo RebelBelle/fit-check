@@ -26,7 +26,7 @@ describe('component guidance', () => {
   });
 
   it('reads composition from the component source', () => {
-    expect(compositionOf('Button').builtWith).toEqual(['Spinner']);
+    expect(compositionOf('Button').builtWith).toEqual(['Icon', 'Spinner']);
     expect(compositionOf('Button Icon').builtWith).toEqual([
       'Button',
       'Tooltip',

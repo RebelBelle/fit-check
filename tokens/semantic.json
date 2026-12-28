@@ -1,15 +1,20 @@
 {
   "action": {
     "primary": {
-      "background": { "$type": "color", "$value": "{color.brand.action}" },
-      "hover": { "$type": "color", "$value": "{color.brand.action-hover}" },
+      "background": { "$type": "color", "$value": "{color.brand.primary}" },
+      "background-end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-end}"
+      },
+      "hover": { "$type": "color", "$value": "{color.brand.primary-hover}" },
+      "hover-end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-hover-end}"
+      },
       "foreground": { "$type": "color", "$value": "{color.neutral.0}" }
     },
     "danger": {
-      "hover": {
-        "$type": "color",
-        "$value": { "colorSpace": "oklch", "components": [0.52, 0.22, 27] }
-      }
+      "hover": { "$type": "color", "$value": "{color.status.danger-hover}" }
     },
     "accent-ink": { "$type": "color", "$value": "{color.brand.800}" }
   },
@@ -42,22 +47,10 @@
     "surface": { "$type": "color", "$value": "{color.neutral.50}" },
     "text": { "$type": "color", "$value": "{color.neutral.400}" }
   },
-  "info": {
-    "$type": "color",
-    "$value": { "colorSpace": "oklch", "components": [0.55, 0.15, 250] }
-  },
-  "danger": {
-    "$type": "color",
-    "$value": { "colorSpace": "oklch", "components": [0.58, 0.22, 27] }
-  },
-  "success": {
-    "$type": "color",
-    "$value": { "colorSpace": "oklch", "components": [0.55, 0.15, 150] }
-  },
-  "warning": {
-    "$type": "color",
-    "$value": { "colorSpace": "oklch", "components": [0.6, 0.15, 65] }
-  },
+  "info": { "$type": "color", "$value": "{color.status.info}" },
+  "danger": { "$type": "color", "$value": "{color.status.danger}" },
+  "success": { "$type": "color", "$value": "{color.status.success}" },
+  "warning": { "$type": "color", "$value": "{color.status.warning}" },
   "radius": {
     "sm": { "$type": "dimension", "$value": "{border-radius.sm}" },
     "md": { "$type": "dimension", "$value": "{border-radius.md}" },
@@ -110,7 +103,7 @@
     },
     "border-width": {
       "$type": "dimension",
-      "$value": { "value": 1, "unit": "px" }
+      "$value": "{border-width.control}"
     },
     "focus-width": {
       "$type": "dimension",

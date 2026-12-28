@@ -34,7 +34,7 @@
   "states": ["default", "hover", "focusVisible"],
   "behaviour": [
     "Uses native anchor navigation, including opening in a new tab from the browser's own controls.",
-    "newTab sets target=\"_blank\" and rel=\"noopener noreferrer\", so the new page cannot reach this one.",
+    "newTab sets target=\"_blank\" and rel=\"noopener noreferrer\" alongside any rel passed in, so the new page cannot reach this one.",
     "Hover changes the text color; the underline stays in every state."
   ],
   "layout": [

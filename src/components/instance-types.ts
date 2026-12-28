@@ -62,6 +62,8 @@ export type ButtonInstance = {
   props: {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
+    href?: string;
+    newTab?: boolean;
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     loading?: boolean;
@@ -74,6 +76,8 @@ export type ButtonIconInstance = {
   component: 'buttonIcon';
   props: {
     label: string;
+    href?: string;
+    newTab?: boolean;
     disabled?: boolean;
     loading?: boolean;
     type?: 'button' | 'submit' | 'reset';
