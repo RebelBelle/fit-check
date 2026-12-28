@@ -24,6 +24,7 @@ const playground: ContractPlaygroundOptions = {
   },
   exclude: {
     href: 'Renders the same look as a link.',
+    newTab: 'Needs href; changes where a link opens.',
     type: 'Native form behavior; it does not change how the button looks.',
   },
 };

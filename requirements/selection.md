@@ -20,7 +20,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Intent                                     | Component          | Variant                               | Key prop                             |
 | ------------------------------------------ | ------------------ | ------------------------------------- | ------------------------------------ |
 | Main action in an area, only one per area  | Button             | `primary`                             | `variant`                            |
-| Main call to action that opens a page      | Button             | `primary`                             | `href`                               |
+| Goes to a page and looks like a button     | Button             | `primary`                             | `href`                               |
 | Alternative or Cancel action               | Button             | `secondary`                           | `variant`                            |
 | Low-emphasis action in a toolbar or row    | Button             | `ghost`                               | `variant`                            |
 | Destructive action, no confirmation        | Button             | `danger`                              | `variant`                            |
@@ -62,7 +62,7 @@ When two components fit, use the lighter one.
 | Both fit                                | Use           | Why                                       |
 | --------------------------------------- | ------------- | ----------------------------------------- |
 | Tooltip or Dialog                       | Tooltip       | Does not block the page                   |
-| Button or Link, to go somewhere         | Link          | Navigates; give Button `href` for a CTA   |
+| Button or Link, to go somewhere         | Link          | A button look takes Button `href`         |
 | Callout or Dialog                       | Callout       | Does not block the page                   |
 | Callout or Toast                        | Callout       | Stays beside what it describes            |
 | Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |

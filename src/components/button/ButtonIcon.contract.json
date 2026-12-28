@@ -105,7 +105,7 @@
     "The optional tooltip object forwards placement, open, and onOpenChange(open: boolean) settings to Tooltip.",
     "Loading sets aria-busy and overlays a spinner while retaining the ghost styling; loading suppresses pointer events and keyboard activation without applying disabled styling.",
     "Forwards supported native button attributes such as name, value, form, and onClick.",
-    "With href, renders a native link and keeps the link role; with newTab, it opens in a new tab with rel=noopener noreferrer."
+    "With href, renders a native link and keeps the link role; with newTab, it opens in a new tab with rel=noopener noreferrer alongside any rel passed in."
   ],
   "layout": [
     "Renders a square medium button with centered icon content.",

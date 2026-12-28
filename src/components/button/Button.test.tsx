@@ -43,6 +43,20 @@ describe('Button loading state', () => {
 });
 
 describe('Button with href', () => {
+  it('opens a new tab safely and says so', () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToStaticMarkup(
+      <Button href="/pricing" newTab rel="nofollow">
+        Pricing
+      </Button>,
+    );
+    const anchor = host.querySelector('a')!;
+
+    expect(anchor.getAttribute('target')).toBe('_blank');
+    expect(anchor.getAttribute('rel')).toBe('nofollow noopener noreferrer');
+    expect(anchor.innerHTML).toContain('aria-label="Opens in a new tab"');
+  });
+
   it('renders a link that looks like a button', () => {
     const markup = renderToStaticMarkup(
       <Button href="/start" variant="outline">

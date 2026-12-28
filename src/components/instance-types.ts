@@ -63,6 +63,7 @@ export type ButtonInstance = {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
     size?: 'sm' | 'md' | 'lg';
     href?: string;
+    newTab?: boolean;
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     loading?: boolean;

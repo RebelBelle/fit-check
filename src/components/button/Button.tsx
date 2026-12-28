@@ -5,6 +5,8 @@ import type {
   ReactNode,
   Ref,
 } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { Icon } from '../icon';
 import { Spinner } from '../spinner';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
@@ -27,6 +29,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
     ref?: Ref<HTMLButtonElement>;
     loading?: boolean;
     href?: undefined;
+    newTab?: never;
   };
 
 // A link that looks like a button. Links have no disabled or loading state.
@@ -35,6 +38,8 @@ export type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> &
     ref?: Ref<HTMLAnchorElement>;
     /** Destination; renders a link instead of a button. */
     href: string;
+    /** Opens the destination in a new tab and says so with a labelled icon. */
+    newTab?: boolean;
     type?: never;
     disabled?: never;
     loading?: never;
@@ -70,6 +75,7 @@ export function Button({
   loading = false,
   icon,
   iconPosition = 'start',
+  newTab,
   children,
   ...props
 }: ButtonProps | ButtonLinkProps) {
@@ -84,8 +90,15 @@ export function Button({
 
   if (props.href !== undefined) {
     return (
-      <a {...props} className={classes}>
+      <a
+        {...props}
+        {...(newTab && {
+          target: '_blank',
+          rel: [props.rel, 'noopener noreferrer'].filter(Boolean).join(' '),
+        })}
+        className={classes}>
         {label}
+        {newTab && <Icon icon={ExternalLink} label="Opens in a new tab" />}
       </a>
     );
   }
@@ -141,7 +154,10 @@ export function ButtonIcon({
     <Tooltip content={name} {...tooltip}>
       <Button
         {...props}
-        {...(newTab && { target: '_blank', rel: 'noopener noreferrer' })}
+        {...(newTab && {
+          target: '_blank',
+          rel: [props.rel, 'noopener noreferrer'].filter(Boolean).join(' '),
+        })}
         aria-label={name}
         className={`button-icon ${className}`.trim()}
         size="md"
