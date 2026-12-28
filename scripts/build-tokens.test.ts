@@ -404,6 +404,16 @@ test('theme overrides cascade down and stop at their own level', () => {
     expect(value('form-field-sm-radius')).toBe('3px');
     expect(value('form-choice-border-width')).toBe('4px');
     expect(value('button-border-width')).toBe('1px');
+
+    // One shared value reaches buttons and fields, and no other control
+    write({ control: { 'input-button': { md: { height: radius(44) } } } });
+    const shared = buildIn(dir)['tokens/build/theme-1.css'];
+    for (const name of ['button-md-height', 'form-field-md-height']) {
+      expect(shared.get(`--product-${name}`)?.value).toBe('44px');
+    }
+    expect(shared.get('--product-control-md-height')?.value).toBe(
+      before.get('--product-control-md-height')?.value,
+    );
     expect(value('card-radius')).toBe(
       before.get('--product-card-radius')?.value,
     );

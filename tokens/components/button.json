@@ -86,26 +86,35 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{control.radius}"
+      "$value": "{control.input-button.radius}"
     },
     "border-width": {
       "$type": "dimension",
-      "$value": "{control.border-width}"
+      "$value": "{control.input-button.border-width}"
     },
     "font-weight": {
       "$type": "fontWeight",
       "$value": "{typography.font-weight.strong}"
     },
     "sm": {
-      "height": { "$type": "dimension", "$value": "{control.sm.height}" },
+      "height": {
+        "$type": "dimension",
+        "$value": "{control.input-button.sm.height}"
+      },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     },
     "md": {
-      "height": { "$type": "dimension", "$value": "{control.md.height}" },
+      "height": {
+        "$type": "dimension",
+        "$value": "{control.input-button.md.height}"
+      },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     },
     "lg": {
-      "height": { "$type": "dimension", "$value": "{control.lg.height}" },
+      "height": {
+        "$type": "dimension",
+        "$value": "{control.input-button.lg.height}"
+      },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     }
   }

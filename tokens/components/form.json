@@ -60,19 +60,31 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{control.border-width}"
+        "$value": "{control.input-button.border-width}"
       },
-      "radius": { "$type": "dimension", "$value": "{control.radius}" },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{control.input-button.radius}"
+      },
       "sm": {
-        "height": { "$type": "dimension", "$value": "{control.sm.height}" },
+        "height": {
+          "$type": "dimension",
+          "$value": "{control.input-button.sm.height}"
+        },
         "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       },
       "md": {
-        "height": { "$type": "dimension", "$value": "{control.md.height}" },
+        "height": {
+          "$type": "dimension",
+          "$value": "{control.input-button.md.height}"
+        },
         "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       },
       "lg": {
-        "height": { "$type": "dimension", "$value": "{control.lg.height}" },
+        "height": {
+          "$type": "dimension",
+          "$value": "{control.input-button.lg.height}"
+        },
         "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       }
     },
