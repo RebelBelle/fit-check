@@ -59,6 +59,9 @@
   --product-control-focus-offset: 3px; /* tokens/semantic.json › control › focus-offset */
   --product-control-focus: oklch(0.5800 0.1125 172.00); /* tokens/semantic.json › control › focus → tokens/semantic.json › focus › ring → generated color › brand › 600 from tokens/themes/theme-2.json › color › brand › seed */
   --product-control-focus-glow-width: 0.25rem; /* tokens/semantic.json › control › focus-glow-width */
+  --product-control-focus-glow-blur: 0px; /* tokens/semantic.json › control › focus-glow-blur */
+  --product-control-focus-ring-strength: 0; /* tokens/semantic.json › control › focus-ring-strength */
+  --product-control-focus-ring-offset: 0px; /* tokens/semantic.json › control › focus-ring-offset */
   --product-control-focus-glow-strength: 0.3; /* tokens/semantic.json › control › focus-glow-strength */
   --product-control-disabled-background: oklch(0.9700 0.0002 260.00); /* tokens/semantic.json › control › disabled › background → tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-control-disabled-foreground: oklch(0.7200 0.0019 260.00); /* tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-2.json › color › neutral › seed */

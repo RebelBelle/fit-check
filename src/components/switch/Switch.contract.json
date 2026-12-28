@@ -134,7 +134,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring on the track, built from the shared focus tokens.",
+      "claim": "On :focus-visible, the track gains a solid edge in the shared focus color and a soft glow.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -143,7 +143,7 @@
     {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
-      "claim": "The track, thumb, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "claim": "The track, thumb, and focus edge meet 3:1 against adjacent colors in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -179,7 +179,7 @@
     {
       "id": "forced-colors",
       "label": "Forced Colors",
-      "claim": "The track, thumb, and focus ring stay visible under forced-colors: active.",
+      "claim": "The track, thumb, and focus outline stay visible under forced-colors: active.",
       "meets": ["A11Y-18"],
       "verifiedBy": {
         "type": "manual"
@@ -216,6 +216,11 @@
     "action.primary.background",
     "control.border-width",
     "control.focus-width",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
     "control.focus",
     "control.press-offset",
     "action.primary.hover",

@@ -13,6 +13,7 @@
 
 .form-radio-input {
   --choice-size: var(--product-control-md-indicator-size);
+  --focus-edge: var(--product-form-choice-border-width);
 
   appearance: none;
   background: var(--product-control-background);
@@ -31,6 +32,8 @@
     border-color var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
     transform var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    box-shadow var(--product-motion-duration-fast)
       var(--product-motion-easing-spring);
 
   // The dot grows from the center with a slight overshoot when checked.
@@ -76,11 +79,6 @@
     transform: translateY(var(--product-control-press-offset));
   }
 
-  &:focus-visible {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-  }
-
   &:disabled {
     background: var(--product-control-disabled-background);
     border-color: var(--product-control-disabled-border);
@@ -114,11 +112,6 @@
 .form-radio.is-hovered .form-radio-input,
 .form-radio-group.is-hovered .form-radio-input {
   border-color: var(--product-form-choice-border-hover);
-}
-
-.form-radio.is-focused .form-radio-input,
-.form-radio-group.is-focused .form-radio-input {
-  outline: var(--product-control-focus-width) solid var(--product-control-focus);
 }
 
 .form-radio-group .form-radio::before {

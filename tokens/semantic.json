@@ -143,6 +143,21 @@
       "$type": "dimension",
       "$value": { "value": 0.25, "unit": "rem" }
     },
+    "focus-glow-blur": {
+      "$description": "Softens the glow's edge into a shadow; 0 keeps it crisp",
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
+    "focus-ring-strength": {
+      "$description": "A ring on focused form controls, from 0 (none) to 1 (solid)",
+      "$type": "number",
+      "$value": 0
+    },
+    "focus-ring-offset": {
+      "$description": "Gap between a form control and its focus ring",
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
     "focus-glow-strength": {
       "$description": "How much of the field border color the focus glow keeps, from 0 (no glow) to 1",
       "$type": "number",

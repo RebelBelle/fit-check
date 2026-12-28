@@ -58,6 +58,7 @@
     --switch-travel: calc(
       var(--switch-track-width) - var(--switch-track-height)
     );
+    --focus-edge: var(--product-control-border-width);
 
     align-items: center;
     background: var(--product-control-track-background);
@@ -70,6 +71,8 @@
       background-color var(--product-motion-duration-fast)
         var(--product-motion-easing-spring),
       transform var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      box-shadow var(--product-motion-duration-fast)
         var(--product-motion-easing-spring);
   }
 
@@ -94,13 +97,6 @@
 
   &-input:checked + &-track &-thumb {
     transform: translateX(var(--switch-travel));
-  }
-
-  &-input:focus-visible + &-track,
-  &.is-focused &-track {
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
-    outline-offset: var(--product-control-focus-width);
   }
 
   &:hover &-input:not(:disabled) + &-track,

@@ -123,19 +123,7 @@ fieldset.form-group {
   &.is-focused,
   .is-focused > & {
     --input-border: var(--product-control-focus);
-
-    // A soft glow in the border color. The border carries the focus contrast,
-    // so a theme can make the glow as pale as it likes.
-    box-shadow: 0 0 0 var(--product-control-focus-glow-width)
-      color-mix(
-        in oklab,
-        var(--input-border)
-          calc(var(--product-control-focus-glow-strength) * 100%),
-        transparent
-      );
-
-    // Invisible, but forced-colors mode drops the shadow and shows this.
-    outline: var(--product-control-focus-width) solid transparent;
+    --focus-color: var(--input-border);
   }
 
   &:active:not(:disabled),
@@ -156,17 +144,46 @@ fieldset.form-group {
     --input-border: var(--product-control-border-invalid);
 
     // The border is already red at rest, so focus also thickens it.
-    &:focus-visible,
-    &.is-focused,
-    .is-focused > & {
-      outline: var(--product-form-field-border-width) solid var(--input-border);
-
-      // Forced colors can't show the error color, so match other fields.
-      @media (forced-colors: active) {
-        outline-width: var(--product-control-focus-width);
-      }
-    }
+    --focus-edge: var(--product-form-field-border-width);
   }
+}
+
+// Focus for every form control: a border in the focus color and a soft glow.
+// The border or solid edge carries the focus contrast, so a theme can make the
+// glow as pale or as blurred as it likes. A theme can show a ring instead.
+.form-input:focus-visible,
+.form-input.is-focused,
+.is-focused > .form-input,
+.form-check-input:focus-visible,
+.form-check.is-focused .form-check-input,
+.form-check-group.is-focused .form-check-input,
+.form-radio-input:focus-visible,
+.form-radio.is-focused .form-radio-input,
+.form-radio-group.is-focused .form-radio-input,
+.switch-input:focus-visible + .switch-track,
+.switch.is-focused .switch-track {
+  border-color: var(--focus-color, var(--product-control-focus));
+  box-shadow:
+    0 0 0 var(--focus-edge, 0) var(--focus-color, var(--product-control-focus)),
+    0 0 var(--product-control-focus-glow-blur)
+      var(--product-control-focus-glow-width)
+      color-mix(
+        in oklab,
+        var(--focus-color, var(--product-control-focus))
+          calc(var(--product-control-focus-glow-strength) * 100%),
+        transparent
+      );
+
+  // Transparent unless a theme turns the ring on. Forced-colors mode drops the
+  // shadow and always shows it.
+  outline: var(--product-control-focus-width) solid
+    color-mix(
+      in oklab,
+      var(--focus-color, var(--product-control-focus))
+        calc(var(--product-control-focus-ring-strength) * 100%),
+      transparent
+    );
+  outline-offset: var(--product-control-focus-ring-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {
