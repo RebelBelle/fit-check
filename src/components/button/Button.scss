@@ -142,10 +142,9 @@
   }
 
   &.button:is(:disabled, .is-disabled) {
-    background: var(--product-control-disabled-background);
-
     --button-shadow: 0 0 transparent;
 
+    background: var(--product-control-disabled-background);
     border-color: transparent;
     color: var(--product-control-disabled-foreground);
     cursor: not-allowed;
