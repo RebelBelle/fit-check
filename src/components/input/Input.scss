@@ -160,6 +160,11 @@ fieldset.form-group {
     &.is-focused,
     .is-focused > & {
       outline: var(--product-form-field-border-width) solid var(--input-border);
+
+      // Forced colors can't show the error color, so match other fields.
+      @media (forced-colors: active) {
+        outline-width: var(--product-control-focus-width);
+      }
     }
   }
 }
