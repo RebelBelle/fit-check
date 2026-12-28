@@ -3,7 +3,10 @@
   "name": "Button",
   "purpose": "Triggers an action in the current interface.",
   "useInstead": [
-    "Use a link when the action navigates to another destination."
+    "Use a link when the action navigates to another destination.",
+    "Use Dialog when a destructive action needs confirmation.",
+    "Use Button Icon when the action shows only an icon.",
+    "Use Dropdown when one trigger opens several actions."
   ],
   "variants": [
     {

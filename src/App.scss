@@ -3,9 +3,10 @@
 // Raw values live only in primitives and :root tokens
 /* stylelint-disable function-disallowed-list -- token definitions */
 
-// Primitives: eight warm grays and one coral, named hues with no job. Roles
+// Primitives: nine warm grays and one coral, named hues with no job. Roles
 // below point at these; nothing else in the shell should use them directly.
 $app-chalk: oklch(99.8% 0.002 85deg);
+$app-paper: oklch(98.2% 0.004 80deg);
 $app-mist: oklch(96.5% 0.006 80deg);
 $app-oat: oklch(93.5% 0.008 74deg);
 $app-stone: oklch(80% 0.01 65deg);
@@ -133,7 +134,7 @@ $app-container-md: 44rem;
  * Declared on :root so docs tokens also reach shadow DOM, such as Impeccable's design panel.
  */
 :root {
-  --app-color-page: #{$app-mist};
+  --app-color-page: #{$app-paper};
   --app-color-surface: #{$app-chalk};
   --app-color-surface-raised: #{$app-chalk};
   --app-color-surface-hover: #{$app-mist};
@@ -181,6 +182,7 @@ $app-container-md: 44rem;
   --app-font-size-sm: 0.8125rem;
   --app-font-size-md: 0.875rem;
   --app-font-size-lg: 1rem;
+  --app-font-size-section: 1.125rem;
   --app-font-size-xl: 1.25rem;
   --app-font-size-2xl: 2.75rem;
   --app-font-size-headline: 2rem;
@@ -1598,24 +1600,33 @@ p {
   justify-content: space-between;
   margin-bottom: var(--app-space-4);
 
-  .section-kicker {
+  .section-heading {
     margin-bottom: 0;
   }
 }
 
+// Preview and Playground panel labels
 .section-kicker {
   color: var(--app-color-ink-muted);
   display: block;
   font-family: var(--app-font-family-code);
   font-size: var(--app-font-size-sm);
-  font-weight: unset;
   letter-spacing: 0.08em;
   margin-bottom: var(--app-space-4);
   text-transform: uppercase;
 }
 
-// Accessibility claims as a spec sheet: labels in the kicker style, hairline
-// dividers between rows, no surface.
+// Section titles, a step above the row labels under them
+.section-heading {
+  color: var(--app-color-ink);
+  font-size: var(--app-font-size-section);
+  font-weight: var(--app-font-weight-semibold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--app-space-3);
+}
+
+// Guidance and accessibility claims as a spec sheet: hairline dividers between
+// rows, no surface.
 .spec-intro {
   color: var(--app-color-ink-muted);
   margin: 0 0 var(--app-space-2);
@@ -1624,6 +1635,10 @@ p {
     color: var(--app-color-ink);
     font-weight: var(--app-font-weight-semibold);
   }
+}
+
+.spec-subintro {
+  margin-top: var(--app-space-6);
 }
 
 .spec-sheet {
@@ -1649,11 +1664,8 @@ p {
 }
 
 .spec-label {
-  @include app-meta-text;
-
-  font-family: var(--app-font-family-code);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--app-color-ink);
+  font-size: var(--app-font-size-md);
 }
 
 .spec-value {

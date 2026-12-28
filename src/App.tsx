@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Check, ChevronDown, X } from 'lucide-react';
 import { Logo } from './core/Logo';
+import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
@@ -485,15 +486,16 @@ function App() {
                     </section>
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
+                <WhenToUse slug={active.slug} />
                 {accessibilityClaims.length > 0 && (
                   <section
                     className="page-section"
                     aria-labelledby={`${active.slug}-accessibility`}>
-                    <div
+                    <h2
                       id={`${active.slug}-accessibility`}
-                      className="section-kicker">
+                      className="section-heading">
                       Accessibility
-                    </div>
+                    </h2>
                     <p className="spec-intro">
                       How <strong>{activeContract?.name}</strong> meets each
                       accessibility rule, and how it is checked.
@@ -532,6 +534,7 @@ function App() {
                     </dl>
                   </section>
                 )}
+                <Composition slug={active.slug} />
               </div>
             </>
           )}
