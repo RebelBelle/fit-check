@@ -168,7 +168,7 @@ Accessibility:
 - Navigation Landmark: Renders a nav element named by the label prop, holding an ordered list of the items. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › renders a named nav with an ordered list`.
 - Current Page: Marks the last item with aria-current="page" and renders it as text, so it is announced as the current page and is not a link to itself. Meets `A11Y-01`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › links parent pages and marks the current page`.
 - Decorative Separators: The separators are hidden from assistive technology, so only the page names are read. Meets `A11Y-14`; verified by test `src/components/breadcrumb/Breadcrumb.test.tsx › Breadcrumb conformance › hides the separators from assistive technology`.
-- Text Contrast: The current page text meets 4.5:1 against the surface in every theme; the links use Link's colors. Meets `A11Y-04`; verified by manual check.
+- Text Contrast: The current page text meets 4.5:1 against the surface in every theme; the links use the standard link colors. Meets `A11Y-04`; verified by manual check.
 
 Composition:
 
@@ -230,7 +230,7 @@ Accessibility:
 - Accessible Name: Takes its accessible name from its visible label. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › takes its accessible name from its visible label`.
 - Disabled State: Disabled buttons use the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/button/Button.test.tsx › Button loading state › keeps an explicitly disabled button disabled`.
 - Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.
-- Decorative Icons: The loading spinner and an Icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
+- Decorative Icons: The loading spinner and an icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
 - Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
 - Boundary Contrast: Variant boundaries and the focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: Every size uses the shared control heights, which stay above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
@@ -709,8 +709,8 @@ Accessibility:
 - Submenus: ArrowRight opens a submenu; ArrowLeft or Escape returns focus to its parent item. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › opens a submenu with ArrowRight and returns to its parent with ArrowLeft or Escape`.
 - Escape: Escape from the main menu closes it and returns focus to the trigger. Meets `A11Y-11`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › closes on Escape from the main menu and returns focus to the trigger`.
 - Decorative Icons: Item icons and the trigger chevron are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/dropdown/Dropdown.test.tsx › Dropdown conformance › hides item icons and the trigger chevron from assistive technology`.
-- Trigger Focus: The trigger, including a custom trigger, shows a :focus-visible ring built from the shared focus tokens, offset like Button. Meets `A11Y-03`; verified by manual check.
-- Item Focus: Menu items show a :focus-visible ring built from the shared focus tokens, inset like Tabs so the menu edge never clips it. Meets `A11Y-03`; verified by manual check.
+- Trigger Focus: The trigger, including a custom trigger, shows a :focus-visible ring built from the shared focus tokens, offset like other buttons. Meets `A11Y-03`; verified by manual check.
+- Item Focus: Menu items show a :focus-visible ring built from the shared focus tokens, inset so the menu edge never clips it. Meets `A11Y-03`; verified by manual check.
 - Target Size: The trigger and menu items match the medium control height, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, menus fade in place instead of growing from the trigger. Meets `A11Y-13`; verified by manual check.
 
@@ -932,7 +932,7 @@ Accessibility:
 - Decorative by Default: Without a label, the icon is hidden from assistive technology with aria-hidden=true. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › is decorative and medium by default`.
 - Labelled Icon: With a label, the icon is exposed as role=img with the label as its accessible name. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › exposes a labelled icon as an image with its label`.
 - Meaningful Icons: Give a label to an icon that stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative. Meets `A11Y-14`; verified by manual check.
-- Interactive Icons: Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative. Meets `A11Y-14`; verified by manual check.
+- Interactive Icons: Interactive icons belong inside an icon-only button, which provides the accessible name; the icon inside stays decorative. Meets `A11Y-14`; verified by manual check.
 
 Composition:
 

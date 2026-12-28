@@ -178,6 +178,22 @@ test('contract claims declare how they are verified', async () => {
   }
 });
 
+// Claims show on the docs page, where another component's name, such as a part
+// this one is built with, reads as a copy and paste mistake.
+test('contract claims describe the component without naming others', async () => {
+  const contracts = await loadContracts();
+  const names = contracts.map(({ contract }) => contract.name);
+  const problems = contracts.flatMap(({ source, contract }) =>
+    contract.a11y.flatMap(({ id, claim }) =>
+      names
+        .filter((name) => !contract.name.includes(name))
+        .filter((name) => new RegExp(`\\b${name}\\b`).test(claim))
+        .map((name) => `${source} claim "${id}" names ${name}`),
+    ),
+  );
+  expect(problems).toEqual([]);
+});
+
 test('contracts that need an accessible name require their label or legend', async () => {
   // These take their name from other content: text, a person's name, or a heading.
   const namedByContent = ['Avatar', 'Button', 'Dialog', 'Link'];
