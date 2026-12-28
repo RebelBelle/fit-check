@@ -106,7 +106,7 @@
     {
       "id": "text-contrast",
       "label": "Text Contrast",
-      "claim": "The current page text meets 4.5:1 against the surface in every theme; the links use Link's colors.",
+      "claim": "The current page text meets 4.5:1 against the surface in every theme; the links use the standard link colors.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "manual"

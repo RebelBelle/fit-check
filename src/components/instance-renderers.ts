@@ -23,6 +23,7 @@ import { StatusIndicator } from './status-indicator';
 import { Switch } from './switch';
 import { Tabs } from './tabs';
 import { Textarea } from './textarea';
+import { Toast } from './toast';
 import { Tooltip } from './tooltip';
 import type { ReactRendererRegistry } from './instances';
 
@@ -100,6 +101,8 @@ export const generatedReactRenderers = {
       Textarea,
       props as unknown as ComponentProps<typeof Textarea>,
     ),
+  toast: (props) =>
+    createElement(Toast, props as unknown as ComponentProps<typeof Toast>),
   tooltip: (props) =>
     createElement(Tooltip, props as unknown as ComponentProps<typeof Tooltip>),
   optgroup: (props) => createElement('optgroup', props),

@@ -199,6 +199,7 @@
   "z-index": {
     "raised": { "$type": "number", "$value": 1 },
     "dropdown": { "$type": "number", "$value": 1000 },
+    "toast": { "$type": "number", "$value": 1050 },
     "tooltip": { "$type": "number", "$value": 1080 }
   },
   "icon-size": {

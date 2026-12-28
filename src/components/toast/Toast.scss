@@ -1,0 +1,111 @@
+@use '../../../tokens/build/breakpoints' as *;
+
+// A toast is a Callout that floats. It rises into the bottom end corner, and
+// leaves toward that edge while its row closes so the others glide down.
+.toast-region {
+  display: flex;
+  inset-block-end: var(--product-toast-inset);
+  inset-inline: var(--product-toast-inset);
+  justify-content: flex-end;
+  pointer-events: none;
+  position: fixed;
+  z-index: var(--product-toast-z-index);
+}
+
+.toast-list {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: var(--product-toast-max-width);
+}
+
+// Narrow screens give a toast the full width
+@media (width < $product-breakpoint-tablet) {
+  .toast-list {
+    max-inline-size: none;
+  }
+}
+
+.toast {
+  animation: toast-enter var(--product-motion-duration-medium)
+    var(--product-motion-easing-spring);
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-block-start: var(--product-toast-gap);
+  pointer-events: auto;
+
+  &-clip {
+    min-block-size: 0;
+    position: relative;
+  }
+
+  .callout {
+    box-shadow: var(--product-toast-shadow);
+    padding-inline-end: calc(
+      var(--product-control-md-height) + var(--product-toast-close-inset) * 2
+    );
+  }
+
+  .callout-content {
+    flex: 1;
+  }
+
+  &-action {
+    margin-block-start: var(--product-toast-gap);
+  }
+
+  &-close {
+    inset-block-start: var(--product-toast-close-inset);
+    inset-inline-end: var(--product-toast-close-inset);
+    position: absolute;
+  }
+
+  &-leaving {
+    animation: toast-leave var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring) forwards;
+    pointer-events: none;
+
+    .toast-clip {
+      overflow: hidden;
+    }
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes toast-leave {
+  to {
+    grid-template-rows: 0fr;
+    margin-block-start: 0;
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+// Reduced motion keeps the fade and drops the movement.
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: toast-fade-in;
+  }
+
+  .toast-leaving {
+    animation-name: toast-fade-out;
+  }
+
+  @keyframes toast-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes toast-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

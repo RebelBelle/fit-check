@@ -298,10 +298,23 @@ h3 {
 }
 
 p {
-  color: var(--app-color-ink-muted);
   line-height: 1.6;
   margin: 0;
   max-inline-size: var(--app-prose-max-inline-size);
+}
+
+// Docs copy opts in to muted, so component previews keep their own text color.
+// :where() lets any other rule on these elements win
+:where(
+  .page-description,
+  .missing-example,
+  .spec-intro,
+  .spec-value p,
+  .requirements-summary,
+  .requirement-body p,
+  .sidebar-search-empty
+) {
+  color: var(--app-color-ink-muted);
 }
 
 // Docs prose width must not constrain product components.

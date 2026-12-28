@@ -21,12 +21,24 @@ Continue refining components as needed, following established token, accessibili
 Next components, from the gaps in the Open Questions of `requirements/selection.md` and a review of other design systems, in this order:
 
 1. Combobox: searchable long lists. Today Select and Dropdown are the closest.
-2. Toast or Banner: status messages outside the inline Callout.
-   - Toast wraps Callout, so one place styles both. Toast adds only its own behavior, such as position, motion, timing, and dismissal, and must not announce a message twice.
+2. Banner: page-wide status messages. Toast, which wraps Callout for floating messages, has shipped.
 3. Skeleton or Progress: loading states beyond Spinner.
 4. Table: compare rows of data.
 5. Accordion: show and hide secondary content.
 6. Chip: selectable or removable labels, used beside Combobox.
+
+Toast has shipped a first version and is not finished. Still missing:
+
+- Swipe to dismiss.
+- Collapsed stacking, and a limit on how many toasts show at once.
+- A `toast()` function, so any code can send one without holding the list.
+- Other placements.
+- Showing above an open modal Dialog.
+- A keyboard shortcut to reach the toasts.
+- A loading state that turns into success or error.
+- A neutral variant, with no status.
+- Timers that resume with the time left instead of restarting.
+- Auto-dismiss time: a playground control to try it, and a decision on the default. Today it is the `duration` prop, 5 seconds.
 
 Lower priority, not yet ordered:
 
@@ -196,6 +208,7 @@ Non-goal: syncing from Figma to code.
 
 ## Later
 
+- Show `requirements/selection.md` in the docs site, so people get the guidance agents already have: a "When to Use" section on each component page first, then a searchable "Which Component?" page. Both read from the existing files, with no second copy.
 - Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
 - A Create permission that limits who can add components.
 - A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.

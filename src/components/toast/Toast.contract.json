@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "name": "Toast",
+  "purpose": "Shows a short status message that floats above the page, without moving content or taking focus.",
+  "useInstead": [
+    "Use Callout when the message belongs to a part of the page and should stay there.",
+    "Use Dialog when people must respond before they continue.",
+    "Use a field error for a problem with one form field."
+  ],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["info", "success", "warning", "error"],
+      "default": "info"
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "Optional short summary shown in bold above the message.",
+      "contentType": "text"
+    },
+    {
+      "name": "children",
+      "description": "The message.",
+      "required": true,
+      "contentType": "mixed"
+    },
+    {
+      "name": "action",
+      "description": "One follow-up action, normally a small outline Button.",
+      "contentType": "component"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "variant",
+      "description": "Selects the status the message conveys.",
+      "required": false,
+      "type": {
+        "enum": ["info", "success", "warning", "error"]
+      },
+      "default": "info"
+    },
+    {
+      "name": "duration",
+      "description": "Milliseconds before the toast dismisses itself. Ignored for errors and toasts with an action.",
+      "required": false,
+      "type": "number",
+      "default": 5000
+    }
+  ],
+  "states": ["withTitle", "withAction"],
+  "behaviour": [
+    "Renders a Callout with a Dismiss button, plus the action below the message.",
+    "Dismisses itself after duration. An error toast, a toast with an action, and duration={Infinity} stay until dismissed.",
+    "In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the full duration restarts afterward.",
+    "The Dismiss button or Escape dismisses the toast. onDismiss runs after the exit motion, and the caller removes the toast.",
+    "Toast rises in from below and leaves toward the end edge while the toasts above glide down. With reduced motion preferred, it only fades."
+  ],
+  "layout": [
+    "ToastRegion is fixed to the bottom end corner and stacks toasts with the newest last; on narrow screens a toast fills the width.",
+    "The Dismiss button sits in the top end corner."
+  ],
+  "a11y": [
+    {
+      "id": "one-announcement",
+      "label": "One Announcement",
+      "claim": "ToastRegion is a named landmark holding one polite live region, and a toast adds no live region of its own, so each one is announced once without interrupting.",
+      "meets": ["A11Y-01", "A11Y-12"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/toast/Toast.test.tsx › Toast conformance › announces through the region only"
+      }
+    },
+    {
+      "id": "variant-name",
+      "label": "Variant Name",
+      "claim": "The status icon has a distinct shape and name per variant, so the status never relies on color alone.",
+      "meets": ["A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/toast/Toast.test.tsx › Toast conformance › names the variant through its icon"
+      }
+    },
+    {
+      "id": "dismiss-name",
+      "label": "Named Dismiss",
+      "claim": "The dismiss action is a native button named Dismiss, and Escape does the same from inside the toast.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/toast/Toast.test.tsx › Toast conformance › dismisses from the button and from Escape"
+      }
+    },
+    {
+      "id": "time-to-act",
+      "label": "Time to Act",
+      "claim": "Errors and toasts with an action never time out, and timers pause on hover and focus.",
+      "meets": ["A11Y-06"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/toast/Toast.test.tsx › Toast conformance › keeps errors and actions, and pauses on hover and focus"
+      }
+    },
+    {
+      "id": "focus-return",
+      "label": "Focus Return",
+      "claim": "Dismissing the toast that holds focus moves focus to the next toast, or back to where it was.",
+      "meets": [],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/toast/Toast.test.tsx › Toast conformance › keeps focus in place after dismissal"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Movement is removed under prefers-reduced-motion: reduce; the fade stays.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Write the title in Title Case and the message in sentence case; an error message has no terminal period.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-06",
+    "A11Y-12",
+    "A11Y-13",
+    "A11Y-14",
+    "A11Y-17",
+    "BEH-05"
+  ],
+  "tokens": [
+    "toast.max-width",
+    "toast.inset",
+    "toast.gap",
+    "toast.close-inset",
+    "toast.shadow",
+    "toast.z-index",
+    "control.md.height",
+    "motion.duration.medium",
+    "motion.duration.fast",
+    "motion.easing.spring"
+  ],
+  "composition": [
+    "Toast wraps Callout, which styles the surface, icon, title, and message.",
+    "The dismiss action is a Button Icon; the action slot holds a Button.",
+    "ToastRegion, exported with Toast, positions and announces the toasts."
+  ],
+  "rules": [
+    "Render one ToastRegion per app, mounted before the first toast. A Toast outside it is not announced.",
+    "Do not set duration below 5000, and keep the action reachable somewhere else on the page.",
+    "Toast has no size or placement prop. It does not show above an open modal Dialog."
+  ]
+}

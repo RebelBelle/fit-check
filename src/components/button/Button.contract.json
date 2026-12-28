@@ -148,7 +148,7 @@
     {
       "id": "decorative-icons",
       "label": "Decorative Icons",
-      "claim": "The loading spinner and an Icon beside the label are hidden from assistive technology.",
+      "claim": "The loading spinner and an icon beside the label are hidden from assistive technology.",
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "test",

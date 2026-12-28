@@ -1,0 +1,28 @@
+{
+  "toast": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{container.max-width.sm}"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{container.margin}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{layout.gap.sm}"
+    },
+    "close-inset": {
+      "$type": "dimension",
+      "$value": "{layout.gap.sm}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.lg}"
+    },
+    "z-index": {
+      "$type": "number",
+      "$value": "{z-index.toast}"
+    }
+  }
+}

@@ -24,6 +24,7 @@ export type ComponentInstance =
   | SwitchInstance
   | TabsInstance
   | TextareaInstance
+  | ToastInstance
   | TooltipInstance;
 
 export type InstanceContent = string | ComponentInstance | InstanceContent[];
@@ -345,6 +346,19 @@ export type TextareaInstance = {
     className?: string;
   };
   slots: { label: string; hint?: string; error?: string };
+};
+
+export type ToastInstance = {
+  component: 'toast';
+  props: {
+    variant?: 'info' | 'success' | 'warning' | 'error';
+    duration?: number;
+  };
+  slots: {
+    title?: string;
+    children: InstanceContent;
+    action?: ComponentInstance | ComponentInstance[];
+  };
 };
 
 export type TooltipInstance = {
