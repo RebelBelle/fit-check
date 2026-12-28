@@ -75,7 +75,7 @@ function Section({
   return (
     <section className="page-section" aria-label={title}>
       <div className="section-header">
-        <h2 className="section-kicker">{title}</h2>
+        <h2 className="section-heading">{title}</h2>
         {action}
       </div>
       {children}

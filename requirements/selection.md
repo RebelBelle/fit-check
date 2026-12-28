@@ -19,7 +19,8 @@ Numbers appear only where a contract or requirement already sets them.
 
 | Intent                                     | Component          | Variant                               | Key prop                             |
 | ------------------------------------------ | ------------------ | ------------------------------------- | ------------------------------------ |
-| Main action in an area                     | Button             | `primary`                             | `variant`                            |
+| Main action in an area, only one per area  | Button             | `primary`                             | `variant`                            |
+| Main call to action that opens a page      | Button             | `primary`                             | `href`                               |
 | Alternative or Cancel action               | Button             | `secondary`                           | `variant`                            |
 | Low-emphasis action in a toolbar or row    | Button             | `ghost`                               | `variant`                            |
 | Destructive action, no confirmation        | Button             | `danger`                              | `variant`                            |

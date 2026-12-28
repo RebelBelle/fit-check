@@ -3,7 +3,10 @@
   "name": "Button",
   "purpose": "Triggers an action or, with href, navigates while looking like a button.",
   "useInstead": [
-    "Use Link for navigation in text; give Button an href only when navigation is a main call to action."
+    "Use Link when navigation sits in text; give Button an href only when it is the main call to action.",
+    "Use Dialog when a destructive action needs confirmation.",
+    "Use Button Icon when the action shows only an icon.",
+    "Use Dropdown when one trigger opens several actions."
   ],
   "variants": [
     {
