@@ -1591,8 +1591,8 @@ Behavior:
 
 Accessibility:
 
-- One Announcement: ToastRegion is a named landmark holding one polite live region, and the Callout inside drops its role, so each toast is announced once without interrupting. Meets `A11Y-01`, `A11Y-12`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › announces through the region only`.
-- Variant Name: The Callout icon has a distinct shape and name per variant, so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › names the variant through its icon`.
+- One Announcement: ToastRegion is a named landmark holding one polite live region, and a toast adds no live region of its own, so each one is announced once without interrupting. Meets `A11Y-01`, `A11Y-12`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › announces through the region only`.
+- Variant Name: The status icon has a distinct shape and name per variant, so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › names the variant through its icon`.
 - Named Dismiss: The dismiss action is a native button named Dismiss, and Escape does the same from inside the toast. Meets `A11Y-01`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › dismisses from the button and from Escape`.
 - Time to Act: Errors and toasts with an action never time out, and timers pause on hover and focus. Meets `A11Y-06`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › keeps errors and actions, and pauses on hover and focus`.
 - Focus Return: Dismissing the toast that holds focus moves focus to the next toast, or back to where it was. Verified by test `src/components/toast/Toast.test.tsx › Toast conformance › keeps focus in place after dismissal`.

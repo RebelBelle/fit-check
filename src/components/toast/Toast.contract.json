@@ -67,7 +67,7 @@
     {
       "id": "one-announcement",
       "label": "One Announcement",
-      "claim": "ToastRegion is a named landmark holding one polite live region, and the Callout inside drops its role, so each toast is announced once without interrupting.",
+      "claim": "ToastRegion is a named landmark holding one polite live region, and a toast adds no live region of its own, so each one is announced once without interrupting.",
       "meets": ["A11Y-01", "A11Y-12"],
       "verifiedBy": {
         "type": "test",
@@ -77,7 +77,7 @@
     {
       "id": "variant-name",
       "label": "Variant Name",
-      "claim": "The Callout icon has a distinct shape and name per variant, so the status never relies on color alone.",
+      "claim": "The status icon has a distinct shape and name per variant, so the status never relies on color alone.",
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "test",
