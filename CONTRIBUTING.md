@@ -13,6 +13,7 @@ Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/202
 - **Sizes.** `sm`, `md`, and `lg` are their own segment, never a prefix such as `sm-max-width`. A size comes last in a single-property scale (`radius.md`, `icon-size.md`) and before the property when it groups several (`control.md.height`).
 - **States.** A state follows the property it changes: `border-hover`, `background-hover`. A state alone (`button.primary.hover`) is the hovered background.
 - **Foundation.** Theme files hold seeds and bases (`color.brand.seed`, `space.unit`). Generated scales use numeric steps for colors (`0` to `950`) and size steps for dimensions.
+- **Overrides.** A theme file may set any semantic or component token at the same path, such as `form.field.border-width`, with a value or a semantic reference. The build rejects a path that matches no token.
 
 ## Props and Slots
 

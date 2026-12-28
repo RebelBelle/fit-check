@@ -1,5 +1,9 @@
 {
   "badge": {
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
     "foreground": {
       "$type": "color",
       "$value": "{text.default}"

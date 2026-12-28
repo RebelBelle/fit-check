@@ -14,6 +14,10 @@
       "foreground": {
         "$type": "color",
         "$value": "{text.default}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-weight.regular}"
       }
     },
     "hint": {
@@ -48,6 +52,19 @@
       "gap": {
         "$type": "dimension",
         "$value": "{layout.gap.lg}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{control.border-width}"
+      },
+      "sm": {
+        "height": { "$type": "dimension", "$value": "{control.sm.height}" }
+      },
+      "md": {
+        "height": { "$type": "dimension", "$value": "{control.md.height}" }
+      },
+      "lg": {
+        "height": { "$type": "dimension", "$value": "{control.lg.height}" }
       }
     },
     "header": {

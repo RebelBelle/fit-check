@@ -178,13 +178,19 @@ test('token sources use DTCG 2025.10 names and value shapes', () => {
 });
 
 // Foundation values, semantic roles, then component decisions: each tier may
-// only reference the tier below it (root AGENTS.md, Tokens).
+// only reference the tier below it, or its own component (root AGENTS.md, Tokens).
 test('token tiers reference only the tier below and themes share one shape', () => {
   const problems: string[] = [];
   const themeFiles = globSync('tokens/themes/*.json', { cwd: projectRoot });
+  // Foundation keys match across themes; overrides are each theme's choice
+  const foundation = (path: string) =>
+    /^(color|border-radius|border-width|space|font-size|font-family)\./.test(
+      path,
+    );
   const themeShapes = themeFiles.map((file) =>
     readTokens(file)
       .map(([path]) => path)
+      .filter(foundation)
       .sort()
       .join('\n'),
   );
@@ -193,7 +199,8 @@ test('token tiers reference only the tier below and themes share one shape', () 
   }
   for (const file of [...themeFiles, 'tokens/shared.json']) {
     for (const [path, value] of readTokens(file)) {
-      if (referencesIn(value).length) {
+      const isOverride = file !== 'tokens/shared.json' && !foundation(path);
+      if (!isOverride && referencesIn(value).length) {
         problems.push(
           `${file} › ${path} references another token; foundation holds values only`,
         );
@@ -221,7 +228,10 @@ test('token tiers reference only the tier below and themes share one shape', () 
   for (const file of componentFiles) {
     for (const [path, value] of readTokens(file)) {
       for (const reference of referencesIn(value)) {
-        if (!semantic.has(reference)) {
+        const ownComponent =
+          reference.split('.')[0] === path.split('.')[0] &&
+          componentPaths.has(reference);
+        if (!semantic.has(reference) && !ownComponent) {
           problems.push(
             `${file} › ${path} references ${reference}, which is not a semantic token`,
           );
@@ -363,6 +373,43 @@ test('a new theme file builds every variable without component changes', () => {
     cwd: projectRoot,
   }).filter((file) => themeNames.some((name) => read(file).includes(name)));
   expect(mentions).toEqual([]);
+}, 60_000);
+
+// Like Bootstrap, a theme sets the highest level that does the job: an override
+// reaches everything that references it, and a lower one wins for its part only.
+test('theme overrides cascade down and stop at their own level', () => {
+  const dir = copyTokens();
+  const radius = (value: number) => ({
+    $type: 'dimension',
+    $value: { value, unit: 'px' },
+  });
+  try {
+    const before = buildIn(dir)['tokens/build/theme-1.css'];
+    const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
+    const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
+    const write = (overrides: object) =>
+      writeFileSync(themeFile, JSON.stringify({ ...theme, ...overrides }));
+    write({
+      control: { radius: radius(3) },
+      button: { lg: { radius: radius(9) } },
+    });
+    const after = buildIn(dir)['tokens/build/theme-1.css'];
+    const value = (name: string) => after.get(`--product-${name}`)?.value;
+
+    expect(value('control-radius')).toBe('3px');
+    expect(value('button-radius')).toBe('3px');
+    expect(value('button-sm-radius')).toBe('3px');
+    expect(value('button-lg-radius')).toBe('9px');
+    expect(value('card-radius')).toBe(
+      before.get('--product-card-radius')?.value,
+    );
+    expect([...after.keys()]).toEqual([...before.keys()]);
+
+    write({ button: { radios: radius(3) } });
+    expect(() => buildIn(dir)).toThrow();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }, 60_000);
 
 // Two builds of the same sources must match byte for byte, so committed output

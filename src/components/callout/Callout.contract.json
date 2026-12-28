@@ -101,7 +101,7 @@
     "callout.success.accent",
     "callout.warning.accent",
     "callout.error.accent",
-    "control.border-width"
+    "callout.border-width"
   ],
   "composition": [
     "Callout uses Icon for its status icon.",

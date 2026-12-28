@@ -43,6 +43,7 @@ fieldset.form-group {
 .form-label {
   color: var(--product-form-label-foreground);
   font-size: var(--form-label-font-size);
+  font-weight: var(--product-form-label-font-weight);
 
   // Decorative marker: the empty alt text keeps it out of the accessible name,
   // and the control's native required state is what assistive tech announces.
@@ -77,27 +78,30 @@ fieldset.form-group {
   --input-font-size: var(--product-control-md-font-size);
   --input-padding-inline: var(--product-control-md-padding-inline);
   --input-border: var(--product-control-border);
+  --input-height: var(--product-form-field-md-height);
 
   background: var(--product-control-background);
-  border: var(--product-control-border-width) solid var(--input-border);
+  border: var(--product-form-field-border-width) solid var(--input-border);
   border-radius: var(--product-control-radius);
   box-sizing: border-box;
   color: var(--product-control-foreground);
   font: inherit;
   font-size: var(--input-font-size);
   inline-size: 100%;
-  min-block-size: var(--form-control-height);
+  min-block-size: var(--input-height);
   padding-inline: var(--input-padding-inline);
   transition: border-color var(--product-motion-duration-fast)
     var(--product-motion-easing-spring);
 
   &[data-size='sm'] {
     --input-font-size: var(--product-control-sm-font-size);
+    --input-height: var(--product-form-field-sm-height);
     --input-padding-inline: var(--product-control-sm-padding-inline);
   }
 
   &[data-size='lg'] {
     --input-font-size: var(--product-control-lg-font-size);
+    --input-height: var(--product-form-field-lg-height);
     --input-padding-inline: var(--product-control-lg-padding-inline);
   }
 

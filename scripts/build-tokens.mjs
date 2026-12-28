@@ -1,5 +1,6 @@
 // Builds one CSS file per theme from tokens/. Semantic and component tokens
-// are emitted; foundation values resolve into them.
+// are emitted; foundation values resolve into them. A theme file may also
+// override any emitted token by using the same path.
 import StyleDictionary from 'style-dictionary';
 import { fileHeader } from 'style-dictionary/utils';
 import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,6 +8,45 @@ import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 const themes = globSync('tokens/themes/*.json')
   .map((file) => file.slice(file.lastIndexOf('/') + 1, -'.json'.length))
   .sort();
+
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const tokenPaths = (tree, path = []) =>
+  Object.entries(tree).flatMap(([key, value]) => {
+    if (key.startsWith('$') || typeof value !== 'object') return [];
+    return '$value' in value
+      ? [[...path, key].join('.')]
+      : tokenPaths(value, [...path, key]);
+  });
+
+const baseFiles = [
+  'tokens/semantic.json',
+  ...globSync('tokens/components/*.json').sort(),
+];
+const emitted = new Set(
+  baseFiles
+    .flatMap((file) => tokenPaths(readJson(file)))
+    // Breakpoints build as Sass only, below, so a theme can't change them
+    .filter((path) => !path.startsWith('breakpoint.')),
+);
+// Everything else in a theme file is a foundation value. An override that
+// matches no token would be silently ignored, so it fails the build.
+const foundationGroups = [
+  'color',
+  'border-radius',
+  'border-width',
+  'space',
+  'font-size',
+  'font-family',
+];
+const checkOverrides = (theme) => {
+  const unknown = tokenPaths(readJson(`tokens/themes/${theme}.json`)).filter(
+    (path) =>
+      !foundationGroups.includes(path.split('.')[0]) && !emitted.has(path),
+  );
+  if (unknown.length) {
+    throw new Error(`${theme} overrides unknown tokens: ${unknown.join(', ')}`);
+  }
+};
 
 StyleDictionary.registerTransform({
   name: 'name/product',
@@ -284,15 +324,13 @@ StyleDictionary.registerTransformGroup({
 });
 
 for (const theme of themes) {
+  checkOverrides(theme);
   const sd = new StyleDictionary({
     usesDtcg: true,
     preprocessors: ['color-scales/from-seeds'],
-    source: [
-      `tokens/themes/${theme}.json`,
-      'tokens/shared.json',
-      'tokens/semantic.json',
-      'tokens/components/*.json',
-    ],
+    // source wins over include, so theme overrides beat the shared defaults
+    include: ['tokens/shared.json', ...baseFiles],
+    source: [`tokens/themes/${theme}.json`],
     platforms: {
       css: {
         transformGroup: 'fit-check/css',
@@ -301,11 +339,7 @@ for (const theme of themes) {
           {
             destination: `${theme}.css`,
             format: 'css/variables-with-sources',
-            // Breakpoints build as Sass only, below
-            filter: (token) =>
-              (token.filePath === 'tokens/semantic.json' &&
-                token.path[0] !== 'breakpoint') ||
-              token.filePath.includes('/components/'),
+            filter: (token) => emitted.has(token.path.join('.')),
             options: {
               outputReferences: false,
               selector: `.product-theme-scope[data-product-theme='${theme}']`,
@@ -332,9 +366,7 @@ for (const file of globSync('tokens/build/*.css')) {
 }
 // Media queries can't read CSS variables, so breakpoints also build as Sass
 // variables. They must be literal values: a theme can't change a media query.
-const breakpoints = Object.entries(
-  JSON.parse(readFileSync('tokens/semantic.json', 'utf8')).breakpoint,
-)
+const breakpoints = Object.entries(readJson('tokens/semantic.json').breakpoint)
   .filter(([name]) => !name.startsWith('$'))
   .map(([name, token]) => {
     const { value, unit } = token.$value;

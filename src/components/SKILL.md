@@ -131,7 +131,7 @@ Layout:
 
 Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `control.border-width`
+Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `badge.border-width`
 
 ### Breadcrumb
 
@@ -265,7 +265,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `surface.hover`, `border.default`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.radius`, `control.sm.font-size`, `control.sm.height`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.height`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.height`, `control.lg.padding-inline`, `control.border-width`, `typography.font-weight.strong`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`
+Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `control.sm.font-size`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.focus-offset`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`
 
 ### Button Icon
 
@@ -330,7 +330,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.radius`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `control.md.height`
+Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.radius`
 
 ### Callout
 
@@ -382,7 +382,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `callout.background`, `callout.foreground`, `callout.border`, `callout.accent-width`, `callout.radius`, `callout.padding`, `callout.gap`, `callout.title.font-weight`, `callout.info.accent`, `callout.success.accent`, `callout.warning.accent`, `callout.error.accent`, `control.border-width`
+Tokens: `callout.background`, `callout.foreground`, `callout.border`, `callout.accent-width`, `callout.radius`, `callout.padding`, `callout.gap`, `callout.title.font-weight`, `callout.info.accent`, `callout.success.accent`, `callout.warning.accent`, `callout.error.accent`, `callout.border-width`
 
 ### Card
 
@@ -743,7 +743,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.focus-offset`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `radius.lg`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.focus-offset`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`, `dropdown.radius`
 
 ### Flex
 
@@ -1029,7 +1029,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.border-width`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
 
 ### Link
 
@@ -1258,7 +1258,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
 
 ### Spinner
 
@@ -1567,7 +1567,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
 
 ### Toast
 
@@ -1629,7 +1629,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-06`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `control.md.height`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`
+Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `control.md.height`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
 
 ### Tooltip
 

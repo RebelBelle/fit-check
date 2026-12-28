@@ -1,5 +1,9 @@
 {
   "toast": {
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.regular}"
+    },
     "max-width": {
       "$type": "dimension",
       "$value": "{container.max-width.sm}"

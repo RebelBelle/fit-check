@@ -1,5 +1,9 @@
 {
   "callout": {
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
     "background": {
       "$type": "color",
       "$value": "{surface.default}"

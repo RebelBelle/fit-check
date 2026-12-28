@@ -74,7 +74,7 @@
     "badge.accent.background",
     "badge.accent.foreground",
     "badge.outline.border",
-    "control.border-width"
+    "badge.border-width"
   ],
   "composition": [
     "Badge can sit in a Card title, a heading, or beside a table cell value."

@@ -33,7 +33,7 @@
     "secondary": {
       "background": {
         "$type": "color",
-        "$value": "{surface.default}"
+        "$value": "{surface.hover}"
       },
       "foreground": {
         "$type": "color",
@@ -41,11 +41,15 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{border.default}"
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
       },
       "hover": {
         "$type": "color",
-        "$value": "{surface.hover}"
+        "$value": "{border.default}"
       }
     },
     "outline": {
@@ -83,6 +87,26 @@
     "radius": {
       "$type": "dimension",
       "$value": "{control.radius}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.strong}"
+    },
+    "sm": {
+      "height": { "$type": "dimension", "$value": "{control.sm.height}" },
+      "radius": { "$type": "dimension", "$value": "{button.radius}" }
+    },
+    "md": {
+      "height": { "$type": "dimension", "$value": "{control.md.height}" },
+      "radius": { "$type": "dimension", "$value": "{button.radius}" }
+    },
+    "lg": {
+      "height": { "$type": "dimension", "$value": "{control.lg.height}" },
+      "radius": { "$type": "dimension", "$value": "{button.radius}" }
     }
   }
 }
