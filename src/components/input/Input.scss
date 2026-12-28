@@ -91,8 +91,9 @@ fieldset.form-group {
   inline-size: 100%;
   min-block-size: var(--input-height);
   padding-inline: var(--input-padding-inline);
-  transition: border-color var(--product-motion-duration-fast)
-    var(--product-motion-easing-spring);
+  transition-duration: var(--product-motion-duration-fast);
+  transition-property: border-color, box-shadow;
+  transition-timing-function: var(--product-motion-easing-spring);
 
   &[data-size='sm'] {
     --input-font-size: var(--product-control-sm-font-size);
@@ -123,8 +124,18 @@ fieldset.form-group {
   .is-focused > & {
     --input-border: var(--product-control-focus);
 
-    outline: var(--product-control-focus-width) solid
-      var(--product-control-focus);
+    // A soft glow in the border color. The border carries the focus contrast,
+    // so a theme can make the glow as pale as it likes.
+    box-shadow: 0 0 0 var(--product-control-focus-glow-width)
+      color-mix(
+        in oklab,
+        var(--input-border)
+          calc(var(--product-control-focus-glow-strength) * 100%),
+        transparent
+      );
+
+    // Invisible, but forced-colors mode drops the shadow and shows this.
+    outline: var(--product-control-focus-width) solid transparent;
   }
 
   &:active:not(:disabled),
@@ -143,6 +154,13 @@ fieldset.form-group {
 
   &[aria-invalid='true'] {
     --input-border: var(--product-control-border-invalid);
+
+    // The border is already red at rest, so focus also thickens it.
+    &:focus-visible,
+    &.is-focused,
+    .is-focused > & {
+      outline: var(--product-form-field-border-width) solid var(--input-border);
+    }
   }
 }
 

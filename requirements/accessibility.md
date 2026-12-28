@@ -14,7 +14,7 @@ Tests: `src/docs/accessibility.test.tsx › accessibility of every example › $
 Source: WCAG 4.1.2, 2.5.3. Checked by: accessibility test (every example, every playground option); contract label test (labels and legends are required or have a default).
 Tests: `src/docs/accessibility.test.tsx › accessibility of every example › $slug has no structural violations in any playground option`; `scripts/generate-guidance.test.ts › contracts that need an accessible name require their label or legend`.
 
-**A11Y-03 Focus visible.** Every focusable element MUST show a `:focus-visible` indicator built from the shared focus tokens, with at least 3:1 contrast against adjacent colors.
+**A11Y-03 Focus visible.** Every focusable element MUST show a `:focus-visible` indicator built from the shared focus tokens, with at least 3:1 contrast against adjacent colors. A field with a border may show focus as a border color change plus a soft glow; the border then carries the 3:1 contrast.
 Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be tokens); contrast _Manual_.
 Tests: `scripts/component-rules.test.ts › stylelint flags hardcoded values in component styles`.
 

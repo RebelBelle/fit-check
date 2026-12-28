@@ -1007,8 +1007,8 @@ Accessibility:
 - Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › marks errors invalid and links them in a polite live region`.
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the input invalid. Meets `A11Y-09`; verified by test `src/components/input/Input.test.tsx › Input conformance › links a hint without marking the input invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › uses the native disabled attribute`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -1029,7 +1029,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Link
 
@@ -1235,8 +1235,8 @@ Accessibility:
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the select invalid. Meets `A11Y-09`; verified by test `src/components/select/Select.test.tsx › Select conformance › links a hint without marking the select invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/select/Select.test.tsx › Select conformance › uses the native disabled attribute`.
 - Decorative Caret: The caret icon is hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/select/Select.test.tsx › Select conformance › hides the decorative caret from assistive technology`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -1544,8 +1544,8 @@ Accessibility:
 - Error State: A truthy error sets aria-invalid=true and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › marks errors invalid and links them in a polite live region`.
 - Hint: A truthy hint is linked with aria-describedby in the same polite live region, without marking the textarea invalid. Meets `A11Y-09`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › links a hint without marking the textarea invalid`.
 - Disabled State: Disabled uses the native disabled attribute. Meets `A11Y-01`; verified by test `src/components/textarea/Textarea.test.tsx › Textarea conformance › uses the native disabled attribute`.
-- Focus Indicator: Shows a :focus-visible ring built from the shared focus tokens. Meets `A11Y-03`; verified by manual check.
-- Boundary Contrast: The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
+- Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
+- Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
 
 Composition:

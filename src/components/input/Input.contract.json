@@ -168,7 +168,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -177,7 +177,7 @@
     {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
-      "claim": "The field border, error border, and focus ring meet 3:1 against adjacent colors in every theme.",
+      "claim": "The field border, error border, and focus border meet 3:1 against adjacent colors in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -228,6 +228,8 @@
     "control.border-hover",
     "control.focus",
     "control.focus-width",
+    "control.focus-glow-width",
+    "control.focus-glow-strength",
     "control.disabled.border",
     "control.disabled.background",
     "control.border-invalid",

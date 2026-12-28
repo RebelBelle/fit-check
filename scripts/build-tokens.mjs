@@ -149,7 +149,8 @@ const contrast = (first, second) => {
 };
 
 // White text sits on the primary and danger colors (WCAG 4.5:1). The other
-// status colors mark icons, dots, and edges on white (3:1).
+// status colors mark icons, dots, and edges on white (3:1), as does the focus
+// color on a focused field's border.
 const contrastTargets = {
   'action-primary-background': 4.5,
   'action-primary-background-end': 4.5,
@@ -160,6 +161,7 @@ const contrastTargets = {
   info: 3,
   success: 3,
   warning: 3,
+  'control-focus': 3,
 };
 
 const warnLowContrast = (theme, css) => {
