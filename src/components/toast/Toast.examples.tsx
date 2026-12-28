@@ -1,0 +1,135 @@
+/* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
+import { useRef, useState } from 'react';
+import toastContractData from './Toast.contract.json';
+import {
+  Toast,
+  ToastRegion,
+  type ToastProps,
+  type ToastVariant,
+} from './index';
+import { Button } from '../button';
+import { validateComponentContract } from '../contracts.types';
+import {
+  ContractPlayground,
+  contractStateCoverage,
+  type ContractPlaygroundOptions,
+} from '../../docs/ContractPlayground';
+import type { ProductTheme } from '../../theming/types';
+import type { ExampleModule } from '../../docs/types';
+
+const toastContract = validateComponentContract(toastContractData);
+const noop = () => {};
+
+// Copy per variant, used by both the preview and the code sample.
+const copy: Record<
+  ToastVariant,
+  { title: string; message: string; action: string }
+> = {
+  info: {
+    title: 'Update Available',
+    message: 'Reload to get the latest version.',
+    action: 'Reload',
+  },
+  success: {
+    title: 'Project Archived',
+    message: 'You can restore it at any time.',
+    action: 'Undo',
+  },
+  warning: {
+    title: 'Connection Unstable',
+    message: 'Changes may take longer to save.',
+    action: 'Check Status',
+  },
+  error: {
+    title: 'Upload Failed',
+    message: 'The file is larger than 10 MB',
+    action: 'Try Again',
+  },
+};
+
+const copyFor = (values: Readonly<Record<string, unknown>>) =>
+  copy[(values.variant as ToastVariant | undefined) ?? 'info'];
+
+const playground: ContractPlaygroundOptions = {
+  values: { onDismiss: noop },
+  // Off at first, so Show Toast demonstrates the timeout
+  initial: { withAction: false },
+  exclude: {
+    duration: 'Timing is behavior; Show Toast demonstrates the default.',
+  },
+  contentStates: {
+    withTitle: {
+      legend: 'Title',
+      props: (values) => ({ title: copyFor(values).title }),
+    },
+    withAction: {
+      legend: 'Action',
+      props: (values) => ({
+        action: (
+          <Button size="sm" variant="outline">
+            {copyFor(values).action}
+          </Button>
+        ),
+      }),
+    },
+  },
+};
+
+// A still copy to inspect, and a button that sends a live one to the corner.
+function ToastPreview(props: Omit<ToastProps, 'children' | 'onDismiss'>) {
+  const [replay, setReplay] = useState(0);
+  const [toasts, setToasts] = useState<number[]>([]);
+  const nextId = useRef(0);
+  const { message } = copyFor(props);
+
+  return (
+    <>
+      <Toast
+        {...props}
+        key={replay}
+        duration={Infinity}
+        onDismiss={() => setReplay((current) => current + 1)}>
+        {message}
+      </Toast>
+      <Button
+        variant="secondary"
+        onClick={() => setToasts((current) => [...current, nextId.current++])}>
+        Show Toast
+      </Button>
+      <ToastRegion>
+        {toasts.map((id) => (
+          <Toast
+            {...props}
+            key={id}
+            onDismiss={() =>
+              setToasts((current) => current.filter((item) => item !== id))
+            }>
+            {message}
+          </Toast>
+        ))}
+      </ToastRegion>
+    </>
+  );
+}
+
+function ToastExample({ theme }: { theme: ProductTheme }) {
+  return (
+    <ContractPlayground
+      contract={toastContract}
+      theme={theme}
+      layout="centered"
+      {...playground}
+      render={(props) => <ToastPreview {...(props as ToastProps)} />}>
+      {(values) => copyFor(values).message}
+    </ContractPlayground>
+  );
+}
+
+const toastExample: ExampleModule = {
+  title: toastContract.name,
+  description: toastContract.purpose,
+  stateCoverage: contractStateCoverage(toastContract, playground),
+  Example: ToastExample,
+};
+
+export default toastExample;

@@ -1560,6 +1560,68 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, 
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
 
+### Toast
+
+Source: `src/components/toast/Toast.contract.json`\
+Purpose: Shows a short status message that floats above the page, without moving content or taking focus.
+Props coverage: `selected`
+
+Variants:
+
+- `variant`: info | success | warning | error (default: `info`)
+
+Props:
+
+- `variant` (enum: info | success | warning | error; optional; default: "info") — Selects the status the message conveys.
+- `duration` (number; optional; default: 5000) — Milliseconds before the toast dismisses itself. Ignored for errors and toasts with an action.
+
+Slots:
+
+- `title` (optional; text; multiple) — Optional short summary shown in bold above the message.
+- `children` (required; mixed; multiple) — The message.
+- `action` (optional; component; multiple) — One follow-up action, normally a small outline Button.
+
+Behavior:
+
+- Renders a Callout with a Dismiss button, plus the action below the message.
+- Dismisses itself after duration. An error toast, a toast with an action, and duration={Infinity} stay until dismissed.
+- In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the full duration restarts afterward.
+- The Dismiss button or Escape dismisses the toast. onDismiss runs after the exit motion, and the caller removes the toast.
+- Toast rises in from below and leaves toward the end edge while the toasts above glide down. With reduced motion preferred, it only fades.
+
+Accessibility:
+
+- One Announcement: ToastRegion is a named landmark holding one polite live region, and the Callout inside drops its role, so each toast is announced once without interrupting. Meets `A11Y-01`, `A11Y-12`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › announces through the region only`.
+- Variant Name: The Callout icon has a distinct shape and name per variant, so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › names the variant through its icon`.
+- Named Dismiss: The dismiss action is a native button named Dismiss, and Escape does the same from inside the toast. Meets `A11Y-01`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › dismisses from the button and from Escape`.
+- Time to Act: Errors and toasts with an action never time out, and timers pause on hover and focus. Meets `A11Y-06`; verified by test `src/components/toast/Toast.test.tsx › Toast conformance › keeps errors and actions, and pauses on hover and focus`.
+- Focus Return: Dismissing the toast that holds focus moves focus to the next toast, or back to where it was. Verified by test `src/components/toast/Toast.test.tsx › Toast conformance › keeps focus in place after dismissal`.
+- Reduced Motion: Movement is removed under prefers-reduced-motion: reduce; the fade stays. Meets `A11Y-13`; verified by manual check.
+- Message Text: Write the title in Title Case and the message in sentence case; an error message has no terminal period. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Toast wraps Callout, which styles the surface, icon, title, and message.
+- The dismiss action is a Button Icon; the action slot holds a Button.
+- ToastRegion, exported with Toast, positions and announces the toasts.
+
+Rules:
+
+- Render one ToastRegion per app, mounted before the first toast. A Toast outside it is not announced.
+- Do not set duration below 5000, and keep the action reachable somewhere else on the page.
+- Toast has no size or placement prop. It does not show above an open modal Dialog.
+
+States: `withTitle`, `withAction`
+
+Layout:
+
+- ToastRegion is fixed to the bottom end corner and stacks toasts with the newest last; on narrow screens a toast fills the width.
+- The Dismiss button sits in the top end corner.
+
+Requirements: `A11Y-01`, `A11Y-06`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `control.md.height`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`
+
 ### Tooltip
 
 Source: `src/components/tooltip/Tooltip.contract.json`\

@@ -22,6 +22,7 @@ import statusIndicatorContractData from './status-indicator/StatusIndicator.cont
 import switchContractData from './switch/Switch.contract.json';
 import tabsContractData from './tabs/Tabs.contract.json';
 import textareaContractData from './textarea/Textarea.contract.json';
+import toastContractData from './toast/Toast.contract.json';
 import tooltipContractData from './tooltip/Tooltip.contract.json';
 import {
   validateComponentContract,
@@ -52,5 +53,6 @@ export const instanceContracts = {
   switch: validateComponentContract(switchContractData),
   tabs: validateComponentContract(tabsContractData),
   textarea: validateComponentContract(textareaContractData),
+  toast: validateComponentContract(toastContractData),
   tooltip: validateComponentContract(tooltipContractData),
 } satisfies Readonly<Record<string, ComponentContract>>;

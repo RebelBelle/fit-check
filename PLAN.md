@@ -21,8 +21,7 @@ Continue refining components as needed, following established token, accessibili
 Next components, from the gaps in the Open Questions of `requirements/selection.md` and a review of other design systems, in this order:
 
 1. Combobox: searchable long lists. Today Select and Dropdown are the closest.
-2. Toast or Banner: status messages outside the inline Callout.
-   - Toast wraps Callout, so one place styles both. Toast adds only its own behavior, such as position, motion, timing, and dismissal, and must not announce a message twice.
+2. Banner: page-wide status messages. Toast, which wraps Callout for floating messages, has shipped.
 3. Skeleton or Progress: loading states beyond Spinner.
 4. Table: compare rows of data.
 5. Accordion: show and hide secondary content.

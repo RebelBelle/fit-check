@@ -185,6 +185,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
 | Status message that stays on the page      | Callout            | `info`, `success`, `warning`, `error` | `variant`                            |
+| Brief status that floats over the page     | Toast              | `info`, `success`, `warning`, `error` | `variant`                            |
 | Content is loading                         | Spinner            | `size`                                | `label`                              |
 | A person or entity                         | Avatar             | `size`                                | `name`                               |
 | A group of people                          | AvatarGroup        | none                                  | `avatars`                            |
@@ -204,6 +205,7 @@ When two components fit, use the lighter one.
 | Tooltip or Dialog                       | Tooltip       | Does not block the page                   |
 | Button or Link, to go somewhere         | Link          | Navigates; Button acts                    |
 | Callout or Dialog                       | Callout       | Does not block the page                   |
+| Callout or Toast                        | Callout       | Stays beside what it describes            |
 | Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |
 | Field `error` or Callout, for one field | Field `error` | Sits next to the field                    |
 | Field `hint` or Tooltip                 | `hint`        | Always visible, no interaction            |
@@ -223,6 +225,7 @@ One attention-grabbing component per area. Never on neighbouring elements.
 | One `primary` Button per area    | Other actions use `secondary` or `ghost`                             |
 | Never `primary` next to `danger` | A confirm Dialog pairs `danger` with its built-in `secondary` Cancel |
 | One Dialog open at a time        | A Tooltip inside a Dialog is allowed (BEH-05)                        |
+| One ToastRegion per app          | Toasts stack inside it                                               |
 | One Callout per area             | Combine related messages into one Callout                            |
 | One open Tooltip at a time       | Do not set `open` on neighbouring Tooltips                           |
 
@@ -265,7 +268,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
 3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
-4. Status feedback: Callout covers inline messages. Toast and banner are still undecided.
+4. Status feedback: Callout covers inline messages and Toast floating ones. A page-wide banner is still undecided.
 5. Non-modal surface: Callout covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list: no combobox. Closest are Select and Dropdown.
 7. Chips: Badge is read-only. Selectable or removable labels are still undecided.
@@ -299,6 +302,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Switch           | `src/components/switch/Switch.contract.json`                    | Toggles a setting on or off using a labeled native checkbox with switch semantics.                                     |
 | Tabs             | `src/components/tabs/Tabs.contract.json`                        | Organizes related content into selectable sections with one panel visible at a time.                                   |
 | Textarea         | `src/components/textarea/Textarea.contract.json`                | Provides a labeled native multiline text field with optional hint and error content.                                   |
+| Toast            | `src/components/toast/Toast.contract.json`                      | Shows a short status message that floats above the page, without moving content or taking focus.                       |
 | Tooltip          | `src/components/tooltip/Tooltip.contract.json`                  | Shows supplementary text for a trigger on pointer hover or keyboard focus.                                             |
 
 Read each JSON contract for current props, defaults, variants, slots, accessibility notes, composition, and implementation rules. Do not edit this generated file directly.
