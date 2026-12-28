@@ -1,11 +1,25 @@
 .link {
-  // The underline stays in every state, so a link never relies on color alone.
+  // A theme can hide the resting underline; hover and focus always show it.
+  --link-underline: var(--product-link-underline);
+
   color: var(--product-link-foreground);
   text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    currentcolor calc(var(--link-underline) * 100%),
+    transparent
+  );
 
   &:hover,
   &.is-hovered {
+    --link-underline: 1;
+
     color: var(--product-link-hover);
+  }
+
+  &:focus-visible,
+  &.is-focused {
+    --link-underline: 1;
   }
 }
 

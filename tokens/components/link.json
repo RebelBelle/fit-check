@@ -7,6 +7,11 @@
     "hover": {
       "$type": "color",
       "$value": "{text.default}"
+    },
+    "underline": {
+      "$description": "1 underlines links at rest; 0 shows the underline only on hover and keyboard focus",
+      "$type": "number",
+      "$value": 1
     }
   }
 }

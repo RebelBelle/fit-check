@@ -1054,7 +1054,7 @@ Behavior:
 
 - Uses native anchor navigation, including opening in a new tab from the browser's own controls.
 - newTab sets target="_blank" and rel="noopener noreferrer" alongside any rel passed in, so the new page cannot reach this one.
-- Hover changes the text color; the underline stays in every state.
+- Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0, and the underline then shows on hover and keyboard focus only.
 
 Accessibility:
 
@@ -1062,7 +1062,7 @@ Accessibility:
 - Accessible Name: Takes its accessible name from its visible text. Meets `A11Y-02`; verified by test `src/components/link/Link.test.tsx › Link conformance › takes its accessible name from its visible text`.
 - New Tab Warning: With newTab, an icon labelled "Opens in a new tab" adds the warning to the accessible name, so the change of context is never a surprise. Meets `A11Y-14`; verified by test `src/components/link/Link.test.tsx › Link conformance › opens a new tab safely and says so`.
 - Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
-- Text Contrast: The link color and hover color meet 4.5:1 against the surface in every theme, and the underline keeps links distinguishable without color. Meets `A11Y-04`; verified by manual check.
+- Text Contrast: The link color and hover color meet 4.5:1 against the surface in every theme, and the default underline keeps links distinguishable without color. A theme that removes it gives up that cue, so a link inside body text then needs another, such as 3:1 contrast with the text around it. Meets `A11Y-04`; verified by manual check.
 
 Composition:
 
@@ -1084,7 +1084,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `link.foreground`, `link.hover`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `link.foreground`, `link.hover`, `link.underline`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Radio Group
 
