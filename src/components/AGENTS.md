@@ -282,8 +282,8 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Avatar           | `src/components/avatar/Avatar.contract.json`                    | Represents a person or entity with a profile image, initials, or a placeholder.                                        |
 | Badge            | `src/components/badge/Badge.contract.json`                      | Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes. |
 | Breadcrumb       | `src/components/breadcrumb/Breadcrumb.contract.json`            | Shows where the current page sits in the site hierarchy, with links to each parent page.                               |
-| Button           | `src/components/button/Button.contract.json`                    | Triggers an action or, with href, navigates while looking like a button.                                               |
-| Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action or, with href, navigates, through an icon only, with a required accessible label.                   |
+| Button           | `src/components/button/Button.contract.json`                    | Triggers an action in the current interface.                                                                           |
+| Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action through an icon-only button with a required accessible label.                                       |
 | Callout          | `src/components/callout/Callout.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                       |
 | Card             | `src/components/card/Card.contract.json`                        | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.   |
 | Checkbox         | `src/components/checkbox/Checkbox.contract.json`                | Provides a native checkbox with a visible label and optional hint or error content.                                    |

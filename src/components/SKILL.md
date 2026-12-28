@@ -195,7 +195,7 @@ Tokens: `text.default`, `text.muted`, `control.gap`
 ### Button
 
 Source: `src/components/button/Button.contract.json`\
-Purpose: Triggers an action or, with href, navigates while looking like a button.
+Purpose: Triggers an action in the current interface.
 Props coverage: `selected`
 
 Variants:
@@ -266,7 +266,7 @@ Tokens: `button.primary.background`, `button.primary.background-end`, `button.pr
 ### Button Icon
 
 Source: `src/components/button/ButtonIcon.contract.json`\
-Purpose: Triggers an action or, with href, navigates, through an icon only, with a required accessible label.
+Purpose: Triggers an action through an icon-only button with a required accessible label.
 Props coverage: `selected`
 
 Variants:

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Button Icon",
-  "purpose": "Triggers an action or, with href, navigates, through an icon only, with a required accessible label.",
+  "purpose": "Triggers an action through an icon-only button with a required accessible label.",
   "useInstead": [
     "Use Button when the action should have a visible text label or needs a selectable size or variant."
   ],

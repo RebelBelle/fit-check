@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Button",
-  "purpose": "Triggers an action or, with href, navigates while looking like a button.",
+  "purpose": "Triggers an action in the current interface.",
   "useInstead": [
     "Use Link when navigation sits in text; give Button an href only when it is the main call to action.",
     "Use Dialog when a destructive action needs confirmation.",
