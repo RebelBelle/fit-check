@@ -37,7 +37,7 @@
   appearance: none;
   background-color: var(--product-control-background);
   block-size: var(--form-check-size);
-  border: var(--product-control-border-width) solid
+  border: var(--product-form-choice-border-width) solid
     var(--product-control-border);
   border-radius: var(--product-radius-sm);
   box-sizing: border-box;
@@ -68,19 +68,19 @@
   }
 
   &:hover:not(:disabled) {
-    border-color: var(--product-control-border-hover);
+    border-color: var(--product-form-choice-border-hover);
   }
 
   &:active:not(:disabled),
   .is-active &:not(:disabled) {
-    border-color: var(--product-control-border-hover);
+    border-color: var(--product-form-choice-border-hover);
     transform: translateY(var(--product-control-press-offset));
   }
 
   &:focus-visible {
     outline: var(--product-control-focus-width) solid
       var(--product-control-focus);
-    outline-offset: var(--product-control-border-width);
+    outline-offset: var(--product-form-choice-border-width);
   }
 
   &:checked {
@@ -148,13 +148,13 @@
 
 .form-check.is-hovered .form-check-input,
 .form-check-group.is-hovered .form-check-input {
-  border-color: var(--product-control-border-hover);
+  border-color: var(--product-form-choice-border-hover);
 }
 
 .form-check.is-focused .form-check-input,
 .form-check-group.is-focused .form-check-input {
   outline: var(--product-control-focus-width) solid var(--product-control-focus);
-  outline-offset: var(--product-control-border-width);
+  outline-offset: var(--product-form-choice-border-width);
 }
 
 .form-check-options {

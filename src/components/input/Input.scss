@@ -79,10 +79,11 @@ fieldset.form-group {
   --input-padding-inline: var(--product-control-md-padding-inline);
   --input-border: var(--product-control-border);
   --input-height: var(--product-form-field-md-height);
+  --input-radius: var(--product-form-field-md-radius);
 
   background: var(--product-control-background);
   border: var(--product-form-field-border-width) solid var(--input-border);
-  border-radius: var(--product-control-radius);
+  border-radius: var(--input-radius);
   box-sizing: border-box;
   color: var(--product-control-foreground);
   font: inherit;
@@ -96,12 +97,14 @@ fieldset.form-group {
   &[data-size='sm'] {
     --input-font-size: var(--product-control-sm-font-size);
     --input-height: var(--product-form-field-sm-height);
+    --input-radius: var(--product-form-field-sm-radius);
     --input-padding-inline: var(--product-control-sm-padding-inline);
   }
 
   &[data-size='lg'] {
     --input-font-size: var(--product-control-lg-font-size);
     --input-height: var(--product-form-field-lg-height);
+    --input-radius: var(--product-form-field-lg-radius);
     --input-padding-inline: var(--product-control-lg-padding-inline);
   }
 

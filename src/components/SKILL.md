@@ -520,7 +520,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border-width`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.border-hover`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.gap`, `control.background`, `control.border`, `radius.sm`, `action.primary.foreground`, `control.press-offset`, `control.focus-width`, `control.focus`, `action.primary.background`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `form.choice.border-width`, `form.choice.border-hover`
 
 ### Checkbox Group
 
@@ -1029,7 +1029,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.radius`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus`, `control.focus-width`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Link
 
@@ -1258,7 +1258,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.foreground`, `control.disabled.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Spinner
 
@@ -1567,7 +1567,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
 
 ### Toast
 

@@ -392,6 +392,7 @@ test('theme overrides cascade down and stop at their own level', () => {
     write({
       control: { radius: radius(3) },
       button: { lg: { radius: radius(9) } },
+      form: { field: { 'border-width': radius(4) } },
     });
     const after = buildIn(dir)['tokens/build/theme-1.css'];
     const value = (name: string) => after.get(`--product-${name}`)?.value;
@@ -400,6 +401,9 @@ test('theme overrides cascade down and stop at their own level', () => {
     expect(value('button-radius')).toBe('3px');
     expect(value('button-sm-radius')).toBe('3px');
     expect(value('button-lg-radius')).toBe('9px');
+    expect(value('form-field-sm-radius')).toBe('3px');
+    expect(value('form-choice-border-width')).toBe('4px');
+    expect(value('button-border-width')).toBe('1px');
     expect(value('card-radius')).toBe(
       before.get('--product-card-radius')?.value,
     );

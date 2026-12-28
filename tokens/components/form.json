@@ -4,7 +4,12 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.full}"
-      }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{form.field.border-width}"
+      },
+      "border-hover": { "$type": "color", "$value": "{control.border-hover}" }
     },
     "gap": {
       "$type": "dimension",
@@ -57,14 +62,18 @@
         "$type": "dimension",
         "$value": "{control.border-width}"
       },
+      "radius": { "$type": "dimension", "$value": "{control.radius}" },
       "sm": {
-        "height": { "$type": "dimension", "$value": "{control.sm.height}" }
+        "height": { "$type": "dimension", "$value": "{control.sm.height}" },
+        "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       },
       "md": {
-        "height": { "$type": "dimension", "$value": "{control.md.height}" }
+        "height": { "$type": "dimension", "$value": "{control.md.height}" },
+        "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       },
       "lg": {
-        "height": { "$type": "dimension", "$value": "{control.lg.height}" }
+        "height": { "$type": "dimension", "$value": "{control.lg.height}" },
+        "radius": { "$type": "dimension", "$value": "{form.field.radius}" }
       }
     },
     "header": {
