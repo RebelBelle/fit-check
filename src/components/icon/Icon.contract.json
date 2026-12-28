@@ -82,7 +82,7 @@
     {
       "id": "interactive-icons",
       "label": "Interactive Icons",
-      "claim": "Interactive icons belong inside an icon-only button, which provides the accessible name; the icon inside stays decorative.",
+      "claim": "Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative.",
       "meets": ["A11Y-14"],
       "verifiedBy": {
         "type": "manual"

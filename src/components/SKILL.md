@@ -932,7 +932,7 @@ Accessibility:
 - Decorative by Default: Without a label, the icon is hidden from assistive technology with aria-hidden=true. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › is decorative and medium by default`.
 - Labelled Icon: With a label, the icon is exposed as role=img with the label as its accessible name. Meets `A11Y-14`; verified by test `src/components/icon/Icon.test.tsx › Icon › exposes a labelled icon as an image with its label`.
 - Meaningful Icons: Give a label to an icon that stands alone and conveys meaning, such as a status icon with no visible text; an icon beside visible text that says the same thing stays decorative. Meets `A11Y-14`; verified by manual check.
-- Interactive Icons: Interactive icons belong inside an icon-only button, which provides the accessible name; the icon inside stays decorative. Meets `A11Y-14`; verified by manual check.
+- Interactive Icons: Interactive icons belong inside Button Icon, which provides the accessible name; the Icon inside stays decorative. Meets `A11Y-14`; verified by manual check.
 
 Composition:
 
