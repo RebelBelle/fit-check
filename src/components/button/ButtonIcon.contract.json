@@ -195,7 +195,6 @@
     "BEH-11"
   ],
   "tokens": [
-    "button.radius",
     "control.focus",
     "control.disabled.background",
     "control.disabled.foreground",
@@ -203,7 +202,16 @@
     "button.ghost.hover",
     "button.foreground",
     "control.md.font-size",
-    "control.md.height"
+    "button.secondary.foreground",
+    "button.secondary.background",
+    "button.secondary.border",
+    "button.secondary.hover",
+    "button.border-width",
+    "button.sm.radius",
+    "button.md.height",
+    "button.md.radius",
+    "button.lg.radius",
+    "button.shadow"
   ],
   "composition": [
     "Composes Button with a single Icon element and Tooltip with the label as its content; the loading spinner is Button's hidden Spinner."

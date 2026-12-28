@@ -152,7 +152,8 @@
     "control.md.height",
     "motion.duration.medium",
     "motion.duration.fast",
-    "motion.easing.spring"
+    "motion.easing.spring",
+    "toast.font-weight"
   ],
   "composition": [
     "Toast wraps Callout, which styles the surface, icon, title, and message.",

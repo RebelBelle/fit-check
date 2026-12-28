@@ -41,6 +41,7 @@
 
   .callout {
     box-shadow: var(--product-toast-shadow);
+    font-weight: var(--product-toast-font-weight);
     padding-inline-end: calc(
       var(--product-control-md-height) + var(--product-toast-close-inset) * 2
     );

@@ -1,0 +1,8 @@
+{
+  "dropdown": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    }
+  }
+}

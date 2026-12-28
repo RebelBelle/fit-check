@@ -13,12 +13,12 @@
 
 .button {
   align-items: center;
-  border: var(--product-control-border-width) solid transparent;
-  border-radius: var(--product-button-radius);
+  border: var(--product-button-border-width) solid transparent;
+  box-shadow: var(--product-button-shadow);
   cursor: pointer;
   display: inline-flex;
   font: inherit;
-  font-weight: var(--product-typography-font-weight-strong);
+  font-weight: var(--product-button-font-weight);
   gap: var(--product-control-gap);
   justify-content: center;
   line-height: 1;
@@ -59,20 +59,23 @@
   }
 
   &.button-sm {
+    border-radius: var(--product-button-sm-radius);
     font-size: var(--product-control-sm-font-size);
-    min-height: var(--product-control-sm-height);
+    min-height: var(--product-button-sm-height);
     padding: 0 var(--product-control-sm-padding-inline);
   }
 
   &.button-md {
+    border-radius: var(--product-button-md-radius);
     font-size: var(--product-control-md-font-size);
-    min-height: var(--product-control-md-height);
+    min-height: var(--product-button-md-height);
     padding: 0 var(--product-control-md-padding-inline);
   }
 
   &.button-lg {
+    border-radius: var(--product-button-lg-radius);
     font-size: var(--product-control-lg-font-size);
-    min-height: var(--product-control-lg-height);
+    min-height: var(--product-button-lg-height);
     padding: 0 var(--product-control-lg-padding-inline);
   }
 
@@ -107,12 +110,13 @@
   }
 
   &.button-secondary {
-    background: var(--product-surface-hover);
+    background: var(--product-button-secondary-background);
+    border-color: var(--product-button-secondary-border);
     color: var(--product-button-secondary-foreground);
 
     &:hover,
     &.is-hovered {
-      background: var(--product-border-default);
+      background: var(--product-button-secondary-hover);
     }
   }
 
@@ -131,6 +135,7 @@
 
   &.button-ghost {
     background: transparent;
+    box-shadow: none;
     color: var(--product-button-ghost-foreground);
 
     &:hover,
@@ -150,9 +155,9 @@
   }
 
   &.button-icon {
-    min-height: var(--product-control-md-height);
+    min-height: var(--product-button-md-height);
     padding: 0;
-    width: var(--product-control-md-height);
+    width: var(--product-button-md-height);
   }
 
   &.is-loading {

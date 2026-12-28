@@ -20,7 +20,7 @@
   border-color: var(--product-control-border);
   border-radius: var(--product-form-choice-radius);
   border-style: solid;
-  border-width: var(--product-control-border-width);
+  border-width: var(--product-form-choice-border-width);
   box-sizing: border-box;
   cursor: pointer;
   flex: none;
@@ -67,12 +67,12 @@
   }
 
   &:hover:not(:disabled) {
-    border-color: var(--product-control-border-hover);
+    border-color: var(--product-form-choice-border-hover);
   }
 
   &:active:not(:disabled),
   .is-active &:not(:disabled) {
-    border-color: var(--product-control-border-hover);
+    border-color: var(--product-form-choice-border-hover);
     transform: translateY(var(--product-control-press-offset));
   }
 
@@ -113,7 +113,7 @@
 
 .form-radio.is-hovered .form-radio-input,
 .form-radio-group.is-hovered .form-radio-input {
-  border-color: var(--product-control-border-hover);
+  border-color: var(--product-form-choice-border-hover);
 }
 
 .form-radio.is-focused .form-radio-input,

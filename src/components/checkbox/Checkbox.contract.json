@@ -255,11 +255,9 @@
     "form.error.foreground",
     "control.gap",
     "control.background",
-    "control.border-width",
     "control.border",
     "radius.sm",
     "action.primary.foreground",
-    "control.border-hover",
     "control.press-offset",
     "control.focus-width",
     "control.focus",
@@ -270,7 +268,9 @@
     "control.min-target-size",
     "motion.duration.fast",
     "motion.easing.spring",
-    "motion.duration.medium"
+    "motion.duration.medium",
+    "form.choice.border-width",
+    "form.choice.border-hover"
   ],
   "composition": [
     "Can be used on its own or rendered as an option inside Checkbox Group."

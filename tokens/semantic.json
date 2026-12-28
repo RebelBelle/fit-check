@@ -88,6 +88,23 @@
     }
   },
   "control": {
+    "input-button": {
+      "$description": "Shared by buttons and text fields only, so one value changes both",
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{control.border-width}"
+      },
+      "radius": { "$type": "dimension", "$value": "{control.radius}" },
+      "sm": {
+        "height": { "$type": "dimension", "$value": "{control.sm.height}" }
+      },
+      "md": {
+        "height": { "$type": "dimension", "$value": "{control.md.height}" }
+      },
+      "lg": {
+        "height": { "$type": "dimension", "$value": "{control.lg.height}" }
+      }
+    },
     "background": { "$type": "color", "$value": "{surface.default}" },
     "foreground": { "$type": "color", "$value": "{text.default}" },
     "placeholder": { "$type": "color", "$value": "{text.muted}" },
@@ -252,6 +269,7 @@
       "base": { "$type": "fontFamily", "$value": "{font-family.sans}" }
     },
     "font-weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
       "strong": { "$type": "fontWeight", "$value": 600 }
     },
     "title": {
