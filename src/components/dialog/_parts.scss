@@ -30,6 +30,7 @@
       var(--modal-divider);
     display: grid;
     padding: var(--modal-header-padding);
+    padding-block-end: var(--modal-header-padding-end);
   }
 
   &-title {
@@ -76,6 +77,7 @@
     gap: var(--modal-gap);
     justify-content: var(--modal-footer-align);
     padding: var(--modal-footer-padding);
+    padding-block-start: var(--modal-footer-padding-start);
 
     > * {
       flex-grow: var(--modal-footer-button-grow);

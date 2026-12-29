@@ -446,9 +446,10 @@ test('token build output is reproducible', () => {
   }
 }, 60_000);
 
-test('a theme color without alpha is opaque', () => {
+test('a theme color without alpha is opaque, and only an edged part pads the body side', () => {
   const dir = copyTokens();
   try {
+    const before = buildIn(dir)['tokens/build/theme-1.css'];
     const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
     const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
     theme.dialog = {
@@ -465,6 +466,13 @@ test('a theme color without alpha is opaque', () => {
     for (const block of ['dialog', 'drawer']) {
       const background = `--product-${block}-header-background`;
       expect(after.get(background)?.value).not.toContain('/');
+      const end = `--product-${block}-header-padding-block-end`;
+      const start = `--product-${block}-footer-padding-block-start`;
+      expect(before.get(end)?.value).toBe('0px');
+      expect(after.get(end)?.value).toBe(
+        after.get(`--product-${block}-header-padding`)?.value,
+      );
+      expect(after.get(start)?.value).toBe('0px');
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

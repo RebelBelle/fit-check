@@ -209,10 +209,38 @@ const generatedFrom = (seedPath) => ({
 let overrides = [];
 const tokenAt = (tokens, path) =>
   path.split('.').reduce((node, key) => node?.[key], tokens);
+const resolved = (tokens, value) => {
+  const whole = typeof value === 'string' && /^\{([^}]+)\}$/.exec(value);
+  return whole ? resolved(tokens, tokenAt(tokens, whole[1]).$value) : value;
+};
+
+// A plain header or footer drops its padding on the body's side, which the body
+// already spaces. One with a divider or a color of its own keeps it.
+const bodySides = {
+  header: 'padding-block-end',
+  footer: 'padding-block-start',
+};
+const padEdgedParts = (tokens) => {
+  for (const block of ['dialog', 'drawer']) {
+    for (const [name, property] of Object.entries(bodySides)) {
+      const part = tokens[block]?.[name];
+      const path = `${block}.${name}.${property}`;
+      if (!part || overrides.some(([override]) => override === path)) continue;
+      const value = (key) => resolved(tokens, part[key].$value);
+      const edged =
+        value('divider-width').value !== 0 ||
+        value('background').alpha !== 0 ||
+        value('background-end').alpha !== 0;
+      if (edged) part[property].$value = `{${block}.${name}.padding}`;
+    }
+  }
+};
+
 StyleDictionary.registerPreprocessor({
   name: 'theme/overrides',
   preprocessor: (tokens) => {
     for (const [path, value] of overrides) tokenAt(tokens, path).$value = value;
+    padEdgedParts(tokens);
     return tokens;
   },
 });

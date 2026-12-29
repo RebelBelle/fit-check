@@ -68,6 +68,11 @@
       }
     },
     "header": {
+      "padding-block-end": {
+        "$type": "dimension",
+        "$value": "{dialog.header.padding-block-end}",
+        "$description": "Padding on the body side. The build sets it to the header padding when the header has a divider or a color"
+      },
       "padding": {
         "$type": "dimension",
         "$value": "{dialog.header.padding}"
@@ -96,6 +101,11 @@
       }
     },
     "footer": {
+      "padding-block-start": {
+        "$type": "dimension",
+        "$value": "{dialog.footer.padding-block-start}",
+        "$description": "Padding on the body side. The build sets it to the footer padding when the footer has a divider or a color"
+      },
       "padding": {
         "$type": "dimension",
         "$value": "{dialog.footer.padding}"

@@ -10,6 +10,7 @@
   --modal-header-divider-width: var(--product-drawer-header-divider-width);
   --modal-divider: var(--product-drawer-divider);
   --modal-header-padding: var(--product-drawer-header-padding);
+  --modal-header-padding-end: var(--product-drawer-header-padding-block-end);
   --modal-header-foreground: var(--product-drawer-header-foreground);
   --modal-title-font-size: var(--product-drawer-title-font-size);
   --modal-title-align: var(--product-drawer-title-align);
@@ -20,6 +21,9 @@
   --modal-footer-divider-width: var(--product-drawer-footer-divider-width);
   --modal-footer-align: var(--product-drawer-footer-align);
   --modal-footer-padding: var(--product-drawer-footer-padding);
+  --modal-footer-padding-start: var(
+    --product-drawer-footer-padding-block-start
+  );
   --modal-footer-button-grow: var(--product-drawer-footer-button-grow);
   --modal-close-size: max(
     var(--product-button-icon-size),
@@ -190,6 +194,15 @@
 
   &-flush &-body {
     padding: 0;
+  }
+
+  // Without body padding, the header and footer keep their own.
+  &-flush &-header:has(&-title) {
+    padding-block-end: var(--modal-header-padding);
+  }
+
+  &-flush &-footer {
+    padding-block-start: var(--modal-footer-padding);
   }
 }
 
