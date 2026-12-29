@@ -1054,7 +1054,7 @@ Behavior:
 
 - Uses native anchor navigation, including opening in a new tab from the browser's own controls.
 - newTab sets target="_blank" and rel="noopener noreferrer" alongside any rel passed in, so the new page cannot reach this one.
-- Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0, and the underline then shows on hover and keyboard focus only.
+- Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0 to remove the underline in every state, and link.hover-underline to 1 to bring it back on hover.
 
 Accessibility:
 
@@ -1084,7 +1084,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-14` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `link.foreground`, `link.hover`, `link.underline`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `link.foreground`, `link.hover`, `link.underline`, `link.hover-underline`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Radio Group
 

@@ -240,6 +240,7 @@
   --product-link-foreground: oklch(0.4200 0.0814 172.00); /* tokens/components/link.json › link › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-2.json › color › brand › seed */
   --product-link-hover: oklch(0.2600 0.0014 260.00); /* tokens/components/link.json › link › hover → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-link-underline: 1; /* tokens/components/link.json › link › underline */
+  --product-link-hover-underline: 1; /* tokens/components/link.json › link › hover-underline → tokens/components/link.json › link › underline */
   --product-status-indicator-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/status-indicator.json › status-indicator › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-status-indicator-info-dot: oklch(0.5500 0.1500 250.00); /* tokens/components/status-indicator.json › status-indicator › info › dot → tokens/semantic.json › info → tokens/themes/theme-2.json › color › status › info */
   --product-status-indicator-success-dot: oklch(0.5500 0.1500 150.00); /* tokens/components/status-indicator.json › status-indicator › success › dot → tokens/semantic.json › success → tokens/themes/theme-2.json › color › status › success */

@@ -35,7 +35,7 @@
   "behaviour": [
     "Uses native anchor navigation, including opening in a new tab from the browser's own controls.",
     "newTab sets target=\"_blank\" and rel=\"noopener noreferrer\" alongside any rel passed in, so the new page cannot reach this one.",
-    "Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0, and the underline then shows on hover and keyboard focus only."
+    "Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0 to remove the underline in every state, and link.hover-underline to 1 to bring it back on hover."
   ],
   "layout": [
     "Renders inline and inherits the surrounding font size and weight, so it sits inside running text.",
@@ -96,6 +96,7 @@
     "link.foreground",
     "link.hover",
     "link.underline",
+    "link.hover-underline",
     "control.focus-width",
     "control.focus",
     "control.gap",

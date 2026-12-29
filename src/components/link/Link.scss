@@ -1,5 +1,5 @@
 .link {
-  // A theme can hide the resting underline; hover and focus always show it.
+  // A theme can remove the underline, or keep it for hover only.
   --link-underline: var(--product-link-underline);
 
   color: var(--product-link-foreground);
@@ -12,14 +12,9 @@
 
   &:hover,
   &.is-hovered {
-    --link-underline: 1;
+    --link-underline: var(--product-link-hover-underline);
 
     color: var(--product-link-hover);
-  }
-
-  &:focus-visible,
-  &.is-focused {
-    --link-underline: 1;
   }
 }
 
