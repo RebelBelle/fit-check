@@ -83,9 +83,10 @@
     transition-timing-function: var(--product-motion-easing-spring);
   }
 
-  &-input:hover:not(:disabled) + &-label,
-  &.is-hovered &-input:not(:disabled) + &-label {
-    color: var(--product-segmented-control-selected-foreground);
+  // The selected segment keeps its own text color while hovered.
+  &-input:hover:not(:disabled, :checked) + &-label,
+  &.is-hovered &-input:not(:disabled, :checked) + &-label {
+    color: var(--product-segmented-control-hover-foreground);
   }
 
   &-input:active:not(:disabled) + &-label,
