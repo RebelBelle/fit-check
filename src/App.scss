@@ -267,9 +267,10 @@ p {
 }
 
 // Display headings: heavy Albert Sans against the light Archivo description.
-h1,
-h2,
-h3 {
+// Component titles are left out, so previews keep the theme's font.
+:where(h1, h2, h3):not(
+  :where(.card-title, .dialog-title, .drawer-title, .form-title)
+) {
   font-family: var(--app-font-family-display);
   font-weight: var(--app-font-weight-bold);
   letter-spacing: -0.03em;
