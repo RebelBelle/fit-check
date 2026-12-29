@@ -52,7 +52,7 @@ fieldset.form-group {
   // and the control's native required state is what assistive tech announces.
   &[data-required]::after,
   > [data-required]::after {
-    color: var(--product-form-error-foreground);
+    color: var(--form-marker-color, var(--product-form-error-foreground));
     content: ' *' / '';
   }
 
@@ -64,7 +64,11 @@ fieldset.form-group {
       > .form-select-wrap > :disabled
     )
     > &,
-  fieldset.form-group:disabled > & {
+  fieldset.form-group:disabled > &,
+  &:has(input:disabled) {
+    // The required marker greys with its label.
+    --form-marker-color: var(--product-control-disabled-foreground);
+
     color: var(--product-control-disabled-foreground);
   }
 }
