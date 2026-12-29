@@ -28,6 +28,13 @@
       "$type": "dimension",
       "$value": "{container.padding}"
     },
+    "icon": {
+      "fill-strength": {
+        "$description": "1 shows the status icon as a symbol on a filled shape in the status color; 0 (default) keeps the outline",
+        "$type": "number",
+        "$value": 0
+      }
+    },
     "title": {
       "font-weight": {
         "$type": "fontWeight",

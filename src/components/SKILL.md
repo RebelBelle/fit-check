@@ -360,7 +360,7 @@ Accessibility:
 
 - Polite Status: Uses role="status", a polite live region, so a message added after page load is announced without interrupting. Meets `A11Y-01`; verified by test `src/components/callout/Callout.test.tsx › Callout conformance › uses a polite status live region`.
 - Variant Name: The icon has a distinct shape and an accessible name per variant (Info, Success, Warning, Error), so the status never relies on color alone. Meets `A11Y-14`; verified by test `src/components/callout/Callout.test.tsx › Callout conformance › names the variant through its icon`.
-- Accent Contrast: Every variant accent meets 3:1 against the callout background in every theme. Meets `A11Y-05`; verified by manual check.
+- Accent Contrast: Every variant accent meets 3:1 against the callout background in every theme, so a filled icon's symbol, drawn in that background color, meets it too. Meets `A11Y-05`; verified by manual check.
 - Message Text: Write the title in Title Case and the message in sentence case; an error message has no terminal period. Meets `A11Y-17`; verified by manual check.
 
 Composition:
@@ -377,12 +377,13 @@ States: `withTitle`
 
 Layout:
 
-- The icon sits at the start edge, aligned with the first line of text.
+- The icon sits at the start edge, centered on the first line of text.
+- A theme can fill the icon's outer shape with the status color; each shape stays distinct.
 - A colored bar on the start edge and the icon show the variant; the text stays in the default text color.
 
 Requirements: `A11Y-01`, `A11Y-05`, `A11Y-14`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `callout.background`, `callout.foreground`, `callout.border`, `callout.accent-width`, `callout.radius`, `callout.padding`, `callout.gap`, `callout.title.font-weight`, `callout.info.accent`, `callout.success.accent`, `callout.warning.accent`, `callout.error.accent`, `callout.border-width`
+Tokens: `callout.background`, `callout.foreground`, `callout.border`, `callout.accent-width`, `callout.radius`, `callout.padding`, `callout.gap`, `callout.icon.fill-strength`, `callout.title.font-weight`, `callout.info.accent`, `callout.success.accent`, `callout.warning.accent`, `callout.error.accent`, `callout.border-width`
 
 ### Card
 
@@ -1716,11 +1717,11 @@ States: `withTitle`, `withAction`
 Layout:
 
 - ToastRegion is fixed to the bottom end corner and stacks toasts with the newest last; on narrow screens a toast fills the width.
-- The Dismiss button sits in the top end corner.
+- The Dismiss button sits at the end edge, centered on the first line of text.
 
 Requirements: `A11Y-01`, `A11Y-06`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `control.md.height`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
+Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `callout.padding`, `callout.border-width`, `button.icon.size`, `control.min-target-size`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
 
 ### Tooltip
 
