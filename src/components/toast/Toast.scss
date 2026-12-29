@@ -44,6 +44,25 @@
   margin-block-start: var(--product-toast-gap);
   pointer-events: auto;
 
+  // Vertical touches still scroll the page; sideways ones swipe
+  touch-action: pan-y;
+  transition:
+    grid-template-rows var(--product-motion-duration-medium)
+      var(--product-motion-easing-spring),
+    margin var(--product-motion-duration-medium)
+      var(--product-motion-easing-spring),
+    scale var(--product-motion-duration-medium)
+      var(--product-motion-easing-spring),
+    translate var(--product-motion-duration-medium)
+      var(--product-motion-easing-spring);
+  user-select: none;
+
+  --toast-leave-x: 100%;
+
+  &:dir(rtl) {
+    --toast-leave-x: -100%;
+  }
+
   &-clip {
     min-block-size: 0;
     position: relative;
@@ -100,7 +119,60 @@
     grid-template-rows: 0fr;
     margin-block-start: 0;
     opacity: 0;
-    transform: translateX(100%);
+    transform: translateX(var(--toast-leave-x));
+  }
+}
+
+// Collapsed, only the newest toast is whole. Older ones peek out above it as
+// narrower edges of their cards.
+.toast-region:not(.toast-region-expanded) .toast {
+  margin-block-start: 0;
+
+  &:not(.toast-over-limit):has(~ .toast:not(.toast-leaving)) {
+    grid-template-rows: 0fr;
+    margin-block-end: calc(-1 * var(--product-callout-radius));
+    scale: 0.95 1;
+
+    .toast-clip {
+      display: grid;
+      min-block-size: calc(
+        var(--product-toast-stack-peek) + var(--product-callout-radius)
+      );
+    }
+
+    .callout {
+      min-block-size: 0;
+      overflow: hidden;
+      padding-block: 0;
+    }
+
+    .callout > *,
+    .toast-close {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  &:has(~ .toast:not(.toast-leaving) ~ .toast:not(.toast-leaving)) {
+    scale: 0.9 1;
+  }
+}
+
+// Past the limit a toast takes no room until a newer one leaves
+.toast-region .toast.toast-over-limit {
+  grid-template-rows: 0fr;
+  margin-block: 0;
+  opacity: 0;
+  pointer-events: none;
+
+  .toast-clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .callout {
+    min-block-size: 0;
+    padding-block: 0;
   }
 }
 
@@ -108,6 +180,7 @@
 @media (prefers-reduced-motion: reduce) {
   .toast {
     animation-name: toast-fade-in;
+    transition: none;
   }
 
   .toast-leaving {

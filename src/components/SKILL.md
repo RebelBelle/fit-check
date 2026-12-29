@@ -1687,6 +1687,9 @@ Behavior:
 - Renders a Callout with a Dismiss button, plus the action below the message.
 - Dismisses itself after duration. An error toast, a toast with an action, and duration={Infinity} stay until dismissed.
 - In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the full duration restarts afterward.
+- Swiping toward the end edge also dismisses the toast.
+- In a ToastRegion, toasts stack with the newest in front, and hovering, focusing or tapping the stack expands it.
+- A ToastRegion shows up to limit toasts (3 by default); older ones wait, with their timers paused, until there is room.
 - The Dismiss button or Escape dismisses the toast. onDismiss runs after the exit motion, and the caller removes the toast.
 - Toast rises in from below and leaves toward the end edge while the toasts above glide down. With reduced motion preferred, it only fades.
 
@@ -1716,12 +1719,12 @@ States: `withTitle`, `withAction`
 
 Layout:
 
-- ToastRegion is fixed to the bottom end corner and stacks toasts with the newest last; on narrow screens a toast fills the width.
+- ToastRegion is fixed to the bottom end corner and orders toasts with the newest last; on narrow screens a toast fills the width.
 - The Dismiss button sits at the end edge, centered on the first line of text.
 
 Requirements: `A11Y-01`, `A11Y-06`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.shadow`, `toast.z-index`, `callout.padding`, `callout.border-width`, `button.icon.size`, `control.min-target-size`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
+Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.stack-peek`, `toast.shadow`, `toast.z-index`, `callout.padding`, `callout.radius`, `callout.border-width`, `button.icon.size`, `control.min-target-size`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
 
 ### Tooltip
 

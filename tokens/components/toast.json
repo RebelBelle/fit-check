@@ -16,6 +16,11 @@
       "$type": "dimension",
       "$value": "{layout.gap.sm}"
     },
+    "stack-peek": {
+      "$description": "How much of each older toast shows above the newest in a collapsed stack",
+      "$type": "dimension",
+      "$value": "{layout.gap.sm}"
+    },
     "close-inset": {
       "$type": "dimension",
       "$value": "{layout.gap.sm}"
