@@ -1,0 +1,107 @@
+.combobox {
+  min-inline-size: 0;
+
+  &[data-size='sm'] {
+    --combobox-font-size: var(--product-control-sm-font-size);
+  }
+
+  &[data-size='md'] {
+    --combobox-font-size: var(--product-control-md-font-size);
+  }
+
+  &[data-size='lg'] {
+    --combobox-font-size: var(--product-control-lg-font-size);
+  }
+
+  // Heard, not seen: the list shows the same words.
+  &-status {
+    clip-path: inset(50%);
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  // The list is a Dropdown menu's surface, so one setting themes both.
+  &-popup {
+    animation: combobox-open var(--product-motion-duration-medium)
+      var(--product-motion-easing-spring);
+    background: var(--product-surface-default);
+    border: 0;
+    border-radius: var(--product-dropdown-radius);
+    box-shadow: var(--product-elevation-lg);
+    box-sizing: border-box;
+    color: var(--product-text-default);
+    font-size: var(--combobox-font-size);
+    inset: auto;
+    margin: 0;
+    max-block-size: min(
+      calc(var(--product-control-md-height) * 8),
+      var(--combobox-space, 100vh)
+    );
+    overflow-y: auto;
+    padding: var(--product-control-gap);
+    position: fixed;
+    text-align: start;
+    z-index: var(--product-z-index-dropdown);
+  }
+
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &-option,
+  &-empty {
+    align-items: center;
+    display: flex;
+    gap: var(--product-control-gap);
+    justify-content: space-between;
+    min-block-size: var(--product-control-md-height);
+    padding: var(--product-control-gap) var(--product-control-md-padding-inline);
+  }
+
+  &-empty {
+    color: var(--product-control-placeholder);
+  }
+
+  &-option {
+    border-radius: var(--product-control-radius);
+    cursor: pointer;
+    transition: background-color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+
+    &:hover,
+    &[data-active] {
+      background: var(--product-surface-hover);
+    }
+
+    // Focus stays in the input, so the highlighted option draws its own ring.
+    &[data-active] {
+      outline: var(--product-control-focus-width) solid
+        var(--product-control-focus);
+      outline-offset: calc(var(--product-control-focus-width) * -1);
+    }
+
+    &[aria-disabled='true'] {
+      background: transparent;
+      color: var(--product-control-disabled-foreground);
+      cursor: not-allowed;
+    }
+  }
+}
+
+@keyframes combobox-open {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--product-motion-enter-offset) * -0.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combobox-popup,
+  .combobox-option {
+    animation: none;
+    transition: none;
+  }
+}

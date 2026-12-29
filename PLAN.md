@@ -20,7 +20,7 @@ Continue refining components as needed, following established token, accessibili
 
 Next components, from the gaps in the Open Questions of `requirements/selection.md` and a review of other design systems, in this order:
 
-1. Combobox: searchable long lists. Today Select and Dropdown are the closest.
+1. Combobox has shipped a first version. Still missing: picking several options (with Chip), a loading state, a clear button, and option groups or icons.
 2. Banner: page-wide status messages. Toast, which wraps Callout for floating messages, has shipped.
 3. Skeleton or Progress: loading states beyond Spinner.
 4. Table: compare rows of data.
@@ -222,4 +222,4 @@ Non-goal: syncing from Figma to code.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
   - Gradients beyond the primary button, Dialog header and footer, and Avatar, and a Toast countdown bar and icon block.
-  - Components: autocomplete, rating buttons, a button or icon inside a field, and a small heading above a card title.
+  - Components: rating buttons, a button or icon inside a field, and a small heading above a card title.

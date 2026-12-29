@@ -8,6 +8,7 @@ import { Callout } from './callout';
 import { Card } from './card';
 import { Checkbox } from './checkbox';
 import { CheckboxGroup } from './checkbox-group';
+import { Combobox } from './combobox';
 import { Dialog } from './dialog';
 import { Drawer } from './drawer';
 import { Dropdown } from './dropdown';
@@ -60,6 +61,11 @@ export const generatedReactRenderers = {
     createElement(
       CheckboxGroup,
       props as unknown as ComponentProps<typeof CheckboxGroup>,
+    ),
+  combobox: (props) =>
+    createElement(
+      Combobox,
+      props as unknown as ComponentProps<typeof Combobox>,
     ),
   dialog: (props) =>
     createElement(Dialog, props as unknown as ComponentProps<typeof Dialog>),

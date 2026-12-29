@@ -10,6 +10,7 @@ export type ComponentInstance =
   | CardInstance
   | CheckboxInstance
   | CheckboxGroupInstance
+  | ComboboxInstance
   | DialogInstance
   | DrawerInstance
   | DropdownInstance
@@ -147,6 +148,24 @@ export type CheckboxGroupInstance = {
     hint?: string;
     error?: string;
   };
+};
+
+export type ComboboxInstance = {
+  component: 'combobox';
+  props: {
+    options: { value: string; label: string; disabled?: boolean }[];
+    allowsCustomValue?: boolean;
+    size?: 'sm' | 'md' | 'lg';
+    value?: string;
+    defaultValue?: string;
+    name?: string;
+    placeholder?: string;
+    required?: boolean;
+    disabled?: boolean;
+    id?: string;
+    className?: string;
+  };
+  slots: { label: string; hint?: string; error?: string };
 };
 
 export type DialogInstance = {
