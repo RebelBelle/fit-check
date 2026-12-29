@@ -58,6 +58,7 @@ export const componentGroups: readonly {
       'Form',
       'Input',
       'Radio Group',
+      'Segmented Control',
       'Select',
       'Switch',
       'Textarea',

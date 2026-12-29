@@ -89,7 +89,7 @@
   },
   "control": {
     "input-button": {
-      "$description": "Shared by buttons and text fields only, so one value changes both",
+      "$description": "Shared by buttons, text fields and segmented controls only, so one value changes all three",
       "border-width": {
         "$type": "dimension",
         "$value": "{control.border-width}"

@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "name": "Segmented Control",
+  "purpose": "Picks one of a few short options from a joined row, and applies the choice at once.",
+  "useInstead": [
+    "Use Radio Group when the choice is an answer submitted with a form, or when options need long labels.",
+    "Use Tabs when each option shows its own panel of content.",
+    "Use Select for a long list of options."
+  ],
+  "variants": [
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "legend",
+      "description": "Required group label, visible unless hideLegend is set.",
+      "required": true,
+      "contentType": "text"
+    },
+    {
+      "name": "hint",
+      "description": "Optional supporting content shown when there is no truthy error.",
+      "contentType": "text"
+    },
+    {
+      "name": "error",
+      "description": "Optional group error content; a truthy value takes precedence over hint.",
+      "contentType": "text"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "items",
+      "description": "Ordered options.",
+      "required": true,
+      "type": {
+        "array": {
+          "object": [
+            {
+              "name": "value",
+              "description": "Unique value used to identify and select the option.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "label",
+              "description": "Short visible option label.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "disabled",
+              "description": "Prevents this option from being selected.",
+              "required": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "minItems": 2
+      }
+    },
+    {
+      "name": "size",
+      "description": "Sets the height, text size, and padding.",
+      "required": false,
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md"
+    },
+    {
+      "name": "hideLegend",
+      "description": "Hides the legend from view; screen readers still read it. Use only when nearby content already shows what the options are for.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "name",
+      "description": "Native radio name for form submission; generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "description": "Selected option value for controlled selection.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "defaultValue",
+      "description": "Initial selected value for uncontrolled selection; the first enabled option when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "disabled",
+      "description": "Disables the fieldset and every option.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "id",
+      "description": "Sets the fieldset id; a stable id is generated when omitted.",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "className",
+      "description": "Adds a class to the fieldset wrapper.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focusVisible",
+    "active",
+    "disabled",
+    "invalid"
+  ],
+  "behaviour": [
+    "Uses controlled selection when value is provided; otherwise starts on defaultValue, or the first enabled option, and manages selection internally.",
+    "Selecting a segment applies at once and calls the optional onValueChange callback with its value.",
+    "Uses native radio inputs: Tab reaches the selected segment, arrow keys move the selection, and disabled options are skipped.",
+    "Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.",
+    "When disabled, the legend and every segment use the disabled text color.",
+    "Pressing a segment sinks its label slightly; with reduced motion preferred, it moves without animating."
+  ],
+  "layout": [
+    "Uses a fieldset and legend around a track of equal-width segments in one row.",
+    "The track is as tall as a Button or field of the same size."
+  ],
+  "a11y": [
+    {
+      "id": "group-legend",
+      "label": "Group Legend",
+      "claim": "Uses a fieldset whose required legend names the group, also when hideLegend hides it from view.",
+      "meets": ["A11Y-01", "A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › names the group with its legend in a fieldset"
+      }
+    },
+    {
+      "id": "native-radios",
+      "label": "Native Radios",
+      "claim": "Each segment is a labeled native radio sharing one name, keeping single selection and arrow-key behavior.",
+      "meets": ["A11Y-01", "A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › labels native radios that share one name"
+      }
+    },
+    {
+      "id": "disabled-state",
+      "label": "Disabled State",
+      "claim": "Disabled uses the native disabled attribute on the fieldset or the option.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › uses native disabled on the fieldset and on an option"
+      }
+    },
+    {
+      "id": "error-state",
+      "label": "Error State",
+      "claim": "A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region.",
+      "meets": ["A11Y-09"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › marks the fieldset invalid and links an error in a polite live region"
+      }
+    },
+    {
+      "id": "focus-indicator",
+      "label": "Focus Indicator",
+      "claim": "On :focus-visible, the segment takes the shared focus color with a solid edge and a soft glow.",
+      "meets": ["A11Y-03"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "selected-contrast",
+      "label": "Selected Contrast",
+      "claim": "Only the selected segment has a box, a gray border with a soft shadow, so selection does not depend on color. The border meets 3:1 against the segment and the track in the default themes.",
+      "meets": ["A11Y-05"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "target-size",
+      "label": "Target Size",
+      "claim": "Each segment is at least 24px tall at every size.",
+      "meets": ["A11Y-07"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, a pressed segment moves without animating.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "message-text",
+      "label": "Message Text",
+      "claim": "Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors.",
+      "meets": ["A11Y-17"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "forced-colors",
+      "label": "Forced Colors",
+      "claim": "The selected segment and the focus outline stay visible under forced-colors: active.",
+      "meets": ["A11Y-18"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-03",
+    "A11Y-05",
+    "A11Y-07",
+    "A11Y-09",
+    "A11Y-13",
+    "A11Y-17",
+    "A11Y-18",
+    "BEH-02",
+    "BEH-03",
+    "BEH-08",
+    "BEH-09"
+  ],
+  "tokens": [
+    "control.input-button.md.height",
+    "segmented-control.md.radius",
+    "control.md.font-size",
+    "control.md.padding-inline",
+    "control.input-button.sm.height",
+    "segmented-control.sm.radius",
+    "control.sm.font-size",
+    "control.sm.padding-inline",
+    "control.input-button.lg.height",
+    "segmented-control.lg.radius",
+    "control.lg.font-size",
+    "control.lg.padding-inline",
+    "segmented-control.background",
+    "segmented-control.padding",
+    "control.border-width",
+    "segmented-control.foreground",
+    "segmented-control.font-weight",
+    "control.min-target-size",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "segmented-control.selected.foreground",
+    "control.press-offset",
+    "segmented-control.selected.shadow",
+    "segmented-control.selected.background",
+    "segmented-control.selected.border",
+    "control.disabled.foreground",
+    "control.disabled.background",
+    "control.disabled.border",
+    "form.gap",
+    "form.label.foreground",
+    "form.label.font-weight",
+    "form.hint.foreground",
+    "form.error.foreground",
+    "control.focus",
+    "control.focus-width",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength"
+  ],
+  "composition": [],
+  "rules": [
+    "Use 2 to 5 options with labels of a word or two.",
+    "One option is always selected, so there is no empty or required state.",
+    "The props list is selected. legend and items are required. Callback props are not representable in JSON instances."
+  ]
+}

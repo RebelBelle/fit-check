@@ -3,7 +3,8 @@
   "name": "Tabs",
   "purpose": "Organizes related content into selectable sections with one panel visible at a time.",
   "useInstead": [
-    "Use navigation links when users need to move between separate pages or destinations."
+    "Use navigation links when users need to move between separate pages or destinations.",
+    "Use Segmented Control to pick a value or view setting that has no panel of its own."
   ],
   "variants": [
     {

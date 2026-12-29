@@ -17,6 +17,7 @@ import { Input } from './input';
 import { Link } from './link';
 import { Radio } from './radio';
 import { RadioGroup } from './radio-group';
+import { SegmentedControl } from './segmented-control';
 import { Select } from './select';
 import { Spinner } from './spinner';
 import { StatusIndicator } from './status-indicator';
@@ -82,6 +83,11 @@ export const generatedReactRenderers = {
     createElement(
       RadioGroup,
       props as unknown as ComponentProps<typeof RadioGroup>,
+    ),
+  segmentedControl: (props) =>
+    createElement(
+      SegmentedControl,
+      props as unknown as ComponentProps<typeof SegmentedControl>,
     ),
   select: (props) =>
     createElement(Select, props as unknown as ComponentProps<typeof Select>),

@@ -1172,6 +1172,75 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, 
 
 Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`
 
+### Segmented Control
+
+Source: `src/components/segmented-control/SegmentedControl.contract.json`\
+Purpose: Picks one of a few short options from a joined row, and applies the choice at once.
+Props coverage: `selected`
+
+Variants:
+
+- `size`: sm | md | lg (default: `md`)
+
+Props:
+
+- `items` (array (2–∞ items) of object { value: string; label: string; disabled?: boolean }; required) — Ordered options.
+- `size` (enum: sm | md | lg; optional; default: "md") — Sets the height, text size, and padding.
+- `hideLegend` (boolean; optional; default: false) — Hides the legend from view; screen readers still read it. Use only when nearby content already shows what the options are for.
+- `name` (string; optional) — Native radio name for form submission; generated when omitted.
+- `value` (string; optional) — Selected option value for controlled selection.
+- `defaultValue` (string; optional) — Initial selected value for uncontrolled selection; the first enabled option when omitted.
+- `disabled` (boolean; optional; default: false) — Disables the fieldset and every option.
+- `id` (string; optional) — Sets the fieldset id; a stable id is generated when omitted.
+- `className` (string; optional) — Adds a class to the fieldset wrapper.
+
+Slots:
+
+- `legend` (required; text; multiple) — Required group label, visible unless hideLegend is set.
+- `hint` (optional; text; multiple) — Optional supporting content shown when there is no truthy error.
+- `error` (optional; text; multiple) — Optional group error content; a truthy value takes precedence over hint.
+
+Behavior:
+
+- Uses controlled selection when value is provided; otherwise starts on defaultValue, or the first enabled option, and manages selection internally.
+- Selecting a segment applies at once and calls the optional onValueChange callback with its value.
+- Uses native radio inputs: Tab reaches the selected segment, arrow keys move the selection, and disabled options are skipped.
+- Displays a truthy error instead of hint; a truthy error sets aria-invalid on the fieldset and styles the message as an error.
+- When disabled, the legend and every segment use the disabled text color.
+- Pressing a segment sinks its label slightly; with reduced motion preferred, it moves without animating.
+
+Accessibility:
+
+- Group Legend: Uses a fieldset whose required legend names the group, also when hideLegend hides it from view. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › names the group with its legend in a fieldset`.
+- Native Radios: Each segment is a labeled native radio sharing one name, keeping single selection and arrow-key behavior. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › labels native radios that share one name`.
+- Disabled State: Disabled uses the native disabled attribute on the fieldset or the option. Meets `A11Y-01`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › uses native disabled on the fieldset and on an option`.
+- Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › marks the fieldset invalid and links an error in a polite live region`.
+- Focus Indicator: On :focus-visible, the segment takes the shared focus color with a solid edge and a soft glow. Meets `A11Y-03`; verified by manual check.
+- Selected Contrast: Only the selected segment has a box, a gray border with a soft shadow, so selection does not depend on color. The border meets 3:1 against the segment and the track in the default themes. Meets `A11Y-05`; verified by manual check.
+- Target Size: Each segment is at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, a pressed segment moves without animating. Meets `A11Y-13`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
+- Forced Colors: The selected segment and the focus outline stay visible under forced-colors: active. Meets `A11Y-18`; verified by manual check.
+
+Composition:
+
+Rules:
+
+- Use 2 to 5 options with labels of a word or two.
+- One option is always selected, so there is no empty or required state.
+- The props list is selected. legend and items are required. Callback props are not representable in JSON instances.
+
+States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `invalid`
+
+Layout:
+
+- Uses a fieldset and legend around a track of equal-width segments in one row.
+- The track is as tall as a Button or field of the same size.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `control.input-button.md.height`, `segmented-control.md.radius`, `control.md.font-size`, `control.md.padding-inline`, `control.input-button.sm.height`, `segmented-control.sm.radius`, `control.sm.font-size`, `control.sm.padding-inline`, `control.input-button.lg.height`, `segmented-control.lg.radius`, `control.lg.font-size`, `control.lg.padding-inline`, `segmented-control.background`, `segmented-control.padding`, `control.border-width`, `segmented-control.foreground`, `segmented-control.font-weight`, `control.min-target-size`, `motion.duration.fast`, `motion.easing.spring`, `segmented-control.selected.foreground`, `control.press-offset`, `segmented-control.selected.shadow`, `segmented-control.selected.background`, `segmented-control.selected.border`, `control.disabled.foreground`, `control.disabled.background`, `control.disabled.border`, `form.gap`, `form.label.foreground`, `form.label.font-weight`, `form.hint.foreground`, `form.error.foreground`, `control.focus`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+
 ### Select
 
 Source: `src/components/select/Select.contract.json`\

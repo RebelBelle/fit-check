@@ -31,7 +31,8 @@ Numbers appear only where a contract or requirement already sets them.
 | Toggle a setting that applies at once      | Switch             | `labelPosition` as needed             | `label`                              |
 | A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
 | Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
-| Pick one option, all visible               | Radio Group        | `orientation`                         | `legend`                             |
+| Pick one option in a form, all visible     | Radio Group        | `orientation`                         | `legend`                             |
+| Pick 1 of 2–5 short options, applied now   | Segmented Control  | `size`                                | `items`                              |
 | Pick one option from a long list           | Select             | none                                  | `label`                              |
 | Short free text                            | Input              | none                                  | `label`                              |
 | Multi-line free text                       | Textarea           | none                                  | `label`                              |
@@ -71,6 +72,8 @@ When two components fit, use the lighter one.
 | Card or Form                            | Card          | Use Form only when fields submit together |
 | Select or Dropdown, to set a value      | Select        | Native, with label and error              |
 | Switch or Checkbox, in a form           | Checkbox      | Supports `required`                       |
+| Segmented Control or Radio Group        | Radio Group   | Long labels wrap, and it suits forms      |
+| Segmented Control or Tabs, shows panels | Tabs          | Links each option to its panel            |
 | Input or Textarea                       | Input         | Single line by default                    |
 | Button or Button Icon                   | Button        | Visible text label                        |
 | Flex or Grid                            | Flex          | One axis, fewer rules                     |
@@ -94,33 +97,34 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 ## Spot a Fit in a Codebase
 
-| Signal                                                           | Use              |
-| ---------------------------------------------------------------- | ---------------- |
-| `<div onClick>` or `<a>` with no `href`                          | Button           |
-| `<a href>`, or a button that only changes the page location      | Link             |
-| `<button>` that holds only an `<svg>`                            | Button Icon      |
-| Copy such as Delete, Remove, Discard                             | Button `danger`  |
-| `window.confirm(`                                                | Dialog `confirm` |
-| `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
-| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout          |
-| `.spinner`, `.loader`, an icon with a spin animation             | Spinner          |
-| A kebab or "More" button that opens a list                       | Dropdown         |
-| `role="menu"` or `.menu`                                         | Dropdown         |
-| `title="…"` on an interactive element                            | Tooltip          |
-| Raw `<input type="text">`, or a placeholder used as the label    | Input            |
-| Raw `<textarea>`                                                 | Textarea         |
-| Raw `<select>`                                                   | Select           |
-| A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox         |
-| Several checkboxes under one heading                             | Checkbox Group   |
-| `<input type="radio">`                                           | Radio Group      |
-| `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch           |
-| `role="tablist"`, or buttons that show and hide panels           | Tabs             |
-| `.card`, `.panel`, `.tile`                                       | Card             |
-| `<form>` with Submit and Cancel buttons                          | Form             |
-| `<img class="avatar">`, an initials circle                       | Avatar           |
-| Inline `<svg>` beside text                                       | Icon             |
-| A wrapper with `display: flex` and `gap`                         | Flex             |
-| A wrapper with `grid-template-columns`                           | Grid             |
+| Signal                                                           | Use               |
+| ---------------------------------------------------------------- | ----------------- |
+| `<div onClick>` or `<a>` with no `href`                          | Button            |
+| `<a href>`, or a button that only changes the page location      | Link              |
+| `<button>` that holds only an `<svg>`                            | Button Icon       |
+| Copy such as Delete, Remove, Discard                             | Button `danger`   |
+| `window.confirm(`                                                | Dialog `confirm`  |
+| `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog            |
+| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout           |
+| `.spinner`, `.loader`, an icon with a spin animation             | Spinner           |
+| A kebab or "More" button that opens a list                       | Dropdown          |
+| `role="menu"` or `.menu`                                         | Dropdown          |
+| `title="…"` on an interactive element                            | Tooltip           |
+| Raw `<input type="text">`, or a placeholder used as the label    | Input             |
+| Raw `<textarea>`                                                 | Textarea          |
+| Raw `<select>`                                                   | Select            |
+| A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox          |
+| Several checkboxes under one heading                             | Checkbox Group    |
+| `<input type="radio">`                                           | Radio Group       |
+| `.btn-group` of radios, one active                               | Segmented Control |
+| `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch            |
+| `role="tablist"`, or buttons that show and hide panels           | Tabs              |
+| `.card`, `.panel`, `.tile`                                       | Card              |
+| `<form>` with Submit and Cancel buttons                          | Form              |
+| `<img class="avatar">`, an initials circle                       | Avatar            |
+| Inline `<svg>` beside text                                       | Icon              |
+| A wrapper with `display: flex` and `gap`                         | Flex              |
+| A wrapper with `grid-template-columns`                           | Grid              |
 
 ## Open Questions
 

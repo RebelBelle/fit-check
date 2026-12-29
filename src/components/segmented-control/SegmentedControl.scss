@@ -1,0 +1,154 @@
+.segmented {
+  --segmented-height: var(--product-control-input-button-md-height);
+  --segmented-radius: var(--product-segmented-control-md-radius);
+  --segmented-font-size: var(--product-control-md-font-size);
+  --segmented-padding-inline: var(--product-control-md-padding-inline);
+
+  &[data-size='sm'] {
+    --segmented-height: var(--product-control-input-button-sm-height);
+    --segmented-radius: var(--product-segmented-control-sm-radius);
+    --segmented-font-size: var(--product-control-sm-font-size);
+    --segmented-padding-inline: var(--product-control-sm-padding-inline);
+  }
+
+  &[data-size='lg'] {
+    --segmented-height: var(--product-control-input-button-lg-height);
+    --segmented-radius: var(--product-segmented-control-lg-radius);
+    --segmented-font-size: var(--product-control-lg-font-size);
+    --segmented-padding-inline: var(--product-control-lg-padding-inline);
+  }
+
+  // Hidden from view only: the legend still names the group. It leaves the
+  // grid, so it takes no gap either.
+  &-legend-hidden {
+    block-size: 0;
+    clip-path: inset(50%);
+    inline-size: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  // Equal segments, as wide as the longest label needs. The track, inset
+  // included, is as tall as a button or field of the same size.
+  &-track {
+    background: var(--product-segmented-control-background);
+    border-radius: var(--segmented-radius);
+    box-sizing: border-box;
+    display: inline-grid;
+    gap: var(--product-segmented-control-padding);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    justify-self: start;
+    max-inline-size: 100%;
+    min-block-size: var(--segmented-height);
+    padding: var(--product-segmented-control-padding);
+  }
+
+  &-item {
+    cursor: pointer;
+    display: grid;
+    position: relative;
+  }
+
+  // The native radio covers its segment and stays invisible; the label beside
+  // it draws the selected, hover and focus states.
+  &-input {
+    appearance: none;
+    cursor: inherit;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+  }
+
+  &-label {
+    align-content: center;
+    border: var(--product-control-border-width) solid transparent;
+    border-radius: calc(
+      var(--segmented-radius) - var(--product-segmented-control-padding)
+    );
+    color: var(--product-segmented-control-foreground);
+    font-size: var(--segmented-font-size);
+    font-weight: var(--product-segmented-control-font-weight);
+    min-block-size: var(--product-control-min-target-size);
+    padding-inline: var(--segmented-padding-inline);
+
+    // Clicks go to the radio underneath.
+    pointer-events: none;
+    position: relative;
+    text-align: center;
+    transition-duration: var(--product-motion-duration-fast);
+    transition-property: background-color, border-color, color, transform;
+    transition-timing-function: var(--product-motion-easing-spring);
+  }
+
+  &-input:hover:not(:disabled) + &-label,
+  &.is-hovered &-input:not(:disabled) + &-label {
+    color: var(--product-segmented-control-selected-foreground);
+  }
+
+  &-input:active:not(:disabled) + &-label,
+  &.is-active &-input:not(:disabled) + &-label {
+    transform: translateY(var(--product-control-press-offset));
+  }
+
+  &-input:checked + &-label {
+    // Also read by the focus glow, so the segment keeps its shadow under it.
+    --button-shadow: var(--product-segmented-control-selected-shadow);
+
+    background: var(--product-segmented-control-selected-background);
+    border-color: var(--product-segmented-control-selected-border);
+    box-shadow: var(--button-shadow);
+    color: var(--product-segmented-control-selected-foreground);
+  }
+
+  &-item:has(:disabled) {
+    cursor: not-allowed;
+  }
+
+  &-input:disabled + &-label {
+    color: var(--product-control-disabled-foreground);
+  }
+
+  &-input:disabled:checked + &-label {
+    background: var(--product-control-disabled-background);
+    border-color: var(--product-control-disabled-border);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-label {
+    transition-property: background-color, border-color, color;
+  }
+}
+
+// Forced colors drop backgrounds, so the selected segment uses system colors.
+@media (forced-colors: active) {
+  // Opting out of forced colors keeps theme colors, so the border, shadow and
+  // focus outline are set to system colors too.
+  .segmented-input:checked + .segmented-label {
+    background: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .segmented-input:checked:focus-visible + .segmented-label,
+  .segmented.is-focused .segmented-input:checked + .segmented-label {
+    box-shadow: none;
+    outline-color: Highlight;
+  }
+
+  .segmented-input:disabled + .segmented-label {
+    color: GrayText;
+  }
+
+  .segmented-input:disabled:checked + .segmented-label {
+    background: GrayText;
+    border-color: GrayText;
+    color: Canvas;
+  }
+}

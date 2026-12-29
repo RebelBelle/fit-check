@@ -1,0 +1,88 @@
+{
+  "segmented-control": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.hover}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.strong}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.input-button.radius}"
+    },
+    "selected": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{control.track.background-hover}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$description": "A soft lift under the selected segment",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [0, 0, 0],
+              "alpha": 0.15
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    },
+    "sm": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{segmented-control.radius}"
+      }
+    },
+    "md": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{segmented-control.radius}"
+      }
+    },
+    "lg": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{segmented-control.radius}"
+      }
+    }
+  }
+}

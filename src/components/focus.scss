@@ -1,4 +1,4 @@
-// Focus for buttons, links, tabs and menu items, from the same theme settings as
+// Focus for buttons, links, tabs, segments and menu items, from the same theme settings as
 // form controls (Input.scss). A thin solid edge in the focus color sits a small
 // gap away, so it stays clear on a button of that color, and a soft glow starts
 // around it. A theme can swap both for a ring.
@@ -8,6 +8,8 @@
 .is-focused .dropdown-custom-trigger,
 .link:focus-visible,
 .link.is-focused,
+.segmented-input:focus-visible + .segmented-label,
+.segmented.is-focused .segmented-input:checked + .segmented-label,
 .tabs-panel:focus-visible,
 .tabs-tab:focus-visible,
 .dropdown-item:focus-visible {
@@ -39,6 +41,8 @@
 .is-focused .dropdown-custom-trigger,
 .link:focus-visible,
 .link.is-focused,
+.segmented-input:focus-visible + .segmented-label,
+.segmented.is-focused .segmented-input:checked + .segmented-label,
 .tabs-panel:focus-visible {
   --focus-ring-gap: calc(
     var(--product-control-focus-ring-offset) * var(--focus-ring)
