@@ -182,6 +182,7 @@
     "drawer.title.align",
     "drawer.gap",
     "drawer.body.padding",
+    "drawer.body.padding-block-start",
     "drawer.footer.background",
     "drawer.footer.background-end",
     "drawer.footer.divider-width",

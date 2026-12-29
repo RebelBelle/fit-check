@@ -204,6 +204,39 @@ const generatedFrom = (seedPath) => ({
   'fit-check': { generatedFrom: seedPath },
 });
 
+// A theme override replaces the whole default value. Merged key by key, a color
+// without alpha would keep the alpha of a transparent default.
+let overrides = [];
+const tokenAt = (tokens, path) =>
+  path.split('.').reduce((node, key) => node?.[key], tokens);
+const resolved = (tokens, value) => {
+  const whole = typeof value === 'string' && /^\{([^}]+)\}$/.exec(value);
+  return whole ? resolved(tokens, tokenAt(tokens, whole[1]).$value) : value;
+};
+
+// A header with a color of its own needs space below it, which a plain header
+// gets from its own padding.
+const spaceBelowHeader = (tokens) => {
+  for (const block of ['dialog', 'drawer']) {
+    const { header, body } = tokens[block] ?? {};
+    const path = `${block}.body.padding-block-start`;
+    if (!header || overrides.some(([name]) => name === path)) continue;
+    const colored = [header.background, header['background-end']].some(
+      (token) => resolved(tokens, token.$value).alpha !== 0,
+    );
+    if (colored) body['padding-block-start'].$value = `{${block}.body.padding}`;
+  }
+};
+
+StyleDictionary.registerPreprocessor({
+  name: 'theme/overrides',
+  preprocessor: (tokens) => {
+    for (const [path, value] of overrides) tokenAt(tokens, path).$value = value;
+    spaceBelowHeader(tokens);
+    return tokens;
+  },
+});
+
 StyleDictionary.registerPreprocessor({
   name: 'color-scales/from-seeds',
   preprocessor: (tokens) => {
@@ -327,9 +360,13 @@ StyleDictionary.registerTransformGroup({
 
 for (const theme of themes) {
   checkOverrides(theme);
+  const themeJson = readJson(`tokens/themes/${theme}.json`);
+  overrides = tokenPaths(themeJson)
+    .filter((path) => emitted.has(path))
+    .map((path) => [path, tokenAt(themeJson, path).$value]);
   const sd = new StyleDictionary({
     usesDtcg: true,
-    preprocessors: ['color-scales/from-seeds'],
+    preprocessors: ['color-scales/from-seeds', 'theme/overrides'],
     // source wins over include, so theme overrides beat the shared defaults
     include: ['tokens/shared.json', ...baseFiles],
     source: [`tokens/themes/${theme}.json`],

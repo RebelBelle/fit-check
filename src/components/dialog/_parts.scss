@@ -55,16 +55,16 @@
     max-inline-size: min(100%, var(--modal-title-max));
   }
 
-  // The header already spaces the body from the title, so the body only pads
-  // its top when there is a divider between them.
+  // A plain header already spaces the body from the title, so the body only
+  // pads its top under a divider or a colored header.
   &-body {
     flex: 1;
     min-block-size: 0;
     overflow-y: auto;
     padding: var(--modal-body-padding);
-    padding-block-start: min(
-      var(--modal-body-padding),
-      var(--modal-header-divider-width) * 1000
+    padding-block-start: max(
+      var(--modal-body-padding-start),
+      min(var(--modal-body-padding), var(--modal-header-divider-width) * 1000)
     );
   }
 

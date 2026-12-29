@@ -445,3 +445,34 @@ test('token build output is reproducible', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 }, 60_000);
+
+test('a theme color without alpha is opaque, and a colored header gets space below', () => {
+  const dir = copyTokens();
+  try {
+    const before = buildIn(dir)['tokens/build/theme-1.css'];
+    const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
+    const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
+    theme.dialog = {
+      header: {
+        background: {
+          $type: 'color',
+          $value: { colorSpace: 'oklch', components: [0.4, 0.13, 310] },
+        },
+      },
+    };
+    writeFileSync(themeFile, JSON.stringify(theme));
+    const after = buildIn(dir)['tokens/build/theme-1.css'];
+
+    for (const block of ['dialog', 'drawer']) {
+      const background = `--product-${block}-header-background`;
+      const start = `--product-${block}-body-padding-block-start`;
+      expect(after.get(background)?.value).not.toContain('/');
+      expect(before.get(start)?.value).toBe('0px');
+      expect(after.get(start)?.value).toBe(
+        after.get(`--product-${block}-body-padding`)?.value,
+      );
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
