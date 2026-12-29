@@ -19,6 +19,17 @@
     var(--modal-header-start) + var(--modal-close-drop)
   );
 
+  // The X is half the icon's width, so this lines its edge up with the side
+  // padding, where footer buttons end.
+  --modal-close-x-half: calc(var(--product-icon-size-md) / 4);
+  --modal-close-space: calc(
+    var(--modal-close-middle) - var(--modal-close-x-half)
+  );
+  --modal-close-aligned: max(
+    0%,
+    var(--modal-padding-inline) - var(--modal-close-space)
+  );
+
   &::backdrop {
     backdrop-filter: blur(var(--modal-backdrop-blur));
     background-color: var(--modal-backdrop-background);

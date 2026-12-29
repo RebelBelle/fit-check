@@ -36,7 +36,7 @@
   );
   --modal-close-inset-end: max(
     0%,
-    var(--product-drawer-close-inset-inline-end)
+    var(--product-drawer-close-inset-inline-end, var(--modal-close-aligned))
   );
 
   // The strip of page left uncovered, so the backdrop can still be clicked.

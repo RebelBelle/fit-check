@@ -145,7 +145,7 @@
         "$value": "{dialog.close.inset-block-start}"
       },
       "inset-inline-end": {
-        "$type": "dimension",
+        "$type": "keyword",
         "$value": "{dialog.close.inset-inline-end}"
       },
       "background": {

@@ -183,8 +183,9 @@
         "$description": "initial centers it on the title; a length places it inside the dialog, and negative straddles the edge"
       },
       "inset-inline-end": {
-        "$type": "dimension",
-        "$value": "{layout.gap.sm}"
+        "$type": "keyword",
+        "$value": "initial",
+        "$description": "initial lines its icon up with the side padding; a length places the button by hand"
       },
       "background": {
         "$type": "color",

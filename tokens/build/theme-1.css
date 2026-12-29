@@ -239,7 +239,7 @@
   --product-dialog-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › footer › background-end */
   --product-dialog-divider: oklch(0.8800 0.0008 260.00); /* tokens/components/dialog.json › dialog › divider → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-dialog-close-inset-block-start: initial; /* tokens/components/dialog.json › dialog › close › inset-block-start */
-  --product-dialog-close-inset-inline-end: 0.5rem; /* tokens/components/dialog.json › dialog › close › inset-inline-end → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
+  --product-dialog-close-inset-inline-end: initial; /* tokens/components/dialog.json › dialog › close › inset-inline-end */
   --product-dialog-close-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › close › background */
   --product-dialog-close-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-dialog-close-outside: 0; /* tokens/components/dialog.json › dialog › close › outside */
@@ -276,7 +276,7 @@
   --product-drawer-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › footer › background-end → tokens/components/dialog.json › dialog › footer › background-end */
   --product-drawer-divider: oklch(0.8800 0.0008 260.00); /* tokens/components/drawer.json › drawer › divider → tokens/components/dialog.json › dialog › divider → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-drawer-close-inset-block-start: initial; /* tokens/components/drawer.json › drawer › close › inset-block-start → tokens/components/dialog.json › dialog › close › inset-block-start */
-  --product-drawer-close-inset-inline-end: 0.5rem; /* tokens/components/drawer.json › drawer › close › inset-inline-end → tokens/components/dialog.json › dialog › close › inset-inline-end → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
+  --product-drawer-close-inset-inline-end: initial; /* tokens/components/drawer.json › drawer › close › inset-inline-end → tokens/components/dialog.json › dialog › close › inset-inline-end */
   --product-drawer-close-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › close › background → tokens/components/dialog.json › dialog › close › background */
   --product-drawer-close-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/drawer.json › drawer › close › foreground → tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-drawer-width-sm: 18.75rem; /* tokens/components/drawer.json › drawer › width › sm → tokens/semantic.json › container › max-width › sm */

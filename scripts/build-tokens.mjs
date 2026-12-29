@@ -236,12 +236,16 @@ const padEdgedParts = (tokens) => {
   }
 };
 
-// A close button centers on the title until a theme gives it a length, which
-// then needs the dimension type to build.
+// The close button places itself until a theme gives it a length, which then
+// needs the dimension type to build.
 const typeCloseInsets = (tokens) => {
   for (const block of ['dialog', 'drawer']) {
-    const token = tokens[block]?.close?.['inset-block-start'];
-    if (token && resolved(tokens, token.$value).unit) token.$type = 'dimension';
+    for (const side of ['inset-block-start', 'inset-inline-end']) {
+      const token = tokens[block]?.close?.[side];
+      if (token && resolved(tokens, token.$value).unit) {
+        token.$type = 'dimension';
+      }
+    }
   }
 };
 
