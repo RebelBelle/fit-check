@@ -26,6 +26,12 @@
     fill: var(--product-card-image-background-2);
   }
 
+  &-eyebrow {
+    color: var(--product-card-eyebrow-foreground);
+    font-size: var(--product-card-eyebrow-font-size);
+    margin-block-end: calc(var(--product-card-padding) * 0.25);
+  }
+
   &-title {
     color: var(--product-card-title-foreground);
     font-size: var(--product-card-title-font-size);
@@ -120,6 +126,7 @@
       min-width: 0;
     }
 
+    .card-eyebrow,
     .card-email {
       overflow: hidden;
       text-overflow: ellipsis;

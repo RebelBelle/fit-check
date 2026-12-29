@@ -403,6 +403,7 @@ Props:
 Slots:
 
 - `image` (optional; mixed; multiple) — Optional media or other leading content.
+- `eyebrow` (optional; mixed; multiple) — Optional short text or a Badge above the title.
 - `title` (optional; mixed; multiple) — Optional heading content.
 - `titleActions` (optional; component; multiple) — Optional actions aligned with the title.
 - `children` (optional; mixed; multiple) — Main card body content.
@@ -410,6 +411,7 @@ Slots:
 Behavior:
 
 - Renders optional media before the body and, in vertical cards only, optional footer actions after it.
+- Shows the eyebrow above the heading row, outside the heading element; plain text is small and muted, and a Badge keeps its own style.
 - Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
 - When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
@@ -445,7 +447,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
+Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 
 ### Checkbox
 

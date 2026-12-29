@@ -23,6 +23,18 @@ describe('Card conformance', () => {
     expect(card.hasAttribute('tabindex')).toBe(false);
   });
 
+  it('renders an eyebrow before the heading and outside it', () => {
+    const card = render(<Card eyebrow="Category" title="Project Alpha" />);
+    const eyebrow = card.querySelector('.card-eyebrow');
+    expect(eyebrow?.textContent).toBe('Category');
+    expect(eyebrow?.nextElementSibling?.querySelector('h3')?.textContent).toBe(
+      'Project Alpha',
+    );
+    expect(render(<Card title="Alpha" />).querySelector('.card-eyebrow')).toBe(
+      null,
+    );
+  });
+
   it('renders the title as an h3 by default and honors headingLevel', () => {
     expect(
       render(<Card title="Project Alpha" />).querySelector('h3')?.textContent,

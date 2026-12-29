@@ -16,6 +16,16 @@
       "$type": "dimension",
       "$value": "{container.padding}"
     },
+    "eyebrow": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.md.font-size}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.muted}"
+      }
+    },
     "title": {
       "font-size": {
         "$type": "dimension",

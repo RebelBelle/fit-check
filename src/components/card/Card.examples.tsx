@@ -2,6 +2,7 @@
 import { Copy, FilePenLine, Trash2 } from 'lucide-react';
 import { Icon } from '../icon';
 import { Avatar } from '../avatar';
+import { Badge } from '../badge';
 import cardContractData from './Card.contract.json';
 import { Card, CardImage } from './index';
 import { Dropdown, type DropdownItem } from '../dropdown';
@@ -43,6 +44,13 @@ const isHorizontal = (values: Readonly<Record<string, unknown>>) =>
 const playground: ContractPlaygroundOptions = {
   // The docs page heading is an h1, so the card title sits at h2.
   values: { headingLevel: 2 },
+  choices: {
+    eyebrow: {
+      text: 'Category',
+      badge: <Badge variant="accent">Featured</Badge>,
+      none: undefined,
+    },
+  },
   contentStates: {
     withMedia: {
       legend: 'Image',
