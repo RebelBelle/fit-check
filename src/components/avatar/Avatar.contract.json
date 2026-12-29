@@ -101,11 +101,11 @@
     {
       "id": "text-contrast",
       "label": "Text Contrast",
-      "claim": "Initials meet 4.5:1 against every background tone in every theme.",
+      "claim": "Initials meet 4.5:1 on every background except a theme's own primary color, which the token build warns about.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "test",
-        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme"
+        "ref": "src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 on every background except the brand color"
       }
     },
     {

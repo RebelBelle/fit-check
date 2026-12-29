@@ -348,6 +348,7 @@ test('a new theme file builds every variable without component changes', () => {
     expect(Object.keys(themes).sort()).toEqual([
       'tokens/build/theme-1.css',
       'tokens/build/theme-2.css',
+      'tokens/build/theme-3.css',
       'tokens/build/theme-new.css',
     ]);
     for (const file of Object.keys(themes)) {
