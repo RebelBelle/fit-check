@@ -14,6 +14,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Grid needs more than 4 columns              | No clear match: closest are Grid and Flex     | Grid contract     |
 | A menu needs one submenu level              | Dropdown, item `submenu`                      | Dropdown contract |
 | A menu needs two or more submenu levels     | No clear match: closest are Dropdown and Tabs | Dropdown contract |
+| Search needs suggestions as you type        | No clear match: closest are Input and Select  | Input contract    |
 
 ## By Intent
 
@@ -35,6 +36,8 @@ Numbers appear only where a contract or requirement already sets them.
 | Pick 1 of 2–5 short options, applied now   | Segmented Control  | `size`                                | `items`                              |
 | Pick one option from a long list           | Select             | none                                  | `label`                              |
 | Short free text                            | Input              | none                                  | `label`                              |
+| Simple search                              | Input              | none                                  | `type`, `startIcon`, `endElement`    |
+| Show a password on request                 | Input              | none                                  | `endElement`                         |
 | Multi-line free text                       | Textarea           | none                                  | `label`                              |
 | Fields submitted together                  | Form               | none                                  | `actions`                            |
 | Related content not submitted              | Card               | `orientation`                         | `title`                              |
@@ -133,6 +136,6 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
 4. Status feedback: Callout covers inline messages and Toast floating ones. A page-wide banner is still undecided.
 5. Non-modal surface: Callout covers messages. Other non-modal surfaces are still undecided.
-6. Searchable long list: no combobox. Closest are Select and Dropdown.
+6. Searchable long list, or search with suggestions: no combobox. Closest are Select and Dropdown, or Input with `type="search"` for plain search.
 7. Chips: Badge is read-only. Selectable or removable labels are still undecided.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?

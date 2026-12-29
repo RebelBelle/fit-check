@@ -978,6 +978,7 @@ Props:
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the input, label, and message size.
 - `type` (string; optional) — Sets the native input type when provided; otherwise leaves it to native input behavior.
 - `id` (string; optional) — Sets the input id; a stable id is generated when omitted.
+- `startIcon` (component instance; optional) — Decorative icon component inside the start of the field, such as a search icon from the project's icon library. It is never a button; use endElement for actions.
 - `required` (boolean; optional; default: false) — Applies native required validation and displays a required marker.
 - `disabled` (boolean; optional; default: false) — Disables the native input.
 - `className` (string; optional) — Adds a class to the form-group wrapper.
@@ -987,6 +988,7 @@ Slots:
 - `label` (required; text; multiple) — Required content rendered in the visible label associated with the input.
 - `hint` (optional; text; multiple) — Optional supporting content shown when there is no truthy error.
 - `error` (optional; text; multiple) — Optional error content; a truthy value takes precedence over hint.
+- `endElement` (optional; component; single) — One Button Icon or Icon inside the end of the field, such as Show Password or Clear Search.
 
 Behavior:
 
@@ -997,6 +999,10 @@ Behavior:
 - Uses standard native input behavior, including browser validation.
 - When disabled, the label uses the disabled text color along with the control.
 - Border color eases between rest, hover, and focus.
+- With endElement, typing keeps the field's own focus, and a Button Icon there shows its own focus inside it.
+- A disabled input also disables a button in endElement. An invalid input keeps endElement usable.
+- Browser-added reveal and clear buttons are hidden when endElement is set.
+- startIcon is decoration: it is hidden from assistive technology and cannot be focused, and clicking it puts the cursor in the input.
 
 Accessibility:
 
@@ -1010,15 +1016,21 @@ Accessibility:
 - Focus Indicator: On :focus-visible, the border takes the shared focus color and gains a soft glow; an invalid field keeps its error border, thickened. Meets `A11Y-03`; verified by manual check.
 - Boundary Contrast: The field border, error border, and focus border meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
+- End Button: A button in endElement is a plain button by default, so it never submits the form. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › keeps a button in the end element from submitting a form`.
+- Disabled End Element: A disabled input natively disables a button in endElement. Meets `A11Y-01`; verified by test `src/components/input/Input.test.tsx › Input conformance › disables the end element with the input`.
+- End Target Size: A button in endElement stays at or above the 24px minimum target at every size. Meets `A11Y-07`; verified by manual check.
+- Decorative Start Icon: startIcon is hidden from assistive technology and takes no focus; the visible label names the field. Meets `A11Y-14`; verified by test `src/components/input/Input.test.tsx › Input conformance › keeps the start icon decorative and unfocusable`.
 
 Composition:
 
-- Wraps a native input in the shared form-group pattern; it does not compose another React component.
+- Wraps a native input in the shared form-group pattern. startIcon renders through Icon; endElement takes a Button Icon or Icon.
 
 Rules:
 
 - The props list is selected. label is required; hint and error accept ReactNode content.
 - Most standard native input attributes are forwarded. Input controls size, id, className, required, aria-invalid, and aria-describedby: size sets component sizing, id is supplied or generated, className applies to the wrapper, and required and error determine the native and ARIA values.
+- For Show Password, keep the label fixed and set aria-pressed, so screen readers announce on or off; swap the input type between password and text. Do not pass text or more than one control to endElement.
+- startIcon takes an icon component, not an element, so a button cannot be passed. The label must say what the field is for without the icon.
 
 States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
 
@@ -1026,10 +1038,12 @@ Layout:
 
 - Places the label, full-width input, and optional message in a vertical form-group grid.
 - The selected size sets the label and message font sizes and the input text size, padding, and minimum height.
+- endElement sits inside the end of the field, which reserves a square the field's height so text never runs under it. A Button Icon there uses button.icon.size, shrunk to fit the field and never below the minimum target.
+- startIcon sits inside the start of the field, which reserves a square the field's height for it. It mirrors to the right in right-to-left text.
 
-Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus-glow-blur`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus-glow-blur`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`, `button.icon.size`, `control.min-target-size`
 
 ### Link
 

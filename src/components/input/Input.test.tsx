@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { Search } from 'lucide-react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import { ButtonIcon } from '../button';
 import { Input, type InputProps } from './Input';
 
 // Input conforms to its contract and to A11Y-02, A11Y-08, A11Y-09, BEH-02.
@@ -59,6 +61,47 @@ describe('Input conformance', () => {
 
   it('renders a native input element', () => {
     expect(render({ label: 'Email' }).input.tagName).toBe('INPUT');
+  });
+
+  it('keeps a button in the end element from submitting a form', () => {
+    const { input } = render({
+      label: 'Password',
+      endElement: (
+        <ButtonIcon label="Show Password">
+          <svg />
+        </ButtonIcon>
+      ),
+    });
+    const button = input.parentElement!.querySelector('button')!;
+    expect(button.type).toBe('button');
+  });
+
+  it('disables the end element with the input', () => {
+    const { input } = render({
+      label: 'Password',
+      disabled: true,
+      endElement: (
+        <ButtonIcon label="Show Password">
+          <svg />
+        </ButtonIcon>
+      ),
+    });
+    const button = input.parentElement!.querySelector('button')!;
+    expect(button.matches(':disabled')).toBe(true);
+  });
+
+  it('keeps the start icon decorative and unfocusable', () => {
+    const { input } = render({ label: 'Search', startIcon: Search });
+    const icon = input.parentElement!.querySelector('svg')!;
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.getAttribute('focusable')).toBe('false');
+    expect(input.parentElement!.querySelector('button, [tabindex]')).toBeNull();
+  });
+
+  it('takes a start icon component, never an element', () => {
+    // @ts-expect-error A button is an element, not an icon component.
+    const props: InputProps = { label: 'Search', startIcon: <ButtonIcon /> };
+    expect(props.label).toBe('Search');
   });
 
   it('uses the native disabled attribute', () => {

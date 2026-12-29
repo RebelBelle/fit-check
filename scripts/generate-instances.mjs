@@ -19,6 +19,7 @@ const excluded = {
 
 // Props JSON instances leave out, with why; the component's default applies.
 const excludedProps = {
+  Input: { startIcon: 'A component function, which JSON cannot hold.' },
   Spinner: { icon: 'A component function, which JSON cannot hold.' },
 };
 

@@ -2,6 +2,7 @@
   --form-label-font-size: var(--product-control-md-font-size);
   --form-message-font-size: var(--product-control-sm-font-size);
   --form-control-height: var(--product-control-md-height);
+  --form-field-height: var(--product-form-field-md-height);
   --input-font-size: var(--product-control-md-font-size);
   --input-padding-inline: var(--product-control-md-padding-inline);
 
@@ -13,6 +14,7 @@
     --form-label-font-size: var(--product-control-sm-font-size);
     --form-message-font-size: var(--product-control-sm-font-size);
     --form-control-height: var(--product-control-sm-height);
+    --form-field-height: var(--product-form-field-sm-height);
     --input-font-size: var(--product-control-sm-font-size);
     --input-padding-inline: var(--product-control-sm-padding-inline);
   }
@@ -21,6 +23,7 @@
     --form-label-font-size: var(--product-control-lg-font-size);
     --form-message-font-size: var(--product-control-md-font-size);
     --form-control-height: var(--product-control-lg-height);
+    --form-field-height: var(--product-form-field-lg-height);
     --input-font-size: var(--product-control-lg-font-size);
     --input-padding-inline: var(--product-control-lg-padding-inline);
   }
@@ -55,7 +58,12 @@ fieldset.form-group {
 
   // A disabled field's label or legend uses disabled text too, matching
   // Checkbox, Radio, and Switch labels.
-  .form-group:has(> .form-input:disabled, > .form-select-wrap > :disabled) > &,
+  .form-group:has(
+      > .form-input-wrap > .form-input:disabled,
+      > .form-input:disabled,
+      > .form-select-wrap > :disabled
+    )
+    > &,
   fieldset.form-group:disabled > & {
     color: var(--product-control-disabled-foreground);
   }
@@ -115,7 +123,8 @@ fieldset.form-group {
 
   &:hover,
   &.is-hovered,
-  .is-hovered & {
+  .is-hovered &,
+  :where(.form-input-wrap:hover) & {
     --input-border: var(--product-control-border-hover);
   }
 
@@ -151,6 +160,91 @@ fieldset.form-group {
 
     // The border is already red at rest, so focus also thickens it.
     --focus-edge: 1;
+  }
+}
+
+// A start icon or end element sits over the field. The field keeps its own
+// border and focus, and reserves a square so text never runs under either.
+.form-input-wrap {
+  display: grid;
+  min-inline-size: 0;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  > .form-input:has(~ .form-input-start) {
+    padding-inline-start: var(--form-field-height);
+  }
+
+  > .form-input:has(~ .form-input-end) {
+    padding-inline-end: var(--form-field-height);
+
+    // Browsers add their own reveal and clear buttons; ours replace them. A
+    // browser drops a whole rule over one unknown pseudo-element, so the two
+    // engines can't share one.
+    &::-ms-reveal,
+    &::-ms-clear {
+      display: none;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+}
+
+// Decoration only: a click goes through to the input.
+.form-input-start {
+  block-size: var(--form-field-height);
+  color: var(--product-control-placeholder);
+  display: grid;
+  inline-size: var(--form-field-height);
+  place-items: center;
+  place-self: center start;
+  pointer-events: none;
+
+  .form-input:disabled ~ & {
+    color: var(--product-control-disabled-foreground);
+  }
+}
+
+.form-input-end {
+  // Fits inside the field at every size, never below the minimum target.
+  --input-end-inset: calc(
+    var(--product-form-field-border-width) + var(--product-control-focus-width)
+  );
+  --input-end-room: calc(var(--form-field-height) - var(--input-end-inset) * 2);
+  --input-end-size: max(
+    var(--product-control-min-target-size),
+    min(var(--product-button-icon-size), var(--input-end-room))
+  );
+
+  block-size: var(--input-end-size);
+  border: 0;
+  color: var(--product-control-foreground);
+  display: grid;
+  inline-size: var(--input-end-size);
+  margin: 0;
+  margin-inline-end: calc(
+    (var(--form-field-height) - var(--input-end-size)) / 2
+  );
+  min-inline-size: 0;
+  padding: 0;
+  place-items: center;
+  place-self: center end;
+
+  .button.button-icon {
+    --button-icon-size: var(--input-end-size);
+  }
+
+  // A plain icon is decoration, so a click on it reaches the input.
+  &:has(> .icon) {
+    pointer-events: none;
+  }
+
+  &:disabled {
+    color: var(--product-control-disabled-foreground);
   }
 }
 
