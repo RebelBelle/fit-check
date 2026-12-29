@@ -89,12 +89,16 @@
   },
   "control": {
     "input-button": {
-      "$description": "Shared by buttons, text fields and segmented controls only, so one value changes all three",
+      "$description": "Shared by buttons, text fields and segmented controls only, so one value changes them together. Font weight skips text fields",
       "border-width": {
         "$type": "dimension",
         "$value": "{control.border-width}"
       },
       "radius": { "$type": "dimension", "$value": "{control.radius}" },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-weight.strong}"
+      },
       "sm": {
         "height": { "$type": "dimension", "$value": "{control.sm.height}" }
       },
