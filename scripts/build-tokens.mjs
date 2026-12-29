@@ -332,6 +332,28 @@ const vividChroma = 0.08;
 // Text sits on these, so they look the same in both tones
 const fillTokens = /^(action\.primary|button\.(primary|danger)|avatar)\./;
 const scrimTokens = /(backdrop|close-outside)/;
+// Shadows stay dark: black, at twice their light strength
+const shadowBoost = 2;
+// The higher a surface sits, the lighter it is, by this much lightness a level
+const raiseStep = 0.04;
+// Surfaces that are always raised
+const raisedTokens = [
+  'card.background',
+  'dialog.background',
+  'drawer.background',
+];
+// These are raised only in a theme that gives them a shadow on a plain surface.
+// They sit on a raised surface themselves, so they go two levels up.
+const raisedByShadow = {
+  'button.secondary.background': 'button.shadow',
+  'segmented-control.selected.background': 'segmented-control.selected.shadow',
+};
+// Raised parts that share a variable with flat ones, so only they are changed
+const raisedParts = {
+  '.toast': { 'callout.background': 1 },
+  '.dropdown-menu': { 'surface.default': 1, 'surface.hover': 2 },
+  '.combobox-popup': { 'surface.default': 1, 'surface.hover': 2 },
+};
 // Shadows barely show on dark, so these also get a hairline edge
 const edgedTokens = /^(card|dialog|drawer|toast)\.shadow$/;
 
@@ -357,13 +379,29 @@ const atLightness = ([, chroma, hue], lightness) => {
   return [lightness, high, hue];
 };
 
-// The dark values of every color that changes, keyed by token path
+const toCss = ([lightness, chroma, hue]) =>
+  `oklch(${lightness.toFixed(4)} ${chroma.toFixed(4)} ${hue.toFixed(2)})`;
+
+const shadowColor = /oklch\([^)/]*\/ ([\d.]+)\)/g;
+const hasShadow = (value) =>
+  [...value.matchAll(shadowColor)].some(([, alpha]) => Number(alpha) > 0);
+const darkShadow = (value) =>
+  value.replace(
+    shadowColor,
+    (_, alpha) =>
+      `oklch(0% 0 0 / ${Number(Math.min(1, alpha * shadowBoost).toFixed(2))})`,
+  );
+
+// The dark values that differ from light, keyed by token path
 const darkColors = (tokens, seed) => {
   const colors = new Map(
     tokens
       .filter((token) => (token.$type ?? token.type) === 'color')
       .map((token) => [token.path.join('.'), parseColor(token.$value)])
       .filter(([, parsed]) => parsed),
+  );
+  const values = new Map(
+    tokens.map((token) => [token.path.join('.'), token.$value]),
   );
   const surface = colors.get('surface.default').color;
   const darkSurface = scaleStep(seed, scaleSteps[darkSurfaceStep]);
@@ -396,21 +434,34 @@ const darkColors = (tokens, seed) => {
       continue;
     if (alpha !== undefined) continue;
     const next = path === 'surface.default' ? darkSurface : relight(color);
-    if (next !== color) {
-      const [lightness, chroma, hue] = next;
-      dark.set(
-        path,
-        `oklch(${lightness.toFixed(4)} ${chroma.toFixed(4)} ${hue.toFixed(2)})`,
-      );
+    if (next !== color) dark.set(path, toCss(next));
+  }
+
+  const raised = (level) =>
+    toCss(atLightness(darkSurface, darkSurface[0] + level * raiseStep));
+  for (const path of raisedTokens) dark.set(path, raised(1));
+  for (const [path, shadow] of Object.entries(raisedByShadow)) {
+    const plain = colors.get(path)?.color[0] >= surface[0];
+    if (plain && hasShadow(values.get(shadow))) dark.set(path, raised(2));
+  }
+  const parts = Object.entries(raisedParts).map(([part, levels]) => [
+    part,
+    Object.entries(levels).map(([path, level]) => [path, raised(level)]),
+  ]);
+
+  for (const token of tokens) {
+    if ((token.$type ?? token.type) !== 'shadow') continue;
+    if (hasShadow(token.$value)) {
+      dark.set(token.path.join('.'), darkShadow(token.$value));
     }
   }
   for (const token of tokens) {
     const path = token.path.join('.');
     if (!edgedTokens.test(path)) continue;
     const edge = dark.get('border.default');
-    dark.set(path, `0 0 0 1px ${edge}, ${token.$value}`);
+    dark.set(path, `0 0 0 1px ${edge}, ${darkShadow(token.$value)}`);
   }
-  return dark;
+  return { dark, parts };
 };
 
 // Dark applies to anything marked data-tone='dark', and to every instance of a
@@ -426,11 +477,22 @@ const darkSelectors = (scope, tokens) => {
     }
     return tone === 'dark';
   });
-  return [
-    `${scope}[data-tone='dark']`,
-    `${scope} [data-tone='dark']`,
-    ...dark.map((component) => `${scope} .${component}`),
-  ].join(',\n');
+  return {
+    scope: [
+      `${scope}[data-tone='dark']`,
+      `${scope} [data-tone='dark']`,
+      ...dark.map((component) => `${scope} .${component}`),
+    ],
+    // A part is dark inside a dark area, when marked itself (as portaled menus
+    // are), or when its component's theme tone is dark.
+    part: (part) => [
+      `${scope}[data-tone='dark'] ${part}`,
+      `${scope} [data-tone='dark'] ${part}`,
+      `${scope}[data-tone='dark']${part}`,
+      `${scope} ${part}[data-tone='dark']`,
+      ...(dark.includes(part.slice(1)) ? [`${scope} ${part}`] : []),
+    ],
+  };
 };
 
 // Each variable carries its source chain, so a person can search the exact
@@ -474,11 +536,21 @@ StyleDictionary.registerFormat({
         `  --${token.name}: ${token.$value ?? token.value}; /* ${sourceChain(token)} */`,
     );
     const seed = byPath.get('color.neutral.seed').original.$value.components;
-    const darkLines = [...darkColors(dictionary.allTokens, seed)].map(
-      ([path, value]) => `  --product-${path.replaceAll('.', '-')}: ${value};`,
-    );
+    const { dark, parts } = darkColors(dictionary.allTokens, seed);
     const selectors = darkSelectors(options.selector, dictionary.allTokens);
-    return `${await fileHeader({ file })}${options.selector} {\n${lines.join('\n')}\n}\n\n${selectors} {\n${darkLines.join('\n')}\n}\n`;
+    const rule = (list, values) => {
+      const declarations = values.map(
+        ([path, value]) =>
+          `  --product-${path.replaceAll('.', '-')}: ${value};`,
+      );
+      return `${list.join(',\n')} {\n${declarations.join('\n')}\n}\n`;
+    };
+    const blocks = [
+      `${options.selector} {\n${lines.join('\n')}\n}\n`,
+      rule(selectors.scope, [...dark]),
+      ...parts.map(([part, values]) => rule(selectors.part(part), values)),
+    ];
+    return `${await fileHeader({ file })}${blocks.join('\n')}`;
   },
 });
 

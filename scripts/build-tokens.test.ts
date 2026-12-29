@@ -516,3 +516,25 @@ test('every theme keeps text readable in the dark tone', () => {
     }
   }
 });
+
+// Higher surfaces are lighter and shadows stay dark, at twice the strength.
+test('raised surfaces are lighter and shadows stronger in the dark tone', () => {
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [light, dark] = read(file).split("[data-tone='dark'],");
+    const value = (css: string, name: string) =>
+      new RegExp(`--product-${name}: ([^;]+);`).exec(css)![1];
+    const lightness = (name: string) =>
+      Number(/oklch\(([\d.]+)/.exec(value(dark, name))![1]);
+    const strongest = (css: string) =>
+      Math.max(
+        ...[...value(css, 'elevation-lg').matchAll(/\/ ([\d.]+)\)/g)].map(
+          ([, alpha]) => Number(alpha),
+        ),
+      );
+
+    expect(lightness('card-background'), file).toBeGreaterThan(
+      lightness('surface-default'),
+    );
+    expect(strongest(dark), file).toBeCloseTo(strongest(light) * 2);
+  }
+});

@@ -394,7 +394,7 @@
   --product-callout-success-accent: oklch(0.7100 0.1500 150.00);
   --product-callout-warning-accent: oklch(0.6600 0.1481 65.00);
   --product-callout-error-accent: oklch(0.6800 0.2083 27.00);
-  --product-card-background: oklch(0.2600 0.0071 341.60);
+  --product-card-background: oklch(0.3000 0.0071 341.60);
   --product-card-eyebrow-foreground: oklch(0.8286 0.1105 352.50);
   --product-card-title-foreground: oklch(0.7975 0.0130 339.70);
   --product-card-image-background-1: oklch(0.7280 0.1955 352.90);
@@ -409,13 +409,13 @@
   --product-chip-selected-border: oklch(0.7280 0.1955 352.90);
   --product-dialog-foreground: oklch(0.7975 0.0130 339.70);
   --product-dialog-border: oklch(0.3800 0.0059 341.60);
-  --product-dialog-background: oklch(0.2600 0.0071 341.60);
+  --product-dialog-background: oklch(0.3000 0.0071 341.60);
   --product-dialog-header-foreground: oklch(0.7975 0.0130 339.70);
   --product-dialog-divider: oklch(0.3800 0.0059 341.60);
   --product-dialog-close-foreground: oklch(0.7600 0.0136 341.60);
   --product-dialog-close-outside-foreground: oklch(0.2600 0.0071 341.60);
   --product-drawer-border: oklch(0.3800 0.0059 341.60);
-  --product-drawer-background: oklch(0.2600 0.0071 341.60);
+  --product-drawer-background: oklch(0.3000 0.0071 341.60);
   --product-drawer-foreground: oklch(0.7975 0.0130 339.70);
   --product-drawer-header-foreground: oklch(0.7975 0.0130 339.70);
   --product-drawer-divider: oklch(0.3800 0.0059 341.60);
@@ -432,7 +432,7 @@
   --product-segmented-control-background: oklch(0.2900 0.0015 341.60);
   --product-segmented-control-foreground: oklch(0.7600 0.0136 341.60);
   --product-segmented-control-hover-foreground: oklch(0.7975 0.0130 339.70);
-  --product-segmented-control-selected-background: oklch(0.2600 0.0071 341.60);
+  --product-segmented-control-selected-background: oklch(0.3400 0.0071 341.60);
   --product-segmented-control-selected-foreground: oklch(0.7975 0.0130 339.70);
   --product-segmented-control-selected-border: oklch(0.6800 0.0158 341.60);
   --product-status-indicator-foreground: oklch(0.7975 0.0130 339.70);
@@ -440,8 +440,34 @@
   --product-status-indicator-success-dot: oklch(0.7100 0.1500 150.00);
   --product-status-indicator-warning-dot: oklch(0.6600 0.1481 65.00);
   --product-status-indicator-error-dot: oklch(0.6800 0.2083 27.00);
-  --product-card-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 10px 0px oklch(0.2600 0.0071 341.60 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0071 341.60 / 0.08);
-  --product-dialog-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.1), 0px 20px 50px 0px oklch(0% 0 0 / 0.14), 0px 50px 100px 0px oklch(0% 0 0 / 0.12);
-  --product-drawer-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.1), 0px 20px 50px 0px oklch(0% 0 0 / 0.14), 0px 50px 100px 0px oklch(0% 0 0 / 0.12);
-  --product-toast-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.1), 0px 20px 50px 0px oklch(0% 0 0 / 0.14), 0px 50px 100px 0px oklch(0% 0 0 / 0.12);
+  --product-elevation-md: 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-elevation-lg: 0px 4px 12px 0px oklch(0% 0 0 / 0.2), 0px 20px 50px 0px oklch(0% 0 0 / 0.28), 0px 50px 100px 0px oklch(0% 0 0 / 0.24);
+  --product-card-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-dialog-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.2), 0px 20px 50px 0px oklch(0% 0 0 / 0.28), 0px 50px 100px 0px oklch(0% 0 0 / 0.24);
+  --product-drawer-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.2), 0px 20px 50px 0px oklch(0% 0 0 / 0.28), 0px 50px 100px 0px oklch(0% 0 0 / 0.24);
+  --product-segmented-control-selected-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.3);
+  --product-toast-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.2), 0px 20px 50px 0px oklch(0% 0 0 / 0.28), 0px 50px 100px 0px oklch(0% 0 0 / 0.24);
+}
+
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].toast,
+.product-theme-scope[data-product-theme='theme-4'] .toast[data-tone='dark'] {
+  --product-callout-background: oklch(0.3000 0.0071 341.60);
+}
+
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'] .dropdown-menu[data-tone='dark'] {
+  --product-surface-default: oklch(0.3000 0.0071 341.60);
+  --product-surface-hover: oklch(0.3400 0.0071 341.60);
+}
+
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'] .combobox-popup[data-tone='dark'] {
+  --product-surface-default: oklch(0.3000 0.0071 341.60);
+  --product-surface-hover: oklch(0.3400 0.0071 341.60);
 }
