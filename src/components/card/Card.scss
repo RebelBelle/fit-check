@@ -26,6 +26,19 @@
     fill: var(--product-card-image-background-2);
   }
 
+  &-eyebrow {
+    color: var(--product-card-eyebrow-foreground);
+    font-size: var(--product-card-eyebrow-font-size);
+    margin-block-end: calc(var(--product-card-padding) * 0.25);
+
+    // Text styling stays off a Badge, which keeps its own.
+    &:not(:has(> .badge)) {
+      font-weight: var(--product-card-eyebrow-font-weight);
+      letter-spacing: var(--product-card-eyebrow-letter-spacing);
+      text-transform: var(--product-card-eyebrow-text-transform);
+    }
+  }
+
   &-title {
     color: var(--product-card-title-foreground);
     font-size: var(--product-card-title-font-size);
@@ -40,6 +53,34 @@
     &-actions-only {
       justify-content: flex-end;
     }
+  }
+
+  &-heading-has-eyebrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    > .card-eyebrow,
+    > .card-title {
+      grid-column: 1;
+    }
+  }
+
+  // Title actions center on the first line: the title, or the eyebrow. The
+  // zero height keeps a tall button from adding space, and the margin matches
+  // the one under that line.
+  &-vertical &-title ~ &-heading-actions,
+  &-vertical &-heading-has-eyebrow > &-heading-actions {
+    align-items: center;
+    block-size: 0;
+    display: flex;
+    margin-block-end: calc(var(--product-card-padding) * 0.5);
+  }
+
+  &-vertical &-heading-has-eyebrow > &-heading-actions {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1;
+    margin-block-end: calc(var(--product-card-padding) * 0.25);
   }
 
   &-body,
@@ -120,6 +161,7 @@
       min-width: 0;
     }
 
+    .card-eyebrow,
     .card-email {
       overflow: hidden;
       text-overflow: ellipsis;

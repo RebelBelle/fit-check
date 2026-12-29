@@ -5,6 +5,8 @@ import './Card.scss';
 type CardBaseProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Heading level of the title, to fit the page outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Short text or a Badge above the title. */
+  eyebrow?: ReactNode;
   image?: ReactNode;
   title?: ReactNode;
   titleActions?: ReactNode;
@@ -127,6 +129,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       image,
       orientation = 'vertical',
       headingLevel = 3,
+      eyebrow,
       title,
       titleActions,
       onCancel,
@@ -152,9 +155,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         {...props}>
         {image}
         <div className="card-body">
-          {(title || titleActions) && (
+          {(eyebrow || title || titleActions) && (
             <div
-              className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}`}>
+              className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}${eyebrow ? ' card-heading-has-eyebrow' : ''}`}>
+              {eyebrow && <div className="card-eyebrow">{eyebrow}</div>}
               {title && <Heading className="card-title">{title}</Heading>}
               {titleActions && (
                 <div className="card-heading-actions">{titleActions}</div>

@@ -137,8 +137,9 @@ test('token sources use DTCG 2025.10 names and value shapes', () => {
     fontWeight: (value) =>
       typeof value === 'number' && value >= 1 && value <= 1000,
     number: (value) => typeof value === 'number',
-    // Not a DTCG type: it has none for CSS keywords such as alignment.
-    keyword: (value) => ['start', 'center', 'end'].includes(value as string),
+    // Not a DTCG type: it has none for CSS keywords such as alignment or text case.
+    keyword: (value) =>
+      ['start', 'center', 'end', 'none', 'uppercase'].includes(value as string),
     cubicBezier: (value) =>
       Array.isArray(value) &&
       value.length === 4 &&

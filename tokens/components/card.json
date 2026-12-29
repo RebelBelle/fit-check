@@ -16,6 +16,29 @@
       "$type": "dimension",
       "$value": "{container.padding}"
     },
+    "eyebrow": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.md.font-size}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.muted}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-weight.regular}"
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" }
+      },
+      "text-transform": {
+        "$type": "keyword",
+        "$value": "none",
+        "$description": "none or uppercase"
+      }
+    },
     "title": {
       "font-size": {
         "$type": "dimension",

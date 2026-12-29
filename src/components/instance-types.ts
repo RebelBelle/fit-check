@@ -107,6 +107,7 @@ export type CardInstance = {
   };
   slots: {
     image?: InstanceContent;
+    eyebrow?: InstanceContent;
     title?: InstanceContent;
     titleActions?: ComponentInstance | ComponentInstance[];
     children?: InstanceContent;
