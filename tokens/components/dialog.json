@@ -8,6 +8,11 @@
       "$type": "dimension",
       "$value": "{container.padding}"
     },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{dialog.padding}",
+      "$description": "Side padding of the header, body and footer"
+    },
     "gap": {
       "$type": "dimension",
       "$value": "{layout.gap.sm}"

@@ -24,6 +24,15 @@
       "$type": "dimension",
       "$value": "{control.min-target-size}"
     },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
+    "text-transform": {
+      "$type": "keyword",
+      "$value": "none",
+      "$description": "none or uppercase"
+    },
     "neutral": {
       "background": {
         "$type": "color",
@@ -38,6 +47,14 @@
       "foreground": {
         "$type": "color",
         "$value": "{action.accent-ink}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
       }
     },
     "outline": {

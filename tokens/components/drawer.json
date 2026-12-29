@@ -1,5 +1,9 @@
 {
   "drawer": {
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{dialog.padding-inline}"
+    },
     "viewport-margin": {
       "$type": "dimension",
       "$value": "{dialog.viewport-margin}"
