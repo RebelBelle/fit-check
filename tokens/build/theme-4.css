@@ -312,7 +312,7 @@
   --product-link-hover-underline: 1; /* tokens/components/link.json › link › hover-underline → tokens/components/link.json › link › underline */
   --product-segmented-control-background: oklch(0.9700 0.0015 341.60); /* tokens/components/segmented-control.json › segmented-control › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-4.json › color › neutral › seed */
   --product-segmented-control-foreground: oklch(0.5000 0.0136 341.60); /* tokens/components/segmented-control.json › segmented-control › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-4.json › color › neutral › seed */
-  --product-segmented-control-font-weight: 600; /* tokens/components/segmented-control.json › segmented-control › font-weight → tokens/semantic.json › typography › font-weight › strong */
+  --product-segmented-control-font-weight: 400; /* tokens/components/segmented-control.json › segmented-control › font-weight → tokens/semantic.json › typography › font-weight › regular */
   --product-segmented-control-padding: 0.25rem; /* tokens/components/segmented-control.json › segmented-control › padding */
   --product-segmented-control-radius: 0px; /* tokens/components/segmented-control.json › segmented-control › radius → tokens/themes/theme-4.json › control › input-button › radius */
   --product-segmented-control-hover-foreground: oklch(0.4625 0.0130 339.70); /* tokens/components/segmented-control.json › segmented-control › hover › foreground → tokens/components/segmented-control.json › segmented-control › selected › foreground → tokens/themes/theme-4.json › text › default */

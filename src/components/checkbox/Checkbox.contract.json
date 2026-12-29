@@ -251,6 +251,7 @@
     "control.md.font-size",
     "control.lg.font-size",
     "form.label.foreground",
+    "typography.font-weight.regular",
     "form.hint.foreground",
     "form.error.foreground",
     "control.gap",

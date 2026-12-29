@@ -10,7 +10,7 @@
     },
     "font-weight": {
       "$type": "fontWeight",
-      "$value": "{typography.font-weight.strong}"
+      "$value": "{typography.font-weight.regular}"
     },
     "padding": {
       "$type": "dimension",
