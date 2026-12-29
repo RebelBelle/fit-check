@@ -8,6 +8,7 @@ import calloutContractData from './callout/Callout.contract.json';
 import cardContractData from './card/Card.contract.json';
 import checkboxContractData from './checkbox/Checkbox.contract.json';
 import checkboxGroupContractData from './checkbox-group/CheckboxGroup.contract.json';
+import comboboxContractData from './combobox/Combobox.contract.json';
 import dialogContractData from './dialog/Dialog.contract.json';
 import drawerContractData from './drawer/Drawer.contract.json';
 import dropdownContractData from './dropdown/Dropdown.contract.json';
@@ -41,6 +42,7 @@ export const instanceContracts = {
   card: validateComponentContract(cardContractData),
   checkbox: validateComponentContract(checkboxContractData),
   checkboxGroup: validateComponentContract(checkboxGroupContractData),
+  combobox: validateComponentContract(comboboxContractData),
   dialog: validateComponentContract(dialogContractData),
   drawer: validateComponentContract(drawerContractData),
   dropdown: validateComponentContract(dropdownContractData),

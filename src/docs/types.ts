@@ -55,6 +55,7 @@ export const componentGroups: readonly {
     titles: [
       'Checkbox',
       'Checkbox Group',
+      'Combobox',
       'Form',
       'Input',
       'Radio Group',
