@@ -484,6 +484,10 @@
     }
   },
   "segmented-control": {
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.strong}"
+    },
     "background": {
       "$type": "color",
       "$value": "{control.border}"

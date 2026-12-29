@@ -10,7 +10,7 @@
     },
     "font-weight": {
       "$type": "fontWeight",
-      "$value": "{control.input-button.font-weight}"
+      "$value": "{typography.font-weight.regular}"
     },
     "padding": {
       "$type": "dimension",

@@ -37,6 +37,7 @@ Avoid marketing-heavy layouts. The documentation should prioritize fast navigati
 - Keep Fit-Check's documentation identity fixed; selected product themes affect only themed examples.
 - Make accessible behavior part of the component contract and examples.
 - Keep the system independent of any one design tool.
+- Semi-bold is for emphasis with a purpose; everything else uses the body weight.
 
 ## Evidence on Hand
 

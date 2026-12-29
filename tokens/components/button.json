@@ -111,7 +111,7 @@
     },
     "font-weight": {
       "$type": "fontWeight",
-      "$value": "{control.input-button.font-weight}"
+      "$value": "{typography.font-weight.strong}"
     },
     "icon": {
       "size": { "$type": "dimension", "$value": "{button.md.height}" }

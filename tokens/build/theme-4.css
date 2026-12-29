@@ -41,7 +41,6 @@
   --product-motion-easing-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1); /* tokens/semantic.json › motion › easing › overshoot */
   --product-control-input-button-border-width: 1px; /* tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-4.json › border-width › control */
   --product-control-input-button-radius: 0px; /* tokens/themes/theme-4.json › control › input-button › radius */
-  --product-control-input-button-font-weight: 400; /* tokens/themes/theme-4.json › control › input-button › font-weight */
   --product-control-input-button-sm-height: 2rem; /* tokens/semantic.json › control › input-button › sm › height → tokens/semantic.json › control › sm › height → generated size › control › sm from tokens/themes/theme-4.json › space › unit */
   --product-control-input-button-md-height: 2.5rem; /* tokens/semantic.json › control › input-button › md › height → tokens/semantic.json › control › md › height → generated size › control › md from tokens/themes/theme-4.json › space › unit */
   --product-control-input-button-lg-height: 3rem; /* tokens/semantic.json › control › input-button › lg › height → tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-4.json › space › unit */
@@ -156,7 +155,7 @@
   --product-button-accent-ink: oklch(0.4200 0.1680 352.90); /* tokens/components/button.json › button › accent-ink → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-4.json › color › brand › seed */
   --product-button-radius: 0px; /* tokens/components/button.json › button › radius → tokens/themes/theme-4.json › control › input-button › radius */
   --product-button-border-width: 1px; /* tokens/components/button.json › button › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-4.json › border-width › control */
-  --product-button-font-weight: 400; /* tokens/components/button.json › button › font-weight → tokens/themes/theme-4.json › control › input-button › font-weight */
+  --product-button-font-weight: 400; /* tokens/themes/theme-4.json › button › font-weight */
   --product-button-icon-size: 2.5rem; /* tokens/components/button.json › button › icon › size → tokens/components/button.json › button › md › height → tokens/semantic.json › control › input-button › md › height → tokens/semantic.json › control › md › height → generated size › control › md from tokens/themes/theme-4.json › space › unit */
   --product-button-sm-height: 2rem; /* tokens/components/button.json › button › sm › height → tokens/semantic.json › control › input-button › sm › height → tokens/semantic.json › control › sm › height → generated size › control › sm from tokens/themes/theme-4.json › space › unit */
   --product-button-sm-font-size: 0.75rem; /* tokens/components/button.json › button › sm › font-size → tokens/semantic.json › control › sm › font-size → generated font-size › xs from tokens/themes/theme-4.json › font-size › base */
@@ -313,7 +312,7 @@
   --product-link-hover-underline: 1; /* tokens/components/link.json › link › hover-underline → tokens/components/link.json › link › underline */
   --product-segmented-control-background: oklch(0.9700 0.0015 341.60); /* tokens/components/segmented-control.json › segmented-control › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-4.json › color › neutral › seed */
   --product-segmented-control-foreground: oklch(0.5000 0.0136 341.60); /* tokens/components/segmented-control.json › segmented-control › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-4.json › color › neutral › seed */
-  --product-segmented-control-font-weight: 400; /* tokens/components/segmented-control.json › segmented-control › font-weight → tokens/themes/theme-4.json › control › input-button › font-weight */
+  --product-segmented-control-font-weight: 400; /* tokens/components/segmented-control.json › segmented-control › font-weight → tokens/semantic.json › typography › font-weight › regular */
   --product-segmented-control-padding: 0.25rem; /* tokens/components/segmented-control.json › segmented-control › padding */
   --product-segmented-control-radius: 0px; /* tokens/components/segmented-control.json › segmented-control › radius → tokens/themes/theme-4.json › control › input-button › radius */
   --product-segmented-control-hover-foreground: oklch(0.4625 0.0130 339.70); /* tokens/components/segmented-control.json › segmented-control › hover › foreground → tokens/components/segmented-control.json › segmented-control › selected › foreground → tokens/themes/theme-4.json › text › default */

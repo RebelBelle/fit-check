@@ -166,10 +166,6 @@
           "value": 0,
           "unit": "px"
         }
-      },
-      "font-weight": {
-        "$type": "fontWeight",
-        "$value": 400
       }
     },
     "focus-glow-width": {
@@ -290,6 +286,10 @@
     }
   },
   "button": {
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
     "outline": {
       "foreground": {
         "$type": "color",
