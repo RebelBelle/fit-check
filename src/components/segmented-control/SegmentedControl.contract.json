@@ -191,7 +191,7 @@
     {
       "id": "selected-contrast",
       "label": "Selected Contrast",
-      "claim": "The selected segment's border, in the primary action color as on a checked radio, meets 3:1 against the track in the default themes.",
+      "claim": "Only the selected segment has a box, a gray border with a soft shadow, so selection does not depend on color. The border meets 3:1 against the segment and the track in the default themes.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"

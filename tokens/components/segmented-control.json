@@ -34,28 +34,28 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{action.primary.background}"
+        "$value": "{control.track.background-hover}"
       },
       "shadow": {
         "$type": "shadow",
-        "$description": "No shadow by default",
+        "$description": "A soft lift under the selected segment",
         "$value": [
           {
             "color": {
               "colorSpace": "oklch",
               "components": [0, 0, 0],
-              "alpha": 0
+              "alpha": 0.15
             },
             "offsetX": {
               "value": 0,
               "unit": "px"
             },
             "offsetY": {
-              "value": 0,
+              "value": 1,
               "unit": "px"
             },
             "blur": {
-              "value": 0,
+              "value": 3,
               "unit": "px"
             },
             "spread": {

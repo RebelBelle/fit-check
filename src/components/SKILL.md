@@ -1216,7 +1216,7 @@ Accessibility:
 - Disabled State: Disabled uses the native disabled attribute on the fieldset or the option. Meets `A11Y-01`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › uses native disabled on the fieldset and on an option`.
 - Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › marks the fieldset invalid and links an error in a polite live region`.
 - Focus Indicator: On :focus-visible, the segment takes the shared focus color with a solid edge and a soft glow. Meets `A11Y-03`; verified by manual check.
-- Selected Contrast: The selected segment's border, in the primary action color as on a checked radio, meets 3:1 against the track in the default themes. Meets `A11Y-05`; verified by manual check.
+- Selected Contrast: Only the selected segment has a box, a gray border with a soft shadow, so selection does not depend on color. The border meets 3:1 against the segment and the track in the default themes. Meets `A11Y-05`; verified by manual check.
 - Target Size: Each segment is at least 24px tall at every size. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Under prefers-reduced-motion: reduce, a pressed segment moves without animating. Meets `A11Y-13`; verified by manual check.
 - Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
