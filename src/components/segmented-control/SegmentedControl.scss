@@ -104,6 +104,12 @@
     color: var(--product-segmented-control-selected-foreground);
   }
 
+  // A disabled control drops the theme's track color; one disabled option
+  // leaves it as it is.
+  &:disabled &-track {
+    background: var(--product-control-disabled-background);
+  }
+
   &-item:has(:disabled) {
     cursor: not-allowed;
   }

@@ -52,7 +52,7 @@ fieldset.form-group {
   // and the control's native required state is what assistive tech announces.
   &[data-required]::after,
   > [data-required]::after {
-    color: var(--product-form-error-foreground);
+    color: var(--form-marker-color, var(--product-form-error-foreground));
     content: ' *' / '';
   }
 
@@ -64,7 +64,11 @@ fieldset.form-group {
       > .form-select-wrap > :disabled
     )
     > &,
-  fieldset.form-group:disabled > & {
+  fieldset.form-group:disabled > &,
+  &:has(input:disabled) {
+    // The required marker greys with its label.
+    --form-marker-color: var(--product-control-disabled-foreground);
+
     color: var(--product-control-disabled-foreground);
   }
 }
@@ -236,6 +240,10 @@ fieldset.form-group {
 
   .button.button-icon {
     --button-icon-size: var(--input-end-size);
+  }
+
+  .button.button-ghost:not(:hover, .is-hovered, :disabled) {
+    color: var(--product-form-field-end-element-foreground);
   }
 
   // A plain icon is decoration, so a click on it reaches the input.

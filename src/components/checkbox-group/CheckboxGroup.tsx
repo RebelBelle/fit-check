@@ -2,6 +2,7 @@ import { createContext, useId, useState, type ReactNode } from 'react';
 import type { CheckboxSize } from '../checkbox';
 import '../input/Input.scss';
 import '../checkbox/Checkbox.scss';
+import '../checkbox-group/Chips.scss';
 
 type CheckboxGroupContextValue = {
   name: string;
@@ -28,6 +29,8 @@ export interface CheckboxGroupProps {
   required?: boolean;
   size?: CheckboxSize;
   orientation?: 'vertical' | 'horizontal';
+  /** `chip` draws the options as pills in a wrapping row. */
+  appearance?: 'default' | 'chip';
   hint?: ReactNode;
   error?: ReactNode;
   id?: string;
@@ -45,6 +48,7 @@ export function CheckboxGroup({
   required = false,
   size = 'md',
   orientation = 'vertical',
+  appearance = 'default',
   hint,
   error,
   id,
@@ -91,7 +95,13 @@ export function CheckboxGroup({
         {legend}
       </legend>
       <CheckboxGroupContext value={groupContext}>
-        <div className="form-check-options" data-orientation={orientation}>
+        <div
+          className={
+            appearance === 'chip'
+              ? 'form-check-options form-chips'
+              : 'form-check-options'
+          }
+          data-orientation={orientation}>
           {children}
         </div>
       </CheckboxGroupContext>

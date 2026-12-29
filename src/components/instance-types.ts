@@ -136,6 +136,7 @@ export type CheckboxGroupInstance = {
     required?: boolean;
     size?: 'sm' | 'md' | 'lg';
     orientation?: 'vertical' | 'horizontal';
+    appearance?: 'default' | 'chip';
     id?: string;
     className?: string;
   };
@@ -278,6 +279,7 @@ export type RadioGroupInstance = {
     required?: boolean;
     size?: 'sm' | 'md' | 'lg';
     orientation?: 'vertical' | 'horizontal';
+    appearance?: 'default' | 'chip';
     id?: string;
     className?: string;
   };

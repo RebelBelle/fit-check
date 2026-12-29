@@ -404,6 +404,7 @@ describe('framework-independent instance core', () => {
       required: false,
       size: 'md',
       orientation: 'vertical',
+      appearance: 'default',
     });
     expect(markup).toContain('<legend class="form-label">Notifications');
     expect(markup).toContain('name="notifications"');

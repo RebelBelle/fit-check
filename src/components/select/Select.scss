@@ -12,6 +12,9 @@
 
   &:disabled {
     cursor: not-allowed;
+
+    // Chrome also fades a disabled select, which left it paler than other fields.
+    opacity: 1;
   }
 }
 

@@ -3,7 +3,9 @@
   "name": "Checkbox Group",
   "purpose": "Collects independent checkbox choices under one accessible group label.",
   "useInstead": [
-    "Use a radio group when the user must choose only one option."
+    "Use a radio group when the user must choose only one option.",
+    "Use Segmented Control for one choice from a few short options in a single row.",
+    "Use Badge for a read-only label."
   ],
   "variants": [
     {
@@ -15,6 +17,11 @@
       "prop": "orientation",
       "values": ["vertical", "horizontal"],
       "default": "vertical"
+    },
+    {
+      "prop": "appearance",
+      "values": ["default", "chip"],
+      "default": "default"
     }
   ],
   "slots": [
@@ -174,6 +181,15 @@
       "default": "vertical"
     },
     {
+      "name": "appearance",
+      "description": "`chip` draws the options as pills in a wrapping row.",
+      "required": false,
+      "type": {
+        "enum": ["default", "chip"]
+      },
+      "default": "default"
+    },
+    {
       "name": "id",
       "description": "Sets the fieldset id; generated when omitted.",
       "required": false,
@@ -204,11 +220,13 @@
     "Displays error instead of hint when both are provided; associates the message with the fieldset and announces it politely.",
     "Uses native checkbox inputs and form behavior.",
     "When required, shows a decorative asterisk beside the legend, hidden from assistive technology.",
-    "When disabled, the legend and every option label use the disabled text color."
+    "When disabled, the legend and every option label use the disabled text color.",
+    "With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color, or a thicker border when a theme sets chip.selected.mark-size to 0."
   ],
   "layout": [
     "Uses a fieldset and legend to group the choices.",
-    "Vertical orientation stacks choices; horizontal orientation wraps them in a row."
+    "Vertical orientation stacks choices; horizontal orientation wraps them in a row.",
+    "Chips always wrap in a row, so orientation does not apply to them."
   ],
   "a11y": [
     {
@@ -311,7 +329,26 @@
     "control.lg.font-size",
     "form.label.foreground",
     "form.hint.foreground",
-    "form.error.foreground"
+    "form.error.foreground",
+    "chip.radius",
+    "chip.background",
+    "chip.foreground",
+    "chip.border",
+    "chip.selected.background",
+    "chip.selected.foreground",
+    "chip.selected.border",
+    "control.gap",
+    "control.border-width",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "control.border-hover",
+    "control.press-offset",
+    "control.disabled.background",
+    "control.disabled.border",
+    "control.disabled.foreground",
+    "control.border-invalid",
+    "selection.indicator-width",
+    "chip.selected.mark-size"
   ],
   "composition": [
     "Compose CheckboxGroup with Checkbox items for independently selectable options."

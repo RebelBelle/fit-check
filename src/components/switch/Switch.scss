@@ -124,19 +124,19 @@
     transform: translateX(calc(var(--switch-travel) - var(--switch-stretch)));
   }
 
-  // Disabled inverts the off look (pale track, gray thumb) so it never reads
-  // as an enabled switch that is off.
+  // Disabled stays light in both positions: a filled track means on, a pale
+  // one off, and neither reads as an enabled switch.
   &-input:disabled + &-track {
     background: var(--product-control-disabled-background);
     cursor: not-allowed;
   }
 
   &-input:disabled + &-track &-thumb {
-    background: var(--product-control-disabled-foreground);
+    background: var(--product-control-disabled-border);
   }
 
   &-input:checked:disabled + &-track {
-    background: var(--product-control-disabled-foreground);
+    background: var(--product-control-disabled-border);
   }
 
   &-input:checked:disabled + &-track &-thumb {

@@ -72,4 +72,14 @@ describe('Checkbox Group conformance', () => {
     expect(fieldset.disabled).toBe(true);
     expect(inputs.every((input) => input.matches(':disabled'))).toBe(true);
   });
+
+  it('keeps native checkbox inputs and their labels as chips', () => {
+    const { fieldset, inputs } = group({ appearance: 'chip' });
+    expect(fieldset.querySelector('.form-chips')).not.toBeNull();
+    expect(inputs.map((input) => input.type)).toEqual(['checkbox', 'checkbox']);
+    expect(inputs.map((input) => input.labels?.[0]?.textContent)).toEqual([
+      'Email',
+      'SMS',
+    ]);
+  });
 });

@@ -1,0 +1,42 @@
+{
+  "chip": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{control.background}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{control.foreground}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{control.border}"
+    },
+    "selected": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.accent-ink}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{action.primary.background}"
+      },
+      "mark-size": {
+        "$description": "Width of the checkmark on a selected chip; 0 removes it and thickens the selected border instead",
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}
