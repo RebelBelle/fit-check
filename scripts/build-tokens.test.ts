@@ -3,6 +3,7 @@ import {
   cpSync,
   globSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -345,11 +346,11 @@ test('a new theme file builds every variable without component changes', () => {
     const names = (file: string) => [...themes[file].keys()].sort();
     const reference = names('tokens/build/theme-1.css');
 
-    expect(Object.keys(themes).sort()).toEqual([
-      'tokens/build/theme-1.css',
-      'tokens/build/theme-2.css',
-      'tokens/build/theme-new.css',
-    ]);
+    expect(Object.keys(themes).sort()).toEqual(
+      readdirSync(resolve(dir, 'tokens/themes'))
+        .map((file) => `tokens/build/${file.replace('.json', '.css')}`)
+        .sort(),
+    );
     for (const file of Object.keys(themes)) {
       expect(names(file), file).toEqual(reference);
     }
