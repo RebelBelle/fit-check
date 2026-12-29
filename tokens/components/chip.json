@@ -16,6 +16,10 @@
       "$type": "color",
       "$value": "{control.border}"
     },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{control.border-hover}"
+    },
     "selected": {
       "background": {
         "$type": "color",

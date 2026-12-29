@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "name": "Drawer",
+  "purpose": "Holds a task, details or custom content in a modal panel that slides in from an edge of the screen.",
+  "useInstead": [
+    "Use Dialog for a short, focused task or a confirmation in the middle of the screen.",
+    "Use Card for related content that stays on the page."
+  ],
+  "variants": [
+    {
+      "prop": "side",
+      "values": ["start", "end", "bottom"],
+      "default": "end"
+    },
+    {
+      "prop": "size",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "description": "Visible heading that names the drawer; give a label instead when omitted.",
+      "contentType": "text"
+    },
+    {
+      "name": "children",
+      "description": "Any body content: text, fields, or a full custom layout.",
+      "contentType": "mixed"
+    },
+    {
+      "name": "footer",
+      "description": "Optional footer content, commonly actions.",
+      "contentType": "mixed"
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [
+    {
+      "name": "open",
+      "description": "Controls whether the drawer is open.",
+      "required": true,
+      "type": "boolean"
+    },
+    {
+      "name": "side",
+      "description": "Edge the panel slides from; start and end follow the reading direction.",
+      "required": false,
+      "type": {
+        "enum": ["start", "end", "bottom"]
+      },
+      "default": "end"
+    },
+    {
+      "name": "size",
+      "description": "Width of a start or end panel. A bottom panel is always full width.",
+      "required": false,
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md"
+    },
+    {
+      "name": "flush",
+      "description": "Removes the body padding, for content that brings its own layout.",
+      "required": false,
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "label",
+      "description": "Accessible name of a drawer with no visible title.",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "states": ["closed", "open"],
+  "behaviour": [
+    "Uses the native modal dialog state controlled by open; opening calls showModal and closing calls the native close method.",
+    "Calls onClose when the drawer closes, including Escape, the Close Drawer button and a pointer click outside the panel; the parent controls open state in response.",
+    "A dialog opened from inside the drawer closes on its own, without closing the drawer.",
+    "The body scrolls while the header and footer stay in place.",
+    "The panel slides in from its side while the backdrop fades in, and back out faster. With reduced motion preferred, both only fade. Browsers without @starting-style open and close instantly."
+  ],
+  "layout": [
+    "A start or end panel fills the height and leaves a strip of the page uncovered. A bottom panel is full width and as tall as its content, up to the same strip.",
+    "Has a header with the Close Drawer button, a scrollable body, and a footer only when one is given; the page behind cannot scroll."
+  ],
+  "a11y": [
+    {
+      "id": "native-dialog",
+      "label": "Native Dialog",
+      "claim": "Uses the native modal dialog element, labelled by its visible heading.",
+      "meets": ["A11Y-01", "A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/drawer/Drawer.test.tsx \u203a Drawer conformance \u203a uses a native dialog labelled by its visible heading"
+      }
+    },
+    {
+      "id": "untitled-name",
+      "label": "Name Without a Title",
+      "claim": "Without a title, the label prop names the drawer.",
+      "meets": ["A11Y-02"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/drawer/Drawer.test.tsx \u203a Drawer conformance \u203a takes its name from label when it has no title"
+      }
+    },
+    {
+      "id": "heading-level",
+      "label": "Heading Level",
+      "claim": "Renders the title as a fixed h2, as A11Y-15 allows for modal dialogs, which open their own outline.",
+      "meets": ["A11Y-15"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/drawer/Drawer.test.tsx \u203a Drawer conformance \u203a renders the title as a level-two heading"
+      }
+    },
+    {
+      "id": "close-button",
+      "label": "Close Button",
+      "claim": "The close control is a native button named Close Drawer, with a decorative icon.",
+      "meets": ["A11Y-02", "A11Y-14"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/drawer/Drawer.test.tsx \u203a Drawer conformance \u203a names the close button Close Drawer and keeps its icon decorative"
+      }
+    },
+    {
+      "id": "close-callback",
+      "label": "Close Callback",
+      "claim": "Closing the drawer, by any route, calls onClose.",
+      "meets": ["A11Y-10"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/drawer/Drawer.test.tsx \u203a Drawer conformance \u203a calls onClose when the close button closes the drawer"
+      }
+    },
+    {
+      "id": "native-modal",
+      "label": "Native Modal Behavior",
+      "claim": "The native modal moves focus inside when it opens, keeps it there, closes on Escape, and returns focus to the element that opened it.",
+      "meets": ["A11Y-10"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced Motion",
+      "claim": "Under prefers-reduced-motion: reduce, the drawer fades without sliding.",
+      "meets": ["A11Y-13"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": [
+    "A11Y-01",
+    "A11Y-02",
+    "A11Y-10",
+    "A11Y-13",
+    "A11Y-14",
+    "A11Y-15",
+    "BEH-04",
+    "BEH-05"
+  ],
+  "tokens": [
+    "drawer.backdrop.blur",
+    "drawer.backdrop.background",
+    "drawer.backdrop.opacity",
+    "drawer.header.background",
+    "drawer.header.background-end",
+    "drawer.header.divider-width",
+    "drawer.divider",
+    "drawer.header.padding",
+    "drawer.header.foreground",
+    "drawer.title.font-size",
+    "drawer.title.font-weight",
+    "drawer.title.align",
+    "drawer.gap",
+    "drawer.body.padding",
+    "drawer.footer.background",
+    "drawer.footer.background-end",
+    "drawer.footer.divider-width",
+    "drawer.footer.align",
+    "drawer.footer.padding",
+    "drawer.footer.button-grow",
+    "button.icon.size",
+    "control.min-target-size",
+    "drawer.close.inset-block-start",
+    "drawer.close.inset-inline-end",
+    "drawer.viewport-margin",
+    "drawer.background",
+    "drawer.border",
+    "drawer.shadow",
+    "drawer.foreground",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "motion.duration.medium",
+    "drawer.radius",
+    "drawer.border-width",
+    "drawer.width.sm",
+    "drawer.width.md",
+    "drawer.width.lg",
+    "drawer.close.background",
+    "drawer.close.foreground"
+  ],
+  "composition": [
+    "Provides its own close control and accepts any content in the body and footer.",
+    "The close control renders a decorative medium Icon.",
+    "Shares its title, body and footer with Dialog, and its theme settings start from that component's."
+  ],
+  "rules": [
+    "The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.",
+    "Give either title or label, never neither. The JSON schema does not encode this.",
+    "Set flush when the content brings its own padding, such as a custom layout; do not override the body padding with CSS."
+  ]
+}

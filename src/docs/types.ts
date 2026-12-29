@@ -69,6 +69,7 @@ export const componentGroups: readonly {
     titles: [
       'Callout',
       'Dialog',
+      'Drawer',
       'Spinner',
       'Status Indicator',
       'Toast',

@@ -334,6 +334,7 @@
     "chip.background",
     "chip.foreground",
     "chip.border",
+    "chip.border-hover",
     "chip.selected.background",
     "chip.selected.foreground",
     "chip.selected.border",

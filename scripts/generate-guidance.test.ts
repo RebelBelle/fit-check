@@ -202,7 +202,7 @@ test('contract claims describe the component without naming others', async () =>
 
 test('contracts that need an accessible name require their label or legend', async () => {
   // These take their name from other content: text, a person's name, or a heading.
-  const namedByContent = ['Avatar', 'Button', 'Dialog', 'Link'];
+  const namedByContent = ['Avatar', 'Button', 'Dialog', 'Drawer', 'Link'];
 
   for (const { source, contract } of await loadContracts()) {
     if (!contract.requirements?.includes('A11Y-02')) continue;

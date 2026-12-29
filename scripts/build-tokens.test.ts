@@ -227,13 +227,17 @@ test('token tiers reference only the tier below and themes share one shape', () 
       }
     }
   }
+  // A component built from another one's parts inherits its settings
+  const builtFrom: Record<string, string> = { drawer: 'dialog' };
   for (const file of componentFiles) {
     for (const [path, value] of readTokens(file)) {
+      const component = path.split('.')[0];
       for (const reference of referencesIn(value)) {
-        const ownComponent =
-          reference.split('.')[0] === path.split('.')[0] &&
+        const owner = reference.split('.')[0];
+        const allowed =
+          (owner === component || owner === builtFrom[component]) &&
           componentPaths.has(reference);
-        if (!semantic.has(reference) && !ownComponent) {
+        if (!semantic.has(reference) && !allowed) {
           problems.push(
             `${file} › ${path} references ${reference}, which is not a semantic token`,
           );

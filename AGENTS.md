@@ -30,7 +30,7 @@
 ## Tokens
 
 - Tokens are authored as DTCG JSON in three tiers: foundation (`tokens/themes/*.json`, `tokens/shared.json`), semantic (`tokens/semantic.json`), component (`tokens/components/*.json`).
-- Each tier references only the tier below it; a component token may also reference its own component's tokens (`button.sm.radius` → `button.radius`). A component token never references a foundation token directly.
+- Each tier references only the tier below it; a component token may also reference its own component's tokens (`button.sm.radius` → `button.radius`). A component token never references a foundation token directly. A component built from another's parts may reference that component’s tokens (Drawer → Dialog), so one theme setting reaches both.
 - `tokens/shared.json` holds only theme-independent values reused by several semantic tokens. A single-use value lives directly in the semantic token that uses it; never add a semantic token that only renames one foundation token.
 - Theme files hold foundation values, plus optional overrides of semantic or component tokens at the same path. All themes define the same foundation keys. Override at the highest level that does the job.
 - Themes are discovered by filename, and the filename stem is the theme ID. Never hard-code theme names.

@@ -1,0 +1,90 @@
+// Backdrop, header, title, body and footer shared by Dialog and Drawer. They
+// read --modal-* variables, which each component sets from its own tokens. The
+// open backdrop's opacity and the title weight stay with the component, since
+// lint wants a token there.
+@mixin parts {
+  &::backdrop {
+    backdrop-filter: blur(var(--modal-backdrop-blur));
+    background-color: var(--modal-backdrop-background);
+    opacity: 0;
+    transition:
+      display var(--product-motion-duration-fast) allow-discrete,
+      opacity var(--product-motion-duration-fast)
+        var(--product-motion-easing-spring),
+      overlay var(--product-motion-duration-fast) allow-discrete;
+  }
+
+  &[open]::backdrop {
+    transition-duration: var(--product-motion-duration-medium);
+  }
+
+  // The same colors at both ends read as solid.
+  &-header {
+    background: linear-gradient(
+        135deg,
+        var(--modal-header-background),
+        var(--modal-header-background-end)
+      )
+      border-box;
+    border-block-end: var(--modal-header-divider-width) solid
+      var(--modal-divider);
+    display: grid;
+    padding: var(--modal-header-padding);
+  }
+
+  &-title {
+    color: var(--modal-header-foreground);
+    font-size: var(--modal-title-font-size);
+    justify-self: var(--modal-title-align);
+    margin: 0;
+    text-align: var(--modal-title-align);
+  }
+
+  // Equal room on both sides of the close button keeps a centered title
+  // centered.
+  &-header:has(&-close) &-title {
+    --modal-close-edge: calc(
+      var(--modal-close-size) + var(--modal-close-inset-end)
+    );
+    --modal-close-past: calc(
+      var(--modal-close-edge) - var(--modal-header-padding)
+    );
+    --modal-close-room: calc(var(--modal-close-past) + var(--modal-gap));
+    --modal-title-max: calc(100% - 2 * var(--modal-close-room));
+
+    max-inline-size: min(100%, var(--modal-title-max));
+  }
+
+  // The header already spaces the body from the title, so the body only pads
+  // its top when there is a divider between them.
+  &-body {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    padding: var(--modal-body-padding);
+    padding-block-start: min(
+      var(--modal-body-padding),
+      var(--modal-header-divider-width) * 1000
+    );
+  }
+
+  &-footer {
+    background: linear-gradient(
+        135deg,
+        var(--modal-footer-background),
+        var(--modal-footer-background-end)
+      )
+      border-box;
+    border-block-start: var(--modal-footer-divider-width) solid
+      var(--modal-divider);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--modal-gap);
+    justify-content: var(--modal-footer-align);
+    padding: var(--modal-footer-padding);
+
+    > * {
+      flex-grow: var(--modal-footer-button-grow);
+    }
+  }
+}
