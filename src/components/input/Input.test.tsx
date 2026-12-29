@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act } from 'react';
+import { Search } from 'lucide-react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ButtonIcon } from '../button';
@@ -87,6 +88,20 @@ describe('Input conformance', () => {
     });
     const button = input.parentElement!.querySelector('button')!;
     expect(button.matches(':disabled')).toBe(true);
+  });
+
+  it('keeps the start icon decorative and unfocusable', () => {
+    const { input } = render({ label: 'Search', startIcon: Search });
+    const icon = input.parentElement!.querySelector('svg')!;
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.getAttribute('focusable')).toBe('false');
+    expect(input.parentElement!.querySelector('button, [tabindex]')).toBeNull();
+  });
+
+  it('takes a start icon component, never an element', () => {
+    // @ts-expect-error A button is an element, not an icon component.
+    const props: InputProps = { label: 'Search', startIcon: <ButtonIcon /> };
+    expect(props.label).toBe('Search');
   });
 
   it('uses the native disabled attribute', () => {

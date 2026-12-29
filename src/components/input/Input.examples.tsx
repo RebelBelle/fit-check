@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import { useState, type MouseEvent } from 'react';
-import { Eye, EyeOff, X } from 'lucide-react';
+import { Eye, EyeOff, Search, X } from 'lucide-react';
 import { ButtonIcon } from '../button';
 import { Icon } from '../icon';
 import { Input } from './index';
@@ -56,6 +56,7 @@ function createPlayground({
       };
     },
     choices: {
+      startIcon: { None: undefined, Search },
       endElement: {
         None: undefined,
         'Show Password': showPassword,

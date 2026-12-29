@@ -163,8 +163,8 @@ fieldset.form-group {
   }
 }
 
-// An end element sits over the field's end. The field keeps its own border and
-// focus, and reserves a square so text never runs under the element.
+// A start icon or end element sits over the field. The field keeps its own
+// border and focus, and reserves a square so text never runs under either.
 .form-input-wrap {
   display: grid;
   min-inline-size: 0;
@@ -173,7 +173,11 @@ fieldset.form-group {
     grid-area: 1 / 1;
   }
 
-  > .form-input:has(+ .form-input-end) {
+  > .form-input:has(~ .form-input-start) {
+    padding-inline-start: var(--form-field-height);
+  }
+
+  > .form-input:has(~ .form-input-end) {
     padding-inline-end: var(--form-field-height);
 
     // Browsers add their own reveal and clear buttons; ours replace them. A
@@ -187,6 +191,21 @@ fieldset.form-group {
     &::-webkit-search-cancel-button {
       display: none;
     }
+  }
+}
+
+// Decoration only: a click goes through to the input.
+.form-input-start {
+  block-size: var(--form-field-height);
+  color: var(--product-control-placeholder);
+  display: grid;
+  inline-size: var(--form-field-height);
+  place-items: center;
+  place-self: center start;
+  pointer-events: none;
+
+  .form-input:disabled ~ & {
+    color: var(--product-control-disabled-foreground);
   }
 }
 

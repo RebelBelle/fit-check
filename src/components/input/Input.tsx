@@ -4,6 +4,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
+import { Icon, type IconSource } from '../icon';
 import './Input.scss';
 
 export type InputSize = 'sm' | 'md' | 'lg';
@@ -16,6 +17,8 @@ export interface InputProps extends Omit<
   size?: InputSize;
   hint?: ReactNode;
   error?: ReactNode;
+  /** Decorative icon inside the start of the field. Never a button. */
+  startIcon?: IconSource;
   /** One Button Icon or Icon shown inside the end of the field. */
   endElement?: ReactNode;
 }
@@ -27,6 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       size = 'md',
       hint,
       error,
+      startIcon,
       endElement,
       id,
       required,
@@ -50,7 +54,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           htmlFor={inputId}>
           {label}
         </label>
-        {/* Always wrapped, so adding an end element never remounts the input. */}
+        {/* Always wrapped, so adding an element never remounts the input. */}
         <div className="form-input-wrap">
           <input
             {...props}
@@ -62,6 +66,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={error ? true : undefined}
             aria-describedby={message ? messageId : undefined}
           />
+          {startIcon && (
+            <span className="form-input-start">
+              <Icon icon={startIcon} />
+            </span>
+          )}
           {endElement ? (
             // A fieldset, so disabling the field also disables its button.
             <fieldset className="form-input-end" disabled={props.disabled}>
