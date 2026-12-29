@@ -2,6 +2,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import { ButtonIcon } from '../button';
 import { Input, type InputProps } from './Input';
 
 // Input conforms to its contract and to A11Y-02, A11Y-08, A11Y-09, BEH-02.
@@ -59,6 +60,33 @@ describe('Input conformance', () => {
 
   it('renders a native input element', () => {
     expect(render({ label: 'Email' }).input.tagName).toBe('INPUT');
+  });
+
+  it('keeps a button in the end element from submitting a form', () => {
+    const { input } = render({
+      label: 'Password',
+      endElement: (
+        <ButtonIcon label="Show Password">
+          <svg />
+        </ButtonIcon>
+      ),
+    });
+    const button = input.parentElement!.querySelector('button')!;
+    expect(button.type).toBe('button');
+  });
+
+  it('disables the end element with the input', () => {
+    const { input } = render({
+      label: 'Password',
+      disabled: true,
+      endElement: (
+        <ButtonIcon label="Show Password">
+          <svg />
+        </ButtonIcon>
+      ),
+    });
+    const button = input.parentElement!.querySelector('button')!;
+    expect(button.matches(':disabled')).toBe(true);
   });
 
   it('uses the native disabled attribute', () => {

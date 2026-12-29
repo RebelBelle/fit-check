@@ -177,6 +177,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Pick 1 of 2–5 short options, applied now   | Segmented Control  | `size`                                | `items`                              |
 | Pick one option from a long list           | Select             | none                                  | `label`                              |
 | Short free text                            | Input              | none                                  | `label`                              |
+| Show a password, or clear a search         | Input              | none                                  | `label`, `endElement`                |
 | Multi-line free text                       | Textarea           | none                                  | `label`                              |
 | Fields submitted together                  | Form               | none                                  | `actions`                            |
 | Related content not submitted              | Card               | `orientation`                         | `title`                              |

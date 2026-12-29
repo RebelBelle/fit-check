@@ -69,9 +69,11 @@
   --focus-gap: var(--product-control-focus-ring-offset);
 }
 
-// Inside a tab list or menu an outer glow would be clipped, so it turns inward.
+// Inside a tab list or menu an outer glow would be clipped, and inside a field
+// it would cross the field's border, so it turns inward.
 .tabs-tab:focus-visible,
-.dropdown-item:focus-visible {
+.dropdown-item:focus-visible,
+.form-input-end .button:focus-visible {
   box-shadow: inset 0 0 var(--product-control-focus-glow-blur)
     calc(var(--product-control-focus-glow-width) + var(--focus-line))
     var(--focus-glow);

@@ -254,7 +254,12 @@ export type InputInstance = {
     disabled?: boolean;
     className?: string;
   };
-  slots: { label: string; hint?: string; error?: string };
+  slots: {
+    label: string;
+    hint?: string;
+    error?: string;
+    endElement?: ComponentInstance;
+  };
 };
 
 export type LinkInstance = {
