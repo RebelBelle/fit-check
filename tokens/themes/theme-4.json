@@ -309,6 +309,15 @@
         "$type": "color",
         "$value": "{surface.default}"
       }
+    },
+    "lg": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      }
     }
   },
   "link": {
@@ -340,6 +349,25 @@
           "colorSpace": "oklch",
           "components": [0.5335, 0.0834, 76.8]
         }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.7136, 0.0964, 77.8],
+          "alpha": 0.55
+        }
+      }
+    },
+    "text-transform": {
+      "$type": "keyword",
+      "$value": "uppercase"
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.15,
+        "unit": "rem"
       }
     }
   },
@@ -362,6 +390,22 @@
       "text-transform": {
         "$type": "keyword",
         "$value": "uppercase"
+      }
+    }
+  },
+  "dialog": {
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
       }
     }
   }

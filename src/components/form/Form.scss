@@ -13,7 +13,9 @@
   &-title {
     color: var(--product-form-title-foreground);
     font-size: var(--product-form-title-font-size);
+    letter-spacing: var(--product-typography-title-letter-spacing);
     margin: 0;
+    text-transform: var(--product-typography-title-text-transform);
   }
 
   &-description {

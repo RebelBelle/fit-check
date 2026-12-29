@@ -297,7 +297,16 @@
       "strong": { "$type": "fontWeight", "$value": 600 }
     },
     "title": {
-      "font-size": { "$type": "dimension", "$value": "{font-size.lg}" }
+      "font-size": { "$type": "dimension", "$value": "{font-size.lg}" },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" }
+      },
+      "text-transform": {
+        "$type": "keyword",
+        "$value": "none",
+        "$description": "none or uppercase"
+      }
     }
   }
 }

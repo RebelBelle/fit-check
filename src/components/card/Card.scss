@@ -42,7 +42,9 @@
   &-title {
     color: var(--product-card-title-foreground);
     font-size: var(--product-card-title-font-size);
+    letter-spacing: var(--product-typography-title-letter-spacing);
     margin: 0 0 calc(var(--product-card-padding) * 0.5);
+    text-transform: var(--product-typography-title-text-transform);
   }
 
   &-heading {

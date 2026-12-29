@@ -121,6 +121,10 @@
         "$type": "dimension",
         "$value": "{control.input-button.sm.height}"
       },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.sm.font-size}"
+      },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     },
     "md": {
@@ -128,12 +132,20 @@
         "$type": "dimension",
         "$value": "{control.input-button.md.height}"
       },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.md.font-size}"
+      },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     },
     "lg": {
       "height": {
         "$type": "dimension",
         "$value": "{control.input-button.lg.height}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{control.lg.font-size}"
       },
       "radius": { "$type": "dimension", "$value": "{button.radius}" }
     }

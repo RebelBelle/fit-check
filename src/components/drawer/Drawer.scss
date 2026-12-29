@@ -10,6 +10,7 @@
   --modal-header-divider-width: var(--product-drawer-header-divider-width);
   --modal-divider: var(--product-drawer-divider);
   --modal-header-padding: var(--product-drawer-header-padding);
+  --modal-padding-inline: var(--product-drawer-padding-inline);
   --modal-header-end: var(--product-drawer-header-padding-block-end);
   --modal-header-foreground: var(--product-drawer-header-foreground);
   --modal-title-font-size: var(--product-drawer-title-font-size);
@@ -31,11 +32,11 @@
   // A panel that touches the screen edge keeps the close button inside it.
   --modal-close-inset-top: max(
     0%,
-    var(--product-drawer-close-inset-block-start)
+    var(--product-drawer-close-inset-block-start, var(--modal-close-centered))
   );
   --modal-close-inset-end: max(
     0%,
-    var(--product-drawer-close-inset-inline-end)
+    var(--product-drawer-close-inset-inline-end, var(--modal-close-aligned))
   );
 
   // The strip of page left uncovered, so the backdrop can still be clicked.

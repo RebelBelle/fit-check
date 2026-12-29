@@ -209,7 +209,8 @@
     "drawer.width.md",
     "drawer.width.lg",
     "drawer.close.background",
-    "drawer.close.foreground"
+    "drawer.close.foreground",
+    "drawer.padding-inline"
   ],
   "composition": [
     "Provides its own close control and accepts any content in the body and footer.",

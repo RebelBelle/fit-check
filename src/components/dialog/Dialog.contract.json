@@ -222,7 +222,11 @@
     "motion.duration.fast",
     "motion.duration.medium",
     "motion.easing.spring",
-    "motion.easing.overshoot"
+    "motion.easing.overshoot",
+    "dialog.padding-inline",
+    "typography.title.letter-spacing",
+    "typography.title.text-transform",
+    "icon-size.md"
   ],
   "composition": [
     "Provides its own close or cancel control and accepts caller-supplied footer content for additional actions.",

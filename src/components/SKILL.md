@@ -131,7 +131,7 @@ Layout:
 
 Requirements: `A11Y-04`, `A11Y-17` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `badge.border-width`
+Tokens: `badge.foreground`, `badge.radius`, `badge.font-size`, `badge.padding-inline`, `badge.min-height`, `badge.neutral.background`, `badge.accent.background`, `badge.accent.foreground`, `badge.outline.border`, `badge.border-width`, `badge.letter-spacing`, `badge.text-transform`, `badge.accent.border`
 
 ### Breadcrumb
 
@@ -265,7 +265,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `control.sm.font-size`, `control.sm.padding-inline`, `control.md.font-size`, `control.md.padding-inline`, `control.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`, `button.shadow`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `button.primary.background`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.sm.font-size`, `control.sm.padding-inline`, `button.md.font-size`, `control.md.padding-inline`, `button.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`, `button.shadow`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Button Icon
 
@@ -330,7 +330,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.icon.size`, `control.min-target-size`, `button.md.radius`, `button.lg.radius`, `button.shadow`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.icon.size`, `control.min-target-size`, `button.md.radius`, `button.lg.radius`, `button.shadow`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Callout
 
@@ -447,7 +447,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
+Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`, `typography.title.letter-spacing`, `typography.title.text-transform`
 
 ### Checkbox
 
@@ -757,7 +757,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.padding-block-end`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.padding-block-start`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.icon.size`, `control.min-target-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.padding-block-end`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.padding-block-start`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.icon.size`, `control.min-target-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `dialog.padding-inline`, `typography.title.letter-spacing`, `typography.title.text-transform`, `icon-size.md`
 
 ### Drawer
 
@@ -823,7 +823,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `drawer.backdrop.blur`, `drawer.backdrop.background`, `drawer.backdrop.opacity`, `drawer.header.background`, `drawer.header.background-end`, `drawer.header.divider-width`, `drawer.divider`, `drawer.header.padding`, `drawer.header.padding-block-end`, `drawer.header.foreground`, `drawer.title.font-size`, `drawer.title.font-weight`, `drawer.title.align`, `drawer.gap`, `drawer.body.padding`, `drawer.footer.background`, `drawer.footer.background-end`, `drawer.footer.divider-width`, `drawer.footer.align`, `drawer.footer.padding`, `drawer.footer.padding-block-start`, `drawer.footer.button-grow`, `button.icon.size`, `control.min-target-size`, `drawer.close.inset-block-start`, `drawer.close.inset-inline-end`, `drawer.viewport-margin`, `drawer.background`, `drawer.border`, `drawer.shadow`, `drawer.foreground`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `drawer.side.radius`, `drawer.radius`, `drawer.border-width`, `drawer.width.sm`, `drawer.width.md`, `drawer.width.lg`, `drawer.close.background`, `drawer.close.foreground`
+Tokens: `drawer.backdrop.blur`, `drawer.backdrop.background`, `drawer.backdrop.opacity`, `drawer.header.background`, `drawer.header.background-end`, `drawer.header.divider-width`, `drawer.divider`, `drawer.header.padding`, `drawer.header.padding-block-end`, `drawer.header.foreground`, `drawer.title.font-size`, `drawer.title.font-weight`, `drawer.title.align`, `drawer.gap`, `drawer.body.padding`, `drawer.footer.background`, `drawer.footer.background-end`, `drawer.footer.divider-width`, `drawer.footer.align`, `drawer.footer.padding`, `drawer.footer.padding-block-start`, `drawer.footer.button-grow`, `button.icon.size`, `control.min-target-size`, `drawer.close.inset-block-start`, `drawer.close.inset-inline-end`, `drawer.viewport-margin`, `drawer.background`, `drawer.border`, `drawer.shadow`, `drawer.foreground`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `drawer.side.radius`, `drawer.radius`, `drawer.border-width`, `drawer.width.sm`, `drawer.width.md`, `drawer.width.lg`, `drawer.close.background`, `drawer.close.foreground`, `drawer.padding-inline`
 
 ### Dropdown
 
@@ -1005,7 +1005,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-15` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.field.gap`, `form.header.gap`, `form.actions.gap`, `form.title.font-size`, `form.title.foreground`, `form.description.foreground`
+Tokens: `form.field.gap`, `form.header.gap`, `form.actions.gap`, `form.title.font-size`, `form.title.foreground`, `form.description.foreground`, `typography.title.letter-spacing`, `typography.title.text-transform`
 
 ### Grid
 

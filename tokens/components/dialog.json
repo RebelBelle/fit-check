@@ -8,6 +8,11 @@
       "$type": "dimension",
       "$value": "{container.padding}"
     },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{dialog.padding}",
+      "$description": "Side padding of the header, body and footer"
+    },
     "gap": {
       "$type": "dimension",
       "$value": "{layout.gap.sm}"
@@ -173,13 +178,14 @@
     },
     "close": {
       "inset-block-start": {
-        "$type": "dimension",
-        "$value": "{container.margin}",
-        "$description": "Position inside the dialog; negative straddles the edge"
+        "$type": "keyword",
+        "$value": "initial",
+        "$description": "initial centers it on the title; a length places it inside the dialog, and negative straddles the edge"
       },
       "inset-inline-end": {
-        "$type": "dimension",
-        "$value": "{layout.gap.sm}"
+        "$type": "keyword",
+        "$value": "initial",
+        "$description": "initial lines its icon up with the side padding; a length places the button by hand"
       },
       "background": {
         "$type": "color",

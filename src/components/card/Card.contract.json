@@ -137,7 +137,9 @@
     "card.title.font-size",
     "card.title.foreground",
     "control.md.height",
-    "text.muted"
+    "text.muted",
+    "typography.title.letter-spacing",
+    "typography.title.text-transform"
   ],
   "composition": [
     "Card can compose with Avatar or CardImage in its image slot.",

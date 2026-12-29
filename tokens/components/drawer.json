@@ -1,5 +1,9 @@
 {
   "drawer": {
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{dialog.padding-inline}"
+    },
     "viewport-margin": {
       "$type": "dimension",
       "$value": "{dialog.viewport-margin}"
@@ -137,11 +141,11 @@
     },
     "close": {
       "inset-block-start": {
-        "$type": "dimension",
+        "$type": "keyword",
         "$value": "{dialog.close.inset-block-start}"
       },
       "inset-inline-end": {
-        "$type": "dimension",
+        "$type": "keyword",
         "$value": "{dialog.close.inset-inline-end}"
       },
       "background": {

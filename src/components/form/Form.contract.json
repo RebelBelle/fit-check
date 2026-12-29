@@ -116,7 +116,9 @@
     "form.actions.gap",
     "form.title.font-size",
     "form.title.foreground",
-    "form.description.foreground"
+    "form.description.foreground",
+    "typography.title.letter-spacing",
+    "typography.title.text-transform"
   ],
   "composition": [
     "Form composes Input, Select, Textarea, Checkbox, Checkbox Group, Radio Group, and Switch in its children slot.",

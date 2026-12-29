@@ -3,6 +3,33 @@
 // open backdrop's opacity and the title weight stay with the component, since
 // lint wants a token there.
 @mixin parts {
+  // The close button centers on the title's first line, and the header grows
+  // when the button is taller than the padding leaves room for.
+  --modal-title-line: calc(var(--modal-title-font-size) * 1.2);
+  --modal-header-start: max(
+    var(--modal-header-padding),
+    (var(--modal-close-size) - var(--modal-title-line)) / 2
+  );
+  --modal-title-middle: calc(var(--modal-title-line) / 2);
+  --modal-close-middle: calc(var(--modal-close-size) / 2);
+  --modal-close-drop: calc(
+    var(--modal-title-middle) - var(--modal-close-middle)
+  );
+  --modal-close-centered: calc(
+    var(--modal-header-start) + var(--modal-close-drop)
+  );
+
+  // The X is half the icon's width, so this lines its edge up with the side
+  // padding, where footer buttons end.
+  --modal-close-x-half: calc(var(--product-icon-size-md) / 4);
+  --modal-close-space: calc(
+    var(--modal-close-middle) - var(--modal-close-x-half)
+  );
+  --modal-close-aligned: max(
+    0%,
+    var(--modal-padding-inline) - var(--modal-close-space)
+  );
+
   &::backdrop {
     backdrop-filter: blur(var(--modal-backdrop-blur));
     background-color: var(--modal-backdrop-background);
@@ -29,7 +56,7 @@
     border-block-end: var(--modal-header-divider-width) solid
       var(--modal-divider);
     display: grid;
-    padding: var(--modal-header-padding);
+    padding: var(--modal-header-padding) var(--modal-padding-inline);
     padding-block-end: var(--modal-header-end);
   }
 
@@ -37,8 +64,15 @@
     color: var(--modal-header-foreground);
     font-size: var(--modal-title-font-size);
     justify-self: var(--modal-title-align);
+    letter-spacing: var(--product-typography-title-letter-spacing);
+    line-height: 1.2;
     margin: 0;
     text-align: var(--modal-title-align);
+    text-transform: var(--product-typography-title-text-transform);
+  }
+
+  &-header:has(&-close) {
+    padding-block-start: var(--modal-header-start);
   }
 
   // Equal room on both sides of the close button keeps a centered title
@@ -48,7 +82,7 @@
       var(--modal-close-size) + var(--modal-close-inset-end)
     );
     --modal-close-past: calc(
-      var(--modal-close-edge) - var(--modal-header-padding)
+      var(--modal-close-edge) - var(--modal-padding-inline)
     );
     --modal-close-room: calc(var(--modal-close-past) + var(--modal-gap));
     --modal-title-max: calc(100% - 2 * var(--modal-close-room));
@@ -60,7 +94,7 @@
     flex: 1;
     min-block-size: 0;
     overflow-y: auto;
-    padding: var(--modal-body-padding);
+    padding: var(--modal-body-padding) var(--modal-padding-inline);
   }
 
   &-footer {
@@ -76,7 +110,7 @@
     flex-wrap: wrap;
     gap: var(--modal-gap);
     justify-content: var(--modal-footer-align);
-    padding: var(--modal-footer-padding);
+    padding: var(--modal-footer-padding) var(--modal-padding-inline);
     padding-block-start: var(--modal-footer-start);
 
     > * {
