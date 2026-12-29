@@ -209,30 +209,10 @@ const generatedFrom = (seedPath) => ({
 let overrides = [];
 const tokenAt = (tokens, path) =>
   path.split('.').reduce((node, key) => node?.[key], tokens);
-const resolved = (tokens, value) => {
-  const whole = typeof value === 'string' && /^\{([^}]+)\}$/.exec(value);
-  return whole ? resolved(tokens, tokenAt(tokens, whole[1]).$value) : value;
-};
-
-// A header with a color of its own needs space below it, which a plain header
-// gets from its own padding.
-const spaceBelowHeader = (tokens) => {
-  for (const block of ['dialog', 'drawer']) {
-    const { header, body } = tokens[block] ?? {};
-    const path = `${block}.body.padding-block-start`;
-    if (!header || overrides.some(([name]) => name === path)) continue;
-    const colored = [header.background, header['background-end']].some(
-      (token) => resolved(tokens, token.$value).alpha !== 0,
-    );
-    if (colored) body['padding-block-start'].$value = `{${block}.body.padding}`;
-  }
-};
-
 StyleDictionary.registerPreprocessor({
   name: 'theme/overrides',
   preprocessor: (tokens) => {
     for (const [path, value] of overrides) tokenAt(tokens, path).$value = value;
-    spaceBelowHeader(tokens);
     return tokens;
   },
 });

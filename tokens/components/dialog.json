@@ -113,11 +113,6 @@
       }
     },
     "body": {
-      "padding-block-start": {
-        "$type": "dimension",
-        "$value": { "value": 0, "unit": "px" },
-        "$description": "Space above the body. The build sets it to the body padding under a colored header"
-      },
       "padding": {
         "$type": "dimension",
         "$value": "{dialog.padding}"

@@ -196,7 +196,6 @@
     "dialog.header.padding",
     "dialog.header.divider-width",
     "dialog.body.padding",
-    "dialog.body.padding-block-start",
     "dialog.footer.padding",
     "dialog.footer.divider-width",
     "dialog.footer.align",
