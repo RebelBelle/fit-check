@@ -490,7 +490,6 @@ test('a theme color without alpha is opaque, and only an edged part pads the bod
   }
 });
 
-// The dark tone is calculated, so this holds for any theme without edits.
 test('every theme keeps text readable in the dark tone', () => {
   const lightness = (css: string, name: string) =>
     Number(new RegExp(`--product-${name}: oklch\\(([\\d.]+)`).exec(css)![1]);
@@ -517,7 +516,6 @@ test('every theme keeps text readable in the dark tone', () => {
   }
 });
 
-// Higher surfaces are lighter and shadows stay dark, at twice the strength.
 test('raised surfaces are lighter and shadows stronger in the dark tone', () => {
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
     const [light, dark] = read(file).split("[data-tone='dark'],");

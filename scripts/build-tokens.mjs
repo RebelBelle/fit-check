@@ -321,40 +321,33 @@ StyleDictionary.registerPreprocessor({
   },
 });
 
-// The dark look is calculated from each theme's light colors, so no theme
-// hand-picks a second palette. The surface is the theme's darkest neutral step.
-// Every other color sits as far above it, in perceived lightness, as it sat
-// below the light surface: a muted theme stays muted and a vivid one vivid.
+// Dark colors are calculated from the light ones: see CONTRIBUTING.md.
 const darkSurfaceStep = 950;
-// Above this chroma a color is a brand or status color, which is never made
-// darker: it stays as it is when it is already light enough
+// Brand and status colors, never made darker
 const vividChroma = 0.08;
-// Text sits on these, so they look the same in both tones
+// Fills with text on them don't change
 const fillTokens = /^(action\.primary|button\.(primary|danger)|avatar)\./;
 const scrimTokens = /(backdrop|close-outside)/;
-// Shadows stay dark: black, at twice their light strength
 const shadowBoost = 2;
-// The higher a surface sits, the lighter it is, by this much lightness a level
+// Lightness added per raised level
 const raiseStep = 0.04;
-// Surfaces that are always raised
 const raisedTokens = [
   'card.background',
   'dialog.background',
   'drawer.background',
 ];
-// These are raised only in a theme that gives them a shadow on a plain surface.
-// They sit on a raised surface themselves, so they go two levels up.
+// Raised two levels, only where the theme gives them a shadow
 const raisedByShadow = {
   'button.secondary.background': 'button.shadow',
   'segmented-control.selected.background': 'segmented-control.selected.shadow',
 };
-// Raised parts that share a variable with flat ones, so only they are changed
+// Raised parts that share a variable with flat ones
 const raisedParts = {
   '.toast': { 'callout.background': 1 },
   '.dropdown-menu': { 'surface.default': 1, 'surface.hover': 2 },
   '.combobox-popup': { 'surface.default': 1, 'surface.hover': 2 },
 };
-// Shadows barely show on dark, so these also get a hairline edge
+// Also get a hairline edge, as shadows barely show on dark
 const edgedTokens = /^(card|dialog|drawer|toast)\.shadow$/;
 
 const parseColor = (value) => {
@@ -407,8 +400,7 @@ const darkColors = (tokens, seed) => {
   const darkSurface = scaleStep(seed, scaleSteps[darkSurfaceStep]);
   const isVivid = (color) => color[1] >= vividChroma;
 
-  // A theme can turn a component into a strong brand fill, such as a selected
-  // chip or a drawer header. That fill and the text on it stay as they are.
+  // A theme's own brand fills, and the text on them, don't change
   const fills = new Set();
   for (const [path, { color, alpha }] of colors) {
     if (!path.endsWith('.background') || alpha !== undefined) continue;
@@ -422,14 +414,13 @@ const darkColors = (tokens, seed) => {
   const relight = (color) => {
     const mirrored = Math.min(1, darkSurface[0] + surface[0] - color[0]);
     if (isVivid(color) && color[0] >= mirrored) return color;
-    // Untinted whites and grays take the theme's neutral tint
+    // Untinted colors take the neutral tint
     const tinted = color[1] < 0.001 ? darkSurface : color;
     return atLightness(tinted, mirrored);
   };
 
   const dark = new Map();
   for (const [path, { color, alpha }] of colors) {
-    // Scrims dim the page and translucent colors already blend with it
     if (fills.has(path) || fillTokens.test(path) || scrimTokens.test(path))
       continue;
     if (alpha !== undefined) continue;
@@ -464,8 +455,6 @@ const darkColors = (tokens, seed) => {
   return { dark, parts };
 };
 
-// Dark applies to anything marked data-tone='dark', and to every instance of a
-// component whose theme sets its tone to dark.
 const tonedComponents = ['callout', 'toast'];
 const darkSelectors = (scope, tokens) => {
   const dark = tonedComponents.filter((component) => {
@@ -483,8 +472,7 @@ const darkSelectors = (scope, tokens) => {
       `${scope} [data-tone='dark']`,
       ...dark.map((component) => `${scope} .${component}`),
     ],
-    // A part is dark inside a dark area, when marked itself (as portaled menus
-    // are), or when its component's theme tone is dark.
+    // Portaled parts carry the attribute themselves
     part: (part) => [
       `${scope}[data-tone='dark'] ${part}`,
       `${scope} [data-tone='dark'] ${part}`,

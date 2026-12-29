@@ -5,8 +5,7 @@
   font-weight: var(--product-typography-font-weight-regular);
 }
 
-// Marks part of a page as dark. The build calculates the dark colors for each
-// theme; this paints them. :where keeps a component's own background in charge.
+// :where keeps a component's own background in charge.
 :where(
   .product-theme-scope[data-tone='dark'],
   .product-theme-scope [data-tone='dark']
