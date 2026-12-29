@@ -108,7 +108,7 @@
     "With href, renders a native link and keeps the link role; with newTab, it opens in a new tab with rel=noopener noreferrer alongside any rel passed in."
   ],
   "layout": [
-    "Renders a square medium button with centered icon content.",
+    "Renders a square button with centered icon content, the medium button height by default.",
     "Uses the ghost button visual treatment; the Icon child sets the icon size.",
     "The Tooltip wrapper positions its content relative to the button and viewport."
   ],
@@ -165,7 +165,7 @@
     {
       "id": "target-size",
       "label": "Target Size",
-      "claim": "Always renders at the medium control height as a square, above the 24px minimum target.",
+      "claim": "Renders as a square at the button.icon.size setting, the medium button height by default and never below the 24px minimum target.",
       "meets": ["A11Y-07"],
       "verifiedBy": {
         "type": "manual"
@@ -208,7 +208,8 @@
     "button.secondary.hover",
     "button.border-width",
     "button.sm.radius",
-    "button.md.height",
+    "button.icon.size",
+    "control.min-target-size",
     "button.md.radius",
     "button.lg.radius",
     "button.shadow",

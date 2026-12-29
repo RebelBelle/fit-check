@@ -270,6 +270,7 @@
     "control.min-target-size",
     "motion.duration.fast",
     "motion.easing.spring",
+    "segmented-control.hover.foreground",
     "segmented-control.selected.foreground",
     "control.press-offset",
     "segmented-control.selected.shadow",

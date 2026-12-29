@@ -23,6 +23,12 @@
       "$type": "dimension",
       "$value": "{control.input-button.radius}"
     },
+    "hover": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{segmented-control.selected.foreground}"
+      }
+    },
     "selected": {
       "background": {
         "$type": "color",

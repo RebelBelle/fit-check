@@ -1,7 +1,15 @@
 .avatar {
+  // A theme with one color per tone sets both ends alike, so it reads as solid.
+  --avatar-fill-start: var(--product-avatar-primary-background);
+  --avatar-fill-end: var(--product-avatar-primary-background-end);
+
   align-items: center;
   aspect-ratio: 1;
-  background: var(--product-avatar-primary-background);
+  background: linear-gradient(
+    135deg,
+    var(--avatar-fill-start),
+    var(--avatar-fill-end)
+  );
   border-radius: var(--product-avatar-radius);
   color: var(--product-avatar-foreground);
   display: inline-flex;
@@ -16,11 +24,13 @@
   width: var(--product-control-md-height);
 
   &[data-tone='1'] {
-    background: var(--product-avatar-primary-background-hover);
+    --avatar-fill-start: var(--product-avatar-primary-background-hover);
+    --avatar-fill-end: var(--product-avatar-primary-background-hover-end);
   }
 
   &[data-tone='2'] {
-    background: var(--product-avatar-accent-background);
+    --avatar-fill-start: var(--product-avatar-accent-background);
+    --avatar-fill-end: var(--product-avatar-accent-background-end);
   }
 
   &[data-placeholder] {
@@ -135,5 +145,13 @@
 
   .avatar-group:hover .avatar-group-overflow {
     transform: none;
+  }
+}
+
+// Forced colors keep gradients, which would sit behind system-colored text. A
+// solid system color also hides the circles stacked behind in a group.
+@media (forced-colors: active) {
+  .avatar {
+    background: Canvas;
   }
 }

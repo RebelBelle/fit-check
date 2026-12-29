@@ -113,6 +113,9 @@
       "$type": "fontWeight",
       "$value": "{typography.font-weight.strong}"
     },
+    "icon": {
+      "size": { "$type": "dimension", "$value": "{button.md.height}" }
+    },
     "sm": {
       "height": {
         "$type": "dimension",

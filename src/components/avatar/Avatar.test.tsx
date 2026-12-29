@@ -80,8 +80,11 @@ describe('Avatar accessibility', () => {
     // Initials show on the three name-based tones; the placeholder shows an icon.
     const tones = [
       'primary-background',
+      'primary-background-end',
       'primary-background-hover',
+      'primary-background-hover-end',
       'accent-background',
+      'accent-background-end',
     ];
     // Vitest blanks CSS imports, so the built theme files are read from disk.
     const buildDirectory = resolve(

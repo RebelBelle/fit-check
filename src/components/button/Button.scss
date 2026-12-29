@@ -152,9 +152,14 @@
   }
 
   &.button-icon {
-    min-height: var(--product-button-md-height);
+    --button-icon-size: max(
+      var(--product-button-icon-size),
+      var(--product-control-min-target-size)
+    );
+
+    min-height: var(--button-icon-size);
     padding: 0;
-    width: var(--product-button-md-height);
+    width: var(--button-icon-size);
   }
 
   &.is-loading {
