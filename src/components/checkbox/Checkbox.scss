@@ -6,6 +6,11 @@
   min-block-size: var(--form-control-height);
 }
 
+// An option is ordinary text, not a field label: it keeps the body weight.
+.form-label.form-check-label {
+  font-weight: var(--product-typography-font-weight-regular);
+}
+
 .form-check::before {
   block-size: 1lh;
   content: '';
