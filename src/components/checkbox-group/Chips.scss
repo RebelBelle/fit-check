@@ -114,20 +114,32 @@
 
 // Forced colors drop backgrounds, so selected chips use system colors.
 @media (forced-colors: active) {
-  .form-chips[data-orientation] label:has(:checked) {
+  .form-chips[data-orientation]
+    :is(.form-check-label, .form-radio-label):has(:checked) {
     background: Highlight;
     border-color: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
   }
 
-  .form-chips[data-orientation] label:has(:disabled) {
+  .form-chips[data-orientation]
+    :is(.form-check-label, .form-radio-label):has(:disabled) {
     color: GrayText;
   }
 
-  .form-chips[data-orientation] label:has(:disabled:checked) {
+  .form-chips[data-orientation]
+    :is(.form-check-label, .form-radio-label):has(:disabled:checked) {
     background: GrayText;
     border-color: GrayText;
     color: Canvas;
+  }
+
+  // Selected chips opt out of forced colors, so their focus needs system colors.
+  .form-chips[data-orientation]
+    :is(.form-check-label, .form-radio-label):has(:checked):has(
+      :focus-visible
+    ) {
+    box-shadow: none;
+    outline-color: Highlight;
   }
 }
