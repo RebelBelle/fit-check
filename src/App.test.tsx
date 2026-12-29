@@ -201,6 +201,20 @@ describe('navigation groups', () => {
     expect(grouped.toSorted()).toEqual(titles.toSorted());
   });
 
+  it('switches the docs to dark mode and remembers it', async () => {
+    const toggle = () =>
+      container.querySelector<HTMLButtonElement>('[aria-label="Dark Mode"]')!;
+    await renderAt('');
+    await act(async () => toggle().click());
+    expect(document.documentElement.dataset.colorMode).toBe('dark');
+    await act(async () => root.unmount());
+
+    await renderAt('');
+    expect(toggle().getAttribute('aria-pressed')).toBe('true');
+    await act(async () => toggle().click());
+    expect(document.documentElement.dataset.colorMode).toBeUndefined();
+  });
+
   it('starts collapsed, remembers an opened group, and opens the current page group', async () => {
     await renderAt('');
     expect(groupToggle('Forms').getAttribute('aria-expanded')).toBe('false');

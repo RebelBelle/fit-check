@@ -456,8 +456,25 @@ const darkColors = (tokens, seed) => {
 };
 
 const colorModeComponents = ['callout', 'toast'];
-const darkSelectors = (scope, tokens) => {
-  const dark = colorModeComponents.filter((component) => {
+// The attribute works on a scope, inside it, or on any ancestor such as <html>
+const darkSelectors = (scope, mode) => {
+  const attr = `[data-color-mode='${mode}']`;
+  return {
+    scope: [`${scope}${attr}`, `${scope} ${attr}`, `${attr} ${scope}`],
+    // Portaled parts carry the attribute themselves
+    part: (part) => [
+      `${scope}${attr} ${part}`,
+      `${scope} ${attr} ${part}`,
+      `${attr} ${scope} ${part}`,
+      `${scope}${attr}${part}`,
+      `${scope} ${part}${attr}`,
+    ],
+  };
+};
+
+// Components a theme makes dark everywhere
+const alwaysDark = (tokens) =>
+  colorModeComponents.filter((component) => {
     const mode = tokens.find(
       (token) => token.path.join('.') === `${component}.color-mode`,
     ).$value;
@@ -468,22 +485,6 @@ const darkSelectors = (scope, tokens) => {
     }
     return mode === 'dark';
   });
-  return {
-    scope: [
-      `${scope}[data-color-mode='dark']`,
-      `${scope} [data-color-mode='dark']`,
-      ...dark.map((component) => `${scope} .${component}`),
-    ],
-    // Portaled parts carry the attribute themselves
-    part: (part) => [
-      `${scope}[data-color-mode='dark'] ${part}`,
-      `${scope} [data-color-mode='dark'] ${part}`,
-      `${scope}[data-color-mode='dark']${part}`,
-      `${scope} ${part}[data-color-mode='dark']`,
-      ...(dark.includes(part.slice(1)) ? [`${scope} ${part}`] : []),
-    ],
-  };
-};
 
 // Each variable carries its source chain, so a person can search the exact
 // variable name and follow file › key path hops to the value they can edit.
@@ -527,7 +528,7 @@ StyleDictionary.registerFormat({
     );
     const seed = byPath.get('color.neutral.seed').original.$value.components;
     const { dark, parts } = darkColors(dictionary.allTokens, seed);
-    const selectors = darkSelectors(options.selector, dictionary.allTokens);
+    const always = alwaysDark(dictionary.allTokens);
     const rule = (list, values) => {
       const declarations = values.map(
         ([path, value]) =>
@@ -535,10 +536,33 @@ StyleDictionary.registerFormat({
       );
       return `${list.join(',\n')} {\n${declarations.join('\n')}\n}\n`;
     };
+    const darkRules = (mode, extra = []) => {
+      const selectors = darkSelectors(options.selector, mode);
+      return [
+        rule(
+          [
+            ...selectors.scope,
+            ...extra.map((component) => `${options.selector} .${component}`),
+          ],
+          [...dark],
+        ),
+        ...parts.map(([part, values]) =>
+          rule(
+            [
+              ...selectors.part(part),
+              ...(extra.includes(part.slice(1))
+                ? [`${options.selector} ${part}`]
+                : []),
+            ],
+            values,
+          ),
+        ),
+      ];
+    };
     const blocks = [
       `${options.selector} {\n${lines.join('\n')}\n}\n`,
-      rule(selectors.scope, [...dark]),
-      ...parts.map(([part, values]) => rule(selectors.part(part), values)),
+      ...darkRules('dark', always),
+      `@media (prefers-color-scheme: dark) {\n${darkRules('system').join('\n')}}\n`,
     ];
     return `${await fileHeader({ file })}${blocks.join('\n')}`;
   },

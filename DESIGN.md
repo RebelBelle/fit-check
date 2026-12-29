@@ -15,7 +15,7 @@ Fit Check is a well-lit bench where components are laid out to pick up, turn ove
 
 The mood is calm, precise and slightly warm. Corners are near-square, panels lift on soft warm shadows rather than borders, and type does the expressive work: heavy Albert Sans headings against light Archivo, with DM Mono for eyebrows, counts and code. Controls feel snappy and quiet, with instant feedback and small, bouncy transitions.
 
-Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. Dark mode is planned and must stay possible.
+Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text, neon, a dark sidebar, hard near-black panels. In dark mode the shell follows the product themes' rule: colors are calculated from the light ones, and higher surfaces are lighter.
 
 ## Colors
 
@@ -50,4 +50,4 @@ Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text,
 - **Don't** use neon colors or glows.
 - **Don't** set text in Coral.
 - **Don't** let docs styling leak into product previews.
-- **Don't** hard-code the shell as light-only; dark mode is planned.
+- **Don't** hand-pick dark shell colors; calculate them from the light ones.

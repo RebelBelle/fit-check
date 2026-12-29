@@ -1,5 +1,12 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
+import {
+  useEffect,
+  useInsertionEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from 'react';
+import { Check, ChevronDown, Moon, Sun, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
@@ -107,6 +114,38 @@ const examples = [
 ].sort((a, b) => a.title.localeCompare(b.title));
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
+const colorModeKey = 'fit-check:color-mode';
+const darkScheme = '(prefers-color-scheme: dark)';
+const subscribeToScheme = (onChange: () => void) => {
+  const query = window.matchMedia?.(darkScheme);
+  query?.addEventListener('change', onChange);
+  return () => query?.removeEventListener('change', onChange);
+};
+// Follows the system setting until the switch is used
+function useDarkMode() {
+  const systemDark = useSyncExternalStore(
+    subscribeToScheme,
+    () => window.matchMedia?.(darkScheme).matches ?? false,
+  );
+  const [choice, setChoice] = useState(() =>
+    localStorage.getItem(colorModeKey),
+  );
+  const dark = choice ? choice === 'dark' : systemDark;
+
+  // On <html>, so the docs, every themed preview and portals follow. Set before
+  // refs run, so the Foundations pages read the new values.
+  useInsertionEffect(() => {
+    if (dark) document.documentElement.dataset.colorMode = 'dark';
+    else delete document.documentElement.dataset.colorMode;
+  }, [dark]);
+
+  const toggle = () => {
+    const next = dark ? 'light' : 'dark';
+    localStorage.setItem(colorModeKey, next);
+    setChoice(next);
+  };
+  return [dark, toggle] as const;
+}
 // Code panel tabs in display order; the first one opens selected.
 const codePanelTabs = [
   { id: 'usage', label: 'Usage' },
@@ -260,6 +299,7 @@ const verificationTags = {
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
+  const [dark, toggleDark] = useDarkMode();
   const [slug, setSlug] = useState(readHash);
   const [exampleReset, setExampleReset] = useState(0);
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
@@ -393,6 +433,19 @@ function App() {
           <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
+          <button
+            aria-label="Dark Mode"
+            aria-pressed={dark}
+            className="btn btn-icon"
+            data-tooltip="Dark Mode"
+            onClick={toggleDark}
+            type="button">
+            {dark ? (
+              <Moon aria-hidden="true" strokeWidth={1.5} />
+            ) : (
+              <Sun aria-hidden="true" strokeWidth={1.5} />
+            )}
+          </button>
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
             <AppDropdown

@@ -6,10 +6,20 @@
 }
 
 // :where keeps a component's own background in charge.
-:where(
-  .product-theme-scope[data-color-mode='dark'],
-  .product-theme-scope [data-color-mode='dark']
-) {
-  background: var(--product-surface-default);
-  color: var(--product-text-default);
+@mixin dark-surface($mode) {
+  :where(
+    .product-theme-scope[data-color-mode='#{$mode}'],
+    .product-theme-scope [data-color-mode='#{$mode}'],
+    [data-color-mode='#{$mode}'] .product-theme-scope
+  ) {
+    background: var(--product-surface-default);
+    color: var(--product-text-default);
+    color-scheme: dark;
+  }
+}
+
+@include dark-surface('dark');
+
+@media (prefers-color-scheme: dark) {
+  @include dark-surface('system');
 }

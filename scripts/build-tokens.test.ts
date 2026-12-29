@@ -490,12 +490,32 @@ test('a theme color without alpha is opaque, and only an edged part pads the bod
   }
 });
 
+// The light variables, then everything from the dark rules on
+const darkBlocks = (file: string) => {
+  const css = read(file);
+  const start = css.indexOf("[data-color-mode='dark']");
+  return [css.slice(0, start), css.slice(start)];
+};
+
+test('dark mode can follow the system setting', () => {
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [dark, system] = darkBlocks(file)[1].split(
+      '@media (prefers-color-scheme: dark)',
+    );
+    const colors = (css: string) =>
+      new Set(css.match(/--product-[\w-]+: [^;]+;/g));
+    expect(colors(system), file).toEqual(colors(dark));
+    expect(system, file).toContain("[data-color-mode='system']");
+    expect(system, file).not.toContain("='dark'");
+  }
+});
+
 test('every theme keeps text readable in dark mode', () => {
   const lightness = (css: string, name: string) =>
     Number(new RegExp(`--product-${name}: oklch\\(([\\d.]+)`).exec(css)![1]);
 
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
-    const [light, dark] = read(file).split("[data-color-mode='dark'],");
+    const [light, dark] = darkBlocks(file);
     // The dark block lists only what changes
     const darkValue = (name: string) =>
       dark.includes(`--product-${name}:`) ? dark : light;
@@ -518,7 +538,7 @@ test('every theme keeps text readable in dark mode', () => {
 
 test('raised surfaces are lighter and shadows stronger in dark mode', () => {
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
-    const [light, dark] = read(file).split("[data-color-mode='dark'],");
+    const [light, dark] = darkBlocks(file);
     const value = (css: string, name: string) =>
       new RegExp(`--product-${name}: ([^;]+);`).exec(css)![1];
     const lightness = (name: string) =>
