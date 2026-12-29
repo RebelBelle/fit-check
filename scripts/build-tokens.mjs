@@ -366,7 +366,6 @@ const darkColors = (tokens, seed) => {
       .filter(([, parsed]) => parsed),
   );
   const surface = colors.get('surface.default').color;
-  const [, tintChroma, tintHue] = seed;
   const darkSurface = scaleStep(seed, scaleSteps[darkSurfaceStep]);
   const isVivid = (color) => color[1] >= vividChroma;
 
@@ -386,7 +385,7 @@ const darkColors = (tokens, seed) => {
     const mirrored = Math.min(1, darkSurface[0] + surface[0] - color[0]);
     if (isVivid(color) && color[0] >= mirrored) return color;
     // Untinted whites and grays take the theme's neutral tint
-    const tinted = color[1] < 0.001 ? [0, tintChroma, tintHue] : color;
+    const tinted = color[1] < 0.001 ? darkSurface : color;
     return atLightness(tinted, mirrored);
   };
 
