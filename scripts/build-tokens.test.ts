@@ -140,9 +140,16 @@ test('token sources use DTCG 2025.10 names and value shapes', () => {
     number: (value) => typeof value === 'number',
     // Not a DTCG type: it has none for CSS keywords such as alignment or text case.
     keyword: (value) =>
-      ['start', 'center', 'end', 'none', 'uppercase', 'initial'].includes(
-        value as string,
-      ),
+      [
+        'start',
+        'center',
+        'end',
+        'none',
+        'uppercase',
+        'initial',
+        'light',
+        'dark',
+      ].includes(value as string),
     cubicBezier: (value) =>
       Array.isArray(value) &&
       value.length === 4 &&
@@ -480,5 +487,32 @@ test('a theme color without alpha is opaque, and only an edged part pads the bod
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// The dark tone is calculated, so this holds for any theme without edits.
+test('every theme keeps text readable in the dark tone', () => {
+  const lightness = (css: string, name: string) =>
+    Number(new RegExp(`--product-${name}: oklch\\(([\\d.]+)`).exec(css)![1]);
+
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [light, dark] = read(file).split("[data-tone='dark'],");
+    // The dark block lists only what changes
+    const darkValue = (name: string) =>
+      dark.includes(`--product-${name}:`) ? dark : light;
+    const distance = (css: string, name: string) =>
+      Math.abs(lightness(css, name) - lightness(css, 'surface-default'));
+    for (const name of ['text-default', 'text-muted', 'link-foreground']) {
+      // As far from its background as in light, within white's ceiling
+      const inDark = Math.abs(
+        lightness(darkValue(name), name) - lightness(dark, 'surface-default'),
+      );
+      expect(inDark, `${file} ${name}`).toBeGreaterThanOrEqual(
+        Math.min(
+          distance(light, name),
+          1 - lightness(dark, 'surface-default'),
+        ) - 0.001,
+      );
+    }
   }
 });

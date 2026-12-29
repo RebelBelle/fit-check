@@ -321,6 +321,119 @@ StyleDictionary.registerPreprocessor({
   },
 });
 
+// The dark look is calculated from each theme's light colors, so no theme
+// hand-picks a second palette. The surface is the theme's darkest neutral step.
+// Every other color sits as far above it, in perceived lightness, as it sat
+// below the light surface: a muted theme stays muted and a vivid one vivid.
+const darkSurfaceStep = 950;
+// Above this chroma a color is a brand or status color, which is never made
+// darker: it stays as it is when it is already light enough
+const vividChroma = 0.08;
+// Text sits on these, so they look the same in both tones
+const fillTokens = /^(action\.primary|button\.(primary|danger)|avatar)\./;
+const scrimTokens = /(backdrop|close-outside)/;
+// Shadows barely show on dark, so these also get a hairline edge
+const edgedTokens = /^(card|dialog|drawer|toast)\.shadow$/;
+
+const parseColor = (value) => {
+  const match = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/.exec(
+    value,
+  );
+  return match && { color: match.slice(1, 4).map(Number), alpha: match[4] };
+};
+
+// Gamut-safe color at a lightness, keeping as much chroma as fits
+const atLightness = ([, chroma, hue], lightness) => {
+  let low = 0;
+  let high = chroma;
+  if (!inSrgbGamut([lightness, high, hue])) {
+    for (let i = 0; i < 20; i += 1) {
+      const mid = (low + high) / 2;
+      if (inSrgbGamut([lightness, mid, hue])) low = mid;
+      else high = mid;
+    }
+    high = low;
+  }
+  return [lightness, high, hue];
+};
+
+// The dark values of every color that changes, keyed by token path
+const darkColors = (tokens, seed) => {
+  const colors = new Map(
+    tokens
+      .filter((token) => (token.$type ?? token.type) === 'color')
+      .map((token) => [token.path.join('.'), parseColor(token.$value)])
+      .filter(([, parsed]) => parsed),
+  );
+  const surface = colors.get('surface.default').color;
+  const [, tintChroma, tintHue] = seed;
+  const darkSurface = scaleStep(seed, scaleSteps[darkSurfaceStep]);
+  const isVivid = (color) => color[1] >= vividChroma;
+
+  // A theme can turn a component into a strong brand fill, such as a selected
+  // chip or a drawer header. That fill and the text on it stay as they are.
+  const fills = new Set();
+  for (const [path, { color, alpha }] of colors) {
+    if (!path.endsWith('.background') || alpha !== undefined) continue;
+    if (!isVivid(color) || contrast(color, surface) < 3) continue;
+    const part = path.slice(0, -'background'.length);
+    for (const other of colors.keys()) {
+      if (other.startsWith(part)) fills.add(other);
+    }
+  }
+
+  const relight = (color) => {
+    const mirrored = Math.min(1, darkSurface[0] + surface[0] - color[0]);
+    if (isVivid(color) && color[0] >= mirrored) return color;
+    // Untinted whites and grays take the theme's neutral tint
+    const tinted = color[1] < 0.001 ? [0, tintChroma, tintHue] : color;
+    return atLightness(tinted, mirrored);
+  };
+
+  const dark = new Map();
+  for (const [path, { color, alpha }] of colors) {
+    // Scrims dim the page and translucent colors already blend with it
+    if (fills.has(path) || fillTokens.test(path) || scrimTokens.test(path))
+      continue;
+    if (alpha !== undefined) continue;
+    const next = path === 'surface.default' ? darkSurface : relight(color);
+    if (next !== color) {
+      const [lightness, chroma, hue] = next;
+      dark.set(
+        path,
+        `oklch(${lightness.toFixed(4)} ${chroma.toFixed(4)} ${hue.toFixed(2)})`,
+      );
+    }
+  }
+  for (const token of tokens) {
+    const path = token.path.join('.');
+    if (!edgedTokens.test(path)) continue;
+    const edge = dark.get('border.default');
+    dark.set(path, `0 0 0 1px ${edge}, ${token.$value}`);
+  }
+  return dark;
+};
+
+// Dark applies to anything marked data-tone='dark', and to every instance of a
+// component whose theme sets its tone to dark.
+const tonedComponents = ['callout', 'toast'];
+const darkSelectors = (scope, tokens) => {
+  const dark = tonedComponents.filter((component) => {
+    const tone = tokens.find(
+      (token) => token.path.join('.') === `${component}.tone`,
+    ).$value;
+    if (tone !== 'light' && tone !== 'dark') {
+      throw new Error(`${component}.tone must be light or dark, not "${tone}"`);
+    }
+    return tone === 'dark';
+  });
+  return [
+    `${scope}[data-tone='dark']`,
+    `${scope} [data-tone='dark']`,
+    ...dark.map((component) => `${scope} .${component}`),
+  ].join(',\n');
+};
+
 // Each variable carries its source chain, so a person can search the exact
 // variable name and follow file › key path hops to the value they can edit.
 const sourceOf = (token) => `${token.filePath} › ${token.path.join(' › ')}`;
@@ -361,7 +474,12 @@ StyleDictionary.registerFormat({
       (token) =>
         `  --${token.name}: ${token.$value ?? token.value}; /* ${sourceChain(token)} */`,
     );
-    return `${await fileHeader({ file })}${options.selector} {\n${lines.join('\n')}\n}\n`;
+    const seed = byPath.get('color.neutral.seed').original.$value.components;
+    const darkLines = [...darkColors(dictionary.allTokens, seed)].map(
+      ([path, value]) => `  --product-${path.replaceAll('.', '-')}: ${value};`,
+    );
+    const selectors = darkSelectors(options.selector, dictionary.allTokens);
+    return `${await fileHeader({ file })}${options.selector} {\n${lines.join('\n')}\n}\n\n${selectors} {\n${darkLines.join('\n')}\n}\n`;
   },
 });
 

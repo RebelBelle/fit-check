@@ -70,6 +70,7 @@ export function Dropdown({
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const shouldFocusSubmenu = useRef(false);
   const [theme, setTheme] = useState<string>();
+  const [tone, setTone] = useState<string>();
   useLayoutEffect(() => {
     if (!open) return;
 
@@ -261,6 +262,9 @@ export function Dropdown({
       triggerRef.current?.closest<HTMLElement>('.product-theme-scope')?.dataset
         .productTheme,
     );
+    setTone(
+      triggerRef.current?.closest<HTMLElement>('[data-tone]')?.dataset.tone,
+    );
     setOpen((value) => {
       if (value) setActiveSubmenu(null);
       return !value;
@@ -309,6 +313,7 @@ export function Dropdown({
             <div
               className="dropdown-menu product-theme-scope"
               data-product-theme={theme}
+              data-tone={tone}
               onBlur={(event) => {
                 const target = event.relatedTarget as Node | null;
                 if (
@@ -374,6 +379,7 @@ export function Dropdown({
                 aria-label={activeSubmenu}
                 className="dropdown-menu dropdown-submenu product-theme-scope"
                 data-product-theme={theme}
+                data-tone={tone}
                 onBlur={(event) => {
                   const target = event.relatedTarget as Node | null;
                   if (

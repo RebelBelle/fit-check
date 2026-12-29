@@ -53,6 +53,7 @@ export function Tooltip({
   const [dismissed, setDismissed] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [theme, setTheme] = useState<string>();
+  const [tone, setTone] = useState<string>();
   const [position, setPosition] = useState<TooltipPosition>({
     top: 0,
     left: 0,
@@ -186,8 +187,11 @@ export function Tooltip({
     const scopedTheme = rootRef.current?.closest<HTMLElement>(
       '.product-theme-scope',
     )?.dataset.productTheme;
-    if (scopedTheme && scopedTheme !== theme) {
+    const scopedTone =
+      rootRef.current?.closest<HTMLElement>('[data-tone]')?.dataset.tone;
+    if (scopedTheme && (scopedTheme !== theme || scopedTone !== tone)) {
       setTheme(scopedTheme);
+      setTone(scopedTone);
       return;
     }
 
@@ -198,7 +202,7 @@ export function Tooltip({
       window.removeEventListener('resize', placeTooltip);
       window.removeEventListener('scroll', placeTooltip, true);
     };
-  }, [open, content, placement, theme]);
+  }, [open, content, placement, theme, tone]);
 
   // A tooltip that repeats the trigger's name, as in ButtonIcon, would be read
   // twice, so it only describes the trigger when it adds something.
@@ -241,6 +245,7 @@ export function Tooltip({
           <span
             className={`tooltip tooltip-${position.side} product-theme-scope${open ? ' tooltip-open' : ''}`}
             data-product-theme={theme}
+            data-tone={tone}
             hidden={!open}
             id={id}
             onPointerEnter={pointerEnter}

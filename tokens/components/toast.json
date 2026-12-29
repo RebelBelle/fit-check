@@ -32,6 +32,11 @@
     "z-index": {
       "$type": "number",
       "$value": "{z-index.toast}"
+    },
+    "tone": {
+      "$type": "keyword",
+      "$value": "light",
+      "$description": "light or dark. dark gives every Toast the calculated dark colors"
     }
   }
 }

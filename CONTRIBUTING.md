@@ -14,6 +14,7 @@ Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/202
 - **States.** A state follows the property it changes: `border-hover`, `background-hover`. A state alone (`button.primary.hover`) is the hovered background.
 - **Foundation.** Theme files hold seeds and bases (`color.brand.seed`, `space.unit`). Generated scales use numeric steps for colors (`0` to `950`) and size steps for dimensions.
 - **Overrides.** A theme file may set any semantic or component token at the same path, such as `form.field.border-width`, with a value or a semantic reference. The build rejects a path that matches no token.
+- **Dark tone.** `data-tone="dark"` on a theme scope or anything inside it switches that part to dark colors, and a theme can set `toast.tone` or `callout.tone` to `dark`. The build calculates the colors, so never hand-pick them: the surface is the theme's darkest neutral, and each color sits as far above it as it sat below the light surface. Brand and status colors are never made darker, and fills with text on them stay as they are.
 
 ## Props and Slots
 
