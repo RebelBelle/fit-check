@@ -12,8 +12,12 @@
   // the header and a place above the dialog.
   --dialog-close-outside: var(--product-dialog-close-outside);
   --dialog-close-inside: calc(1 - var(--dialog-close-outside));
+  --dialog-close-size: max(
+    var(--product-button-icon-size),
+    var(--product-control-min-target-size)
+  );
   --dialog-close-above: calc(
-    var(--product-button-md-height) + var(--product-dialog-gap)
+    var(--dialog-close-size) + var(--product-dialog-gap)
   );
   --dialog-inset-top: var(--product-dialog-close-inset-block-start);
   --dialog-inset-end: var(--product-dialog-close-inset-inline-end);
@@ -152,7 +156,6 @@
   // Equal room on both sides of the close button keeps a centered title
   // centered.
   &-header:has(&-close) &-title {
-    --dialog-close-size: var(--product-button-md-height);
     --dialog-close-gap: var(--product-dialog-close-inset-inline-end);
     --dialog-close-edge: calc(
       var(--dialog-close-size) + var(--dialog-close-gap)

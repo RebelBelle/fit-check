@@ -21,9 +21,17 @@
         "$type": "color",
         "$value": "{action.primary.background}"
       },
+      "background-end": {
+        "$type": "color",
+        "$value": "{action.primary.background-end}"
+      },
       "background-hover": {
         "$type": "color",
         "$value": "{action.primary.hover}"
+      },
+      "background-hover-end": {
+        "$type": "color",
+        "$value": "{action.primary.hover-end}"
       }
     },
     "placeholder": {
@@ -42,6 +50,10 @@
       "background": {
         "$type": "color",
         "$value": "{surface.accent-strong}"
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": "{avatar.accent.background}"
       }
     }
   }

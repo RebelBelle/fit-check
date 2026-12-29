@@ -83,7 +83,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-04`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-hover`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
+Tokens: `control.sm.height`, `control.md.height`, `control.lg.height`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `avatar.radius`, `avatar.foreground`, `avatar.primary.background`, `avatar.primary.background-end`, `avatar.primary.background-hover`, `avatar.primary.background-hover-end`, `avatar.placeholder.background`, `avatar.overflow.background`, `avatar.accent.background`, `avatar.accent.background-end`, `avatar.border-width`, `avatar.border`, `typography.font-weight.strong`, `motion.easing.spring`, `motion.duration.slow`
 
 ### Badge
 
@@ -308,7 +308,7 @@ Accessibility:
 - One Announcement: The tooltip repeats the label visually and is not added as a description, so the name is announced once. Meets `A11Y-12`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › does not add the tooltip as a description`.
 - Decorative Icon: The icon inside is decorative and the label names the button, including while a decorative loading spinner shows. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button Icon accessibility › keeps the icon and loading spinner decorative and the label as its name`.
 - Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
-- Target Size: Always renders at the medium control height as a square, above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
+- Target Size: Renders as a square at the button.icon.size setting, the medium button height by default and never below the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
 
 Composition:
@@ -324,13 +324,13 @@ States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `loading`
 
 Layout:
 
-- Renders a square medium button with centered icon content.
+- Renders a square button with centered icon content, the medium button height by default.
 - Uses the ghost button visual treatment; the Icon child sets the icon size.
 - The Tooltip wrapper positions its content relative to the button and viewport.
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-09`, `BEH-11` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.radius`, `button.shadow`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `control.md.font-size`, `button.secondary.foreground`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.sm.radius`, `button.icon.size`, `control.min-target-size`, `button.md.radius`, `button.lg.radius`, `button.shadow`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Callout
 
@@ -674,7 +674,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.md.height`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.icon.size`, `control.min-target-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
 
 ### Dropdown
 
