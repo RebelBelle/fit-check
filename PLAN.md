@@ -25,7 +25,7 @@ Next components, from the gaps in the Open Questions of `requirements/selection.
 3. Skeleton or Progress: loading states beyond Spinner.
 4. Table: compare rows of data.
 5. Accordion: show and hide secondary content.
-6. Chip: selectable or removable labels, used beside Combobox.
+6. Chip: removable labels, used beside Combobox. Choice chips are a look of Checkbox Group and Radio Group.
 
 Toast has shipped a first version and is not finished. Still missing:
 
@@ -224,4 +224,4 @@ Non-goal: syncing from Figma to code.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
   - Gradients beyond the primary button, Dialog header and footer, and Avatar, and a Toast countdown bar and icon block.
-  - Components: drawer, autocomplete, choice chips, rating buttons, a button or icon inside a field, and a small heading above a card title.
+  - Components: drawer, autocomplete, rating buttons, a button or icon inside a field, and a small heading above a card title.

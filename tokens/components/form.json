@@ -54,6 +54,13 @@
       }
     },
     "field": {
+      "end-element": {
+        "foreground": {
+          "$description": "Color of a ghost Button Icon inside a text field",
+          "$type": "color",
+          "$value": "{text.muted}"
+        }
+      },
       "gap": {
         "$type": "dimension",
         "$value": "{layout.gap.lg}"

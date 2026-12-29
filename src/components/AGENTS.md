@@ -175,6 +175,8 @@ Numbers appear only where a contract or requirement already sets them.
 | A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
 | Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
 | Pick one option in a form, all visible     | Radio Group        | `orientation`                         | `legend`                             |
+| Pick any number of short options, as pills | Checkbox Group     | `appearance`                          | `legend`                             |
+| Pick one short option, shown as pills      | Radio Group        | `appearance`                          | `legend`                             |
 | Pick 1 of 2–5 short options, applied now   | Segmented Control  | `size`                                | `items`                              |
 | Pick one option from a long list           | Select             | none                                  | `label`                              |
 | Short free text                            | Input              | none                                  | `label`                              |
@@ -279,7 +281,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 4. Status feedback: Callout covers inline messages and Toast floating ones. A page-wide banner is still undecided.
 5. Non-modal surface: Callout covers messages. Other non-modal surfaces are still undecided.
 6. Searchable long list, or search with suggestions: no combobox. Closest are Select and Dropdown, or Input with `type="search"` for plain search.
-7. Chips: Badge is read-only. Selectable or removable labels are still undecided.
+7. Chips: Badge is read-only. Choice chips are a look of Checkbox Group and Radio Group. Removable labels are still undecided.
 8. Button contract says "limit high-emphasis buttons within a view"; this table says one `primary` per area. Should the contract match?
 
 ## Component contract index

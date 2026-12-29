@@ -121,7 +121,7 @@ Rules:
 
 - Badge has no size prop, no icon prop, and no dismiss action.
 - Badge never states a status; status labels use Status Indicator.
-- A selectable or removable label is a Chip, which is planned and does not exist yet.
+- For selectable choices, use Checkbox Group or Radio Group with appearance chip. A removable Chip does not exist yet.
 - The props list is selected; className and standard span attributes are forwarded.
 
 Layout:
@@ -532,6 +532,7 @@ Variants:
 
 - `size`: sm | md | lg (default: `md`)
 - `orientation`: vertical | horizontal (default: `vertical`)
+- `appearance`: default | chip (default: `default`)
 
 Props:
 
@@ -542,6 +543,7 @@ Props:
 - `required` (boolean; optional; default: false) — Requires at least one checkbox choice to be selected.
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the size for the group and its checkbox choices.
 - `orientation` (enum: vertical | horizontal; optional; default: "vertical") — Arranges checkbox choices vertically or horizontally.
+- `appearance` (enum: default | chip; optional; default: "default") — `chip` draws the options as pills in a wrapping row.
 - `id` (string; optional) — Sets the fieldset id; generated when omitted.
 - `className` (string; optional) — Adds a class to the fieldset.
 
@@ -576,6 +578,7 @@ Behavior:
 - Uses native checkbox inputs and form behavior.
 - When required, shows a decorative asterisk beside the legend, hidden from assistive technology.
 - When disabled, the legend and every option label use the disabled text color.
+- With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color.
 
 Accessibility:
 
@@ -604,10 +607,11 @@ Layout:
 
 - Uses a fieldset and legend to group the choices.
 - Vertical orientation stacks choices; horizontal orientation wraps them in a row.
+- Chips always wrap in a row, so orientation does not apply to them.
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `icon-size.sm`, `selection.indicator-width`
 
 ### Dialog
 
@@ -1043,7 +1047,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-14`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus-glow-blur`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`, `button.icon.size`, `control.min-target-size`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `control.md.height`, `control.md.padding-inline`, `control.sm.height`, `control.sm.padding-inline`, `control.lg.height`, `control.lg.padding-inline`, `control.disabled.foreground`, `control.border`, `control.background`, `control.foreground`, `control.placeholder`, `control.border-hover`, `control.focus-glow-blur`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-strength`, `control.disabled.border`, `control.disabled.background`, `control.border-invalid`, `motion.duration.fast`, `motion.easing.spring`, `form.label.font-weight`, `form.field.border-width`, `form.field.sm.height`, `form.field.md.height`, `form.field.lg.height`, `form.field.sm.radius`, `form.field.md.radius`, `form.field.lg.radius`, `button.icon.size`, `control.min-target-size`, `form.field.end-element.foreground`
 
 ### Link
 
@@ -1110,6 +1114,7 @@ Variants:
 
 - `size`: sm | md | lg (default: `md`)
 - `orientation`: vertical | horizontal (default: `vertical`)
+- `appearance`: default | chip (default: `default`)
 
 Props:
 
@@ -1120,6 +1125,7 @@ Props:
 - `required` (boolean; optional; default: false) — Applies native required validation to the radio options and displays a marker by the legend.
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the group label, messages, and radio indicators to a shared size.
 - `orientation` (enum: vertical | horizontal; optional; default: "vertical") — Arranges options vertically or horizontally.
+- `appearance` (enum: default | chip; optional; default: "default") — `chip` draws the options as pills in a wrapping row.
 - `id` (string; optional) — Sets the fieldset id; a stable id is generated when omitted.
 - `className` (string; optional) — Adds a class to the fieldset wrapper.
 
@@ -1149,6 +1155,7 @@ Behavior:
 - When disabled, the legend and every option label use the disabled text color.
 - Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.
 - Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating.
+- With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color.
 
 Accessibility:
 
@@ -1181,10 +1188,11 @@ Layout:
 
 - Uses a fieldset and legend to group the options.
 - Vertical orientation stacks options; horizontal orientation places them in a wrapping row.
+- Chips always wrap in a row, so orientation does not apply to them.
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `icon-size.sm`, `selection.indicator-width`
 
 ### Segmented Control
 

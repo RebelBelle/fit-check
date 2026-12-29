@@ -72,4 +72,14 @@ describe('Radio Group conformance', () => {
     expect(fieldset.disabled).toBe(true);
     expect(inputs.every((input) => input.matches(':disabled'))).toBe(true);
   });
+
+  it('keeps native radio inputs and their labels as chips', () => {
+    const { fieldset, inputs } = group({ appearance: 'chip' });
+    expect(fieldset.querySelector('.form-chips')).not.toBeNull();
+    expect(inputs.map((input) => input.type)).toEqual(['radio', 'radio']);
+    expect(inputs.map((input) => input.labels?.[0]?.textContent)).toEqual([
+      'Basic',
+      'Pro',
+    ]);
+  });
 });

@@ -82,7 +82,7 @@
   "rules": [
     "Badge has no size prop, no icon prop, and no dismiss action.",
     "Badge never states a status; status labels use Status Indicator.",
-    "A selectable or removable label is a Chip, which is planned and does not exist yet.",
+    "For selectable choices, use Checkbox Group or Radio Group with appearance chip. A removable Chip does not exist yet.",
     "The props list is selected; className and standard span attributes are forwarded."
   ]
 }

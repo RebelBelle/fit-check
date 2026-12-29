@@ -10,6 +10,8 @@
 .link.is-focused,
 .segmented-input:focus-visible + .segmented-label,
 .segmented.is-focused .segmented-input:checked + .segmented-label,
+.form-chips label:has(:focus-visible),
+.form-group.is-focused .form-chips label,
 .tabs-panel:focus-visible,
 .tabs-tab:focus-visible,
 .dropdown-item:focus-visible {
@@ -43,6 +45,8 @@
 .link.is-focused,
 .segmented-input:focus-visible + .segmented-label,
 .segmented.is-focused .segmented-input:checked + .segmented-label,
+.form-chips label:has(:focus-visible),
+.form-group.is-focused .form-chips label,
 .tabs-panel:focus-visible {
   --focus-ring-gap: calc(
     var(--product-control-focus-ring-offset) * var(--focus-ring)

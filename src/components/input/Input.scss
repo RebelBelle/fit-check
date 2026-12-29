@@ -238,6 +238,10 @@ fieldset.form-group {
     --button-icon-size: var(--input-end-size);
   }
 
+  .button.button-ghost:not(:hover, .is-hovered, :disabled) {
+    color: var(--product-form-field-end-element-foreground);
+  }
+
   // A plain icon is decoration, so a click on it reaches the input.
   &:has(> .icon) {
     pointer-events: none;

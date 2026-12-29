@@ -308,7 +308,8 @@
     "form.field.md.radius",
     "form.field.lg.radius",
     "button.icon.size",
-    "control.min-target-size"
+    "control.min-target-size",
+    "form.field.end-element.foreground"
   ],
   "composition": [
     "Wraps a native input in the shared form-group pattern. startIcon renders through Icon; endElement takes a Button Icon or Icon."

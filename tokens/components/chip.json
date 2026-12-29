@@ -1,0 +1,34 @@
+{
+  "chip": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{control.background}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{control.foreground}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{control.border}"
+    },
+    "selected": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{action.accent-ink}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{action.primary.background}"
+      }
+    }
+  }
+}

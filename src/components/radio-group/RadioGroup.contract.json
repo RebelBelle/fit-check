@@ -4,7 +4,9 @@
   "purpose": "Collects one selection from a labeled set of radio options.",
   "useInstead": [
     "Use Checkbox Group when users may select multiple options.",
-    "Use Segmented Control for 2 to 5 short options that apply at once."
+    "Use Segmented Control for 2 to 5 short options that apply at once.",
+    "Use Segmented Control for one choice from a few short options in a single row.",
+    "Use Badge for a read-only label."
   ],
   "variants": [
     {
@@ -16,6 +18,11 @@
       "prop": "orientation",
       "values": ["vertical", "horizontal"],
       "default": "vertical"
+    },
+    {
+      "prop": "appearance",
+      "values": ["default", "chip"],
+      "default": "default"
     }
   ],
   "slots": [
@@ -135,6 +142,15 @@
       "default": "vertical"
     },
     {
+      "name": "appearance",
+      "description": "`chip` draws the options as pills in a wrapping row.",
+      "required": false,
+      "type": {
+        "enum": ["default", "chip"]
+      },
+      "default": "default"
+    },
+    {
       "name": "id",
       "description": "Sets the fieldset id; a stable id is generated when omitted.",
       "required": false,
@@ -166,11 +182,13 @@
     "Uses native radio form behavior and validation.",
     "When disabled, the legend and every option label use the disabled text color.",
     "Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.",
-    "Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating."
+    "Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating.",
+    "With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color."
   ],
   "layout": [
     "Uses a fieldset and legend to group the options.",
-    "Vertical orientation stacks options; horizontal orientation places them in a wrapping row."
+    "Vertical orientation stacks options; horizontal orientation places them in a wrapping row.",
+    "Chips always wrap in a row, so orientation does not apply to them."
   ],
   "a11y": [
     {
@@ -326,7 +344,25 @@
     "control.sm.indicator-size",
     "control.md.indicator-size",
     "control.lg.indicator-size",
-    "control.press-offset"
+    "control.press-offset",
+    "chip.radius",
+    "chip.background",
+    "chip.foreground",
+    "chip.border",
+    "chip.selected.background",
+    "chip.selected.foreground",
+    "chip.selected.border",
+    "control.gap",
+    "control.border-width",
+    "motion.duration.fast",
+    "motion.easing.spring",
+    "control.border-hover",
+    "control.disabled.background",
+    "control.disabled.border",
+    "control.disabled.foreground",
+    "control.border-invalid",
+    "icon-size.sm",
+    "selection.indicator-width"
   ],
   "composition": [
     "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."

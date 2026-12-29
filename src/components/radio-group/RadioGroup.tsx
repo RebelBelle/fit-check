@@ -2,6 +2,7 @@ import { createContext, useId, useState, type ReactNode } from 'react';
 import type { CheckboxSize } from '../checkbox';
 import '../input/Input.scss';
 import '../radio/Radio.scss';
+import '../checkbox-group/Chips.scss';
 
 type RadioGroupContextValue = {
   name: string;
@@ -29,6 +30,8 @@ export interface RadioGroupProps {
   required?: boolean;
   size?: CheckboxSize;
   orientation?: 'vertical' | 'horizontal';
+  /** `chip` draws the options as pills in a wrapping row. */
+  appearance?: 'default' | 'chip';
   hint?: ReactNode;
   error?: ReactNode;
   id?: string;
@@ -46,6 +49,7 @@ export function RadioGroup({
   required = false,
   size = 'md',
   orientation = 'vertical',
+  appearance = 'default',
   hint,
   error,
   id,
@@ -85,7 +89,13 @@ export function RadioGroup({
         {legend}
       </legend>
       <RadioGroupContext value={groupContext}>
-        <div className="form-radio-options" data-orientation={orientation}>
+        <div
+          className={
+            appearance === 'chip'
+              ? 'form-radio-options form-chips'
+              : 'form-radio-options'
+          }
+          data-orientation={orientation}>
           {children}
         </div>
       </RadioGroupContext>
