@@ -17,7 +17,7 @@
   "slots": [
     {
       "name": "legend",
-      "description": "Required visible group label.",
+      "description": "Required group label, visible unless hideLegend is set.",
       "required": true,
       "contentType": "text"
     },
@@ -72,6 +72,13 @@
         "enum": ["sm", "md", "lg"]
       },
       "default": "md"
+    },
+    {
+      "name": "hideLegend",
+      "description": "Hides the legend from view; screen readers still read it. Use only when nearby content already shows what the options are for.",
+      "required": false,
+      "type": "boolean",
+      "default": false
     },
     {
       "name": "name",
@@ -135,7 +142,7 @@
     {
       "id": "group-legend",
       "label": "Group Legend",
-      "claim": "Uses a fieldset whose required legend prop names the group.",
+      "claim": "Uses a fieldset whose required legend names the group, also when hideLegend hides it from view.",
       "meets": ["A11Y-01", "A11Y-02"],
       "verifiedBy": {
         "type": "test",

@@ -1186,6 +1186,7 @@ Props:
 
 - `items` (array (2–∞ items) of object { value: string; label: string; disabled?: boolean }; required) — Ordered options.
 - `size` (enum: sm | md | lg; optional; default: "md") — Sets the height, text size, and padding.
+- `hideLegend` (boolean; optional; default: false) — Hides the legend from view; screen readers still read it. Use only when nearby content already shows what the options are for.
 - `name` (string; optional) — Native radio name for form submission; generated when omitted.
 - `value` (string; optional) — Selected option value for controlled selection.
 - `defaultValue` (string; optional) — Initial selected value for uncontrolled selection; the first enabled option when omitted.
@@ -1195,7 +1196,7 @@ Props:
 
 Slots:
 
-- `legend` (required; text; multiple) — Required visible group label.
+- `legend` (required; text; multiple) — Required group label, visible unless hideLegend is set.
 - `hint` (optional; text; multiple) — Optional supporting content shown when there is no truthy error.
 - `error` (optional; text; multiple) — Optional group error content; a truthy value takes precedence over hint.
 
@@ -1210,7 +1211,7 @@ Behavior:
 
 Accessibility:
 
-- Group Legend: Uses a fieldset whose required legend prop names the group. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › names the group with its legend in a fieldset`.
+- Group Legend: Uses a fieldset whose required legend names the group, also when hideLegend hides it from view. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › names the group with its legend in a fieldset`.
 - Native Radios: Each segment is a labeled native radio sharing one name, keeping single selection and arrow-key behavior. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › labels native radios that share one name`.
 - Disabled State: Disabled uses the native disabled attribute on the fieldset or the option. Meets `A11Y-01`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › uses native disabled on the fieldset and on an option`.
 - Error State: A truthy error sets aria-invalid on the fieldset and is linked with aria-describedby in a polite live region. Meets `A11Y-09`; verified by test `src/components/segmented-control/SegmentedControl.test.tsx › Segmented Control conformance › marks the fieldset invalid and links an error in a polite live region`.

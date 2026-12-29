@@ -18,6 +18,17 @@
     --segmented-padding-inline: var(--product-control-lg-padding-inline);
   }
 
+  // Hidden from view only: the legend still names the group. It leaves the
+  // grid, so it takes no gap either.
+  &-legend-hidden {
+    block-size: 0;
+    clip-path: inset(50%);
+    inline-size: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
   // Equal segments, as wide as the longest label needs. The track, inset
   // included, is as tall as a button or field of the same size.
   &-track {
@@ -115,10 +126,20 @@
 
 // Forced colors drop backgrounds, so the selected segment uses system colors.
 @media (forced-colors: active) {
+  // Opting out of forced colors keeps theme colors, so the border, shadow and
+  // focus outline are set to system colors too.
   .segmented-input:checked + .segmented-label {
     background: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
     color: HighlightText;
     forced-color-adjust: none;
+  }
+
+  .segmented-input:checked:focus-visible + .segmented-label,
+  .segmented.is-focused .segmented-input:checked + .segmented-label {
+    box-shadow: none;
+    outline-color: Highlight;
   }
 
   .segmented-input:disabled + .segmented-label {
@@ -127,6 +148,7 @@
 
   .segmented-input:disabled:checked + .segmented-label {
     background: GrayText;
+    border-color: GrayText;
     color: Canvas;
   }
 }

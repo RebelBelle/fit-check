@@ -13,6 +13,8 @@ export type SegmentedControlSize = 'sm' | 'md' | 'lg';
 
 export type SegmentedControlProps = {
   legend: ReactNode;
+  /** Hides the legend from view; screen readers still read it. */
+  hideLegend?: boolean;
   items: readonly SegmentedControlItem[];
   name?: string;
   value?: string;
@@ -28,6 +30,7 @@ export type SegmentedControlProps = {
 
 export function SegmentedControl({
   legend,
+  hideLegend = false,
   items,
   name,
   value,
@@ -60,7 +63,12 @@ export function SegmentedControl({
       disabled={disabled}
       aria-invalid={error ? true : undefined}
       aria-describedby={message ? messageId : undefined}>
-      <legend className="form-label">{legend}</legend>
+      <legend
+        className={
+          hideLegend ? 'form-label segmented-legend-hidden' : 'form-label'
+        }>
+        {legend}
+      </legend>
       <div className="segmented-track">
         {items.map((item) => (
           <label key={item.value} className="segmented-item">

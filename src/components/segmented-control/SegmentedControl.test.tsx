@@ -40,6 +40,14 @@ describe('Segmented Control conformance', () => {
     );
   });
 
+  it('keeps a hidden legend as the group name', () => {
+    const { fieldset } = render({ hideLegend: true });
+    const legend = fieldset.querySelector(':scope > legend')!;
+    expect(legend.textContent).toBe('Calendar View');
+    expect(legend.classList.contains('segmented-legend-hidden')).toBe(true);
+    expect(legend.hasAttribute('aria-hidden')).toBe(false);
+  });
+
   it('labels native radios that share one name', () => {
     const { inputs } = render();
     expect(inputs.map((input) => input.type)).toEqual([

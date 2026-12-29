@@ -289,6 +289,7 @@ export type SegmentedControlInstance = {
   props: {
     items: { value: string; label: string; disabled?: boolean }[];
     size?: 'sm' | 'md' | 'lg';
+    hideLegend?: boolean;
     name?: string;
     value?: string;
     defaultValue?: string;
