@@ -497,6 +497,53 @@ const darkBlocks = (file: string) => {
   return [css.slice(0, start), css.slice(start)];
 };
 
+// WCAG relative luminance of an oklch() value
+const luminance = (value: string) => {
+  const [l, c, h] = /oklch\(([\d.]+) ([\d.]+) ([\d.]+)/
+    .exec(value)!
+    .slice(1)
+    .map(Number);
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const long = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mid = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const short = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const [red, green, blue] = [
+    4.0767416621 * long - 3.3077115913 * mid + 0.2309699292 * short,
+    -1.2684380046 * long + 2.6097574011 * mid - 0.3413193965 * short,
+    -0.0041960863 * long - 0.7034186147 * mid + 1.707614701 * short,
+  ].map((channel) => Math.min(1, Math.max(0, channel)));
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+test('status colors stay readable on raised dark surfaces', () => {
+  const contrast = (first: string, second: string) => {
+    const [low, high] = [luminance(first), luminance(second)].sort(
+      (x, y) => x - y,
+    );
+    return (high + 0.05) / (low + 0.05);
+  };
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [light, dark] = darkBlocks(file);
+    const value = (css: string, name: string) =>
+      new RegExp(`--product-${name}: (oklch[^;]+);`).exec(css)?.[1];
+    for (const name of ['danger', 'success', 'warning', 'info']) {
+      const inLight = value(light, name)!;
+      expect(
+        contrast(
+          value(dark, name) ?? inLight,
+          value(dark, 'button-secondary-background') ??
+            value(dark, 'card-background')!,
+        ),
+        `${file} ${name}`,
+      ).toBeGreaterThanOrEqual(
+        Math.min(4.5, contrast(inLight, value(light, 'surface-default')!)) -
+          0.05,
+      );
+    }
+  }
+});
+
 test('dark mode can follow the system setting', () => {
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
     const [dark, system] = darkBlocks(file)[1].split(

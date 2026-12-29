@@ -331,6 +331,9 @@ const scrimTokens = /(backdrop|close-outside)/;
 const shadowBoost = 2;
 // Lightness added per raised level
 const raiseStep = 0.04;
+const statusColors = ['danger', 'success', 'warning', 'info'];
+// What a status color must reach on a raised surface, if it did so in light
+const statusContrast = 4.5;
 const raisedTokens = [
   'card.background',
   'dialog.background',
@@ -430,6 +433,23 @@ const darkColors = (tokens, seed) => {
 
   const raised = (level) =>
     toCss(atLightness(darkSurface, darkSurface[0] + level * raiseStep));
+  // A raised surface is lighter, so status colors are lightened until they
+  // read on the highest one as well as in light
+  const statuses = new Set(statusColors.map((name) => values.get(name)));
+  const highest = atLightness(darkSurface, darkSurface[0] + 2 * raiseStep);
+  for (const [path, { color }] of colors) {
+    if (!statuses.has(values.get(path))) continue;
+    if (fills.has(path) || fillTokens.test(path)) continue;
+    if (path.endsWith('.background')) continue;
+    const target = Math.min(statusContrast, contrast(color, surface));
+    const start = parseColor(dark.get(path) ?? values.get(path)).color;
+    let next = start;
+    while (contrast(next, highest) < target && next[0] < 1) {
+      next = atLightness(start, next[0] + 0.005);
+    }
+    if (next !== start) dark.set(path, toCss(next));
+  }
+
   for (const path of raisedTokens) dark.set(path, raised(1));
   for (const [path, shadow] of Object.entries(raisedByShadow)) {
     const plain = colors.get(path)?.color[0] >= surface[0];
@@ -439,12 +459,6 @@ const darkColors = (tokens, seed) => {
     part,
     Object.entries(levels).map(([path, level]) => [path, raised(level)]),
   ]);
-  // Red menu text rises with its surface, to stay readable
-  const danger = parseColor(dark.get('danger') ?? values.get('danger')).color;
-  parts
-    .find(([part]) => part === '.dropdown-menu')[1]
-    .push(['danger', toCss(atLightness(danger, danger[0] + raiseStep))]);
-
   for (const token of tokens) {
     if ((token.$type ?? token.type) !== 'shadow') continue;
     if (hasShadow(token.$value)) {
