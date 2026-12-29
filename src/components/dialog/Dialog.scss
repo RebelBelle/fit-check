@@ -51,7 +51,7 @@
   --modal-header-divider-width: var(--product-dialog-header-divider-width);
   --modal-divider: var(--product-dialog-divider);
   --modal-header-padding: var(--product-dialog-header-padding);
-  --modal-header-padding-end: var(--product-dialog-header-padding-block-end);
+  --modal-header-end: var(--product-dialog-header-padding-block-end);
   --modal-header-foreground: var(--product-dialog-header-foreground);
   --modal-title-font-size: var(--product-dialog-title-font-size);
   --modal-title-align: var(--product-dialog-title-align);
@@ -62,9 +62,7 @@
   --modal-footer-divider-width: var(--product-dialog-footer-divider-width);
   --modal-footer-align: var(--product-dialog-footer-align);
   --modal-footer-padding: var(--product-dialog-footer-padding);
-  --modal-footer-padding-start: var(
-    --product-dialog-footer-padding-block-start
-  );
+  --modal-footer-start: var(--product-dialog-footer-padding-block-start);
   --modal-footer-button-grow: var(--product-dialog-footer-button-grow);
   --modal-close-size: var(--dialog-close-size);
   --modal-close-inset-end: var(--product-dialog-close-inset-inline-end);
