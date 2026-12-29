@@ -165,6 +165,7 @@
   --product-callout-accent-width: 2px; /* tokens/components/callout.json › callout › accent-width → tokens/semantic.json › selection › indicator-width */
   --product-callout-radius: 0.5rem; /* tokens/components/callout.json › callout › radius → tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
   --product-callout-padding: 1.5rem; /* tokens/components/callout.json › callout › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-1.json › space › unit */
+  --product-callout-icon-fill-strength: 0; /* tokens/components/callout.json › callout › icon › fill-strength */
   --product-callout-title-font-weight: 600; /* tokens/components/callout.json › callout › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
   --product-callout-info-accent: oklch(0.5500 0.1500 250.00); /* tokens/components/callout.json › callout › info › accent → tokens/semantic.json › info → tokens/themes/theme-1.json › color › status › info */
   --product-callout-success-accent: oklch(0.5500 0.1500 150.00); /* tokens/components/callout.json › callout › success › accent → tokens/semantic.json › success → tokens/themes/theme-1.json › color › status › success */
@@ -316,6 +317,7 @@
   --product-toast-max-width: 18.75rem; /* tokens/components/toast.json › toast › max-width → tokens/semantic.json › container › max-width › sm */
   --product-toast-inset: 1rem; /* tokens/components/toast.json › toast › inset → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-1.json › space › unit */
   --product-toast-gap: 0.5rem; /* tokens/components/toast.json › toast › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
+  --product-toast-stack-peek: 0.5rem; /* tokens/components/toast.json › toast › stack-peek → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
   --product-toast-close-inset: 0.5rem; /* tokens/components/toast.json › toast › close-inset → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */
   --product-toast-shadow: 0px 12px 24px 0px oklch(0.2600 0.0014 260.00 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0014 260.00 / 0.1); /* tokens/components/toast.json › toast › shadow → tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed) */
   --product-toast-z-index: 1050; /* tokens/components/toast.json › toast › z-index → tokens/semantic.json › z-index › toast */

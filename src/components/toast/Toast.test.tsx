@@ -122,4 +122,49 @@ describe('Toast conformance', () => {
     expect(document.activeElement).toBe(opener);
     opener.remove();
   });
+
+  it('shows up to the limit and holds the timers of the rest', () => {
+    act(() =>
+      root.render(
+        <ToastRegion limit={2}>
+          {['one', 'two', 'three'].map((id) => (
+            <Toast key={id} onDismiss={onDismiss}>
+              {id}
+            </Toast>
+          ))}
+        </ToastRegion>,
+      ),
+    );
+    const toasts = [...host.querySelectorAll('.toast')];
+    expect(toasts.map((item) => item.hasAttribute('inert'))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    wait(5000);
+    expect(
+      toasts.map((item) => item.classList.contains('toast-leaving')),
+    ).toEqual([false, true, true]);
+  });
+
+  it('dismisses on a swipe toward the end edge only', () => {
+    render();
+    const swipe = (to: number) =>
+      act(() => {
+        for (const [type, clientX] of [
+          ['pointerdown', 100],
+          ['pointermove', to],
+          ['pointerup', to],
+        ] as const) {
+          toast().dispatchEvent(
+            new MouseEvent(type, { bubbles: true, clientX }),
+          );
+        }
+      });
+    swipe(20);
+    swipe(120);
+    expect(isLeaving()).toBe(false);
+    swipe(200);
+    expect(isLeaving()).toBe(true);
+  });
 });

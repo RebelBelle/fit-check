@@ -29,8 +29,6 @@ Next components, from the gaps in the Open Questions of `requirements/selection.
 
 Toast has shipped a first version and is not finished. Still missing:
 
-- Swipe to dismiss.
-- Collapsed stacking, and a limit on how many toasts show at once.
 - A `toast()` function, so any code can send one without holding the list.
 - Other placements.
 - Showing above an open modal Dialog.
