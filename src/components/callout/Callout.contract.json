@@ -44,7 +44,8 @@
     "Has no close button and no timeout; it stays until the content changes."
   ],
   "layout": [
-    "The icon sits at the start edge, aligned with the first line of text.",
+    "The icon sits at the start edge, centered on the first line of text.",
+    "A theme can fill the icon's outer shape with the status color; each shape stays distinct.",
     "A colored bar on the start edge and the icon show the variant; the text stays in the default text color."
   ],
   "a11y": [
@@ -71,7 +72,7 @@
     {
       "id": "accent-contrast",
       "label": "Accent Contrast",
-      "claim": "Every variant accent meets 3:1 against the callout background in every theme.",
+      "claim": "Every variant accent meets 3:1 against the callout background in every theme, so a filled icon's symbol, drawn in that background color, meets it too.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -96,6 +97,7 @@
     "callout.radius",
     "callout.padding",
     "callout.gap",
+    "callout.icon.fill-strength",
     "callout.title.font-weight",
     "callout.info.accent",
     "callout.success.accent",

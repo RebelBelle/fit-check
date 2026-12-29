@@ -27,6 +27,16 @@
 }
 
 .toast {
+  // Block padding grows when the close button is taller than the first line
+  --toast-close-size: max(
+    var(--product-button-icon-size),
+    var(--product-control-min-target-size)
+  );
+  --toast-padding-block: max(
+    var(--product-callout-padding),
+    (var(--toast-close-size) - 1lh) / 2
+  );
+
   animation: toast-enter var(--product-motion-duration-medium)
     var(--product-motion-easing-spring);
   display: grid;
@@ -42,8 +52,9 @@
   .callout {
     box-shadow: var(--product-toast-shadow);
     font-weight: var(--product-toast-font-weight);
+    padding-block: var(--toast-padding-block);
     padding-inline-end: calc(
-      var(--product-control-md-height) + var(--product-toast-close-inset) * 2
+      var(--toast-close-size) + var(--product-toast-close-inset) * 2
     );
   }
 
@@ -55,10 +66,15 @@
     margin-block-start: var(--product-toast-gap);
   }
 
+  // Centered on the first line of text, whatever the padding and sizes
   &-close {
-    inset-block-start: var(--product-toast-close-inset);
+    display: flex;
+    inset-block-start: calc(
+      var(--product-callout-border-width) + var(--toast-padding-block) + 0.5lh
+    );
     inset-inline-end: var(--product-toast-close-inset);
     position: absolute;
+    translate: 0 -50%;
   }
 
   &-leaving {

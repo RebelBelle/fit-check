@@ -61,7 +61,7 @@
   ],
   "layout": [
     "ToastRegion is fixed to the bottom end corner and stacks toasts with the newest last; on narrow screens a toast fills the width.",
-    "The Dismiss button sits in the top end corner."
+    "The Dismiss button sits at the end edge, centered on the first line of text."
   ],
   "a11y": [
     {
@@ -149,7 +149,10 @@
     "toast.close-inset",
     "toast.shadow",
     "toast.z-index",
-    "control.md.height",
+    "callout.padding",
+    "callout.border-width",
+    "button.icon.size",
+    "control.min-target-size",
     "motion.duration.medium",
     "motion.duration.fast",
     "motion.easing.spring",
