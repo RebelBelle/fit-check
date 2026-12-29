@@ -68,6 +68,11 @@
     "gap": {
       "$type": "dimension",
       "$value": "{control.gap}"
+    },
+    "color-mode": {
+      "$type": "keyword",
+      "$value": "light",
+      "$description": "light or dark. dark gives every Callout the calculated dark colors"
     }
   }
 }

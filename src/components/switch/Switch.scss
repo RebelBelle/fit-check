@@ -78,7 +78,8 @@
 
   // The thumb slides with a slight overshoot and stretches while pressed.
   &-thumb {
-    background: var(--product-control-background);
+    // Stays white in dark
+    background: var(--product-action-primary-foreground);
     block-size: var(--switch-thumb);
     border-radius: var(--product-control-lg-height);
     inline-size: var(--switch-thumb);

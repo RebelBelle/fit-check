@@ -140,9 +140,16 @@ test('token sources use DTCG 2025.10 names and value shapes', () => {
     number: (value) => typeof value === 'number',
     // Not a DTCG type: it has none for CSS keywords such as alignment or text case.
     keyword: (value) =>
-      ['start', 'center', 'end', 'none', 'uppercase', 'initial'].includes(
-        value as string,
-      ),
+      [
+        'start',
+        'center',
+        'end',
+        'none',
+        'uppercase',
+        'initial',
+        'light',
+        'dark',
+      ].includes(value as string),
     cubicBezier: (value) =>
       Array.isArray(value) &&
       value.length === 4 &&
@@ -480,5 +487,52 @@ test('a theme color without alpha is opaque, and only an edged part pads the bod
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('every theme keeps text readable in dark mode', () => {
+  const lightness = (css: string, name: string) =>
+    Number(new RegExp(`--product-${name}: oklch\\(([\\d.]+)`).exec(css)![1]);
+
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [light, dark] = read(file).split("[data-color-mode='dark'],");
+    // The dark block lists only what changes
+    const darkValue = (name: string) =>
+      dark.includes(`--product-${name}:`) ? dark : light;
+    const distance = (css: string, name: string) =>
+      Math.abs(lightness(css, name) - lightness(css, 'surface-default'));
+    for (const name of ['text-default', 'text-muted', 'link-foreground']) {
+      // As far from its background as in light, within white's ceiling
+      const inDark = Math.abs(
+        lightness(darkValue(name), name) - lightness(dark, 'surface-default'),
+      );
+      expect(inDark, `${file} ${name}`).toBeGreaterThanOrEqual(
+        Math.min(
+          distance(light, name),
+          1 - lightness(dark, 'surface-default'),
+        ) - 0.001,
+      );
+    }
+  }
+});
+
+test('raised surfaces are lighter and shadows stronger in dark mode', () => {
+  for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
+    const [light, dark] = read(file).split("[data-color-mode='dark'],");
+    const value = (css: string, name: string) =>
+      new RegExp(`--product-${name}: ([^;]+);`).exec(css)![1];
+    const lightness = (name: string) =>
+      Number(/oklch\(([\d.]+)/.exec(value(dark, name))![1]);
+    const strongest = (css: string) =>
+      Math.max(
+        ...[...value(css, 'elevation-lg').matchAll(/\/ ([\d.]+)\)/g)].map(
+          ([, alpha]) => Number(alpha),
+        ),
+      );
+
+    expect(lightness('card-background'), file).toBeGreaterThan(
+      lightness('surface-default'),
+    );
+    expect(strongest(dark), file).toBeCloseTo(strongest(light) * 2);
   }
 });

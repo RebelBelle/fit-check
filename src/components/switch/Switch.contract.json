@@ -211,6 +211,7 @@
     "control.lg.height",
     "control.lg.font-size",
     "control.background",
+    "action.primary.foreground",
     "motion.duration.fast",
     "z-index.raised",
     "action.primary.background",

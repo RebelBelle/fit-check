@@ -321,6 +321,170 @@ StyleDictionary.registerPreprocessor({
   },
 });
 
+// Dark colors are calculated from the light ones: see CONTRIBUTING.md.
+const darkSurfaceStep = 950;
+// Brand and status colors, never made darker
+const vividChroma = 0.08;
+// Fills with text on them don't change
+const fillTokens = /^(action\.primary|button\.(primary|danger)|avatar)\./;
+const scrimTokens = /(backdrop|close-outside)/;
+const shadowBoost = 2;
+// Lightness added per raised level
+const raiseStep = 0.04;
+const raisedTokens = [
+  'card.background',
+  'dialog.background',
+  'drawer.background',
+];
+// Raised two levels, only where the theme gives them a shadow
+const raisedByShadow = {
+  'button.secondary.background': 'button.shadow',
+  'segmented-control.selected.background': 'segmented-control.selected.shadow',
+};
+// Raised parts that share a variable with flat ones
+const raisedParts = {
+  '.toast': { 'callout.background': 1 },
+  '.dropdown-menu': { 'surface.default': 1, 'surface.hover': 2 },
+  '.combobox-popup': { 'surface.default': 1, 'surface.hover': 2 },
+};
+// Also get a hairline edge, as shadows barely show on dark
+const edgedTokens = /^(card|dialog|drawer|toast)\.shadow$/;
+
+const parseColor = (value) => {
+  const match = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/.exec(
+    value,
+  );
+  return match && { color: match.slice(1, 4).map(Number), alpha: match[4] };
+};
+
+// Gamut-safe color at a lightness, keeping as much chroma as fits
+const atLightness = ([, chroma, hue], lightness) => {
+  let low = 0;
+  let high = chroma;
+  if (!inSrgbGamut([lightness, high, hue])) {
+    for (let i = 0; i < 20; i += 1) {
+      const mid = (low + high) / 2;
+      if (inSrgbGamut([lightness, mid, hue])) low = mid;
+      else high = mid;
+    }
+    high = low;
+  }
+  return [lightness, high, hue];
+};
+
+const toCss = ([lightness, chroma, hue]) =>
+  `oklch(${lightness.toFixed(4)} ${chroma.toFixed(4)} ${hue.toFixed(2)})`;
+
+const shadowColor = /oklch\([^)/]*\/ ([\d.]+)\)/g;
+const hasShadow = (value) =>
+  [...value.matchAll(shadowColor)].some(([, alpha]) => Number(alpha) > 0);
+const darkShadow = (value) =>
+  value.replace(
+    shadowColor,
+    (_, alpha) =>
+      `oklch(0% 0 0 / ${Number(Math.min(1, alpha * shadowBoost).toFixed(2))})`,
+  );
+
+// The dark values that differ from light, keyed by token path
+const darkColors = (tokens, seed) => {
+  const colors = new Map(
+    tokens
+      .filter((token) => (token.$type ?? token.type) === 'color')
+      .map((token) => [token.path.join('.'), parseColor(token.$value)])
+      .filter(([, parsed]) => parsed),
+  );
+  const values = new Map(
+    tokens.map((token) => [token.path.join('.'), token.$value]),
+  );
+  const surface = colors.get('surface.default').color;
+  const darkSurface = scaleStep(seed, scaleSteps[darkSurfaceStep]);
+  const isVivid = (color) => color[1] >= vividChroma;
+
+  // A theme's own brand fills, and the text on them, don't change
+  const fills = new Set();
+  for (const [path, { color, alpha }] of colors) {
+    if (!path.endsWith('.background') || alpha !== undefined) continue;
+    if (!isVivid(color) || contrast(color, surface) < 3) continue;
+    const part = path.slice(0, -'background'.length);
+    for (const other of colors.keys()) {
+      if (other.startsWith(part)) fills.add(other);
+    }
+  }
+
+  const relight = (color) => {
+    const mirrored = Math.min(1, darkSurface[0] + surface[0] - color[0]);
+    if (isVivid(color) && color[0] >= mirrored) return color;
+    // Untinted colors take the neutral tint
+    const tinted = color[1] < 0.001 ? darkSurface : color;
+    return atLightness(tinted, mirrored);
+  };
+
+  const dark = new Map();
+  for (const [path, { color, alpha }] of colors) {
+    if (fills.has(path) || fillTokens.test(path) || scrimTokens.test(path))
+      continue;
+    if (alpha !== undefined) continue;
+    const next = path === 'surface.default' ? darkSurface : relight(color);
+    if (next !== color) dark.set(path, toCss(next));
+  }
+
+  const raised = (level) =>
+    toCss(atLightness(darkSurface, darkSurface[0] + level * raiseStep));
+  for (const path of raisedTokens) dark.set(path, raised(1));
+  for (const [path, shadow] of Object.entries(raisedByShadow)) {
+    const plain = colors.get(path)?.color[0] >= surface[0];
+    if (plain && hasShadow(values.get(shadow))) dark.set(path, raised(2));
+  }
+  const parts = Object.entries(raisedParts).map(([part, levels]) => [
+    part,
+    Object.entries(levels).map(([path, level]) => [path, raised(level)]),
+  ]);
+
+  for (const token of tokens) {
+    if ((token.$type ?? token.type) !== 'shadow') continue;
+    if (hasShadow(token.$value)) {
+      dark.set(token.path.join('.'), darkShadow(token.$value));
+    }
+  }
+  for (const token of tokens) {
+    const path = token.path.join('.');
+    if (!edgedTokens.test(path)) continue;
+    const edge = dark.get('border.default');
+    dark.set(path, `0 0 0 1px ${edge}, ${darkShadow(token.$value)}`);
+  }
+  return { dark, parts };
+};
+
+const colorModeComponents = ['callout', 'toast'];
+const darkSelectors = (scope, tokens) => {
+  const dark = colorModeComponents.filter((component) => {
+    const mode = tokens.find(
+      (token) => token.path.join('.') === `${component}.color-mode`,
+    ).$value;
+    if (mode !== 'light' && mode !== 'dark') {
+      throw new Error(
+        `${component}.color-mode must be light or dark, not "${mode}"`,
+      );
+    }
+    return mode === 'dark';
+  });
+  return {
+    scope: [
+      `${scope}[data-color-mode='dark']`,
+      `${scope} [data-color-mode='dark']`,
+      ...dark.map((component) => `${scope} .${component}`),
+    ],
+    // Portaled parts carry the attribute themselves
+    part: (part) => [
+      `${scope}[data-color-mode='dark'] ${part}`,
+      `${scope} [data-color-mode='dark'] ${part}`,
+      `${scope}[data-color-mode='dark']${part}`,
+      `${scope} ${part}[data-color-mode='dark']`,
+      ...(dark.includes(part.slice(1)) ? [`${scope} ${part}`] : []),
+    ],
+  };
+};
+
 // Each variable carries its source chain, so a person can search the exact
 // variable name and follow file › key path hops to the value they can edit.
 const sourceOf = (token) => `${token.filePath} › ${token.path.join(' › ')}`;
@@ -361,7 +525,22 @@ StyleDictionary.registerFormat({
       (token) =>
         `  --${token.name}: ${token.$value ?? token.value}; /* ${sourceChain(token)} */`,
     );
-    return `${await fileHeader({ file })}${options.selector} {\n${lines.join('\n')}\n}\n`;
+    const seed = byPath.get('color.neutral.seed').original.$value.components;
+    const { dark, parts } = darkColors(dictionary.allTokens, seed);
+    const selectors = darkSelectors(options.selector, dictionary.allTokens);
+    const rule = (list, values) => {
+      const declarations = values.map(
+        ([path, value]) =>
+          `  --product-${path.replaceAll('.', '-')}: ${value};`,
+      );
+      return `${list.join(',\n')} {\n${declarations.join('\n')}\n}\n`;
+    };
+    const blocks = [
+      `${options.selector} {\n${lines.join('\n')}\n}\n`,
+      rule(selectors.scope, [...dark]),
+      ...parts.map(([part, values]) => rule(selectors.part(part), values)),
+    ];
+    return `${await fileHeader({ file })}${blocks.join('\n')}`;
   },
 });
 
