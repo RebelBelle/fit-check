@@ -35,7 +35,7 @@
   "behaviour": [
     "Uses native anchor navigation, including opening in a new tab from the browser's own controls.",
     "newTab sets target=\"_blank\" and rel=\"noopener noreferrer\" alongside any rel passed in, so the new page cannot reach this one.",
-    "Hover changes the text color; the underline stays in every state."
+    "Hover changes the text color. Links are underlined by default; a theme can set link.underline to 0 to remove the underline in every state, and link.hover-underline to 1 to bring it back on hover."
   ],
   "layout": [
     "Renders inline and inherits the surrounding font size and weight, so it sits inside running text.",
@@ -75,7 +75,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -84,7 +84,7 @@
     {
       "id": "text-contrast",
       "label": "Text Contrast",
-      "claim": "The link color and hover color meet 4.5:1 against the surface in every theme, and the underline keeps links distinguishable without color.",
+      "claim": "The link color and hover color meet 4.5:1 against the surface in every theme, and the default underline keeps links distinguishable without color. A theme that removes it gives up that cue, so a link inside body text then needs another, such as 3:1 contrast with the text around it.",
       "meets": ["A11Y-04"],
       "verifiedBy": {
         "type": "manual"
@@ -95,9 +95,16 @@
   "tokens": [
     "link.foreground",
     "link.hover",
+    "link.underline",
+    "link.hover-underline",
     "control.focus-width",
     "control.focus",
-    "control.gap"
+    "control.gap",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength"
   ],
   "composition": [
     "Link uses Icon for the new-tab icon.",

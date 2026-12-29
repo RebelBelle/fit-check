@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import './Tabs.scss';
+import '../focus.scss';
 
 export type TabsItem = {
   value: string;

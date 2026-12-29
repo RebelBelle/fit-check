@@ -12,6 +12,7 @@ import { Icon } from '../icon';
 import { createPortal } from 'react-dom';
 import { Button, ButtonIcon } from '../button';
 import './Dropdown.scss';
+import '../focus.scss';
 
 type DropdownItemOptions = {
   label: string;

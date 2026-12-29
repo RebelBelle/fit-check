@@ -2,6 +2,7 @@ import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Icon } from '../icon';
 import './Link.scss';
+import '../focus.scss';
 
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** Destination URL the link navigates to. */

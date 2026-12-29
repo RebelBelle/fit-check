@@ -1,0 +1,80 @@
+// Focus for buttons, links, tabs and menu items, from the same theme settings as
+// form controls (Input.scss). A thin solid edge in the focus color sits a small
+// gap away, so it stays clear on a button of that color, and a soft glow starts
+// around it. A theme can swap both for a ring.
+.button:focus-visible,
+.button.is-focused,
+.dropdown-custom-trigger:focus-visible,
+.is-focused .dropdown-custom-trigger,
+.link:focus-visible,
+.link.is-focused,
+.tabs-panel:focus-visible,
+.tabs-tab:focus-visible,
+.dropdown-item:focus-visible {
+  --focus-tone: var(--focus-color, var(--product-control-focus));
+  --focus-ring: var(--product-control-focus-ring-strength);
+  --focus-line: calc(var(--product-control-focus-width) / 2);
+  --focus-width: calc(var(--focus-line) * (1 + var(--focus-ring)));
+  --focus-glow-share: calc(1 - var(--focus-ring));
+  --focus-glow-mix: calc(
+    var(--product-control-focus-glow-strength) * var(--focus-glow-share) * 100%
+  );
+  --focus-glow: color-mix(
+    in oklab,
+    var(--focus-tone) var(--focus-glow-mix),
+    transparent
+  );
+
+  outline: var(--focus-width) solid var(--focus-tone);
+
+  // Forced-colors mode drops the glow, so the outline takes the full width.
+  @media (forced-colors: active) {
+    --focus-width: var(--product-control-focus-width);
+  }
+}
+
+.button:focus-visible,
+.button.is-focused,
+.dropdown-custom-trigger:focus-visible,
+.is-focused .dropdown-custom-trigger,
+.link:focus-visible,
+.link.is-focused,
+.tabs-panel:focus-visible {
+  --focus-ring-gap: calc(
+    var(--product-control-focus-ring-offset) * var(--focus-ring)
+  );
+  --focus-gap: calc(
+    var(--focus-line) * (1 - var(--focus-ring)) + var(--focus-ring-gap)
+  );
+  --focus-glow-edge: calc(var(--focus-line) + var(--focus-gap));
+  --focus-glow-spread: calc(
+    var(--product-control-focus-glow-width) + var(--focus-glow-edge)
+  );
+
+  box-shadow:
+    0 0 var(--product-control-focus-glow-blur) var(--focus-glow-spread)
+      var(--focus-glow),
+    // A button keeps its theme shadow under the glow.
+    var(--button-shadow, 0 0 transparent);
+  outline-offset: var(--focus-gap);
+}
+
+// A link has no padding, so its edge sits farther out to leave the text clear.
+.link:focus-visible,
+.link.is-focused {
+  --focus-gap: var(--product-control-focus-ring-offset);
+}
+
+// Inside a tab list or menu an outer glow would be clipped, so it turns inward.
+.tabs-tab:focus-visible,
+.dropdown-item:focus-visible {
+  box-shadow: inset 0 0 var(--product-control-focus-glow-blur)
+    calc(var(--product-control-focus-glow-width) + var(--focus-line))
+    var(--focus-glow);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+// A link that wraps gets a whole outline and glow on each line.
+.link {
+  box-decoration-break: clone;
+}

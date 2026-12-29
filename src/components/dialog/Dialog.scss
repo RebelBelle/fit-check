@@ -182,9 +182,10 @@
       );
     }
 
-    // On the backdrop the focus ring takes the outside color to stay visible.
+    // On the backdrop the focus edge and glow take the outside color to stay
+    // visible.
     &:focus-visible {
-      outline-color: color-mix(
+      --focus-color: color-mix(
         in oklab,
         var(--product-dialog-close-outside-foreground) var(--dialog-close-share),
         var(--product-control-focus)

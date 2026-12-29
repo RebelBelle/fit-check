@@ -10,6 +10,7 @@ import { Icon } from '../icon';
 import { Spinner } from '../spinner';
 import { Tooltip, type TooltipPlacement } from '../tooltip';
 import './Button.scss';
+import '../focus.scss';
 
 export type ButtonVariant =
   'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';

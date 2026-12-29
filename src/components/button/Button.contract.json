@@ -186,7 +186,7 @@
     {
       "id": "focus-indicator",
       "label": "Focus Indicator",
-      "claim": "Shows a :focus-visible ring built from the shared focus tokens.",
+      "claim": "On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring.",
       "meets": ["A11Y-03"],
       "verifiedBy": {
         "type": "manual"
@@ -195,7 +195,7 @@
     {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
-      "claim": "Variant boundaries and the focus ring meet 3:1 against adjacent colors in every theme.",
+      "claim": "Variant boundaries and the focus edge meet 3:1 against adjacent colors in every theme.",
       "meets": ["A11Y-05"],
       "verifiedBy": {
         "type": "manual"
@@ -261,7 +261,6 @@
     "control.lg.padding-inline",
     "motion.duration.fast",
     "control.focus-width",
-    "control.focus-offset",
     "control.press-offset",
     "motion.easing.spring",
     "motion.duration.medium",
@@ -280,7 +279,12 @@
     "button.md.radius",
     "button.lg.height",
     "button.lg.radius",
-    "button.shadow"
+    "button.shadow",
+    "control.focus-ring-strength",
+    "control.focus-ring-offset",
+    "control.focus-glow-width",
+    "control.focus-glow-blur",
+    "control.focus-glow-strength"
   ],
   "composition": [
     "ButtonIcon composes Button with an icon and an accessible label.",

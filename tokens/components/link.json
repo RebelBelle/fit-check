@@ -7,6 +7,16 @@
     "hover": {
       "$type": "color",
       "$value": "{text.default}"
+    },
+    "underline": {
+      "$description": "1 underlines links, 0 removes the underline",
+      "$type": "number",
+      "$value": 1
+    },
+    "hover-underline": {
+      "$description": "Underline on hover; follows link.underline unless a theme sets it",
+      "$type": "number",
+      "$value": "{link.underline}"
     }
   }
 }
