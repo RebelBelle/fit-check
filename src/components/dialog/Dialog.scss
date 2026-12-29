@@ -21,7 +21,10 @@
   --dialog-close-above: calc(
     var(--dialog-close-size) + var(--product-dialog-gap)
   );
-  --dialog-inset-top: var(--product-dialog-close-inset-block-start);
+  --dialog-inset-top: var(
+    --product-dialog-close-inset-block-start,
+    var(--modal-close-centered)
+  );
   --dialog-inset-end: var(--product-dialog-close-inset-inline-end);
   --dialog-kept-top: calc(var(--dialog-close-inside) * var(--dialog-inset-top));
   --dialog-lift: calc(var(--dialog-close-outside) * var(--dialog-close-above));

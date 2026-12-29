@@ -178,9 +178,9 @@
     },
     "close": {
       "inset-block-start": {
-        "$type": "dimension",
-        "$value": "{container.margin}",
-        "$description": "Position inside the dialog; negative straddles the edge"
+        "$type": "keyword",
+        "$value": "initial",
+        "$description": "initial centers it on the title; a length places it inside the dialog, and negative straddles the edge"
       },
       "inset-inline-end": {
         "$type": "dimension",

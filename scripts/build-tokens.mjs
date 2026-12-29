@@ -236,11 +236,21 @@ const padEdgedParts = (tokens) => {
   }
 };
 
+// A close button centers on the title until a theme gives it a length, which
+// then needs the dimension type to build.
+const typeCloseInsets = (tokens) => {
+  for (const block of ['dialog', 'drawer']) {
+    const token = tokens[block]?.close?.['inset-block-start'];
+    if (token && resolved(tokens, token.$value).unit) token.$type = 'dimension';
+  }
+};
+
 StyleDictionary.registerPreprocessor({
   name: 'theme/overrides',
   preprocessor: (tokens) => {
     for (const [path, value] of overrides) tokenAt(tokens, path).$value = value;
     padEdgedParts(tokens);
+    typeCloseInsets(tokens);
     return tokens;
   },
 });

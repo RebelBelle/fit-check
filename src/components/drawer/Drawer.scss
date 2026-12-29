@@ -32,7 +32,7 @@
   // A panel that touches the screen edge keeps the close button inside it.
   --modal-close-inset-top: max(
     0%,
-    var(--product-drawer-close-inset-block-start)
+    var(--product-drawer-close-inset-block-start, var(--modal-close-centered))
   );
   --modal-close-inset-end: max(
     0%,

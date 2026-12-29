@@ -43,7 +43,7 @@ test('contract token lists match the tokens component styles read', () => {
   const tokenVariable = (token: string) => token.replaceAll('.', '-');
   const readTokens = (scss: string) =>
     new Set(
-      [...scss.matchAll(/var\(--product-([\w-]+)/g)].map(([, name]) => name),
+      [...scss.matchAll(/var\(\s*--product-([\w-]+)/g)].map(([, name]) => name),
     );
   const problems: string[] = [];
 
@@ -140,7 +140,9 @@ test('token sources use DTCG 2025.10 names and value shapes', () => {
     number: (value) => typeof value === 'number',
     // Not a DTCG type: it has none for CSS keywords such as alignment or text case.
     keyword: (value) =>
-      ['start', 'center', 'end', 'none', 'uppercase'].includes(value as string),
+      ['start', 'center', 'end', 'none', 'uppercase', 'initial'].includes(
+        value as string,
+      ),
     cubicBezier: (value) =>
       Array.isArray(value) &&
       value.length === 4 &&
