@@ -43,16 +43,26 @@
   --focus-ring-gap: calc(
     var(--product-control-focus-ring-offset) * var(--focus-ring)
   );
+  --focus-gap: calc(
+    var(--focus-line) * (1 - var(--focus-ring)) + var(--focus-ring-gap)
+  );
+  --focus-glow-edge: calc(var(--focus-line) + var(--focus-gap));
+  --focus-glow-spread: calc(
+    var(--product-control-focus-glow-width) + var(--focus-glow-edge)
+  );
 
   box-shadow:
-    0 0 var(--product-control-focus-glow-blur)
-      calc(var(--product-control-focus-glow-width) + 2 * var(--focus-line))
+    0 0 var(--product-control-focus-glow-blur) var(--focus-glow-spread)
       var(--focus-glow),
     // A button keeps its theme shadow under the glow.
     var(--button-shadow, 0 0 transparent);
-  outline-offset: calc(
-    var(--focus-line) * (1 - var(--focus-ring)) + var(--focus-ring-gap)
-  );
+  outline-offset: var(--focus-gap);
+}
+
+// A link has no padding, so its edge sits farther out to leave the text clear.
+.link:focus-visible,
+.link.is-focused {
+  --focus-gap: var(--product-control-focus-ring-offset);
 }
 
 // Inside a tab list or menu an outer glow would be clipped, so it turns inward.
