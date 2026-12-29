@@ -180,7 +180,7 @@
   --product-callout-warning-accent: oklch(0.7686 0.1647 70.08); /* tokens/components/callout.json › callout › warning › accent → tokens/semantic.json › warning → tokens/themes/theme-3.json › color › status › warning */
   --product-callout-error-accent: oklch(0.6368 0.2078 25.33); /* tokens/components/callout.json › callout › error › accent → tokens/semantic.json › danger → tokens/themes/theme-3.json › color › status › danger */
   --product-callout-gap: 0.5rem; /* tokens/components/callout.json › callout › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-3.json › space › unit */
-  --product-callout-tone: light; /* tokens/components/callout.json › callout › tone */
+  --product-callout-color-mode: light; /* tokens/components/callout.json › callout › color-mode */
   --product-card-background: oklch(1.0000 0.0000 310.91); /* tokens/components/card.json › card › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-card-shadow: 0px 10px 15px -3px oklch(0% 0 0 / 0.1); /* tokens/themes/theme-3.json › card › shadow */
   --product-card-radius: 1.5rem; /* tokens/themes/theme-3.json › card › radius */
@@ -337,11 +337,11 @@
   --product-toast-close-inset: 0.5rem; /* tokens/components/toast.json › toast › close-inset → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-3.json › space › unit */
   --product-toast-shadow: 0px 12px 24px 0px oklch(0.2600 0.0261 310.91 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0261 310.91 / 0.1); /* tokens/components/toast.json › toast › shadow → tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-3.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-3.json › color › neutral › seed) */
   --product-toast-z-index: 1050; /* tokens/components/toast.json › toast › z-index → tokens/semantic.json › z-index › toast */
-  --product-toast-tone: light; /* tokens/components/toast.json › toast › tone */
+  --product-toast-color-mode: light; /* tokens/components/toast.json › toast › color-mode */
 }
 
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'],
-.product-theme-scope[data-product-theme='theme-3'] [data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'],
+.product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'] {
   --product-action-danger-hover: oklch(0.7016 0.1821 25.40);
   --product-action-accent-ink: oklch(0.8400 0.0891 33.31);
   --product-surface-default: oklch(0.2600 0.0261 310.91);
@@ -425,25 +425,25 @@
   --product-toast-shadow: 0 0 0 1px oklch(0.3808 0.0207 265.60), 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
 }
 
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'] .toast,
-.product-theme-scope[data-product-theme='theme-3'] [data-tone='dark'] .toast,
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'].toast,
-.product-theme-scope[data-product-theme='theme-3'] .toast[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'].toast,
+.product-theme-scope[data-product-theme='theme-3'] .toast[data-color-mode='dark'] {
   --product-callout-background: oklch(0.3000 0.0261 310.91);
 }
 
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'] .dropdown-menu,
-.product-theme-scope[data-product-theme='theme-3'] [data-tone='dark'] .dropdown-menu,
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'].dropdown-menu,
-.product-theme-scope[data-product-theme='theme-3'] .dropdown-menu[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-3'] .dropdown-menu[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0261 310.91);
   --product-surface-hover: oklch(0.3400 0.0261 310.91);
 }
 
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'] .combobox-popup,
-.product-theme-scope[data-product-theme='theme-3'] [data-tone='dark'] .combobox-popup,
-.product-theme-scope[data-product-theme='theme-3'][data-tone='dark'].combobox-popup,
-.product-theme-scope[data-product-theme='theme-3'] .combobox-popup[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-3'] .combobox-popup[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0261 310.91);
   --product-surface-hover: oklch(0.3400 0.0261 310.91);
 }

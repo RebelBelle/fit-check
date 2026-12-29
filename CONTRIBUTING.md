@@ -1,6 +1,6 @@
 # Contributing
 
-Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how tokens, props, and slots are named, how the dark tone is calculated, and how changes are versioned.
+Working rules for this repository live in `AGENTS.md`, and component specifications live in each component's `*.contract.json`. This file covers how tokens, props, and slots are named, how dark mode colors are calculated, and how changes are versioned.
 
 ## Token Naming
 
@@ -15,9 +15,9 @@ Token files follow the [DTCG 2025.10 format](https://www.designtokens.org/tr/202
 - **Foundation.** Theme files hold seeds and bases (`color.brand.seed`, `space.unit`). Generated scales use numeric steps for colors (`0` to `950`) and size steps for dimensions.
 - **Overrides.** A theme file may set any semantic or component token at the same path, such as `form.field.border-width`, with a value or a semantic reference. The build rejects a path that matches no token.
 
-## Dark Tone
+## Dark Color Mode
 
-- **Dark tone.** `data-tone="dark"` on a theme scope or anything inside it switches that part to dark colors, and a theme can set `toast.tone` or `callout.tone` to `dark`. The build calculates the colors, so never hand-pick them: the surface is the theme's darkest neutral, and each color sits as far above it as it sat below the light surface. Brand and status colors are never made darker, and fills with text on them stay as they are.
+- **Dark colors.** `data-color-mode="dark"` on a theme scope or anything inside it switches that part to dark colors, and a theme can set `toast.color-mode` or `callout.color-mode` to `dark`. The build calculates the colors, so never hand-pick them: the surface is the theme's darkest neutral, and each color sits as far above it as it sat below the light surface. Brand and status colors are never made darker, and fills with text on them stay as they are.
 - **Dark elevation.** Shadows stay dark: black, at twice their light strength, never light (a light shadow reads as a glow). A higher surface is lighter: cards, dialogs, drawers, toasts, and menus sit one level above the dark surface, and a shadowed control on them one level more. After [Fluent](https://github.com/microsoft/fluentui/blob/master/packages/tokens/src/alias/darkColor.ts) (shadow strength) and [Atlassian](https://atlassian.design/foundations/elevation) (lighter raised surfaces).
 
 ## Props and Slots

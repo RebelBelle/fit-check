@@ -455,29 +455,31 @@ const darkColors = (tokens, seed) => {
   return { dark, parts };
 };
 
-const tonedComponents = ['callout', 'toast'];
+const colorModeComponents = ['callout', 'toast'];
 const darkSelectors = (scope, tokens) => {
-  const dark = tonedComponents.filter((component) => {
-    const tone = tokens.find(
-      (token) => token.path.join('.') === `${component}.tone`,
+  const dark = colorModeComponents.filter((component) => {
+    const mode = tokens.find(
+      (token) => token.path.join('.') === `${component}.color-mode`,
     ).$value;
-    if (tone !== 'light' && tone !== 'dark') {
-      throw new Error(`${component}.tone must be light or dark, not "${tone}"`);
+    if (mode !== 'light' && mode !== 'dark') {
+      throw new Error(
+        `${component}.color-mode must be light or dark, not "${mode}"`,
+      );
     }
-    return tone === 'dark';
+    return mode === 'dark';
   });
   return {
     scope: [
-      `${scope}[data-tone='dark']`,
-      `${scope} [data-tone='dark']`,
+      `${scope}[data-color-mode='dark']`,
+      `${scope} [data-color-mode='dark']`,
       ...dark.map((component) => `${scope} .${component}`),
     ],
     // Portaled parts carry the attribute themselves
     part: (part) => [
-      `${scope}[data-tone='dark'] ${part}`,
-      `${scope} [data-tone='dark'] ${part}`,
-      `${scope}[data-tone='dark']${part}`,
-      `${scope} ${part}[data-tone='dark']`,
+      `${scope}[data-color-mode='dark'] ${part}`,
+      `${scope} [data-color-mode='dark'] ${part}`,
+      `${scope}[data-color-mode='dark']${part}`,
+      `${scope} ${part}[data-color-mode='dark']`,
       ...(dark.includes(part.slice(1)) ? [`${scope} ${part}`] : []),
     ],
   };

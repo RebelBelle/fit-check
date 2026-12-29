@@ -490,12 +490,12 @@ test('a theme color without alpha is opaque, and only an edged part pads the bod
   }
 });
 
-test('every theme keeps text readable in the dark tone', () => {
+test('every theme keeps text readable in dark mode', () => {
   const lightness = (css: string, name: string) =>
     Number(new RegExp(`--product-${name}: oklch\\(([\\d.]+)`).exec(css)![1]);
 
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
-    const [light, dark] = read(file).split("[data-tone='dark'],");
+    const [light, dark] = read(file).split("[data-color-mode='dark'],");
     // The dark block lists only what changes
     const darkValue = (name: string) =>
       dark.includes(`--product-${name}:`) ? dark : light;
@@ -516,9 +516,9 @@ test('every theme keeps text readable in the dark tone', () => {
   }
 });
 
-test('raised surfaces are lighter and shadows stronger in the dark tone', () => {
+test('raised surfaces are lighter and shadows stronger in dark mode', () => {
   for (const file of globSync('tokens/build/*.css', { cwd: projectRoot })) {
-    const [light, dark] = read(file).split("[data-tone='dark'],");
+    const [light, dark] = read(file).split("[data-color-mode='dark'],");
     const value = (css: string, name: string) =>
       new RegExp(`--product-${name}: ([^;]+);`).exec(css)![1];
     const lightness = (name: string) =>

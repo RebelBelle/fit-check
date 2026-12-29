@@ -180,7 +180,7 @@
   --product-callout-warning-accent: oklch(0.6000 0.1500 65.00); /* tokens/components/callout.json › callout › warning › accent → tokens/semantic.json › warning → tokens/themes/theme-4.json › color › status › warning */
   --product-callout-error-accent: oklch(0.5800 0.2200 27.00); /* tokens/components/callout.json › callout › error › accent → tokens/semantic.json › danger → tokens/themes/theme-4.json › color › status › danger */
   --product-callout-gap: 0.5rem; /* tokens/components/callout.json › callout › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-4.json › space › unit */
-  --product-callout-tone: light; /* tokens/components/callout.json › callout › tone */
+  --product-callout-color-mode: light; /* tokens/components/callout.json › callout › color-mode */
   --product-card-background: oklch(1.0000 0.0000 341.60); /* tokens/components/card.json › card › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-4.json › color › neutral › seed */
   --product-card-shadow: 0px 4px 10px 0px oklch(0.2600 0.0071 341.60 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0071 341.60 / 0.08); /* tokens/components/card.json › card › shadow → tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-4.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-4.json › color › neutral › seed) */
   --product-card-radius: 0.5rem; /* tokens/components/card.json › card › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-4.json › border-radius › lg */
@@ -337,11 +337,11 @@
   --product-toast-close-inset: 0.5rem; /* tokens/components/toast.json › toast › close-inset → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-4.json › space › unit */
   --product-toast-shadow: 0px 4px 12px 0px oklch(0% 0 0 / 0.1), 0px 20px 50px 0px oklch(0% 0 0 / 0.14), 0px 50px 100px 0px oklch(0% 0 0 / 0.12); /* tokens/components/toast.json › toast › shadow → tokens/themes/theme-4.json › elevation › lg */
   --product-toast-z-index: 1050; /* tokens/components/toast.json › toast › z-index → tokens/semantic.json › z-index › toast */
-  --product-toast-tone: light; /* tokens/components/toast.json › toast › tone */
+  --product-toast-color-mode: light; /* tokens/components/toast.json › toast › color-mode */
 }
 
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'],
-.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'],
+.product-theme-scope[data-product-theme='theme-4'] [data-color-mode='dark'] {
   --product-action-danger-hover: oklch(0.7400 0.1584 27.00);
   --product-action-accent-ink: oklch(0.8400 0.1015 352.90);
   --product-surface-default: oklch(0.2600 0.0071 341.60);
@@ -449,25 +449,25 @@
   --product-toast-shadow: 0 0 0 1px oklch(0.3800 0.0059 341.60), 0px 4px 12px 0px oklch(0% 0 0 / 0.2), 0px 20px 50px 0px oklch(0% 0 0 / 0.28), 0px 50px 100px 0px oklch(0% 0 0 / 0.24);
 }
 
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .toast,
-.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .toast,
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].toast,
-.product-theme-scope[data-product-theme='theme-4'] .toast[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-4'] [data-color-mode='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'].toast,
+.product-theme-scope[data-product-theme='theme-4'] .toast[data-color-mode='dark'] {
   --product-callout-background: oklch(0.3000 0.0071 341.60);
 }
 
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .dropdown-menu,
-.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .dropdown-menu,
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].dropdown-menu,
-.product-theme-scope[data-product-theme='theme-4'] .dropdown-menu[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'] [data-color-mode='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-4'] .dropdown-menu[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0071 341.60);
   --product-surface-hover: oklch(0.3400 0.0071 341.60);
 }
 
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'] .combobox-popup,
-.product-theme-scope[data-product-theme='theme-4'] [data-tone='dark'] .combobox-popup,
-.product-theme-scope[data-product-theme='theme-4'][data-tone='dark'].combobox-popup,
-.product-theme-scope[data-product-theme='theme-4'] .combobox-popup[data-tone='dark'] {
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'] [data-color-mode='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'][data-color-mode='dark'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-4'] .combobox-popup[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0071 341.60);
   --product-surface-hover: oklch(0.3400 0.0071 341.60);
 }
