@@ -155,10 +155,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         {...props}>
         {image}
         <div className="card-body">
-          {eyebrow && <div className="card-eyebrow">{eyebrow}</div>}
-          {(title || titleActions) && (
+          {(eyebrow || title || titleActions) && (
             <div
-              className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}`}>
+              className={`card-heading${title ? '' : ' card-heading-actions-only'}${titleActions ? ' card-heading-has-actions' : ''}${eyebrow ? ' card-heading-has-eyebrow' : ''}`}>
+              {eyebrow && <div className="card-eyebrow">{eyebrow}</div>}
               {title && <Heading className="card-title">{title}</Heading>}
               {titleActions && (
                 <div className="card-heading-actions">{titleActions}</div>

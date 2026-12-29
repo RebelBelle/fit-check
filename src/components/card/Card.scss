@@ -55,6 +55,30 @@
     }
   }
 
+  // With an eyebrow, the title actions center on its line. The zero height
+  // keeps a tall button from adding space above the title.
+  &-heading-has-eyebrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    > .card-eyebrow,
+    > .card-title {
+      grid-column: 1;
+    }
+  }
+
+  &-vertical &-heading-has-eyebrow > &-heading-actions {
+    align-items: center;
+    align-self: center;
+    block-size: 0;
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+
+    // Matches the eyebrow's margin, so both center on the same line.
+    margin-block-end: calc(var(--product-card-padding) * 0.25);
+  }
+
   &-body,
   &-footer {
     padding: var(--product-card-padding);

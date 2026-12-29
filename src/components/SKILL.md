@@ -411,8 +411,8 @@ Slots:
 Behavior:
 
 - Renders optional media before the body and, in vertical cards only, optional footer actions after it.
-- Shows the eyebrow above the heading row, outside the heading element; plain text is small and muted, themes can set its weight, letter spacing and case, and a Badge keeps its own style.
-- Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
+- Shows the eyebrow above the title, outside the heading element, and in vertical cards centers title actions on it; plain text is small and muted, themes can set its weight, letter spacing and case, and a Badge keeps its own style.
+- Shows a heading row when eyebrow, title, or titleActions is provided; titleActions can appear without a title.
 - When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
 - CardImage renders generated decorative artwork when src is omitted or empty.
