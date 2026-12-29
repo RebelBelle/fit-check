@@ -441,6 +441,7 @@
 .product-theme-scope[data-product-theme='theme-3'] .dropdown-menu[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0261 310.91);
   --product-surface-hover: oklch(0.3400 0.0261 310.91);
+  --product-danger: oklch(0.6768 0.2078 25.33);
 }
 
 .product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'] .combobox-popup,
@@ -554,6 +555,7 @@
 .product-theme-scope[data-product-theme='theme-3'] .dropdown-menu[data-color-mode='system'] {
   --product-surface-default: oklch(0.3000 0.0261 310.91);
   --product-surface-hover: oklch(0.3400 0.0261 310.91);
+  --product-danger: oklch(0.6768 0.2078 25.33);
 }
 
 .product-theme-scope[data-product-theme='theme-3'][data-color-mode='system'] .combobox-popup,

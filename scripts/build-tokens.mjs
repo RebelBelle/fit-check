@@ -439,6 +439,11 @@ const darkColors = (tokens, seed) => {
     part,
     Object.entries(levels).map(([path, level]) => [path, raised(level)]),
   ]);
+  // Red menu text rises with its surface, to stay readable
+  const danger = parseColor(dark.get('danger') ?? values.get('danger')).color;
+  parts
+    .find(([part]) => part === '.dropdown-menu')[1]
+    .push(['danger', toCss(atLightness(danger, danger[0] + raiseStep))]);
 
   for (const token of tokens) {
     if ((token.$type ?? token.type) !== 'shadow') continue;
