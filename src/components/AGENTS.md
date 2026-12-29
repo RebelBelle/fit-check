@@ -173,7 +173,8 @@ Numbers appear only where a contract or requirement already sets them.
 | Toggle a setting that applies at once      | Switch             | `labelPosition` as needed             | `label`                              |
 | A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
 | Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
-| Pick one option, all visible               | Radio Group        | `orientation`                         | `legend`                             |
+| Pick one option in a form, all visible     | Radio Group        | `orientation`                         | `legend`                             |
+| Pick 1 of 2–5 short options, applied now   | Segmented Control  | `size`                                | `items`                              |
 | Pick one option from a long list           | Select             | none                                  | `label`                              |
 | Short free text                            | Input              | none                                  | `label`                              |
 | Multi-line free text                       | Textarea           | none                                  | `label`                              |
@@ -213,6 +214,8 @@ When two components fit, use the lighter one.
 | Card or Form                            | Card          | Use Form only when fields submit together |
 | Select or Dropdown, to set a value      | Select        | Native, with label and error              |
 | Switch or Checkbox, in a form           | Checkbox      | Supports `required`                       |
+| Segmented Control or Radio Group        | Radio Group   | Long labels wrap, and it suits forms      |
+| Segmented Control or Tabs, shows panels | Tabs          | Links each option to its panel            |
 | Input or Textarea                       | Input         | Single line by default                    |
 | Button or Button Icon                   | Button        | Visible text label                        |
 | Flex or Grid                            | Flex          | One axis, fewer rules                     |
@@ -236,33 +239,34 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 ## Spot a Fit in a Codebase
 
-| Signal                                                           | Use              |
-| ---------------------------------------------------------------- | ---------------- |
-| `<div onClick>` or `<a>` with no `href`                          | Button           |
-| `<a href>`, or a button that only changes the page location      | Link             |
-| `<button>` that holds only an `<svg>`                            | Button Icon      |
-| Copy such as Delete, Remove, Discard                             | Button `danger`  |
-| `window.confirm(`                                                | Dialog `confirm` |
-| `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog           |
-| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout          |
-| `.spinner`, `.loader`, an icon with a spin animation             | Spinner          |
-| A kebab or "More" button that opens a list                       | Dropdown         |
-| `role="menu"` or `.menu`                                         | Dropdown         |
-| `title="…"` on an interactive element                            | Tooltip          |
-| Raw `<input type="text">`, or a placeholder used as the label    | Input            |
-| Raw `<textarea>`                                                 | Textarea         |
-| Raw `<select>`                                                   | Select           |
-| A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox         |
-| Several checkboxes under one heading                             | Checkbox Group   |
-| `<input type="radio">`                                           | Radio Group      |
-| `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch           |
-| `role="tablist"`, or buttons that show and hide panels           | Tabs             |
-| `.card`, `.panel`, `.tile`                                       | Card             |
-| `<form>` with Submit and Cancel buttons                          | Form             |
-| `<img class="avatar">`, an initials circle                       | Avatar           |
-| Inline `<svg>` beside text                                       | Icon             |
-| A wrapper with `display: flex` and `gap`                         | Flex             |
-| A wrapper with `grid-template-columns`                           | Grid             |
+| Signal                                                           | Use               |
+| ---------------------------------------------------------------- | ----------------- |
+| `<div onClick>` or `<a>` with no `href`                          | Button            |
+| `<a href>`, or a button that only changes the page location      | Link              |
+| `<button>` that holds only an `<svg>`                            | Button Icon       |
+| Copy such as Delete, Remove, Discard                             | Button `danger`   |
+| `window.confirm(`                                                | Dialog `confirm`  |
+| `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog            |
+| `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout           |
+| `.spinner`, `.loader`, an icon with a spin animation             | Spinner           |
+| A kebab or "More" button that opens a list                       | Dropdown          |
+| `role="menu"` or `.menu`                                         | Dropdown          |
+| `title="…"` on an interactive element                            | Tooltip           |
+| Raw `<input type="text">`, or a placeholder used as the label    | Input             |
+| Raw `<textarea>`                                                 | Textarea          |
+| Raw `<select>`                                                   | Select            |
+| A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox          |
+| Several checkboxes under one heading                             | Checkbox Group    |
+| `<input type="radio">`                                           | Radio Group       |
+| `.btn-group` of radios, one active                               | Segmented Control |
+| `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch            |
+| `role="tablist"`, or buttons that show and hide panels           | Tabs              |
+| `.card`, `.panel`, `.tile`                                       | Card              |
+| `<form>` with Submit and Cancel buttons                          | Form              |
+| `<img class="avatar">`, an initials circle                       | Avatar            |
+| Inline `<svg>` beside text                                       | Icon              |
+| A wrapper with `display: flex` and `gap`                         | Flex              |
+| A wrapper with `grid-template-columns`                           | Grid              |
 
 ## Open Questions
 
@@ -277,33 +281,34 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 ## Component contract index
 
-| Component        | Contract                                                        | Purpose                                                                                                                |
-| ---------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Avatar           | `src/components/avatar/Avatar.contract.json`                    | Represents a person or entity with a profile image, initials, or a placeholder.                                        |
-| Badge            | `src/components/badge/Badge.contract.json`                      | Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes. |
-| Breadcrumb       | `src/components/breadcrumb/Breadcrumb.contract.json`            | Shows where the current page sits in the site hierarchy, with links to each parent page.                               |
-| Button           | `src/components/button/Button.contract.json`                    | Triggers an action in the current interface.                                                                           |
-| Button Icon      | `src/components/button/ButtonIcon.contract.json`                | Triggers an action through an icon-only button with a required accessible label.                                       |
-| Callout          | `src/components/callout/Callout.contract.json`                  | Shows an inline status message that stays on the page until the content changes.                                       |
-| Card             | `src/components/card/Card.contract.json`                        | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.   |
-| Checkbox         | `src/components/checkbox/Checkbox.contract.json`                | Provides a native checkbox with a visible label and optional hint or error content.                                    |
-| Checkbox Group   | `src/components/checkbox-group/CheckboxGroup.contract.json`     | Collects independent checkbox choices under one accessible group label.                                                |
-| Dialog           | `src/components/dialog/Dialog.contract.json`                    | Presents focused modal content, decisions, and actions above the current page.                                         |
-| Dropdown         | `src/components/dropdown/Dropdown.contract.json`                | Presents a menu of actions or options from a compact trigger.                                                          |
-| Flex             | `src/components/flex/Flex.contract.json`                        | Arranges content along one axis with consistent spacing and alignment.                                                 |
-| Form             | `src/components/form/Form.contract.json`                        | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.   |
-| Grid             | `src/components/grid/Grid.contract.json`                        | Arranges content in responsive columns with consistent gaps and item alignment.                                        |
-| Icon             | `src/components/icon/Icon.contract.json`                        | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                         |
-| Input            | `src/components/input/Input.contract.json`                      | Provides a labeled native input with optional hint and error content.                                                  |
-| Link             | `src/components/link/Link.contract.json`                        | Navigates to another page or destination with a native anchor.                                                         |
-| Radio Group      | `src/components/radio-group/RadioGroup.contract.json`           | Collects one selection from a labeled set of radio options.                                                            |
-| Select           | `src/components/select/Select.contract.json`                    | Provides a labeled native choice field with optional hint and error content.                                           |
-| Spinner          | `src/components/spinner/Spinner.contract.json`                  | Shows that content or a region is loading, with a rotating indicator and a spoken name.                                |
-| Status Indicator | `src/components/status-indicator/StatusIndicator.contract.json` | Shows the status of an item as a colored dot and a short label.                                                        |
-| Switch           | `src/components/switch/Switch.contract.json`                    | Toggles a setting on or off using a labeled native checkbox with switch semantics.                                     |
-| Tabs             | `src/components/tabs/Tabs.contract.json`                        | Organizes related content into selectable sections with one panel visible at a time.                                   |
-| Textarea         | `src/components/textarea/Textarea.contract.json`                | Provides a labeled native multiline text field with optional hint and error content.                                   |
-| Toast            | `src/components/toast/Toast.contract.json`                      | Shows a short status message that floats above the page, without moving content or taking focus.                       |
-| Tooltip          | `src/components/tooltip/Tooltip.contract.json`                  | Shows supplementary text for a trigger on pointer hover or keyboard focus.                                             |
+| Component         | Contract                                                          | Purpose                                                                                                                |
+| ----------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Avatar            | `src/components/avatar/Avatar.contract.json`                      | Represents a person or entity with a profile image, initials, or a placeholder.                                        |
+| Badge             | `src/components/badge/Badge.contract.json`                        | Shows a short, read-only label that adds a touch of color, such as a category or New, beside the content it describes. |
+| Breadcrumb        | `src/components/breadcrumb/Breadcrumb.contract.json`              | Shows where the current page sits in the site hierarchy, with links to each parent page.                               |
+| Button            | `src/components/button/Button.contract.json`                      | Triggers an action in the current interface.                                                                           |
+| Button Icon       | `src/components/button/ButtonIcon.contract.json`                  | Triggers an action through an icon-only button with a required accessible label.                                       |
+| Callout           | `src/components/callout/Callout.contract.json`                    | Shows an inline status message that stays on the page until the content changes.                                       |
+| Card              | `src/components/card/Card.contract.json`                          | Groups related content in a vertical or horizontal container with optional media, title actions, and footer actions.   |
+| Checkbox          | `src/components/checkbox/Checkbox.contract.json`                  | Provides a native checkbox with a visible label and optional hint or error content.                                    |
+| Checkbox Group    | `src/components/checkbox-group/CheckboxGroup.contract.json`       | Collects independent checkbox choices under one accessible group label.                                                |
+| Dialog            | `src/components/dialog/Dialog.contract.json`                      | Presents focused modal content, decisions, and actions above the current page.                                         |
+| Dropdown          | `src/components/dropdown/Dropdown.contract.json`                  | Presents a menu of actions or options from a compact trigger.                                                          |
+| Flex              | `src/components/flex/Flex.contract.json`                          | Arranges content along one axis with consistent spacing and alignment.                                                 |
+| Form              | `src/components/form/Form.contract.json`                          | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.   |
+| Grid              | `src/components/grid/Grid.contract.json`                          | Arranges content in responsive columns with consistent gaps and item alignment.                                        |
+| Icon              | `src/components/icon/Icon.contract.json`                          | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                         |
+| Input             | `src/components/input/Input.contract.json`                        | Provides a labeled native input with optional hint and error content.                                                  |
+| Link              | `src/components/link/Link.contract.json`                          | Navigates to another page or destination with a native anchor.                                                         |
+| Radio Group       | `src/components/radio-group/RadioGroup.contract.json`             | Collects one selection from a labeled set of radio options.                                                            |
+| Segmented Control | `src/components/segmented-control/SegmentedControl.contract.json` | Picks one of a few short options from a joined row, and applies the choice at once.                                    |
+| Select            | `src/components/select/Select.contract.json`                      | Provides a labeled native choice field with optional hint and error content.                                           |
+| Spinner           | `src/components/spinner/Spinner.contract.json`                    | Shows that content or a region is loading, with a rotating indicator and a spoken name.                                |
+| Status Indicator  | `src/components/status-indicator/StatusIndicator.contract.json`   | Shows the status of an item as a colored dot and a short label.                                                        |
+| Switch            | `src/components/switch/Switch.contract.json`                      | Toggles a setting on or off using a labeled native checkbox with switch semantics.                                     |
+| Tabs              | `src/components/tabs/Tabs.contract.json`                          | Organizes related content into selectable sections with one panel visible at a time.                                   |
+| Textarea          | `src/components/textarea/Textarea.contract.json`                  | Provides a labeled native multiline text field with optional hint and error content.                                   |
+| Toast             | `src/components/toast/Toast.contract.json`                        | Shows a short status message that floats above the page, without moving content or taking focus.                       |
+| Tooltip           | `src/components/tooltip/Tooltip.contract.json`                    | Shows supplementary text for a trigger on pointer hover or keyboard focus.                                             |
 
 Read each JSON contract for current props, defaults, variants, slots, accessibility notes, composition, and implementation rules. Do not edit this generated file directly.

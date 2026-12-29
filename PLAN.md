@@ -224,4 +224,4 @@ Non-goal: syncing from Figma to code.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
   - Gradients beyond the primary button, and a Toast countdown bar and icon block.
-  - Components: drawer, autocomplete, segmented control, choice chips, rating buttons, a button or icon inside a field, and a small heading above a card title.
+  - Components: drawer, autocomplete, choice chips, rating buttons, a button or icon inside a field, and a small heading above a card title.

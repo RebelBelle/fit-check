@@ -16,6 +16,7 @@ import gridContractData from './grid/Grid.contract.json';
 import inputContractData from './input/Input.contract.json';
 import linkContractData from './link/Link.contract.json';
 import radioGroupContractData from './radio-group/RadioGroup.contract.json';
+import segmentedControlContractData from './segmented-control/SegmentedControl.contract.json';
 import selectContractData from './select/Select.contract.json';
 import spinnerContractData from './spinner/Spinner.contract.json';
 import statusIndicatorContractData from './status-indicator/StatusIndicator.contract.json';
@@ -47,6 +48,7 @@ export const instanceContracts = {
   input: validateComponentContract(inputContractData),
   link: validateComponentContract(linkContractData),
   radioGroup: validateComponentContract(radioGroupContractData),
+  segmentedControl: validateComponentContract(segmentedControlContractData),
   select: validateComponentContract(selectContractData),
   spinner: validateComponentContract(spinnerContractData),
   statusIndicator: validateComponentContract(statusIndicatorContractData),

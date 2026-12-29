@@ -2,7 +2,10 @@
   "schemaVersion": 2,
   "name": "Radio Group",
   "purpose": "Collects one selection from a labeled set of radio options.",
-  "useInstead": ["Use Checkbox Group when users may select multiple options."],
+  "useInstead": [
+    "Use Checkbox Group when users may select multiple options.",
+    "Use Segmented Control for 2 to 5 short options that apply at once."
+  ],
   "variants": [
     {
       "prop": "size",

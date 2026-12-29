@@ -18,6 +18,7 @@ export type ComponentInstance =
   | InputInstance
   | LinkInstance
   | RadioGroupInstance
+  | SegmentedControlInstance
   | SelectInstance
   | SpinnerInstance
   | StatusIndicatorInstance
@@ -281,6 +282,21 @@ export type RadioGroupInstance = {
     hint?: string;
     error?: string;
   };
+};
+
+export type SegmentedControlInstance = {
+  component: 'segmentedControl';
+  props: {
+    items: { value: string; label: string; disabled?: boolean }[];
+    size?: 'sm' | 'md' | 'lg';
+    name?: string;
+    value?: string;
+    defaultValue?: string;
+    disabled?: boolean;
+    id?: string;
+    className?: string;
+  };
+  slots: { legend: string; hint?: string; error?: string };
 };
 
 export type SelectInstance = {
