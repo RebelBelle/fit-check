@@ -6,8 +6,13 @@
 
   .form-check-label,
   .form-radio-label {
-    --chip-mark: calc(var(--product-icon-size-sm) * 0.625);
-    --chip-mark-room: calc(var(--chip-mark) + var(--product-control-gap));
+    --chip-mark: var(--product-chip-selected-mark-size);
+    --chip-mark-gap: min(var(--product-control-gap), var(--chip-mark));
+    --chip-mark-line: min(
+      var(--product-selection-indicator-width),
+      var(--chip-mark)
+    );
+    --chip-mark-room: calc(var(--chip-mark) + var(--chip-mark-gap));
 
     background: var(--product-chip-background);
     border: var(--product-control-border-width) solid var(--product-chip-border);
@@ -67,13 +72,13 @@
 
     &::before {
       block-size: calc(var(--chip-mark) / 2);
-      border-block-end: var(--product-selection-indicator-width) solid;
-      border-inline-start: var(--product-selection-indicator-width) solid;
+      border-block-end: var(--chip-mark-line) solid;
+      border-inline-start: var(--chip-mark-line) solid;
       box-sizing: border-box;
       content: '';
       inline-size: var(--chip-mark);
       margin-block-end: calc(var(--chip-mark) / 4);
-      margin-inline-end: var(--product-control-gap);
+      margin-inline-end: var(--chip-mark-gap);
       transform: rotate(-45deg);
     }
   }
@@ -85,6 +90,25 @@
     color: var(--product-control-disabled-foreground);
     cursor: not-allowed;
   }
+}
+
+// Without the checkmark, a thicker border keeps selection from resting on color
+// alone. Low specificity, so the focus glow still wins.
+:where(.form-chips) label:where(:has(:checked)) {
+  --button-shadow: inset 0 0 0
+    calc(
+      var(--product-selection-indicator-width) - min(
+          var(--product-selection-indicator-width),
+          var(--product-chip-selected-mark-size)
+        )
+    )
+    var(--chip-ring-color, var(--product-chip-selected-border));
+
+  box-shadow: var(--button-shadow);
+}
+
+:where(.form-chips) label:where(:has(:disabled)) {
+  --chip-ring-color: var(--product-control-disabled-border);
 }
 
 // An invalid group or option marks its unselected chips.

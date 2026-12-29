@@ -221,7 +221,7 @@
     "Uses native checkbox inputs and form behavior.",
     "When required, shows a decorative asterisk beside the legend, hidden from assistive technology.",
     "When disabled, the legend and every option label use the disabled text color.",
-    "With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color."
+    "With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color, or a thicker border when a theme sets chip.selected.mark-size to 0."
   ],
   "layout": [
     "Uses a fieldset and legend to group the choices.",
@@ -347,8 +347,8 @@
     "control.disabled.border",
     "control.disabled.foreground",
     "control.border-invalid",
-    "icon-size.sm",
-    "selection.indicator-width"
+    "selection.indicator-width",
+    "chip.selected.mark-size"
   ],
   "composition": [
     "Compose CheckboxGroup with Checkbox items for independently selectable options."

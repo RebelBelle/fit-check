@@ -578,7 +578,7 @@ Behavior:
 - Uses native checkbox inputs and form behavior.
 - When required, shows a decorative asterisk beside the legend, hidden from assistive technology.
 - When disabled, the legend and every option label use the disabled text color.
-- With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color.
+- With appearance chip, each option is a pill around the same native checkbox input; a selected chip shows a checkmark as well as its color, or a thicker border when a theme sets chip.selected.mark-size to 0.
 
 Accessibility:
 
@@ -611,7 +611,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `icon-size.sm`, `selection.indicator-width`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
 
 ### Dialog
 
@@ -1155,7 +1155,7 @@ Behavior:
 - When disabled, the legend and every option label use the disabled text color.
 - Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.
 - Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating.
-- With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color.
+- With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color, or a thicker border when a theme sets chip.selected.mark-size to 0.
 
 Accessibility:
 
@@ -1192,7 +1192,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `icon-size.sm`, `selection.indicator-width`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
 
 ### Segmented Control
 

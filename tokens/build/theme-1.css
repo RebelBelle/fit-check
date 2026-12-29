@@ -188,6 +188,7 @@
   --product-chip-selected-background: oklch(0.9700 0.0158 295.00); /* tokens/components/chip.json › chip › selected › background → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
   --product-chip-selected-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/chip.json › chip › selected › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-chip-selected-border: oklch(0.5850 0.2371 295.00); /* tokens/components/chip.json › chip › selected › border → tokens/semantic.json › action › primary › background → tokens/themes/theme-1.json › color › brand › primary */
+  --product-chip-selected-mark-size: 0.625rem; /* tokens/components/chip.json › chip › selected › mark-size */
   --product-dialog-viewport-margin: 1rem; /* tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-1.json › space › unit */
   --product-dialog-padding: 1.5rem; /* tokens/components/dialog.json › dialog › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-1.json › space › unit */
   --product-dialog-gap: 0.5rem; /* tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-1.json › space › unit */

@@ -183,7 +183,7 @@
     "When disabled, the legend and every option label use the disabled text color.",
     "Checking an option grows its dot from the center with a slight overshoot; with reduced motion preferred, the dot fades in without movement.",
     "Pressing an option sinks its radio slightly; with reduced motion preferred, it moves without animating.",
-    "With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color."
+    "With appearance chip, each option is a pill around the same native radio input; a selected chip shows a checkmark as well as its color, or a thicker border when a theme sets chip.selected.mark-size to 0."
   ],
   "layout": [
     "Uses a fieldset and legend to group the options.",
@@ -361,8 +361,8 @@
     "control.disabled.border",
     "control.disabled.foreground",
     "control.border-invalid",
-    "icon-size.sm",
-    "selection.indicator-width"
+    "selection.indicator-width",
+    "chip.selected.mark-size"
   ],
   "composition": [
     "Compose RadioGroup with Radio options; Radio must render inside a RadioGroup."
