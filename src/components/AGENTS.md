@@ -30,8 +30,8 @@ Source: WCAG 2.4.7, 1.4.11. Checked by: lint (focus widths and offsets must be t
 Tests: `scripts/component-rules.test.ts › stylelint flags hardcoded values in component styles`.
 
 **A11Y-04 Text contrast.** Text MUST meet 4.5:1 (3:1 for large text) against its background in every theme. Disabled text is exempt. A theme MAY set a primary or status color below this as a brand choice; the token build warns.
-Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: Avatar test (initials against every background tone in every theme); other components _Manual_.
-Tests: `src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 against every background tone in every theme`.
+Source: WCAG 1.4.3; audit finding on the avatar overflow badge. Checked by: Avatar test (initials on every background except a theme’s primary color); other components _Manual_.
+Tests: `src/components/avatar/Avatar.test.tsx › Avatar accessibility › initials meet 4.5:1 on every background except the brand color`.
 
 **A11Y-05 Non-text contrast.** Control boundaries and state indicators (borders, checkmarks, radio dots, focus rings, selected underlines) MUST meet 3:1 against adjacent colors. Decorative dividers are exempt.
 Source: WCAG 1.4.11. Checked by: _Manual_.

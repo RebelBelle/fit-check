@@ -76,7 +76,7 @@ describe('Avatar accessibility', () => {
     }
   });
 
-  it('initials meet 4.5:1 against every background tone in every theme', () => {
+  it('initials meet 4.5:1 on every background except the brand color', () => {
     // Initials show on the three name-based tones; the placeholder shows an icon.
     const tones = [
       'primary-background',
@@ -98,16 +98,28 @@ describe('Avatar accessibility', () => {
 
     for (const theme of themes) {
       const css = readFileSync(resolve(buildDirectory, theme), 'utf8');
-      const token = (name: string) => {
-        const value = new RegExp(
-          `--product-avatar-${name}: oklch\\(([^)]+)\\)`,
-        ).exec(css)?.[1];
-        expect(value, `${theme} defines avatar ${name}`).toBeDefined();
-        return luminance(value!);
+      const color = (name: string) => {
+        const value = new RegExp(`--product-${name}: oklch\\(([^)]+)\\)`).exec(
+          css,
+        )?.[1];
+        expect(value, `${theme} defines ${name}`).toBeDefined();
+        return value!;
       };
-      const foreground = token('foreground');
+      // Like buttons, a theme's own primary color is kept as set: the token
+      // build warns when white text on it is low contrast
+      const brand = [
+        'action-primary-background',
+        'action-primary-background-end',
+        'action-primary-hover',
+        'action-primary-hover-end',
+      ].map(color);
+      const initials = color('avatar-foreground');
+      const onBrand = initials === color('action-primary-foreground');
+      const foreground = luminance(initials);
       for (const tone of tones) {
-        const background = token(tone);
+        const value = color(`avatar-${tone}`);
+        if (onBrand && brand.includes(value)) continue;
+        const background = luminance(value);
         const ratio =
           (Math.max(foreground, background) + 0.05) /
           (Math.min(foreground, background) + 0.05);
