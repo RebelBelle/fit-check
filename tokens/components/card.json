@@ -24,6 +24,19 @@
       "foreground": {
         "$type": "color",
         "$value": "{text.muted}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-weight.regular}"
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" }
+      },
+      "text-transform": {
+        "$type": "keyword",
+        "$value": "none",
+        "$description": "none or uppercase"
       }
     },
     "title": {

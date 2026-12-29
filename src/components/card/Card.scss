@@ -30,6 +30,13 @@
     color: var(--product-card-eyebrow-foreground);
     font-size: var(--product-card-eyebrow-font-size);
     margin-block-end: calc(var(--product-card-padding) * 0.25);
+
+    // Text styling stays off a Badge, which keeps its own.
+    &:not(:has(> .badge)) {
+      font-weight: var(--product-card-eyebrow-font-weight);
+      letter-spacing: var(--product-card-eyebrow-letter-spacing);
+      text-transform: var(--product-card-eyebrow-text-transform);
+    }
   }
 
   &-title {

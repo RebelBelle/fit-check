@@ -178,6 +178,9 @@
   --product-card-padding: 1.5rem; /* tokens/components/card.json › card › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */
   --product-card-eyebrow-font-size: 0.875rem; /* tokens/components/card.json › card › eyebrow › font-size → tokens/semantic.json › control › md › font-size → generated font-size › sm from tokens/themes/theme-2.json › font-size › base */
   --product-card-eyebrow-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/card.json › card › eyebrow › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
+  --product-card-eyebrow-font-weight: 400; /* tokens/components/card.json › card › eyebrow › font-weight → tokens/semantic.json › typography › font-weight › regular */
+  --product-card-eyebrow-letter-spacing: 0px; /* tokens/components/card.json › card › eyebrow › letter-spacing */
+  --product-card-eyebrow-text-transform: none; /* tokens/components/card.json › card › eyebrow › text-transform */
   --product-card-title-font-size: 1.25rem; /* tokens/components/card.json › card › title › font-size → tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-2.json › font-size › base */
   --product-card-title-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/card.json › card › title › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image › aspect-ratio → tokens/semantic.json › media › aspect-ratio */

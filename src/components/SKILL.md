@@ -411,7 +411,7 @@ Slots:
 Behavior:
 
 - Renders optional media before the body and, in vertical cards only, optional footer actions after it.
-- Shows the eyebrow above the heading row, outside the heading element; plain text is small and muted, and a Badge keeps its own style.
+- Shows the eyebrow above the heading row, outside the heading element; plain text is small and muted, themes can set its weight, letter spacing and case, and a Badge keeps its own style.
 - Shows a heading row when title or titleActions is provided; titleActions can appear without a title.
 - When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
@@ -447,7 +447,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
+Tokens: `card.background`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`
 
 ### Checkbox
 
@@ -615,6 +615,82 @@ Layout:
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.border-hover`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
+
+### Combobox
+
+Source: `src/components/combobox/Combobox.contract.json`\
+Purpose: Picks one option from a long list by typing to narrow it, or suggests text as you type.
+Props coverage: `selected`
+
+Variants:
+
+- `size`: sm | md | lg (default: `md`)
+
+Props:
+
+- `options` (array of object { value: string; label: string; disabled?: boolean }; required) — Ordered options.
+- `allowsCustomValue` (boolean; optional; default: false) — Keeps any typed text as the value, so the options act as suggestions.
+- `size` (enum: sm | md | lg; optional; default: "md") — Sets the input, label, message, and option text size.
+- `value` (string; optional) — Current value for controlled use: an option value, or with allowsCustomValue any text.
+- `defaultValue` (string; optional) — Initial value for uncontrolled use.
+- `name` (string; optional) — Form field name; the value is submitted under it.
+- `placeholder` (string; optional) — Example text shown while the field is empty.
+- `required` (boolean; optional; default: false) — Applies native required validation and displays a required marker.
+- `disabled` (boolean; optional; default: false) — Disables the input and its button.
+- `id` (string; optional) — Sets the input id; a stable id is generated when omitted.
+- `className` (string; optional) — Adds a class to the wrapper.
+
+Slots:
+
+- `label` (required; text; multiple) — Required content rendered in the visible label associated with the input.
+- `hint` (optional; text; multiple) — Optional supporting content shown when there is no truthy error.
+- `error` (optional; text; multiple) — Optional error content; a truthy value takes precedence over hint.
+
+Behavior:
+
+- Typing opens the list and keeps the options whose label contains the text anywhere, ignoring case. Clicking the field, the arrow button, or ArrowDown also opens it.
+- Picking an option puts its label in the field, sets the value to its value, calls the optional onValueChange callback, and closes the list.
+- By default only a listed option can be the value: on leaving the field, text that matches a label picks that option, empty text clears the value, and any other text reverts to the current choice.
+- With allowsCustomValue, the typed text is the value as you type, a match picks its option's value, and the list hides when nothing matches.
+- Without allowsCustomValue, shows No results when nothing matches.
+- ArrowDown and ArrowUp highlight enabled options and wrap. Home and End jump to the first or last one while an option is highlighted; otherwise they move the text cursor. Nothing is highlighted until an arrow key is used.
+- Enter picks the highlighted option. Escape closes the list; with the list closed, it clears the field.
+- Uses controlled state when value is provided; otherwise starts on defaultValue and returns to it on form reset.
+- Displays a truthy error instead of hint; a truthy error also sets aria-invalid.
+
+Accessibility:
+
+- Combobox Role: A native input with role combobox reports whether its listbox is open and controls it. Meets `A11Y-01`, `A11Y-11`; verified by test `src/components/combobox/Combobox.test.tsx › Combobox conformance › exposes a native input as a combobox that controls its listbox`.
+- Visible Label: Renders the required label in a label element associated with the input. Meets `A11Y-02`; verified by test `src/components/combobox/Combobox.test.tsx › Combobox conformance › names the input, the list, and the arrow button`.
+- Keyboard: Focus stays in the input while arrow keys move a highlight that skips disabled options, and Escape closes one level at a time. Meets `A11Y-11`; verified by test `src/components/combobox/Combobox.test.tsx › Combobox conformance › moves the highlight with arrows, Home, and End, skipping disabled options`.
+- No Results: An empty result is announced in a polite live region. Meets `A11Y-09`; verified by test `src/components/combobox/Combobox.test.tsx › Combobox conformance › announces when nothing matches`.
+- Focus Indicator: The field uses the shared focus style, and the highlighted option has an outline in the focus color. Meets `A11Y-03`; verified by manual check.
+- Selected Mark: The chosen option has a checkmark, so it does not depend on color. Meets `A11Y-05`; verified by manual check.
+- Target Size: Options and the arrow button are at least 24px at every size. Meets `A11Y-07`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the list opens without moving. Meets `A11Y-13`; verified by manual check.
+- Message Text: Hint and error text comes from the consumer and should follow the UI text rules: sentence case, and no terminal period on errors. Meets `A11Y-17`; verified by manual check.
+
+Composition:
+
+- Built from Input, with a Button Icon in its endElement and Icon for the chevron and checkmark.
+
+Rules:
+
+- The props list is selected. label and options are required. Callback props are not representable in JSON instances.
+- Other native input attributes are forwarded to the input. Use onChange to load new options while someone types.
+- Options are plain text. It picks one value.
+
+States: `default`, `hover`, `focusVisible`, `active`, `disabled`, `required`, `invalid`
+
+Layout:
+
+- Uses the Input field with an arrow button at its end.
+- The list floats in the top layer, as wide as the field, below it or above when there is more room there, and scrolls when long.
+- The list has the same surface, corners, and row height as a Dropdown menu.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-09`, `A11Y-11`, `A11Y-13`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-04`, `BEH-05`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `motion.duration.medium`, `motion.easing.spring`, `surface.default`, `dropdown.radius`, `elevation.lg`, `text.default`, `control.md.height`, `control.gap`, `z-index.dropdown`, `control.md.padding-inline`, `control.placeholder`, `control.radius`, `motion.duration.fast`, `surface.hover`, `control.focus-width`, `control.focus`, `control.disabled.foreground`, `motion.enter-offset`
 
 ### Dialog
 
