@@ -84,7 +84,7 @@
     "The panel slides in from its side while the backdrop fades in, and back out faster. With reduced motion preferred, both only fade. Browsers without @starting-style open and close instantly."
   ],
   "layout": [
-    "A start or end panel fills the height and leaves a strip of the page uncovered. A bottom panel is full width and as tall as its content, up to the same strip.",
+    "A start or end panel has square corners by default, fills the height and leaves a strip of the page uncovered. A bottom panel has rounded top corners, is full width and as tall as its content, up to the same strip.",
     "Has a header with the Close Drawer button, a scrollable body, and a footer only when one is given; the page behind cannot scroll."
   ],
   "a11y": [
@@ -201,6 +201,7 @@
     "motion.duration.fast",
     "motion.easing.spring",
     "motion.duration.medium",
+    "drawer.side.radius",
     "drawer.radius",
     "drawer.border-width",
     "drawer.width.sm",

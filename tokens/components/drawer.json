@@ -12,6 +12,13 @@
       "$type": "dimension",
       "$value": "{dialog.radius}"
     },
+    "side": {
+      "radius": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" },
+        "$description": "Corners of a start or end panel; a bottom panel uses drawer.radius"
+      }
+    },
     "border-width": {
       "$type": "dimension",
       "$value": "{dialog.border-width}"

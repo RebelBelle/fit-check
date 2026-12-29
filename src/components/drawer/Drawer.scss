@@ -96,7 +96,7 @@
     display: none;
   }
 
-  // Side panels fill the height, with rounded corners and a border only on the
+  // Side panels fill the height, with a border, and any corner rounding, only on the
   // edge that faces the page.
   &-start,
   &-end {
@@ -107,9 +107,9 @@
   &-start {
     --drawer-hidden-transform: translateX(-100%);
 
-    border-end-end-radius: var(--product-drawer-radius);
+    border-end-end-radius: var(--product-drawer-side-radius);
     border-inline-end-width: var(--product-drawer-border-width);
-    border-start-end-radius: var(--product-drawer-radius);
+    border-start-end-radius: var(--product-drawer-side-radius);
     inset-inline: 0 auto;
 
     &:dir(rtl) {
@@ -118,9 +118,9 @@
   }
 
   &-end {
-    border-end-start-radius: var(--product-drawer-radius);
+    border-end-start-radius: var(--product-drawer-side-radius);
     border-inline-start-width: var(--product-drawer-border-width);
-    border-start-start-radius: var(--product-drawer-radius);
+    border-start-start-radius: var(--product-drawer-side-radius);
     inset-inline: auto 0;
 
     &:dir(rtl) {

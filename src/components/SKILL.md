@@ -739,12 +739,12 @@ States: `closed`, `open`
 
 Layout:
 
-- A start or end panel fills the height and leaves a strip of the page uncovered. A bottom panel is full width and as tall as its content, up to the same strip.
+- A start or end panel has square corners by default, fills the height and leaves a strip of the page uncovered. A bottom panel has rounded top corners, is full width and as tall as its content, up to the same strip.
 - Has a header with the Close Drawer button, a scrollable body, and a footer only when one is given; the page behind cannot scroll.
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `drawer.backdrop.blur`, `drawer.backdrop.background`, `drawer.backdrop.opacity`, `drawer.header.background`, `drawer.header.background-end`, `drawer.header.divider-width`, `drawer.divider`, `drawer.header.padding`, `drawer.header.foreground`, `drawer.title.font-size`, `drawer.title.font-weight`, `drawer.title.align`, `drawer.gap`, `drawer.body.padding`, `drawer.body.padding-block-start`, `drawer.footer.background`, `drawer.footer.background-end`, `drawer.footer.divider-width`, `drawer.footer.align`, `drawer.footer.padding`, `drawer.footer.button-grow`, `button.icon.size`, `control.min-target-size`, `drawer.close.inset-block-start`, `drawer.close.inset-inline-end`, `drawer.viewport-margin`, `drawer.background`, `drawer.border`, `drawer.shadow`, `drawer.foreground`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `drawer.radius`, `drawer.border-width`, `drawer.width.sm`, `drawer.width.md`, `drawer.width.lg`, `drawer.close.background`, `drawer.close.foreground`
+Tokens: `drawer.backdrop.blur`, `drawer.backdrop.background`, `drawer.backdrop.opacity`, `drawer.header.background`, `drawer.header.background-end`, `drawer.header.divider-width`, `drawer.divider`, `drawer.header.padding`, `drawer.header.foreground`, `drawer.title.font-size`, `drawer.title.font-weight`, `drawer.title.align`, `drawer.gap`, `drawer.body.padding`, `drawer.body.padding-block-start`, `drawer.footer.background`, `drawer.footer.background-end`, `drawer.footer.divider-width`, `drawer.footer.align`, `drawer.footer.padding`, `drawer.footer.button-grow`, `button.icon.size`, `control.min-target-size`, `drawer.close.inset-block-start`, `drawer.close.inset-inline-end`, `drawer.viewport-margin`, `drawer.background`, `drawer.border`, `drawer.shadow`, `drawer.foreground`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `drawer.side.radius`, `drawer.radius`, `drawer.border-width`, `drawer.width.sm`, `drawer.width.md`, `drawer.width.lg`, `drawer.close.background`, `drawer.close.foreground`
 
 ### Dropdown
 
