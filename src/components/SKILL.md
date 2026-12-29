@@ -1483,7 +1483,7 @@ Behavior:
 - The thumb slides with a slight overshoot and stretches toward its destination while pressed; with reduced motion preferred, only the track and thumb colors transition.
 - Pressing sinks the track slightly; with reduced motion preferred, it moves without animating.
 - When disabled, the label uses the disabled text color along with the control.
-- The track is filled gray when off and brand-colored when on; disabled switches use a pale track and gray thumb so they never read as an enabled switch that is off.
+- The track is filled gray when off and brand-colored when on; disabled switches stay light, with a filled track when on and a pale one when off, so they never read as enabled.
 
 Accessibility:
 
@@ -1518,7 +1518,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.border-width`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `form.label.foreground`, `control.gap`, `control.sm.height`, `control.sm.font-size`, `control.md.height`, `control.md.font-size`, `control.lg.height`, `control.lg.font-size`, `control.background`, `motion.duration.fast`, `z-index.raised`, `action.primary.background`, `control.border-width`, `control.focus-width`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus`, `control.press-offset`, `action.primary.hover`, `control.disabled.background`, `control.disabled.foreground`, `control.track.background`, `control.track.background-hover`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`, `control.disabled.border`
 
 ### Tabs
 
