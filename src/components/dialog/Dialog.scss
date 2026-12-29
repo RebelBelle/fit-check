@@ -1,3 +1,5 @@
+@use 'parts';
+
 // Opening, the panel rises, scales up with a slight pop, and comes into focus
 // from a blur while the backdrop fades in. Closing reverses it faster.
 // Browsers without @starting-style open and close instantly.
@@ -42,6 +44,39 @@
   --dialog-inner-radius: calc(
     var(--product-dialog-radius) - var(--product-dialog-border-width)
   );
+  --modal-backdrop-blur: var(--product-dialog-backdrop-blur);
+  --modal-backdrop-background: var(--product-dialog-backdrop-background);
+  --modal-header-background: var(--product-dialog-header-background);
+  --modal-header-background-end: var(--product-dialog-header-background-end);
+  --modal-header-divider-width: var(--product-dialog-header-divider-width);
+  --modal-divider: var(--product-dialog-divider);
+  --modal-header-padding: var(--product-dialog-header-padding);
+  --modal-header-end: var(--product-dialog-header-padding-block-end);
+  --modal-header-foreground: var(--product-dialog-header-foreground);
+  --modal-title-font-size: var(--product-dialog-title-font-size);
+  --modal-title-align: var(--product-dialog-title-align);
+  --modal-gap: var(--product-dialog-gap);
+  --modal-body-padding: var(--product-dialog-body-padding);
+  --modal-footer-background: var(--product-dialog-footer-background);
+  --modal-footer-background-end: var(--product-dialog-footer-background-end);
+  --modal-footer-divider-width: var(--product-dialog-footer-divider-width);
+  --modal-footer-align: var(--product-dialog-footer-align);
+  --modal-footer-padding: var(--product-dialog-footer-padding);
+  --modal-footer-start: var(--product-dialog-footer-padding-block-start);
+  --modal-footer-button-grow: var(--product-dialog-footer-button-grow);
+  --modal-close-size: var(--dialog-close-size);
+  --modal-close-inset-end: var(--product-dialog-close-inset-inline-end);
+
+  @include parts.parts;
+
+  &[open]::backdrop {
+    opacity: var(--product-dialog-backdrop-opacity);
+
+    // Must follow the opacity above to apply on the first frame.
+    @starting-style {
+      opacity: 0;
+    }
+  }
 
   background: var(--product-dialog-background);
   border: var(--product-dialog-border-width) solid var(--product-dialog-border);
@@ -96,26 +131,6 @@
     display: none;
   }
 
-  &::backdrop {
-    backdrop-filter: blur(var(--product-dialog-backdrop-blur));
-    background-color: var(--product-dialog-backdrop-background);
-    opacity: 0;
-    transition:
-      display var(--product-motion-duration-fast) allow-discrete,
-      opacity var(--product-motion-duration-fast)
-        var(--product-motion-easing-spring),
-      overlay var(--product-motion-duration-fast) allow-discrete;
-  }
-
-  &[open]::backdrop {
-    opacity: var(--product-dialog-backdrop-opacity);
-    transition-duration: var(--product-motion-duration-medium);
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
   &-sm {
     max-inline-size: var(--product-dialog-max-width-sm);
   }
@@ -128,47 +143,18 @@
     max-inline-size: var(--product-dialog-max-width-lg);
   }
 
-  // The same colors at both ends read as solid.
+  &-title {
+    font-weight: var(--product-dialog-title-font-weight);
+  }
+
   &-header {
-    background: linear-gradient(
-        135deg,
-        var(--product-dialog-header-background),
-        var(--product-dialog-header-background-end)
-      )
-      border-box;
-    border-block-end: var(--product-dialog-header-divider-width) solid
-      var(--product-dialog-divider);
     border-start-end-radius: var(--dialog-inner-radius);
     border-start-start-radius: var(--dialog-inner-radius);
-    display: grid;
-    padding: var(--product-dialog-header-padding);
   }
 
-  &-title {
-    color: var(--product-dialog-header-foreground);
-    font-size: var(--product-dialog-title-font-size);
-    font-weight: var(--product-dialog-title-font-weight);
-    justify-self: var(--product-dialog-title-align);
-    margin: 0;
-    text-align: var(--product-dialog-title-align);
-  }
-
-  // Equal room on both sides of the close button keeps a centered title
-  // centered.
-  &-header:has(&-close) &-title {
-    --dialog-close-gap: var(--product-dialog-close-inset-inline-end);
-    --dialog-close-edge: calc(
-      var(--dialog-close-size) + var(--dialog-close-gap)
-    );
-    --dialog-close-past: calc(
-      var(--dialog-close-edge) - var(--product-dialog-header-padding)
-    );
-    --dialog-close-room: calc(
-      var(--dialog-close-past) + var(--product-dialog-gap)
-    );
-    --dialog-title-max: calc(100% - 2 * var(--dialog-close-room));
-
-    max-inline-size: min(100%, var(--dialog-title-max));
+  &-footer {
+    border-end-end-radius: var(--dialog-inner-radius);
+    border-end-start-radius: var(--dialog-inner-radius);
   }
 
   &-header &-close {
@@ -193,41 +179,6 @@
         var(--product-dialog-close-outside-foreground) var(--dialog-close-share),
         var(--product-control-focus)
       );
-    }
-  }
-
-  // The header already spaces the body from the title, so the body only pads
-  // its top when there is a divider between them.
-  &-body {
-    flex: 1;
-    min-block-size: 0;
-    overflow-y: auto;
-    padding: var(--product-dialog-body-padding);
-    padding-block-start: min(
-      var(--product-dialog-body-padding),
-      var(--product-dialog-header-divider-width) * 1000
-    );
-  }
-
-  &-footer {
-    background: linear-gradient(
-        135deg,
-        var(--product-dialog-footer-background),
-        var(--product-dialog-footer-background-end)
-      )
-      border-box;
-    border-block-start: var(--product-dialog-footer-divider-width) solid
-      var(--product-dialog-divider);
-    border-end-end-radius: var(--dialog-inner-radius);
-    border-end-start-radius: var(--dialog-inner-radius);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--product-dialog-gap);
-    justify-content: var(--product-dialog-footer-align);
-    padding: var(--product-dialog-footer-padding);
-
-    > * {
-      flex-grow: var(--product-dialog-footer-button-grow);
     }
   }
 }

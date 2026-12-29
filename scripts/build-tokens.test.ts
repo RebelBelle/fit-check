@@ -227,13 +227,17 @@ test('token tiers reference only the tier below and themes share one shape', () 
       }
     }
   }
+  // A component built from another one's parts inherits its settings
+  const builtFrom: Record<string, string> = { drawer: 'dialog' };
   for (const file of componentFiles) {
     for (const [path, value] of readTokens(file)) {
+      const component = path.split('.')[0];
       for (const reference of referencesIn(value)) {
-        const ownComponent =
-          reference.split('.')[0] === path.split('.')[0] &&
+        const owner = reference.split('.')[0];
+        const allowed =
+          (owner === component || owner === builtFrom[component]) &&
           componentPaths.has(reference);
-        if (!semantic.has(reference) && !ownComponent) {
+        if (!semantic.has(reference) && !allowed) {
           problems.push(
             `${file} › ${path} references ${reference}, which is not a semantic token`,
           );
@@ -441,3 +445,36 @@ test('token build output is reproducible', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 }, 60_000);
+
+test('a theme color without alpha is opaque, and only an edged part pads the body side', () => {
+  const dir = copyTokens();
+  try {
+    const before = buildIn(dir)['tokens/build/theme-1.css'];
+    const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
+    const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
+    theme.dialog = {
+      header: {
+        background: {
+          $type: 'color',
+          $value: { colorSpace: 'oklch', components: [0.4, 0.13, 310] },
+        },
+      },
+    };
+    writeFileSync(themeFile, JSON.stringify(theme));
+    const after = buildIn(dir)['tokens/build/theme-1.css'];
+
+    for (const block of ['dialog', 'drawer']) {
+      const background = `--product-${block}-header-background`;
+      expect(after.get(background)?.value).not.toContain('/');
+      const end = `--product-${block}-header-padding-block-end`;
+      const start = `--product-${block}-footer-padding-block-start`;
+      expect(before.get(end)?.value).toBe('0px');
+      expect(after.get(end)?.value).toBe(
+        after.get(`--product-${block}-header-padding`)?.value,
+      );
+      expect(after.get(start)?.value).toBe('0px');
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

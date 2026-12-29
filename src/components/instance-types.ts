@@ -11,6 +11,7 @@ export type ComponentInstance =
   | CheckboxInstance
   | CheckboxGroupInstance
   | DialogInstance
+  | DrawerInstance
   | DropdownInstance
   | FlexInstance
   | FormInstance
@@ -154,6 +155,22 @@ export type DialogInstance = {
     open: boolean;
     variant?: 'default' | 'confirm';
     size?: 'sm' | 'md' | 'lg';
+  };
+  slots: {
+    title?: string;
+    children?: InstanceContent;
+    footer?: InstanceContent;
+  };
+};
+
+export type DrawerInstance = {
+  component: 'drawer';
+  props: {
+    open: boolean;
+    side?: 'start' | 'end' | 'bottom';
+    size?: 'sm' | 'md' | 'lg';
+    flush?: boolean;
+    label?: string;
   };
   slots: {
     title?: string;

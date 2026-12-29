@@ -612,7 +612,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-08` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
+Tokens: `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.border-hover`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.press-offset`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
 
 ### Dialog
 
@@ -679,7 +679,73 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.icon.size`, `control.min-target-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+Tokens: `dialog.max-width.sm`, `dialog.max-width.md`, `dialog.max-width.lg`, `dialog.viewport-margin`, `dialog.gap`, `dialog.radius`, `dialog.border-width`, `dialog.border`, `dialog.background`, `dialog.foreground`, `dialog.backdrop.background`, `dialog.backdrop.blur`, `dialog.backdrop.opacity`, `dialog.shadow`, `dialog.title.font-size`, `dialog.title.font-weight`, `dialog.title.align`, `dialog.header.padding`, `dialog.header.padding-block-end`, `dialog.header.divider-width`, `dialog.body.padding`, `dialog.footer.padding`, `dialog.footer.padding-block-start`, `dialog.footer.divider-width`, `dialog.footer.align`, `dialog.footer.button-grow`, `dialog.divider`, `dialog.header.background`, `dialog.header.background-end`, `dialog.header.foreground`, `dialog.footer.background`, `dialog.footer.background-end`, `dialog.close.foreground`, `dialog.close.outside`, `dialog.close.outside-foreground`, `control.focus`, `dialog.close.inset-block-start`, `dialog.close.inset-inline-end`, `dialog.close.background`, `button.icon.size`, `control.min-target-size`, `motion.enter-offset`, `overlay.blur`, `motion.duration.fast`, `motion.duration.medium`, `motion.easing.spring`, `motion.easing.overshoot`
+
+### Drawer
+
+Source: `src/components/drawer/Drawer.contract.json`\
+Purpose: Holds a task, details or custom content in a modal panel that slides in from an edge of the screen.
+Props coverage: `selected`
+
+Variants:
+
+- `side`: start | end | bottom (default: `end`)
+- `size`: sm | md | lg (default: `md`)
+
+Props:
+
+- `open` (boolean; required) — Controls whether the drawer is open.
+- `side` (enum: start | end | bottom; optional; default: "end") — Edge the panel slides from; start and end follow the reading direction.
+- `size` (enum: sm | md | lg; optional; default: "md") — Width of a start or end panel. A bottom panel is always full width.
+- `flush` (boolean; optional; default: false) — Removes the body padding, for content that brings its own layout.
+- `label` (string; optional) — Accessible name of a drawer with no visible title.
+
+Slots:
+
+- `title` (optional; text; multiple) — Visible heading that names the drawer; give a label instead when omitted.
+- `children` (optional; mixed; multiple) — Any body content: text, fields, or a full custom layout.
+- `footer` (optional; mixed; multiple) — Optional footer content, commonly actions.
+
+Behavior:
+
+- Uses the native modal dialog state controlled by open; opening calls showModal and closing calls the native close method.
+- Calls onClose when the drawer closes, including Escape, the Close Drawer button and a pointer click outside the panel; the parent controls open state in response.
+- A dialog opened from inside the drawer closes on its own, without closing the drawer.
+- The body scrolls while the header and footer stay in place.
+- The panel slides in from its side while the backdrop fades in, and back out faster. With reduced motion preferred, both only fade. Browsers without @starting-style open and close instantly.
+
+Accessibility:
+
+- Native Dialog: Uses the native modal dialog element, labelled by its visible heading. Meets `A11Y-01`, `A11Y-02`; verified by test `src/components/drawer/Drawer.test.tsx › Drawer conformance › uses a native dialog labelled by its visible heading`.
+- Name Without a Title: Without a title, the label prop names the drawer. Meets `A11Y-02`; verified by test `src/components/drawer/Drawer.test.tsx › Drawer conformance › takes its name from label when it has no title`.
+- Heading Level: Renders the title as a fixed h2, as A11Y-15 allows for modal dialogs, which open their own outline. Meets `A11Y-15`; verified by test `src/components/drawer/Drawer.test.tsx › Drawer conformance › renders the title as a level-two heading`.
+- Close Button: The close control is a native button named Close Drawer, with a decorative icon. Meets `A11Y-02`, `A11Y-14`; verified by test `src/components/drawer/Drawer.test.tsx › Drawer conformance › names the close button Close Drawer and keeps its icon decorative`.
+- Close Callback: Closing the drawer, by any route, calls onClose. Meets `A11Y-10`; verified by test `src/components/drawer/Drawer.test.tsx › Drawer conformance › calls onClose when the close button closes the drawer`.
+- Native Modal Behavior: The native modal moves focus inside when it opens, keeps it there, closes on Escape, and returns focus to the element that opened it. Meets `A11Y-10`; verified by manual check.
+- Reduced Motion: Under prefers-reduced-motion: reduce, the drawer fades without sliding. Meets `A11Y-13`; verified by manual check.
+
+Composition:
+
+- Provides its own close control and accepts any content in the body and footer.
+- The close control renders a decorative medium Icon.
+- Shares its title, body and footer with Dialog, and its theme settings start from that component's.
+
+Rules:
+
+- The props list is selected. open is required. onClose is a required callback in the React API and is not representable in JSON instances; the React adapter supplies a no-op callback.
+- Give either title or label, never neither. The JSON schema does not encode this.
+- Set flush when the content brings its own padding, such as a custom layout; do not override the body padding with CSS.
+
+States: `closed`, `open`
+
+Layout:
+
+- A start or end panel has square corners by default, fills the height and leaves a strip of the page uncovered. A bottom panel has rounded top corners, is full width and as tall as its content, up to the same strip.
+- Has a header with the Close Drawer button, a scrollable body, and a footer only when one is given; the page behind cannot scroll.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-10`, `A11Y-13`, `A11Y-14`, `A11Y-15`, `BEH-04`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `drawer.backdrop.blur`, `drawer.backdrop.background`, `drawer.backdrop.opacity`, `drawer.header.background`, `drawer.header.background-end`, `drawer.header.divider-width`, `drawer.divider`, `drawer.header.padding`, `drawer.header.padding-block-end`, `drawer.header.foreground`, `drawer.title.font-size`, `drawer.title.font-weight`, `drawer.title.align`, `drawer.gap`, `drawer.body.padding`, `drawer.footer.background`, `drawer.footer.background-end`, `drawer.footer.divider-width`, `drawer.footer.align`, `drawer.footer.padding`, `drawer.footer.padding-block-start`, `drawer.footer.button-grow`, `button.icon.size`, `control.min-target-size`, `drawer.close.inset-block-start`, `drawer.close.inset-inline-end`, `drawer.viewport-margin`, `drawer.background`, `drawer.border`, `drawer.shadow`, `drawer.foreground`, `motion.duration.fast`, `motion.easing.spring`, `motion.duration.medium`, `drawer.side.radius`, `drawer.radius`, `drawer.border-width`, `drawer.width.sm`, `drawer.width.md`, `drawer.width.lg`, `drawer.close.background`, `drawer.close.foreground`
 
 ### Dropdown
 
@@ -1193,7 +1259,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-08`, `A11Y-09`, `A11Y-13`, `A11Y-17`, `A11Y-18`, `BEH-02`, `BEH-03`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
+Tokens: `form.gap`, `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `form.label.foreground`, `form.hint.foreground`, `form.error.foreground`, `form.choice.radius`, `control.sm.indicator-size`, `control.md.indicator-size`, `control.lg.indicator-size`, `control.press-offset`, `chip.radius`, `chip.background`, `chip.foreground`, `chip.border`, `chip.border-hover`, `chip.selected.background`, `chip.selected.foreground`, `chip.selected.border`, `control.gap`, `control.border-width`, `motion.duration.fast`, `motion.easing.spring`, `control.border-hover`, `control.disabled.background`, `control.disabled.border`, `control.disabled.foreground`, `control.border-invalid`, `selection.indicator-width`, `chip.selected.mark-size`
 
 ### Segmented Control
 

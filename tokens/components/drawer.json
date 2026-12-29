@@ -1,0 +1,171 @@
+{
+  "drawer": {
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{dialog.viewport-margin}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{dialog.gap}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{dialog.radius}"
+    },
+    "side": {
+      "radius": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" },
+        "$description": "Corners of a start or end panel; a bottom panel uses drawer.radius"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{dialog.border-width}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{dialog.border}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{dialog.background}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{dialog.foreground}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{dialog.shadow}"
+    },
+    "backdrop": {
+      "background": {
+        "$type": "color",
+        "$value": "{dialog.backdrop.background}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{dialog.backdrop.blur}"
+      },
+      "opacity": {
+        "$type": "number",
+        "$value": "{dialog.backdrop.opacity}"
+      }
+    },
+    "title": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{dialog.title.font-size}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{dialog.title.font-weight}"
+      },
+      "align": {
+        "$type": "keyword",
+        "$value": "{dialog.title.align}"
+      }
+    },
+    "header": {
+      "padding-block-end": {
+        "$type": "dimension",
+        "$value": "{dialog.header.padding-block-end}",
+        "$description": "Padding on the body side. The build sets it to the header padding when the header has a divider or a color"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.header.padding}"
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{dialog.header.divider-width}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{dialog.header.background}"
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": "{dialog.header.background-end}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{dialog.header.foreground}"
+      }
+    },
+    "body": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.body.padding}"
+      }
+    },
+    "footer": {
+      "padding-block-start": {
+        "$type": "dimension",
+        "$value": "{dialog.footer.padding-block-start}",
+        "$description": "Padding on the body side. The build sets it to the footer padding when the footer has a divider or a color"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{dialog.footer.padding}"
+      },
+      "divider-width": {
+        "$type": "dimension",
+        "$value": "{dialog.footer.divider-width}"
+      },
+      "align": {
+        "$type": "keyword",
+        "$value": "{dialog.footer.align}"
+      },
+      "button-grow": {
+        "$type": "number",
+        "$value": "{dialog.footer.button-grow}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{dialog.footer.background}"
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": "{dialog.footer.background-end}"
+      }
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{dialog.divider}"
+    },
+    "close": {
+      "inset-block-start": {
+        "$type": "dimension",
+        "$value": "{dialog.close.inset-block-start}"
+      },
+      "inset-inline-end": {
+        "$type": "dimension",
+        "$value": "{dialog.close.inset-inline-end}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{dialog.close.background}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{dialog.close.foreground}"
+      }
+    },
+    "width": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{container.max-width.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{container.max-width.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{container.max-width.lg}"
+      }
+    }
+  }
+}

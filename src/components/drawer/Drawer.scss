@@ -1,0 +1,217 @@
+@use '../dialog/parts';
+
+// Slides in from its side while the backdrop fades in, and back out faster.
+// Browsers without @starting-style open and close instantly.
+.drawer {
+  --modal-backdrop-blur: var(--product-drawer-backdrop-blur);
+  --modal-backdrop-background: var(--product-drawer-backdrop-background);
+  --modal-header-background: var(--product-drawer-header-background);
+  --modal-header-background-end: var(--product-drawer-header-background-end);
+  --modal-header-divider-width: var(--product-drawer-header-divider-width);
+  --modal-divider: var(--product-drawer-divider);
+  --modal-header-padding: var(--product-drawer-header-padding);
+  --modal-header-end: var(--product-drawer-header-padding-block-end);
+  --modal-header-foreground: var(--product-drawer-header-foreground);
+  --modal-title-font-size: var(--product-drawer-title-font-size);
+  --modal-title-align: var(--product-drawer-title-align);
+  --modal-gap: var(--product-drawer-gap);
+  --modal-body-padding: var(--product-drawer-body-padding);
+  --modal-footer-background: var(--product-drawer-footer-background);
+  --modal-footer-background-end: var(--product-drawer-footer-background-end);
+  --modal-footer-divider-width: var(--product-drawer-footer-divider-width);
+  --modal-footer-align: var(--product-drawer-footer-align);
+  --modal-footer-padding: var(--product-drawer-footer-padding);
+  --modal-footer-start: var(--product-drawer-footer-padding-block-start);
+  --modal-footer-button-grow: var(--product-drawer-footer-button-grow);
+  --modal-close-size: max(
+    var(--product-button-icon-size),
+    var(--product-control-min-target-size)
+  );
+
+  // A panel that touches the screen edge keeps the close button inside it.
+  --modal-close-inset-top: max(
+    0%,
+    var(--product-drawer-close-inset-block-start)
+  );
+  --modal-close-inset-end: max(
+    0%,
+    var(--product-drawer-close-inset-inline-end)
+  );
+
+  // The strip of page left uncovered, so the backdrop can still be clicked.
+  --drawer-gutter: calc(2 * var(--product-drawer-viewport-margin));
+  --drawer-hidden-transform: translateX(100%);
+  --drawer-hidden-opacity: 1;
+
+  @include parts.parts;
+
+  &[open]::backdrop {
+    opacity: var(--product-drawer-backdrop-opacity);
+
+    // Must follow the opacity above to apply on the first frame.
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  background: var(--product-drawer-background);
+  border: 0 solid var(--product-drawer-border);
+  box-shadow: var(--product-drawer-shadow);
+  color: var(--product-drawer-foreground);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-block-size: none;
+  max-inline-size: none;
+  opacity: var(--drawer-hidden-opacity);
+  overflow: hidden; // clips header and footer colors to the rounded corners
+  padding: 0;
+  position: fixed;
+  transform: var(--drawer-hidden-transform);
+  transition:
+    display var(--product-motion-duration-fast) allow-discrete,
+    opacity var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
+    overlay var(--product-motion-duration-fast) allow-discrete,
+    transform var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+    transition:
+      display var(--product-motion-duration-medium) allow-discrete,
+      opacity var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring),
+      overlay var(--product-motion-duration-medium) allow-discrete,
+      transform var(--product-motion-duration-medium)
+        var(--product-motion-easing-spring);
+
+    @starting-style {
+      opacity: var(--drawer-hidden-opacity);
+      transform: var(--drawer-hidden-transform);
+    }
+  }
+
+  &:not([open]) {
+    display: none;
+  }
+
+  // Side panels fill the height, with a border, and any corner rounding, only on the
+  // edge that faces the page.
+  &-start,
+  &-end {
+    block-size: 100%;
+    inset-block: 0;
+  }
+
+  &-start {
+    --drawer-hidden-transform: translateX(-100%);
+
+    border-end-end-radius: var(--product-drawer-side-radius);
+    border-inline-end-width: var(--product-drawer-border-width);
+    border-start-end-radius: var(--product-drawer-side-radius);
+    inset-inline: 0 auto;
+
+    &:dir(rtl) {
+      --drawer-hidden-transform: translateX(100%);
+    }
+  }
+
+  &-end {
+    border-end-start-radius: var(--product-drawer-side-radius);
+    border-inline-start-width: var(--product-drawer-border-width);
+    border-start-start-radius: var(--product-drawer-side-radius);
+    inset-inline: auto 0;
+
+    &:dir(rtl) {
+      --drawer-hidden-transform: translateX(-100%);
+    }
+  }
+
+  &-sm:not(&-bottom) {
+    inline-size: min(
+      var(--product-drawer-width-sm),
+      100% - var(--drawer-gutter)
+    );
+  }
+
+  &-md:not(&-bottom) {
+    inline-size: min(
+      var(--product-drawer-width-md),
+      100% - var(--drawer-gutter)
+    );
+  }
+
+  &-lg:not(&-bottom) {
+    inline-size: min(
+      var(--product-drawer-width-lg),
+      100% - var(--drawer-gutter)
+    );
+  }
+
+  // A bottom sheet is as tall as its content, up to the gutter.
+  &-bottom {
+    --drawer-hidden-transform: translateY(100%);
+
+    block-size: fit-content;
+    border-block-start-width: var(--product-drawer-border-width);
+    border-start-end-radius: var(--product-drawer-radius);
+    border-start-start-radius: var(--product-drawer-radius);
+    inline-size: 100%;
+    inset: auto 0 0;
+    max-block-size: calc(100% - var(--drawer-gutter));
+  }
+
+  &-title {
+    font-weight: var(--product-drawer-title-font-weight);
+  }
+
+  &-header {
+    position: relative;
+  }
+
+  // Without a title, the header still holds the close button.
+  &-header:not(:has(&-title)) {
+    min-block-size: calc(
+      var(--modal-close-size) + var(--modal-close-inset-top)
+    );
+    padding: 0;
+  }
+
+  &-header &-close {
+    inset-block-start: var(--modal-close-inset-top);
+    inset-inline-end: var(--modal-close-inset-end);
+    position: absolute;
+
+    &:not(:hover, .is-hovered) {
+      background: var(--product-drawer-close-background);
+      color: var(--product-drawer-close-foreground);
+    }
+  }
+
+  &-flush &-body {
+    padding: 0;
+  }
+
+  // Without body padding, the header and footer keep their own.
+  &-flush &-header:has(&-title) {
+    padding-block-end: var(--modal-header-padding);
+  }
+
+  &-flush &-footer {
+    padding-block-start: var(--modal-footer-padding);
+  }
+}
+
+body:has(.drawer[open]) {
+  overflow: hidden;
+}
+
+// Reduced motion fades instead of sliding.
+@media (prefers-reduced-motion: reduce) {
+  .drawer:is(.drawer-start, .drawer-end, .drawer-bottom) {
+    --drawer-hidden-transform: none;
+    --drawer-hidden-opacity: 0;
+  }
+}

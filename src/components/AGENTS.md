@@ -171,6 +171,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Action shown as an icon only               | Button Icon        | none                                  | `label`                              |
 | Several actions from one trigger           | Dropdown           | `button` or `icon`                    | `items`                              |
 | Focused task that blocks the page          | Dialog             | `default`                             | `title`                              |
+| Longer task or details beside the page     | Drawer             | none                                  | `side`, `title`                      |
 | Toggle a setting that applies at once      | Switch             | `labelPosition` as needed             | `label`                              |
 | A choice that must be on before submit     | Checkbox           | none                                  | `required`                           |
 | Pick any number of options                 | Checkbox Group     | `orientation`                         | `legend`                             |
@@ -213,6 +214,7 @@ When two components fit, use the lighter one.
 | Button or Link, to go somewhere         | Link          | A button look takes Button `href`         |
 | Callout or Dialog                       | Callout       | Does not block the page                   |
 | Callout or Toast                        | Callout       | Stays beside what it describes            |
+| Dialog or Drawer                        | Dialog        | Smaller and centered, for a short task    |
 | Button `loading` or Spinner             | `loading`     | Keeps the action and label in place       |
 | Field `error` or Callout, for one field | Field `error` | Sits next to the field                    |
 | Field `hint` or Tooltip                 | `hint`        | Always visible, no interaction            |
@@ -233,7 +235,7 @@ One attention-grabbing component per area. Never on neighbouring elements.
 | -------------------------------- | -------------------------------------------------------------------- |
 | One `primary` Button per area    | Other actions use `secondary` or `ghost`                             |
 | Never `primary` next to `danger` | A confirm Dialog pairs `danger` with its built-in `secondary` Cancel |
-| One Dialog open at a time        | A Tooltip inside a Dialog is allowed (BEH-05)                        |
+| One Dialog or Drawer at a time   | A Tooltip inside one, or a confirm Dialog over a Drawer (BEH-05)     |
 | One ToastRegion per app          | Toasts stack inside it                                               |
 | One Callout per area             | Combine related messages into one Callout                            |
 | One open Tooltip at a time       | Do not set `open` on neighbouring Tooltips                           |
@@ -252,6 +254,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Copy such as Delete, Remove, Discard                             | Button `danger`   |
 | `window.confirm(`                                                | Dialog `confirm`  |
 | `window.alert(`, `.modal`, raw `<dialog>`, a fixed overlay `div` | Dialog            |
+| `.drawer`, `.offcanvas`, `.sheet`, a panel that slides in        | Drawer            |
 | `.alert`, `.notice`, `.banner`, `role="status"` on a message box | Callout           |
 | `.spinner`, `.loader`, an icon with a spin animation             | Spinner           |
 | A kebab or "More" button that opens a list                       | Dropdown          |
@@ -298,6 +301,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Checkbox          | `src/components/checkbox/Checkbox.contract.json`                  | Provides a native checkbox with a visible label and optional hint or error content.                                    |
 | Checkbox Group    | `src/components/checkbox-group/CheckboxGroup.contract.json`       | Collects independent checkbox choices under one accessible group label.                                                |
 | Dialog            | `src/components/dialog/Dialog.contract.json`                      | Presents focused modal content, decisions, and actions above the current page.                                         |
+| Drawer            | `src/components/drawer/Drawer.contract.json`                      | Holds a task, details or custom content in a modal panel that slides in from an edge of the screen.                    |
 | Dropdown          | `src/components/dropdown/Dropdown.contract.json`                  | Presents a menu of actions or options from a compact trigger.                                                          |
 | Flex              | `src/components/flex/Flex.contract.json`                          | Arranges content along one axis with consistent spacing and alignment.                                                 |
 | Form              | `src/components/form/Form.contract.json`                          | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.   |

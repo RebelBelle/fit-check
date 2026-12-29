@@ -9,6 +9,7 @@ import { Card } from './card';
 import { Checkbox } from './checkbox';
 import { CheckboxGroup } from './checkbox-group';
 import { Dialog } from './dialog';
+import { Drawer } from './drawer';
 import { Dropdown } from './dropdown';
 import { Flex } from './flex';
 import { Form } from './form';
@@ -62,6 +63,8 @@ export const generatedReactRenderers = {
     ),
   dialog: (props) =>
     createElement(Dialog, props as unknown as ComponentProps<typeof Dialog>),
+  drawer: (props) =>
+    createElement(Drawer, props as unknown as ComponentProps<typeof Drawer>),
   dropdown: (props) =>
     createElement(
       Dropdown,

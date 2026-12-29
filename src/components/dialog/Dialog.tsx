@@ -1,13 +1,7 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
-import { X } from 'lucide-react';
-import { Icon } from '../icon';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Button } from '../button';
+import { DialogBody, DialogFooter, DialogHeader } from './DialogParts';
+import { useModalDialog } from './useModalDialog';
 import './Dialog.scss';
 
 export type DialogSize = 'sm' | 'md' | 'lg';
@@ -41,7 +35,6 @@ export function Dialog({
   children,
   footer,
 }: DialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const bodyId = useId();
@@ -49,65 +42,37 @@ export function Dialog({
   const resolvedTitle =
     variant === 'confirm' ? (title ?? 'Are You Sure?') : title;
 
+  const { closeDialog, dialogProps } = useModalDialog({
+    open,
+    onClose,
+    closeOnBackdrop: variant === 'default',
+  });
+
+  // Runs after the hook's effect has opened the dialog.
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open && !dialog.open) {
-      dialog.showModal();
-      if (variant === 'confirm') cancelButtonRef.current?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
+    if (open && variant === 'confirm') cancelButtonRef.current?.focus();
   }, [open, variant]);
-
-  function closeDialog() {
-    dialogRef.current?.close();
-  }
-
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (variant !== 'default' || event.target !== event.currentTarget) return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const isOutside =
-      event.clientX < bounds.left ||
-      event.clientX > bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom;
-
-    if (isOutside) closeDialog();
-  }
 
   return (
     <dialog
       aria-describedby={variant === 'confirm' ? bodyId : undefined}
       aria-labelledby={titleId}
       className={`dialog dialog-${resolvedSize}`}
-      onClick={handleBackdropClick}
-      onClose={onClose}
-      ref={dialogRef}
+      {...dialogProps}
       role={variant === 'confirm' ? 'alertdialog' : undefined}>
-      <header className="dialog-header">
-        <h2 className="dialog-title" id={titleId}>
-          {resolvedTitle}
-        </h2>
-        {variant === 'default' && (
-          <Button
-            aria-label="Close Dialog"
-            className="dialog-close button-icon"
-            onClick={closeDialog}
-            size="md"
-            variant="ghost">
-            <Icon icon={X} />
-          </Button>
-        )}
-      </header>
-      <div
-        className="dialog-body"
+      <DialogHeader
+        block="dialog"
+        closeLabel={variant === 'default' ? 'Close Dialog' : undefined}
+        onClose={closeDialog}
+        title={resolvedTitle}
+        titleId={titleId}
+      />
+      <DialogBody
+        block="dialog"
         id={variant === 'confirm' ? bodyId : undefined}>
         {children}
-      </div>
-      <footer className="dialog-footer">
+      </DialogBody>
+      <DialogFooter block="dialog">
         {variant === 'confirm' && (
           <Button
             onClick={closeDialog}
@@ -118,7 +83,7 @@ export function Dialog({
           </Button>
         )}
         {footer}
-      </footer>
+      </DialogFooter>
     </dialog>
   );
 }

@@ -54,7 +54,7 @@
   // Hover, press and the error message come from the rules below, not the box.
   .form-check-label:hover:not(:has(:disabled, :checked)),
   .form-radio-label:hover:not(:has(:disabled, :checked)) {
-    border-color: var(--product-control-border-hover);
+    border-color: var(--product-chip-border-hover);
   }
 
   .form-check-label:active:not(:has(:disabled)),
@@ -123,7 +123,7 @@
 .form-group.is-hovered
   .form-chips[data-orientation]
   label:not(:has(:disabled, :checked)) {
-  border-color: var(--product-control-border-hover);
+  border-color: var(--product-chip-border-hover);
 }
 
 .form-group.is-active .form-chips[data-orientation] label:not(:has(:disabled)) {

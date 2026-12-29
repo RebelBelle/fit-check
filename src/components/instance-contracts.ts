@@ -9,6 +9,7 @@ import cardContractData from './card/Card.contract.json';
 import checkboxContractData from './checkbox/Checkbox.contract.json';
 import checkboxGroupContractData from './checkbox-group/CheckboxGroup.contract.json';
 import dialogContractData from './dialog/Dialog.contract.json';
+import drawerContractData from './drawer/Drawer.contract.json';
 import dropdownContractData from './dropdown/Dropdown.contract.json';
 import flexContractData from './flex/Flex.contract.json';
 import formContractData from './form/Form.contract.json';
@@ -41,6 +42,7 @@ export const instanceContracts = {
   checkbox: validateComponentContract(checkboxContractData),
   checkboxGroup: validateComponentContract(checkboxGroupContractData),
   dialog: validateComponentContract(dialogContractData),
+  drawer: validateComponentContract(drawerContractData),
   dropdown: validateComponentContract(dropdownContractData),
   flex: validateComponentContract(flexContractData),
   form: validateComponentContract(formContractData),
