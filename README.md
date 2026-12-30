@@ -2,7 +2,7 @@
 
 **A design system built for people and coding agents alike.**
 
-![Fit Check documentation site showing the Overview page with component previews and links to Foundations and Components](public/screenshots/overview.webp)
+![The Button page: switching to dark mode and back, then changing variant, size, icon, and state updates the preview, and the code and requirements panels open](public/screenshots/demo.webp)
 
 ## Contents
 
@@ -40,8 +40,6 @@ component    button.primary.background ─► --product-button-primary-backgroun
 - **Themes cascade and can override anything.** Set `control.radius` and every control follows; set `control.input-button.radius` and only buttons and fields do; set `button.radius` and only buttons change; set `button.lg.radius` and only large buttons do. Any semantic or component token can be set in a theme file at the same path.
 - **Themes are discovered, not registered.** Add a JSON file and it appears in the picker. Every theme defines the same foundation values.
 - **No raw values in components.** Stylelint rejects hex colors, pixel sizes, and hand-written easing curves.
-
-![The Button page: changing variant, size, icon, and state updates the preview, then the code and requirements panels open](public/screenshots/demo.webp)
 
 ## Contracts
 
