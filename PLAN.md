@@ -204,7 +204,7 @@ One-way sync from code. Generate component sets, variants, properties, and varia
 
 Non-goal: syncing from Figma to code.
 
-## 15. Rule Results in the Docs Site
+## 15. Rule Results on Component Pages
 
 - Problem: a component page lists the rules it cites but not whether the current theme breaks one, so a designer or developer needs the code or a terminal to find out.
 - Limits: most rules need a person to check them, so there is no overall score. Only rules an automated check can measure report a result.
