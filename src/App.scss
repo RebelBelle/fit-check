@@ -21,6 +21,9 @@ $app-coral: oklch(66% 0.22 32deg);
 
 // Errors only
 $app-brick: oklch(50% 0.17 28deg);
+
+// Warning icons only
+$app-amber: oklch(62% 0.14 65deg);
 $app-font-fallback: (
   -apple-system,
   blinkmacsystemfont,
@@ -179,6 +182,8 @@ $app-container-md: 44rem;
   --app-focus-ring: 0 0 0 3px var(--app-color-accent-soft);
   --app-focus-ring-inset: inset 0 0 0 4px var(--app-color-accent-soft);
   --app-color-danger: #{$app-brick};
+  --app-color-warning: #{$app-amber};
+  --app-color-brand: #{$app-coral};
   --app-color-brand-soft: #{color.change($app-coral, $alpha: 0.35)};
   --app-tag-size: 4.5rem;
   --app-opacity-disabled: 50%;
@@ -260,6 +265,7 @@ $app-container-md: 44rem;
   --app-color-on-accent: #{$app-charcoal};
   --app-color-focus: #{app-dark($app-stone, 1)};
   --app-color-danger: #{app-dark($app-brick)};
+  --app-color-warning: #{app-dark($app-amber)};
   --app-shadow-low: 0 1px 2px #{rgb(0 0 0 / 12%)};
   --app-shadow-panel:
     0 1px 2px #{rgb(0 0 0 / 10%)}, 0 4px 14px #{rgb(0 0 0 / 12%)};
@@ -611,6 +617,7 @@ p {
       > svg {
         @include app-square(var(--app-control-icon-size-sm));
 
+        color: var(--app-color-brand);
         grid-area: 1 / 1;
       }
 
@@ -1072,19 +1079,18 @@ p {
 }
 
 .requirement-issue {
-  column-gap: var(--app-space-2);
-  display: grid;
   font-size: var(--app-font-size-sm);
-  grid-template-columns: auto minmax(0, 1fr);
-
-  .contrast-icon {
-    margin-block-start: var(--app-space-1);
-  }
 }
 
 .requirement-method,
 .requirement-id {
   @include app-meta-text;
+}
+
+.requirement-id {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-2);
 }
 
 .requirement-body {
@@ -2241,7 +2247,7 @@ p {
 .contrast-flag svg {
   @include app-square(var(--app-control-icon-size-xs));
 
-  color: var(--app-color-ink-muted);
+  color: var(--app-color-warning);
   flex: none;
 }
 

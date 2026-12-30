@@ -19,9 +19,9 @@ Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text,
 
 ## Colors
 
-**The One Brand Color Rule.** Coral is used only in the logo, the active-page bar and accents that echo the logo. Focus, "on" marks and selection stay neutral, so nothing competes with the product theme being previewed.
+**The One Brand Color Rule.** Coral is used only in the logo, the active-page bar, the light/dark switch icons and accents that echo the logo. Focus, "on" marks and selection stay neutral, so nothing competes with the product theme being previewed.
 
-**The Few Grays Rule.** The shell uses only the nine warm grays, plus Brick for errors. A new need maps to an existing gray through a role.
+**The Few Grays Rule.** The shell uses only the nine warm grays, plus Brick for errors and Amber for warning icons. A new need maps to an existing gray through a role.
 
 **The Readable Ink Rule.** Text uses Ink or Ink Muted at 4.5:1 or better against its actual background.
 
@@ -35,7 +35,7 @@ Rejected: marketing-heavy layouts, beige or terracotta grays, pale or tiny text,
 
 ### Do:
 
-- **Do** keep Coral to the logo, the active-page bar and logo-echo accents; use `--app-color-accent` for "on" marks, `--app-color-focus` for focus, and the Selected fill for selection.
+- **Do** keep Coral to the logo, the active-page bar, the light/dark switch icons and logo-echo accents; use `--app-color-accent` for "on" marks, `--app-color-focus` for focus, and the Selected fill for selection.
 - **Do** keep every text color at 4.5:1 or better against its background.
 - **Do** give every interactive element `app-focus-ring` on `:focus-visible`, and scroll containers `app-focus-ring-room`.
 - **Do** keep bouncy motion short and behind `prefers-reduced-motion`.

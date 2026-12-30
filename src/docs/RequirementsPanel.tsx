@@ -130,6 +130,9 @@ export function RequirementsPanel({
             <ul className="requirements-list">
               {levelRules.map((rule) => {
                 const open = openId === rule.id;
+                const ruleIssues = issues.filter(
+                  (issue) => issue.rule === rule.id,
+                );
                 return (
                   <li className="requirement" key={rule.id}>
                     <button
@@ -144,19 +147,19 @@ export function RequirementsPanel({
                         <span className="requirement-method">
                           {checkMethod(rule.checkedBy)}
                         </span>
-                        {issues
-                          .filter((issue) => issue.rule === rule.id)
-                          .map(({ variant, message }) => (
-                            <span className="requirement-issue" key={variant}>
-                              <TriangleAlert
-                                aria-hidden="true"
-                                className="contrast-icon"
-                              />
-                              {titleCase(variant.toUpperCase())}: {message}
-                            </span>
-                          ))}
+                        {ruleIssues.map(({ variant, message }) => (
+                          <span className="requirement-issue" key={variant}>
+                            {titleCase(variant.toUpperCase())}: {message}
+                          </span>
+                        ))}
                       </span>
                       <span className="requirement-id requirements-mono">
+                        {ruleIssues.length > 0 && (
+                          <TriangleAlert
+                            aria-hidden="true"
+                            className="contrast-icon"
+                          />
+                        )}
                         {rule.id}
                       </span>
                       <ChevronDown aria-hidden="true" />
