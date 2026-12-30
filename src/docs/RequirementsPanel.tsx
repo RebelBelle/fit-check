@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, TriangleAlert } from 'lucide-react';
+import type { ContrastIssue } from './contrast';
 import type { Requirement } from './requirements';
 
 // Requirement text is Markdown; render its `code` spans as code.
@@ -11,7 +12,7 @@ const withInlineCode = (text: string) =>
 const requirementLevels: Requirement['level'][] = ['MUST', 'SHOULD', 'COULD'];
 type LevelFilter = Requirement['level'] | 'ALL';
 
-const titleCase = (level: LevelFilter) =>
+const titleCase = (level: string) =>
   level.charAt(0) + level.slice(1).toLowerCase();
 
 // "Checked by" names automated checks, _Manual_ checks, or both.
@@ -28,8 +29,10 @@ const checkMethod = (checkedBy: string) => {
 export function RequirementsPanel({
   rules,
   focusRequest,
+  issues = [],
 }: {
   rules: Requirement[];
+  issues?: ContrastIssue[];
   focusRequest?: { id: string } | null;
 }) {
   const [filter, setFilter] = useState<LevelFilter>('ALL');
@@ -90,6 +93,28 @@ export function RequirementsPanel({
         </p>
       </header>
       <div className="requirements-body">
+        {issues.length > 0 && (
+          <section aria-labelledby="requirements-issues">
+            <h3 className="requirements-group-label" id="requirements-issues">
+              Issues{' '}
+              <span aria-hidden="true" className="app-count-separator">
+                ·
+              </span>{' '}
+              <span className="app-count">{issues.length}</span>
+            </h3>
+            <ul className="requirements-issues">
+              {issues.map(({ variant, message }) => (
+                <li key={variant}>
+                  <TriangleAlert aria-hidden="true" className="contrast-icon" />
+                  <span className="requirement-title">
+                    {titleCase(variant.toUpperCase())}
+                  </span>
+                  <span>{message}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div
           aria-label="Filter by level"
           className="requirements-filter"

@@ -12,12 +12,8 @@ import { Logo } from './core/Logo';
 import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
-import {
-  ColorsPage,
-  ContrastIssues,
-  MotionPage,
-  TypographyPage,
-} from './docs/Foundations';
+import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
+import { componentIssues } from './docs/contrast';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -566,7 +562,6 @@ function App() {
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
                 <WhenToUse slug={active.slug} />
-                <ContrastIssues slug={active.slug} theme={theme} />
                 {accessibilityClaims.length > 0 && (
                   <section
                     className="page-section"
@@ -656,6 +651,7 @@ function App() {
               <RequirementsPanel
                 focusRequest={requirementFocus}
                 key={active.slug}
+                issues={componentIssues(theme, active.slug)}
                 rules={citedRequirements}
               />
             ) : (

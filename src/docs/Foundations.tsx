@@ -1,9 +1,9 @@
 import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
 import { Play, Square, TriangleAlert } from 'lucide-react';
-import contrastNotes from '../../tokens/build/contrast.json';
 import semanticTokens from '../../tokens/semantic.json';
 import { Tooltip } from '../components/tooltip/Tooltip';
-import { getProductThemeLabel, type ProductTheme } from '../theming/types';
+import { colorMessage, lowColors, type LowColor } from './contrast';
+import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 
 // Foundations pages list the semantic tokens and render each one through its
@@ -96,30 +96,10 @@ function Section({
   );
 }
 
-// The token build finds the low colors; this says what that means on screen
-type LowContrast = { use: 'text' | 'icon' | 'focus'; ratio: number };
-type ComponentContrast = {
-  variant: string;
-  part: 'text' | 'icon' | 'dot';
-  ratio: number;
-};
-const lowContrast = contrastNotes as Record<
-  string,
-  {
-    colors: Record<string, LowContrast>;
-    components: Record<string, ComponentContrast[]>;
-  }
->;
-const contrastMessages: Record<LowContrast['use'], string> = {
-  text: 'White text on this color is hard to read',
-  icon: 'Icons in this color are hard to see on white',
-  focus: 'The focus outline in this color is hard to see on white',
-};
-
 // Focusable so the keyboard reaches its tooltip, but not a button: nothing happens
-function ContrastFlag({ path, note }: { path: string; note: LowContrast }) {
+function ContrastFlag({ path, note }: { path: string; note: LowColor }) {
   return (
-    <Tooltip content={`${contrastMessages[note.use]} (${note.ratio}:1)`}>
+    <Tooltip content={colorMessage(note)}>
       <span
         aria-label={`Contrast note for ${path}`}
         className="contrast-flag"
@@ -133,60 +113,13 @@ function ContrastFlag({ path, note }: { path: string; note: LowContrast }) {
   );
 }
 
-const issueText: Record<ComponentContrast['part'], string> = {
-  text: 'White text is hard to read',
-  icon: 'Icon is hard to see on white',
-  dot: 'Dot is hard to see on white',
-};
-
-/** A component page's contrast issues in the selected theme. */
-export function ContrastIssues({
-  theme,
-  slug,
-}: {
-  theme: ProductTheme;
-  slug: string;
-}) {
-  const notes = lowContrast[theme]?.components[slug];
-  if (!notes) return null;
-  return (
-    <section className="page-section" aria-labelledby={`${slug}-issues`}>
-      <h2 id={`${slug}-issues`} className="section-heading">
-        Accessibility Issues
-      </h2>
-      <p className="spec-intro">
-        Colors in <strong>{getProductThemeLabel(theme)}</strong> that are hard
-        to see.
-      </p>
-      <table className="issue-table">
-        <thead>
-          <tr>
-            <th scope="col">Color</th>
-            <th scope="col">Issue</th>
-            <th scope="col">Contrast</th>
-          </tr>
-        </thead>
-        <tbody>
-          {notes.map(({ variant, part, ratio }) => (
-            <tr key={variant}>
-              <th scope="row">{toTitle(variant)}</th>
-              <td>{issueText[part]}</td>
-              <td>{ratio}:1</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
-}
-
 export function ColorsPage({ theme }: { theme: ProductTheme }) {
   const groups = new Map<string, Token[]>();
   for (const token of ofType('color')) {
     const group = token.path.split('.')[0];
     groups.set(group, [...(groups.get(group) ?? []), token]);
   }
-  const notes = lowContrast[theme]?.colors ?? {};
+  const notes = lowColors(theme);
   // A theme's own button or focus color has no semantic token, so add a swatch
   const extras = Object.keys(notes)
     .filter((path) => !tokens.some((token) => token.path === path))

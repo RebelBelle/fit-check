@@ -1,4 +1,7 @@
 import { use, useRef, type CSSProperties } from 'react';
+import { TriangleAlert } from 'lucide-react';
+import { Tooltip } from '../components/tooltip/Tooltip';
+import type { ProductTheme } from '../theming/types';
 import { segmentLabel } from './contractOptions';
 import { PlaygroundControlContext } from './Playground';
 
@@ -7,6 +10,8 @@ type SegmentedControlProps<T extends string> = {
   options: readonly T[];
   value: T;
   onChange: (value: T) => void;
+  /** Options with a problem in this theme, and what to say about each. */
+  flags?: { theme: ProductTheme; messages: Readonly<Record<string, string>> };
 };
 
 export function SegmentedControl<T extends string>({
@@ -14,6 +19,7 @@ export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  flags,
 }: SegmentedControlProps<T>) {
   const reportControlChange = use(PlaygroundControlContext);
   const initialValue = useRef(value);
@@ -32,19 +38,40 @@ export function SegmentedControl<T extends string>({
                 : Math.ceil(options.length / 2),
           } as CSSProperties
         }>
-        {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={value === option}
-            className={value === option ? 'segment segment-active' : 'segment'}
-            onClick={() => {
-              onChange(option);
-              reportControlChange?.(legend, option !== initialValue.current);
-            }}>
-            {segmentLabel(option)}
-          </button>
-        ))}
+        {options.map((option) => {
+          const message = flags?.messages[option];
+          const segment = (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={value === option}
+              className={
+                value === option ? 'segment segment-active' : 'segment'
+              }
+              onClick={(event) => {
+                // A tap doesn't focus it in every browser, so no tooltip
+                if (message) event.currentTarget.focus();
+                onChange(option);
+                reportControlChange?.(legend, option !== initialValue.current);
+              }}>
+              {segmentLabel(option)}
+              {message && (
+                <TriangleAlert aria-hidden="true" className="contrast-icon" />
+              )}
+            </button>
+          );
+          return message ? (
+            // The scope gives the tooltip its theme, as on the Colors page
+            <span
+              className="product-theme-scope segment-flag"
+              data-product-theme={flags.theme}
+              key={option}>
+              <Tooltip content={message}>{segment}</Tooltip>
+            </span>
+          ) : (
+            segment
+          );
+        })}
       </div>
     </fieldset>
   );
