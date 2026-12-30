@@ -6,7 +6,8 @@ import {
   useSyncExternalStore,
   type KeyboardEvent,
 } from 'react';
-import { Check, ChevronDown, Moon, Sun, X } from 'lucide-react';
+import { flushSync } from 'react-dom';
+import { Check, ChevronDown, Sun, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
@@ -139,12 +140,32 @@ function useDarkMode() {
     else delete document.documentElement.dataset.colorMode;
   }, [dark]);
 
-  const toggle = () => {
+  // The new mode spreads from the switch, unless motion is reduced
+  const toggle = (source: HTMLElement) => {
     const next = dark ? 'light' : 'dark';
     localStorage.setItem(colorModeKey, next);
-    setChoice(next);
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setChoice(next);
+      return;
+    }
+    const { x, y, width, height } = source.getBoundingClientRect();
+    const { style } = document.documentElement;
+    style.setProperty('--app-reveal-x', `${x + width / 2}px`);
+    style.setProperty('--app-reveal-y', `${y + height / 2}px`);
+    document.startViewTransition(() => flushSync(() => setChoice(next)));
   };
   return [dark, toggle] as const;
+}
+// Fit Check's own crescent, fatter than the stock moon icon
+function MoonIcon() {
+  return (
+    <svg aria-hidden="true" fill="currentColor" viewBox="0 0 48 48">
+      <path d="M22 6a18 18 0 1 0 20 24 16 16 0 0 1-20-24z" />
+    </svg>
+  );
 }
 // Code panel tabs in display order; the first one opens selected.
 const codePanelTabs = [
@@ -434,17 +455,17 @@ function App() {
         </a>
         <div className="topbar-actions">
           <button
+            aria-checked={dark}
             aria-label="Dark Mode"
-            aria-pressed={dark}
-            className="btn btn-icon"
+            className="color-switch"
             data-tooltip="Dark Mode"
-            onClick={toggleDark}
+            onClick={(event) => toggleDark(event.currentTarget)}
+            role="switch"
             type="button">
-            {dark ? (
-              <Moon aria-hidden="true" strokeWidth={1.5} />
-            ) : (
-              <Sun aria-hidden="true" strokeWidth={1.5} />
-            )}
+            <span className="color-switch-thumb">
+              <Sun aria-hidden="true" />
+              <MoonIcon />
+            </span>
           </button>
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>

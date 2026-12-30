@@ -210,7 +210,8 @@ describe('navigation groups', () => {
     await act(async () => root.unmount());
 
     await renderAt('');
-    expect(toggle().getAttribute('aria-pressed')).toBe('true');
+    expect(toggle().getAttribute('role')).toBe('switch');
+    expect(toggle().getAttribute('aria-checked')).toBe('true');
     await act(async () => toggle().click());
     expect(document.documentElement.dataset.colorMode).toBeUndefined();
   });
