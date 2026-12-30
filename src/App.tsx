@@ -13,6 +13,7 @@ import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
+import { componentIssues } from './docs/contrast';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -650,6 +651,7 @@ function App() {
               <RequirementsPanel
                 focusRequest={requirementFocus}
                 key={active.slug}
+                issues={componentIssues(theme, active.slug)}
                 rules={citedRequirements}
               />
             ) : (

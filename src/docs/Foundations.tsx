@@ -1,6 +1,8 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
-import { Play, Square } from 'lucide-react';
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
+import { Play, Square, TriangleAlert } from 'lucide-react';
 import semanticTokens from '../../tokens/semantic.json';
+import { Tooltip } from '../components/tooltip/Tooltip';
+import { colorMessage, lowColors, type LowColor } from './contrast';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 
@@ -54,10 +56,21 @@ function TokenValue({ variable }: { variable: string }) {
   );
 }
 
-function TokenName({ token }: { token: Token }) {
+function TokenName({ token, flag }: { token: Token; flag?: ReactNode }) {
   return (
     <span className="token-name">
-      <strong>{token.path}</strong>
+      <span className="token-title">
+        {/* A long name wraps after a dot, not mid-word */}
+        <strong>
+          {token.path.split(/(?<=\.)/).map((part) => (
+            <Fragment key={part}>
+              {part}
+              <wbr />
+            </Fragment>
+          ))}
+        </strong>
+        {flag}
+      </span>
       <TokenValue variable={token.variable} />
     </span>
   );
@@ -83,12 +96,39 @@ function Section({
   );
 }
 
+// Focusable so the keyboard reaches its tooltip, but not a button: nothing happens
+function ContrastFlag({ path, note }: { path: string; note: LowColor }) {
+  return (
+    <Tooltip content={colorMessage(note)}>
+      <span
+        aria-label={`Contrast note for ${path}`}
+        className="contrast-flag"
+        // A tap doesn't focus it in every browser
+        onClick={(event) => event.currentTarget.focus()}
+        role="img"
+        tabIndex={0}>
+        <TriangleAlert aria-hidden="true" />
+      </span>
+    </Tooltip>
+  );
+}
+
 export function ColorsPage({ theme }: { theme: ProductTheme }) {
   const groups = new Map<string, Token[]>();
   for (const token of ofType('color')) {
     const group = token.path.split('.')[0];
     groups.set(group, [...(groups.get(group) ?? []), token]);
   }
+  const notes = lowColors(theme);
+  // A theme's own button or focus color has no semantic token, so add a swatch
+  const extras = Object.keys(notes)
+    .filter((path) => !tokens.some((token) => token.path === path))
+    .map((path) => ({
+      path,
+      type: 'color',
+      variable: `--product-${path.replaceAll('.', '-')}`,
+    }));
+  groups.set('action', [...extras, ...(groups.get('action') ?? [])]);
   return (
     <ProductThemeScope theme={theme} key={theme}>
       {[...groups].map(([group, groupTokens]) => (
@@ -100,7 +140,17 @@ export function ColorsPage({ theme }: { theme: ProductTheme }) {
                   className="token-swatch-color"
                   style={{ background: `var(${token.variable})` }}
                 />
-                <TokenName token={token} />
+                <TokenName
+                  flag={
+                    notes[token.path] && (
+                      <ContrastFlag
+                        path={token.path}
+                        note={notes[token.path]}
+                      />
+                    )
+                  }
+                  token={token}
+                />
               </li>
             ))}
           </ul>

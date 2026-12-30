@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Frontend engineers and AI coding agents using reusable React components to build interfaces.
+Frontend engineers and AI coding agents using reusable React components to build interfaces, and designers who build and maintain a design system and its themes.
 
 ## Product Purpose
 
@@ -50,6 +50,7 @@ One AI coding-agent evaluation, with and without generated guidance (`evals/resu
 - Brand differences live only in theme files; switching brands never requires a component edit.
 - Rules that matter are enforced by CI, not only documented.
 - People and agents must be able to use the system from its documentation alone.
+- Warnings about a theme show on screen in Fit-Check itself; nobody needs the code or a terminal to see them.
 - Claims about the system are backed by evidence before they are made.
 
 ## Governance

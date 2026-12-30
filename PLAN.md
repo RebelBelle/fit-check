@@ -204,6 +204,15 @@ One-way sync from code. Generate component sets, variants, properties, and varia
 
 Non-goal: syncing from Figma to code.
 
+## 15. Rule Results on Component Pages
+
+- Problem: a component page lists the rules it cites but not whether the current theme breaks one, so a designer or developer needs the code or a terminal to find out.
+- Limits: most rules need a person to check them, so there is no overall score. Only rules an automated check can measure report a result.
+- Rules: a result appears with the rule it belongs to, in plain words, and follows the selected theme. A rule with no result is not shown as met. Brand colors are reported, never changed.
+- Done: every problem an automated check finds in a theme shows on each component it affects, and CI fails when a component has a problem under a rule it does not cite.
+- Built: text, icon, and dot contrast against white for the colors a component sets itself (`contrast.json`, rules `A11Y-04` and `A11Y-05`).
+- Open: components that reuse another's colors, such as Button Icon and Dropdown, report nothing. Which checks come next?
+
 ## Later
 
 - A list row component, for repeated entries such as items in a log.
@@ -214,7 +223,7 @@ Non-goal: syncing from Figma to code.
 - A Create permission that limits who can add components.
 - A `link` Button variant (an action styled like a link, as in shadcn/ui, Park UI, and Bootstrap `btn-link`), only once a real case needs one, such as an inline action in running text.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
-- Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
+- Advanced contract-to-code conformance reporting: drift in props, variants, states, and token usage beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.

@@ -5,6 +5,7 @@ import type {
   ComponentContract,
   ContractProp,
 } from '../components/contracts.types';
+import { componentIssues } from './contrast';
 import { createCodeSample, Playground } from './Playground';
 import { SegmentedControl, ToggleControl } from './SegmentedControl';
 import type { StateCoverage } from './types';
@@ -549,6 +550,16 @@ export function ContractPlayground({
     wrapped.children,
   );
 
+  const slug = contract.name.replace(/\s+/g, '').toLowerCase();
+  const flags = {
+    theme,
+    messages: Object.fromEntries(
+      componentIssues(theme, slug).map((issue) => [
+        issue.variant,
+        issue.message,
+      ]),
+    ),
+  };
   const setValue = (prop: string, value: PropValue) =>
     setValues((current) => ({ ...current, [prop]: value }));
   const booleanControl = (prop: string, legend: string) => (
@@ -593,6 +604,7 @@ export function ContractPlayground({
               const allowed = optionsFor(control, controlValues);
               return allowed.length > 1 ? (
                 <SegmentedControl
+                  flags={control.prop === 'variant' ? flags : undefined}
                   key={control.prop}
                   legend={control.legend}
                   options={allowed}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, TriangleAlert } from 'lucide-react';
+import type { ContrastIssue } from './contrast';
 import type { Requirement } from './requirements';
 
 // Requirement text is Markdown; render its `code` spans as code.
@@ -11,7 +12,7 @@ const withInlineCode = (text: string) =>
 const requirementLevels: Requirement['level'][] = ['MUST', 'SHOULD', 'COULD'];
 type LevelFilter = Requirement['level'] | 'ALL';
 
-const titleCase = (level: LevelFilter) =>
+const titleCase = (level: string) =>
   level.charAt(0) + level.slice(1).toLowerCase();
 
 // "Checked by" names automated checks, _Manual_ checks, or both.
@@ -28,8 +29,10 @@ const checkMethod = (checkedBy: string) => {
 export function RequirementsPanel({
   rules,
   focusRequest,
+  issues = [],
 }: {
   rules: Requirement[];
+  issues?: ContrastIssue[];
   focusRequest?: { id: string } | null;
 }) {
   const [filter, setFilter] = useState<LevelFilter>('ALL');
@@ -127,6 +130,9 @@ export function RequirementsPanel({
             <ul className="requirements-list">
               {levelRules.map((rule) => {
                 const open = openId === rule.id;
+                const ruleIssues = issues.filter(
+                  (issue) => issue.rule === rule.id,
+                );
                 return (
                   <li className="requirement" key={rule.id}>
                     <button
@@ -141,8 +147,19 @@ export function RequirementsPanel({
                         <span className="requirement-method">
                           {checkMethod(rule.checkedBy)}
                         </span>
+                        {ruleIssues.map(({ variant, message }) => (
+                          <span className="requirement-issue" key={variant}>
+                            {titleCase(variant.toUpperCase())}: {message}
+                          </span>
+                        ))}
                       </span>
                       <span className="requirement-id requirements-mono">
+                        {ruleIssues.length > 0 && (
+                          <TriangleAlert
+                            aria-hidden="true"
+                            className="contrast-icon"
+                          />
+                        )}
                         {rule.id}
                       </span>
                       <ChevronDown aria-hidden="true" />

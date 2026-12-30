@@ -1,0 +1,144 @@
+{
+  "theme-1": {
+    "colors": {},
+    "components": {}
+  },
+  "theme-2": {
+    "colors": {},
+    "components": {}
+  },
+  "theme-3": {
+    "colors": {
+      "action.primary.background": {
+        "use": "text",
+        "ratio": 3.57
+      },
+      "action.primary.background-end": {
+        "use": "text",
+        "ratio": 4.1
+      },
+      "action.primary.hover": {
+        "use": "text",
+        "ratio": 3.57
+      },
+      "action.primary.hover-end": {
+        "use": "text",
+        "ratio": 4.1
+      },
+      "danger": {
+        "use": "text",
+        "ratio": 3.76
+      },
+      "info": {
+        "use": "icon",
+        "ratio": 1.96
+      },
+      "success": {
+        "use": "icon",
+        "ratio": 2.54
+      },
+      "warning": {
+        "use": "icon",
+        "ratio": 2.15
+      }
+    },
+    "components": {
+      "avatar": [
+        {
+          "variant": "primary",
+          "part": "text",
+          "ratio": 3.57
+        }
+      ],
+      "button": [
+        {
+          "variant": "primary",
+          "part": "text",
+          "ratio": 3.57
+        },
+        {
+          "variant": "danger",
+          "part": "text",
+          "ratio": 3.76
+        }
+      ],
+      "callout": [
+        {
+          "variant": "info",
+          "part": "icon",
+          "ratio": 1.96
+        },
+        {
+          "variant": "success",
+          "part": "icon",
+          "ratio": 2.54
+        },
+        {
+          "variant": "warning",
+          "part": "icon",
+          "ratio": 2.15
+        }
+      ],
+      "statusindicator": [
+        {
+          "variant": "info",
+          "part": "dot",
+          "ratio": 1.96
+        },
+        {
+          "variant": "success",
+          "part": "dot",
+          "ratio": 2.54
+        },
+        {
+          "variant": "warning",
+          "part": "dot",
+          "ratio": 2.15
+        }
+      ]
+    }
+  },
+  "theme-4": {
+    "colors": {},
+    "components": {}
+  },
+  "theme-5": {
+    "colors": {
+      "info": {
+        "use": "icon",
+        "ratio": 1.8
+      },
+      "button.primary.background": {
+        "use": "text",
+        "ratio": 2.9
+      },
+      "button.primary.hover": {
+        "use": "text",
+        "ratio": 2.9
+      }
+    },
+    "components": {
+      "button": [
+        {
+          "variant": "primary",
+          "part": "text",
+          "ratio": 2.9
+        }
+      ],
+      "callout": [
+        {
+          "variant": "info",
+          "part": "icon",
+          "ratio": 1.8
+        }
+      ],
+      "statusindicator": [
+        {
+          "variant": "info",
+          "part": "dot",
+          "ratio": 1.8
+        }
+      ]
+    }
+  }
+}
