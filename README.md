@@ -36,7 +36,7 @@ semantic     action.primary.background
 component    button.primary.background ─► --product-button-primary-background
 ```
 
-- **A theme is a few choices.** Pick your colors, sizes, and corner roundness, and Fit-Check works out the rest. It never changes your brand colors, and warns you on screen when one is hard to see.
+- **A theme starts with a few brand decisions.** Set the core palette, base sizes, and corner radii, and Fit-Check generates the full color, spacing, and type scales. It never alters your brand colors, and flags low contrast on screen.
 - **Themes cascade and can override anything.** Set `control.radius` and every control follows; set `control.input-button.radius` and only buttons and fields do; set `button.radius` and only buttons change; set `button.lg.radius` and only large buttons do. Any semantic or component token can be set in a theme file at the same path.
 - **Themes are discovered, not registered.** Add a JSON file and it appears in the picker. Every theme defines the same foundation values.
 - **No raw values in components.** Stylelint rejects hex colors, pixel sizes, and hand-written easing curves.
