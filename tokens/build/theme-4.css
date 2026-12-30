@@ -105,9 +105,13 @@
   --product-typography-font-family-base: 'Montserrat Variable', Montserrat, sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-4.json › font-family › sans */
   --product-typography-font-weight-regular: 400; /* tokens/semantic.json › typography › font-weight › regular */
   --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
+  --product-typography-title-font-family: 'Montserrat Variable', Montserrat, sans-serif; /* tokens/semantic.json › typography › title › font-family → tokens/semantic.json › typography › font-family › base → tokens/themes/theme-4.json › font-family › sans */
   --product-typography-title-font-size: 1.25rem; /* tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-4.json › font-size › base */
   --product-typography-title-letter-spacing: 0px; /* tokens/semantic.json › typography › title › letter-spacing */
   --product-typography-title-text-transform: none; /* tokens/semantic.json › typography › title › text-transform */
+  --product-page-wash-start: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-start */
+  --product-page-wash-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-end */
+  --product-page-wash-bottom: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-bottom */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 341.60); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-4.json › color › neutral › seed */
   --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-4.json › border-width › control */

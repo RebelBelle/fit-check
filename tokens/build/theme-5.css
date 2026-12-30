@@ -105,9 +105,13 @@
   --product-typography-font-family-base: 'Figtree Variable', Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-5.json › font-family › sans */
   --product-typography-font-weight-regular: 400; /* tokens/semantic.json › typography › font-weight › regular */
   --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
+  --product-typography-title-font-family: 'Outfit Variable', Outfit, 'Figtree Variable', Figtree, sans-serif; /* tokens/themes/theme-5.json › typography › title › font-family */
   --product-typography-title-font-size: 1.28rem; /* tokens/themes/theme-5.json › typography › title › font-size */
   --product-typography-title-letter-spacing: -0.5px; /* tokens/themes/theme-5.json › typography › title › letter-spacing */
   --product-typography-title-text-transform: none; /* tokens/semantic.json › typography › title › text-transform */
+  --product-page-wash-start: oklch(0.5300 0.2200 350.00 / 0.14); /* tokens/themes/theme-5.json › page › wash-start */
+  --product-page-wash-end: oklch(0.8000 0.1100 210.00 / 0.22); /* tokens/themes/theme-5.json › page › wash-end */
+  --product-page-wash-bottom: oklch(0.5700 0.2100 305.00 / 0.12); /* tokens/themes/theme-5.json › page › wash-bottom */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 330.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
   --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */

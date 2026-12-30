@@ -198,6 +198,16 @@
           "value": -0.5,
           "unit": "px"
         }
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": [
+          "Outfit Variable",
+          "Outfit",
+          "Figtree Variable",
+          "Figtree",
+          "sans-serif"
+        ]
       }
     }
   },
@@ -630,6 +640,32 @@
             }
           }
         ]
+      }
+    }
+  },
+  "page": {
+    "wash-start": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.53, 0.22, 350],
+        "alpha": 0.14
+      }
+    },
+    "wash-end": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.8, 0.11, 210],
+        "alpha": 0.22
+      }
+    },
+    "wash-bottom": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.57, 0.21, 305],
+        "alpha": 0.12
       }
     }
   }
