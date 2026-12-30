@@ -5,6 +5,11 @@
         "$type": "color",
         "$value": "{action.primary.background}"
       },
+      "background-middle": {
+        "$type": "color",
+        "$description": "Halfway color of the gradient. Unless a theme sets it, the build mixes the two ends",
+        "$value": "{button.primary.background}"
+      },
       "background-end": {
         "$type": "color",
         "$value": "{action.primary.background-end}"
@@ -12,6 +17,10 @@
       "hover": {
         "$type": "color",
         "$value": "{action.primary.hover}"
+      },
+      "hover-middle": {
+        "$type": "color",
+        "$value": "{button.primary.hover}"
       },
       "hover-end": {
         "$type": "color",
@@ -23,8 +32,14 @@
       }
     },
     "danger": {
-      "background": { "$type": "color", "$value": "{danger}" },
-      "hover": { "$type": "color", "$value": "{action.danger.hover}" },
+      "background": {
+        "$type": "color",
+        "$value": "{danger}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{action.danger.hover}"
+      },
       "foreground": {
         "$type": "color",
         "$value": "{action.primary.foreground}"
@@ -90,10 +105,22 @@
             "components": [0, 0, 0],
             "alpha": 0
           },
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 0, "unit": "px" },
-          "blur": { "value": 0, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
         }
       ]
     },
@@ -114,7 +141,10 @@
       "$value": "{typography.font-weight.strong}"
     },
     "icon": {
-      "size": { "$type": "dimension", "$value": "{button.md.height}" }
+      "size": {
+        "$type": "dimension",
+        "$value": "{button.md.height}"
+      }
     },
     "sm": {
       "height": {
@@ -125,7 +155,10 @@
         "$type": "dimension",
         "$value": "{control.sm.font-size}"
       },
-      "radius": { "$type": "dimension", "$value": "{button.radius}" }
+      "radius": {
+        "$type": "dimension",
+        "$value": "{button.radius}"
+      }
     },
     "md": {
       "height": {
@@ -136,7 +169,10 @@
         "$type": "dimension",
         "$value": "{control.md.font-size}"
       },
-      "radius": { "$type": "dimension", "$value": "{button.radius}" }
+      "radius": {
+        "$type": "dimension",
+        "$value": "{button.radius}"
+      }
     },
     "lg": {
       "height": {
@@ -147,7 +183,23 @@
         "$type": "dimension",
         "$value": "{control.lg.font-size}"
       },
-      "radius": { "$type": "dimension", "$value": "{button.radius}" }
+      "radius": {
+        "$type": "dimension",
+        "$value": "{button.radius}"
+      }
+    },
+    "hover-lift": {
+      "$type": "dimension",
+      "$description": "How far a button rises on hover",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "press-scale": {
+      "$type": "number",
+      "$description": "Size of a pressed button, where 1 keeps it",
+      "$value": 1
     }
   }
 }

@@ -122,6 +122,8 @@
   "requirements": ["A11Y-14", "A11Y-15", "A11Y-16"],
   "tokens": [
     "card.background",
+    "card.border-width",
+    "card.border",
     "card.shadow",
     "card.radius",
     "card.padding",

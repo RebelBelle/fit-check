@@ -134,8 +134,10 @@
   --product-badge-accent-border: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/badge.json › badge › accent › border */
   --product-badge-outline-border: oklch(0.8000 0.0013 260.00); /* tokens/components/badge.json › badge › outline › border → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-primary-background: oklch(0.5850 0.2371 295.00); /* tokens/components/button.json › button › primary › background → tokens/semantic.json › action › primary › background → tokens/themes/theme-1.json › color › brand › primary */
+  --product-button-primary-background-middle: oklch(0.5850 0.2371 295.00); /* tokens/components/button.json › button › primary › background-middle */
   --product-button-primary-background-end: oklch(0.5850 0.2371 295.00); /* tokens/components/button.json › button › primary › background-end → tokens/semantic.json › action › primary › background-end → tokens/themes/theme-1.json › color › brand › primary-end */
   --product-button-primary-hover: oklch(0.5250 0.2172 295.00); /* tokens/components/button.json › button › primary › hover → tokens/semantic.json › action › primary › hover → tokens/themes/theme-1.json › color › brand › primary-hover */
+  --product-button-primary-hover-middle: oklch(0.5250 0.2172 295.00); /* tokens/components/button.json › button › primary › hover-middle */
   --product-button-primary-hover-end: oklch(0.5250 0.2172 295.00); /* tokens/components/button.json › button › primary › hover-end → tokens/semantic.json › action › primary › hover-end → tokens/themes/theme-1.json › color › brand › primary-hover-end */
   --product-button-primary-foreground: oklch(1.0000 0.0000 260.00); /* tokens/components/button.json › button › primary › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-button-danger-background: oklch(0.5800 0.2200 27.00); /* tokens/components/button.json › button › danger › background → tokens/semantic.json › danger → tokens/themes/theme-1.json › color › status › danger */
@@ -166,6 +168,8 @@
   --product-button-lg-height: 3rem; /* tokens/components/button.json › button › lg › height → tokens/semantic.json › control › input-button › lg › height → tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-1.json › space › unit */
   --product-button-lg-font-size: 1rem; /* tokens/components/button.json › button › lg › font-size → tokens/semantic.json › control › lg › font-size → generated font-size › md from tokens/themes/theme-1.json › font-size › base */
   --product-button-lg-radius: 0.5rem; /* tokens/components/button.json › button › lg › radius → tokens/components/button.json › button › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
+  --product-button-hover-lift: 0px; /* tokens/components/button.json › button › hover-lift */
+  --product-button-press-scale: 1; /* tokens/components/button.json › button › press-scale */
   --product-callout-border-width: 1px; /* tokens/components/callout.json › callout › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-1.json › border-width › control */
   --product-callout-background: oklch(1.0000 0.0000 260.00); /* tokens/components/callout.json › callout › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-callout-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/callout.json › callout › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
@@ -196,6 +200,8 @@
   --product-card-image-background-1: oklch(0.5850 0.2371 295.00); /* tokens/components/card.json › card › image › background-1 → tokens/semantic.json › action › primary › background → tokens/themes/theme-1.json › color › brand › primary */
   --product-card-image-background-2: oklch(0.4200 0.1738 295.00); /* tokens/components/card.json › card › image › background-2 → tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-card-image-background-3: oklch(0.9700 0.0158 295.00); /* tokens/components/card.json › card › image › background-3 → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-card-border-width: 0px; /* tokens/components/card.json › card › border-width */
+  --product-card-border: oklch(0.8800 0.0008 260.00); /* tokens/components/card.json › card › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-chip-radius: 9999px; /* tokens/components/chip.json › chip › radius → tokens/semantic.json › radius › full */
   --product-chip-background: oklch(1.0000 0.0000 260.00); /* tokens/components/chip.json › chip › background → tokens/semantic.json › control › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-chip-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/chip.json › chip › foreground → tokens/semantic.json › control › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
@@ -402,6 +408,7 @@
   --product-card-image-background-1: oklch(0.6750 0.1933 295.00);
   --product-card-image-background-2: oklch(0.8400 0.0888 295.00);
   --product-card-image-background-3: oklch(0.2900 0.0158 295.00);
+  --product-card-border: oklch(0.3800 0.0014 260.00);
   --product-chip-background: oklch(0.2600 0.0014 260.00);
   --product-chip-foreground: oklch(1.0000 0.0000 260.00);
   --product-chip-border: oklch(0.6000 0.0023 260.00);
@@ -540,6 +547,7 @@
   --product-card-image-background-1: oklch(0.6750 0.1933 295.00);
   --product-card-image-background-2: oklch(0.8400 0.0888 295.00);
   --product-card-image-background-3: oklch(0.2900 0.0158 295.00);
+  --product-card-border: oklch(0.3800 0.0014 260.00);
   --product-chip-background: oklch(0.2600 0.0014 260.00);
   --product-chip-foreground: oklch(1.0000 0.0000 260.00);
   --product-chip-border: oklch(0.6000 0.0023 260.00);

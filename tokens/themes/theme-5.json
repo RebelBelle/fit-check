@@ -253,6 +253,13 @@
           }
         }
       }
+    },
+    "press-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
     }
   },
   "overlay": {
@@ -415,6 +422,61 @@
         "$type": "color",
         "$value": "{surface.accent-subtle}"
       }
+    },
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.76, 0.12, 22]
+        }
+      },
+      "background-middle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.53, 0.22, 350]
+        }
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.57, 0.21, 305]
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.76, 0.12, 22]
+        }
+      },
+      "hover-middle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.53, 0.22, 350]
+        }
+      },
+      "hover-end": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.57, 0.21, 305]
+        }
+      }
+    },
+    "hover-lift": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "press-scale": {
+      "$type": "number",
+      "$value": 0.97
     }
   },
   "card": {
@@ -483,6 +545,13 @@
           "value": 1,
           "unit": "rem"
         }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
       }
     }
   },

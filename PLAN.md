@@ -222,4 +222,3 @@ Non-goal: syncing from Figma to code.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
   - Gradients beyond the primary button, Dialog header and footer, and Avatar, and a Toast countdown bar and icon block.
   - Components: rating buttons, and a button or icon inside a field.
-  - Brands can't set a three-color button gradient, a lift on button hover with a shrink on press, or a border on cards.

@@ -1,5 +1,6 @@
 .card {
   background: var(--product-card-background);
+  border: var(--product-card-border-width) solid var(--product-card-border);
   border-radius: var(--product-card-radius);
   box-shadow: var(--product-card-shadow);
   display: flex;

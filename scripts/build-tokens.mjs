@@ -171,7 +171,17 @@ const warnLowContrast = (theme, css) => {
       .split(' ')
       .map(Number);
   const white = color('action-primary-foreground');
-  for (const [name, target] of Object.entries(contrastTargets)) {
+  // Button colors a theme sets apart from the action colors
+  const buttonTargets = overrides
+    .map(([path]) => path)
+    .filter((path) =>
+      /^button\.primary\.(background|hover)(-middle|-end)?$/.test(path),
+    )
+    .map((path) => [path.replaceAll('.', '-'), 4.5]);
+  for (const [name, target] of [
+    ...Object.entries(contrastTargets),
+    ...buttonTargets,
+  ]) {
     const ratio = contrast(white, color(name));
     if (ratio < target) {
       console.warn(
@@ -249,11 +259,43 @@ const typeCloseInsets = (tokens) => {
   }
 };
 
+// The midpoint of two oklch colors in oklab, where CSS blends gradients
+const midpoint = (first, second) => {
+  const [a, b] = [first, second].map(({ components: [l, c, h] }) => {
+    const radians = (h * Math.PI) / 180;
+    return [l, c * Math.cos(radians), c * Math.sin(radians)];
+  });
+  const [l, x, y] = a.map((value, i) => (value + b[i]) / 2);
+  const hue = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+  return {
+    colorSpace: 'oklch',
+    components: [l, Math.hypot(x, y), hue].map((n) => Number(n.toFixed(4))),
+  };
+};
+
+// A button gradient with no middle color of its own reads as two colors
+const fillGradientMiddles = (tokens) => {
+  const primary = tokens.button?.primary;
+  if (!primary) return;
+  for (const [middle, start, end] of [
+    ['background-middle', 'background', 'background-end'],
+    ['hover-middle', 'hover', 'hover-end'],
+  ]) {
+    const path = `button.primary.${middle}`;
+    if (overrides.some(([override]) => override === path)) continue;
+    primary[middle].$value = midpoint(
+      resolved(tokens, primary[start].$value),
+      resolved(tokens, primary[end].$value),
+    );
+  }
+};
+
 StyleDictionary.registerPreprocessor({
   name: 'theme/overrides',
   preprocessor: (tokens) => {
     for (const [path, value] of overrides) tokenAt(tokens, path).$value = value;
     padEdgedParts(tokens);
+    fillGradientMiddles(tokens);
     typeCloseInsets(tokens);
     return tokens;
   },
@@ -468,6 +510,11 @@ const darkColors = (tokens, seed) => {
   for (const token of tokens) {
     const path = token.path.join('.');
     if (!edgedTokens.test(path)) continue;
+    // A card with its own border needs no second hairline
+    if (path === 'card.shadow' && values.get('card.border-width') !== '0px') {
+      dark.set(path, darkShadow(token.$value));
+      continue;
+    }
     const edge = dark.get('border.default');
     dark.set(path, `0 0 0 1px ${edge}, ${darkShadow(token.$value)}`);
   }
