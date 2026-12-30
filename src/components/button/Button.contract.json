@@ -193,6 +193,15 @@
       }
     },
     {
+      "id": "text-contrast",
+      "label": "Text Contrast",
+      "claim": "Labels meet 4.5:1 on every variant, except where a theme's own primary or status color is lower, which the token build warns about.",
+      "meets": ["A11Y-04"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    },
+    {
       "id": "boundary-contrast",
       "label": "Boundary Contrast",
       "claim": "Variant boundaries and the focus edge meet 3:1 against adjacent colors in every theme.",
@@ -224,6 +233,7 @@
     "A11Y-01",
     "A11Y-02",
     "A11Y-03",
+    "A11Y-04",
     "A11Y-05",
     "A11Y-07",
     "A11Y-13",

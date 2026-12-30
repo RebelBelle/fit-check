@@ -1049,14 +1049,14 @@ p {
     @include app-focus-ring($inset: true);
   }
 
-  svg {
+  > svg {
     @include app-square(var(--app-space-4));
 
     color: var(--app-color-ink-muted);
     transition: transform var(--app-motion-duration-fast) ease;
   }
 
-  &[aria-expanded='true'] svg {
+  &[aria-expanded='true'] > svg {
     transform: rotate(180deg);
   }
 }
@@ -1069,6 +1069,17 @@ p {
 .requirement-title {
   font-size: var(--app-font-size-md);
   font-weight: var(--app-font-weight-semibold);
+}
+
+.requirement-issue {
+  column-gap: var(--app-space-2);
+  display: grid;
+  font-size: var(--app-font-size-sm);
+  grid-template-columns: auto minmax(0, 1fr);
+
+  .contrast-icon {
+    margin-block-start: var(--app-space-1);
+  }
 }
 
 .requirement-method,
@@ -2246,25 +2257,6 @@ p {
 
   .tooltip-anchor {
     display: grid;
-  }
-}
-
-.requirements-issues {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  li {
-    column-gap: var(--app-space-2);
-    display: grid;
-    font-size: var(--app-font-size-sm);
-    grid-template-columns: auto minmax(0, 1fr);
-    padding-block: var(--app-space-2);
-
-    span:last-child {
-      color: var(--app-color-ink-muted);
-      grid-column: 2;
-    }
   }
 }
 

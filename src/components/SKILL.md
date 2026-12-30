@@ -237,6 +237,7 @@ Accessibility:
 - Loading State: Loading sets aria-busy=true, keeps the label as the accessible name, and ignores activation so a busy action can't run twice. Meets `A11Y-02`; verified by test `src/components/button/Button.test.tsx › Button accessibility › sets aria-busy, keeps its label, and ignores activation while loading`.
 - Decorative Icons: The loading spinner and an icon beside the label are hidden from assistive technology. Meets `A11Y-14`; verified by test `src/components/button/Button.test.tsx › Button accessibility › hides the loading spinner and a beside-label Icon from assistive technology`.
 - Focus Indicator: On :focus-visible, shows a thin edge in the shared focus color with a soft glow; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
+- Text Contrast: Labels meet 4.5:1 on every variant, except where a theme's own primary or status color is lower, which the token build warns about. Meets `A11Y-04`; verified by manual check.
 - Boundary Contrast: Variant boundaries and the focus edge meet 3:1 against adjacent colors in every theme. Meets `A11Y-05`; verified by manual check.
 - Target Size: Every size uses the shared control heights, which stay above the 24px minimum target. Meets `A11Y-07`; verified by manual check.
 - Reduced Motion: Transitions and the loading animation are removed under prefers-reduced-motion: reduce. Meets `A11Y-13`; verified by manual check.
@@ -263,7 +264,7 @@ Layout:
 - Presents content as one compact action.
 - Groups and centers content within the action.
 
-Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-05`, `A11Y-07`, `A11Y-13`, `A11Y-14`, `BEH-01`, `BEH-02`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
 Tokens: `button.primary.background`, `button.primary.background-middle`, `button.primary.background-end`, `button.primary.hover`, `button.primary.hover-middle`, `button.primary.hover-end`, `button.primary.foreground`, `button.danger.background`, `button.danger.hover`, `button.danger.foreground`, `button.secondary.foreground`, `button.outline.foreground`, `button.outline.border`, `button.outline.hover`, `button.ghost.foreground`, `button.ghost.hover`, `button.foreground`, `button.accent-ink`, `control.focus`, `control.disabled.background`, `control.disabled.foreground`, `button.sm.font-size`, `control.sm.padding-inline`, `button.md.font-size`, `control.md.padding-inline`, `button.lg.font-size`, `control.lg.padding-inline`, `motion.duration.fast`, `control.focus-width`, `control.press-offset`, `motion.easing.spring`, `motion.duration.medium`, `motion.easing.overshoot`, `control.gap`, `icon-size.sm`, `icon-size.md`, `button.secondary.background`, `button.secondary.border`, `button.secondary.hover`, `button.border-width`, `button.font-weight`, `button.sm.height`, `button.sm.radius`, `button.md.height`, `button.md.radius`, `button.lg.height`, `button.lg.radius`, `button.shadow`, `button.hover-lift`, `button.press-scale`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 

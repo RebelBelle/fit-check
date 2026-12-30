@@ -93,28 +93,6 @@ export function RequirementsPanel({
         </p>
       </header>
       <div className="requirements-body">
-        {issues.length > 0 && (
-          <section aria-labelledby="requirements-issues">
-            <h3 className="requirements-group-label" id="requirements-issues">
-              Issues{' '}
-              <span aria-hidden="true" className="app-count-separator">
-                ·
-              </span>{' '}
-              <span className="app-count">{issues.length}</span>
-            </h3>
-            <ul className="requirements-issues">
-              {issues.map(({ variant, message }) => (
-                <li key={variant}>
-                  <TriangleAlert aria-hidden="true" className="contrast-icon" />
-                  <span className="requirement-title">
-                    {titleCase(variant.toUpperCase())}
-                  </span>
-                  <span>{message}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         <div
           aria-label="Filter by level"
           className="requirements-filter"
@@ -166,6 +144,17 @@ export function RequirementsPanel({
                         <span className="requirement-method">
                           {checkMethod(rule.checkedBy)}
                         </span>
+                        {issues
+                          .filter((issue) => issue.rule === rule.id)
+                          .map(({ variant, message }) => (
+                            <span className="requirement-issue" key={variant}>
+                              <TriangleAlert
+                                aria-hidden="true"
+                                className="contrast-icon"
+                              />
+                              {titleCase(variant.toUpperCase())}: {message}
+                            </span>
+                          ))}
                       </span>
                       <span className="requirement-id requirements-mono">
                         {rule.id}

@@ -106,3 +106,23 @@ describe('RequirementsPanel', () => {
     expect(openIds()).toEqual([first.id]);
   });
 });
+
+describe('RequirementsPanel issues', () => {
+  it('shows an issue on the row of the rule it breaks', () => {
+    act(() =>
+      root.render(
+        createElement(RequirementsPanel, {
+          issues: [
+            { rule: 'A11Y-04', variant: 'primary', message: 'Hard to read' },
+          ],
+          rules: buttonRules,
+        }),
+      ),
+    );
+    const flagged = rows().filter((row) =>
+      row.querySelector('.requirement-issue'),
+    );
+    expect(flagged.map((row) => row.id)).toEqual(['requirement-A11Y-04']);
+    expect(flagged[0].textContent).toContain('Primary: Hard to read');
+  });
+});

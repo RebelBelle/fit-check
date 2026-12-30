@@ -8,7 +8,11 @@ type ComponentColor = {
   part: 'text' | 'icon' | 'dot';
   ratio: number;
 };
-export type ContrastIssue = { variant: string; message: string };
+export type ContrastIssue = {
+  rule: 'A11Y-04' | 'A11Y-05';
+  variant: string;
+  message: string;
+};
 
 const notes = contrastNotes as Record<
   string,
@@ -40,6 +44,8 @@ export const componentIssues = (
   slug: string,
 ): ContrastIssue[] =>
   (notes[theme]?.components[slug] ?? []).map(({ variant, part, ratio }) => ({
+    // Text contrast, or non-text contrast for icons and dots
+    rule: part === 'text' ? 'A11Y-04' : 'A11Y-05',
     variant,
     message: `${partMessages[part]} (${ratio}:1)`,
   }));
