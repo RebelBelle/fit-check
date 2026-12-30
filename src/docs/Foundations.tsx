@@ -1,14 +1,8 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import {
-  CircleCheck,
-  Info,
-  Play,
-  Square,
-  TriangleAlert,
-  type LucideIcon,
-} from 'lucide-react';
+import { Play, Square, TriangleAlert } from 'lucide-react';
 import contrastNotes from '../../tokens/build/contrast.json';
 import semanticTokens from '../../tokens/semantic.json';
+import { Tooltip } from '../components/tooltip/Tooltip';
 import type { ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 
@@ -92,28 +86,29 @@ function Section({
 }
 
 // The token build finds the low colors; this says what that means on screen
-type LowContrast = 'text' | 'icon' | 'focus';
-const lowContrast: Record<
+type LowContrast = { use: 'text' | 'icon' | 'focus'; ratio: number };
+const lowContrast = contrastNotes as Record<
   string,
   Record<string, LowContrast>
-> = contrastNotes as Record<string, Record<string, LowContrast>>;
-const contrastMessages: Record<LowContrast, string> = {
+>;
+const contrastMessages: Record<LowContrast['use'], string> = {
   text: 'White text on this color is hard to read',
   icon: 'Icons in this color are hard to see on white',
   focus: 'The focus outline in this color is hard to see on white',
 };
-const statusIcons: Record<string, LucideIcon> = {
-  success: CircleCheck,
-  warning: TriangleAlert,
-};
 
-function ContrastSample({ token, use }: { token: Token; use: LowContrast }) {
-  const StatusIcon = statusIcons[token.path] ?? Info;
+function ContrastAlert({ path, note }: { path: string; note: LowContrast }) {
   return (
-    <span aria-hidden="true" className={`contrast-sample is-${use}`}>
-      {use === 'text' && 'Save Changes'}
-      {use === 'icon' && <StatusIcon />}
-      {use === 'focus' && <span />}
+    <span className="contrast-alert">
+      <Tooltip content={`${contrastMessages[note.use]} (${note.ratio}:1)`}>
+        <button
+          aria-label={`Contrast Note for ${path}`}
+          // A tap doesn't focus a button in every browser
+          onClick={(event) => event.currentTarget.focus()}
+          type="button">
+          <TriangleAlert aria-hidden="true" />
+        </button>
+      </Tooltip>
     </span>
   );
 }
@@ -143,21 +138,11 @@ export function ColorsPage({ theme }: { theme: ProductTheme }) {
               <li className="token-swatch" key={token.path}>
                 <span
                   className="token-swatch-color"
-                  style={
-                    {
-                      '--app-swatch-color': `var(${token.variable})`,
-                    } as CSSProperties
-                  }>
-                  {notes[token.path] && (
-                    <ContrastSample token={token} use={notes[token.path]} />
-                  )}
-                </span>
+                  style={{ background: `var(${token.variable})` }}
+                />
                 <TokenName token={token} />
                 {notes[token.path] && (
-                  <p className="contrast-note">
-                    <TriangleAlert aria-hidden="true" />
-                    {contrastMessages[notes[token.path]]}
-                  </p>
+                  <ContrastAlert path={token.path} note={notes[token.path]} />
                 )}
               </li>
             ))}

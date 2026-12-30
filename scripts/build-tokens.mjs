@@ -165,7 +165,7 @@ const contrastTargets = {
   'control.focus': 3,
 };
 
-// Returns what each low color is used for, keyed by token path
+// Returns each low color's use and ratio, keyed by token path
 const warnLowContrast = (theme, css) => {
   const color = (name) =>
     new RegExp(`--product-${name}: oklch\\(([^)]+)\\)`)
@@ -188,8 +188,11 @@ const warnLowContrast = (theme, css) => {
     const name = path.replaceAll('.', '-');
     const ratio = contrast(white, color(name));
     if (ratio < target) {
-      low[path] =
-        target === 4.5 ? 'text' : path === 'control.focus' ? 'focus' : 'icon';
+      low[path] = {
+        use:
+          target === 4.5 ? 'text' : path === 'control.focus' ? 'focus' : 'icon',
+        ratio: Number(ratio.toFixed(2)),
+      };
       console.warn(
         `Warning: ${theme} --product-${name} has ${ratio.toFixed(2)}:1 contrast with white, below ${target}:1`,
       );

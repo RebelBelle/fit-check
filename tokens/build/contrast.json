@@ -2,19 +2,52 @@
   "theme-1": {},
   "theme-2": {},
   "theme-3": {
-    "action.primary.background": "text",
-    "action.primary.background-end": "text",
-    "action.primary.hover": "text",
-    "action.primary.hover-end": "text",
-    "danger": "text",
-    "info": "icon",
-    "success": "icon",
-    "warning": "icon"
+    "action.primary.background": {
+      "use": "text",
+      "ratio": 3.57
+    },
+    "action.primary.background-end": {
+      "use": "text",
+      "ratio": 4.1
+    },
+    "action.primary.hover": {
+      "use": "text",
+      "ratio": 3.57
+    },
+    "action.primary.hover-end": {
+      "use": "text",
+      "ratio": 4.1
+    },
+    "danger": {
+      "use": "text",
+      "ratio": 3.76
+    },
+    "info": {
+      "use": "icon",
+      "ratio": 1.96
+    },
+    "success": {
+      "use": "icon",
+      "ratio": 2.54
+    },
+    "warning": {
+      "use": "icon",
+      "ratio": 2.15
+    }
   },
   "theme-4": {},
   "theme-5": {
-    "info": "icon",
-    "button.primary.background": "text",
-    "button.primary.hover": "text"
+    "info": {
+      "use": "icon",
+      "ratio": 1.8
+    },
+    "button.primary.background": {
+      "use": "text",
+      "ratio": 2.9
+    },
+    "button.primary.hover": {
+      "use": "text",
+      "ratio": 2.9
+    }
   }
 }

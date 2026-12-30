@@ -11,11 +11,11 @@ import { ColorsPage } from './Foundations';
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 describe('ColorsPage contrast notes', () => {
-  it.each(productThemes)('shows one for each low color in %s', (theme) => {
+  it.each(productThemes)('flags each low color in %s', (theme) => {
     const container = document.createElement('div');
     const root = createRoot(container);
     act(() => root.render(createElement(ColorsPage, { theme })));
-    expect(container.querySelectorAll('.contrast-note')).toHaveLength(
+    expect(container.querySelectorAll('.contrast-alert')).toHaveLength(
       Object.keys((contrastNotes as Record<string, object>)[theme]).length,
     );
     act(() => root.unmount());
