@@ -137,10 +137,10 @@
   --product-badge-accent-foreground: oklch(0.4200 0.1743 350.00); /* tokens/components/badge.json › badge › accent › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
   --product-badge-accent-border: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/badge.json › badge › accent › border */
   --product-badge-outline-border: oklch(0.8000 0.0146 330.00); /* tokens/components/badge.json › badge › outline › border → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-5.json › color › neutral › seed */
-  --product-button-primary-background: oklch(0.7600 0.1200 22.00); /* tokens/themes/theme-5.json › button › primary › background */
+  --product-button-primary-background: oklch(0.7000 0.1800 18.00); /* tokens/themes/theme-5.json › button › primary › background */
   --product-button-primary-background-middle: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › button › primary › background-middle */
   --product-button-primary-background-end: oklch(0.5700 0.2100 305.00); /* tokens/themes/theme-5.json › button › primary › background-end */
-  --product-button-primary-hover: oklch(0.7600 0.1200 22.00); /* tokens/themes/theme-5.json › button › primary › hover */
+  --product-button-primary-hover: oklch(0.7000 0.1800 18.00); /* tokens/themes/theme-5.json › button › primary › hover */
   --product-button-primary-hover-middle: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › button › primary › hover-middle */
   --product-button-primary-hover-end: oklch(0.5700 0.2100 305.00); /* tokens/themes/theme-5.json › button › primary › hover-end */
   --product-button-primary-foreground: oklch(1.0000 0.0000 330.00); /* tokens/components/button.json › button › primary › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
