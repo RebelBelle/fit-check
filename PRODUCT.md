@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Frontend engineers and AI coding agents using reusable React components to build interfaces.
+Frontend engineers and AI coding agents using reusable React components to build interfaces, and designers who look after a design system and its themes.
 
 ## Product Purpose
 
