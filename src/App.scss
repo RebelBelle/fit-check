@@ -187,6 +187,7 @@ $app-container-md: 44rem;
   --app-control-height-lg: 2.5rem;
   --app-control-icon-size: 1rem;
   --app-control-icon-size-sm: 0.875rem;
+  --app-control-icon-size-xs: 0.75rem;
   --app-color-code-mark: oklch(76% 0.12 275deg);
   --app-color-code-muted: oklch(67% 0.015 255deg);
   --app-color-code-language: oklch(68% 0.015 255deg);
@@ -2227,7 +2228,7 @@ p {
 // The one mark for a color issue, wherever it shows
 .contrast-icon,
 .contrast-flag svg {
-  @include app-square(var(--app-control-icon-size-sm));
+  @include app-square(var(--app-control-icon-size-xs));
 
   color: var(--app-color-ink-muted);
   flex: none;
