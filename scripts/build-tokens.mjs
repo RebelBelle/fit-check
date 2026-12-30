@@ -114,7 +114,8 @@ const dimensionScales = [
 ];
 
 // A theme sets its primary and status colors exactly. The build never changes
-// them; it warns when one is below its WCAG AA contrast with white.
+// them; it warns when one is below its WCAG AA contrast with white, and lists
+// the same colors in contrast.json for the docs site.
 const toLinearSrgb = ([lightness, chroma, hue]) => {
   const radians = (hue * Math.PI) / 180;
   const a = chroma * Math.cos(radians);
@@ -152,18 +153,19 @@ const contrast = (first, second) => {
 // status colors mark icons, dots, and edges on white (3:1), as does the focus
 // color on a focused field's border.
 const contrastTargets = {
-  'action-primary-background': 4.5,
-  'action-primary-background-end': 4.5,
-  'action-primary-hover': 4.5,
-  'action-primary-hover-end': 4.5,
-  'action-danger-hover': 4.5,
+  'action.primary.background': 4.5,
+  'action.primary.background-end': 4.5,
+  'action.primary.hover': 4.5,
+  'action.primary.hover-end': 4.5,
+  'action.danger.hover': 4.5,
   danger: 4.5,
   info: 3,
   success: 3,
   warning: 3,
-  'control-focus': 3,
+  'control.focus': 3,
 };
 
+// Returns what each low color is used for, keyed by token path
 const warnLowContrast = (theme, css) => {
   const color = (name) =>
     new RegExp(`--product-${name}: oklch\\(([^)]+)\\)`)
@@ -177,18 +179,23 @@ const warnLowContrast = (theme, css) => {
     .filter((path) =>
       /^button\.primary\.(background|hover)(-middle|-end)?$/.test(path),
     )
-    .map((path) => [path.replaceAll('.', '-'), 4.5]);
-  for (const [name, target] of [
+    .map((path) => [path, 4.5]);
+  const low = {};
+  for (const [path, target] of [
     ...Object.entries(contrastTargets),
     ...buttonTargets,
   ]) {
+    const name = path.replaceAll('.', '-');
     const ratio = contrast(white, color(name));
     if (ratio < target) {
+      low[path] =
+        target === 4.5 ? 'text' : path === 'control.focus' ? 'focus' : 'icon';
       console.warn(
         `Warning: ${theme} --product-${name} has ${ratio.toFixed(2)}:1 contrast with white, below ${target}:1`,
       );
     }
   }
+  return low;
 };
 
 const scaleStep = ([seedLightness, seedChroma, hue], lightness) => {
@@ -649,6 +656,7 @@ StyleDictionary.registerTransformGroup({
   ],
 });
 
+const lowContrast = {};
 for (const theme of themes) {
   checkOverrides(theme);
   const themeJson = readJson(`tokens/themes/${theme}.json`);
@@ -686,8 +694,12 @@ for (const theme of themes) {
   const bad = css.match(/\[object Object\]|\bundefined\b|\bNaN\b|\{[\w.-]+\}/);
 
   if (bad) throw new Error(`${theme}.css contains "${bad[0]}"`);
-  warnLowContrast(theme, css);
+  lowContrast[theme] = warnLowContrast(theme, css);
 }
+writeFileSync(
+  'tokens/build/contrast.json',
+  `${JSON.stringify(lowContrast, null, 2)}\n`,
+);
 // Remove output for deleted themes only after every theme built, so a token
 // typo leaves the previous CSS in place instead of an unstyled page.
 for (const file of globSync('tokens/build/*.css')) {

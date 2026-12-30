@@ -1,0 +1,20 @@
+{
+  "theme-1": {},
+  "theme-2": {},
+  "theme-3": {
+    "action.primary.background": "text",
+    "action.primary.background-end": "text",
+    "action.primary.hover": "text",
+    "action.primary.hover-end": "text",
+    "danger": "text",
+    "info": "icon",
+    "success": "icon",
+    "warning": "icon"
+  },
+  "theme-4": {},
+  "theme-5": {
+    "info": "icon",
+    "button.primary.background": "text",
+    "button.primary.hover": "text"
+  }
+}

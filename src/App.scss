@@ -2210,6 +2210,7 @@ p {
 }
 
 .token-swatch-color {
+  background: var(--app-swatch-color);
   block-size: 3.5rem;
   border-block-end: 1px solid var(--app-color-border);
   display: block;
@@ -2217,6 +2218,46 @@ p {
 
 .token-swatch .token-name {
   padding: var(--app-space-2);
+}
+
+// Samples sit on the theme's white, the color the build checks against
+.contrast-sample {
+  align-items: center;
+  block-size: 100%;
+  display: flex;
+  justify-content: center;
+
+  &.is-text {
+    color: var(--product-action-primary-foreground);
+    font-weight: var(--app-font-weight-semibold);
+  }
+
+  &.is-icon,
+  &.is-focus {
+    background: var(--product-action-primary-foreground);
+    color: var(--app-swatch-color);
+  }
+
+  span {
+    block-size: 1.5rem;
+    border: 2px solid var(--app-swatch-color);
+    inline-size: 4rem;
+  }
+}
+
+.contrast-note {
+  display: flex;
+  font-size: var(--app-font-size-sm);
+  gap: var(--app-space-2);
+  margin: 0;
+  padding: 0 var(--app-space-2) var(--app-space-2);
+
+  svg {
+    block-size: 1rem;
+    flex: none;
+    inline-size: 1rem;
+    margin-block-start: var(--app-space-hairline);
+  }
 }
 
 .token-name {
