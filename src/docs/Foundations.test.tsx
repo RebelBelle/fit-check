@@ -21,7 +21,7 @@ describe('ColorsPage contrast notes', () => {
     const container = document.createElement('div');
     const root = createRoot(container);
     act(() => root.render(createElement(ColorsPage, { theme })));
-    expect(container.querySelectorAll('.contrast-alert')).toHaveLength(
+    expect(container.querySelectorAll('.contrast-flag')).toHaveLength(
       Object.keys(notes[theme].colors).length,
     );
     act(() => root.unmount());

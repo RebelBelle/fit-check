@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
 import { Play, Square, TriangleAlert } from 'lucide-react';
 import contrastNotes from '../../tokens/build/contrast.json';
 import semanticTokens from '../../tokens/semantic.json';
@@ -56,10 +56,21 @@ function TokenValue({ variable }: { variable: string }) {
   );
 }
 
-function TokenName({ token }: { token: Token }) {
+function TokenName({ token, flag }: { token: Token; flag?: ReactNode }) {
   return (
     <span className="token-name">
-      <strong>{token.path}</strong>
+      <span className="token-title">
+        {/* A long name wraps after a dot, not mid-word */}
+        <strong>
+          {token.path.split(/(?<=\.)/).map((part) => (
+            <Fragment key={part}>
+              {part}
+              <wbr />
+            </Fragment>
+          ))}
+        </strong>
+        {flag}
+      </span>
       <TokenValue variable={token.variable} />
     </span>
   );
@@ -105,19 +116,20 @@ const contrastMessages: Record<LowContrast['use'], string> = {
   focus: 'The focus outline in this color is hard to see on white',
 };
 
-function ContrastAlert({ path, note }: { path: string; note: LowContrast }) {
+// Focusable so the keyboard reaches its tooltip, but not a button: nothing happens
+function ContrastFlag({ path, note }: { path: string; note: LowContrast }) {
   return (
-    <span className="contrast-alert">
-      <Tooltip content={`${contrastMessages[note.use]} (${note.ratio}:1)`}>
-        <button
-          aria-label={`Contrast Note for ${path}`}
-          // A tap doesn't focus a button in every browser
-          onClick={(event) => event.currentTarget.focus()}
-          type="button">
-          <TriangleAlert aria-hidden="true" />
-        </button>
-      </Tooltip>
-    </span>
+    <Tooltip content={`${contrastMessages[note.use]} (${note.ratio}:1)`}>
+      <span
+        aria-label={`Contrast note for ${path}`}
+        className="contrast-flag"
+        // A tap doesn't focus it in every browser
+        onClick={(event) => event.currentTarget.focus()}
+        role="img"
+        tabIndex={0}>
+        <TriangleAlert aria-hidden="true" />
+      </span>
+    </Tooltip>
   );
 }
 
@@ -178,10 +190,17 @@ export function ColorsPage({ theme }: { theme: ProductTheme }) {
                   className="token-swatch-color"
                   style={{ background: `var(${token.variable})` }}
                 />
-                <TokenName token={token} />
-                {notes[token.path] && (
-                  <ContrastAlert path={token.path} note={notes[token.path]} />
-                )}
+                <TokenName
+                  flag={
+                    notes[token.path] && (
+                      <ContrastFlag
+                        path={token.path}
+                        note={notes[token.path]}
+                      />
+                    )
+                  }
+                  token={token}
+                />
               </li>
             ))}
           </ul>

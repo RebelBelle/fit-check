@@ -2207,7 +2207,6 @@ p {
   @include app-outlined;
 
   overflow: hidden;
-  position: relative;
 }
 
 .token-swatch-color {
@@ -2220,26 +2219,25 @@ p {
   padding: var(--app-space-2);
 }
 
-.contrast-alert {
-  inset-block-start: var(--app-space-2);
-  inset-inline-end: var(--app-space-2);
-  position: absolute;
-
-  button {
-    @include app-square(var(--app-control-height-sm));
-
-    background: var(--app-color-surface-raised);
-    border: 0;
-    border-radius: var(--app-radius-full);
-    color: var(--app-color-ink);
-    cursor: help;
-    display: grid;
-    padding: 0;
-    place-items: center;
-  }
+.contrast-flag {
+  color: var(--app-color-ink-muted);
+  cursor: help;
+  display: flex;
 
   svg {
     @include app-square(var(--app-control-icon-size-sm));
+  }
+}
+
+.token-title {
+  align-items: center;
+  display: flex;
+  gap: var(--app-space-2);
+  justify-content: space-between;
+
+  strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
 
