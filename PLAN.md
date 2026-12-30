@@ -216,7 +216,6 @@ Non-goal: syncing from Figma to code.
 - Small token-backed utility class set (spacing, text, visually hidden) with rules that utilities never replace components.
 - Advanced contract-to-code conformance reporting: drift in props, variants, states, token usage, and accessibility beyond the current deterministic checks.
 - Reverse contract comparison: read implemented components back into contracts and produce reviewable diffs.
-- Light and dark modes: each semantic role keeps its meaning while referencing different foundation values per mode, and theme shape stays identical.
 - Cross-platform factories for iOS and Android.
 - ADR-style contributor skills for creating, implementing, and accepting changes.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.

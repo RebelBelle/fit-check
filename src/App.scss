@@ -1,4 +1,5 @@
 @use 'sass:color';
+@use 'sass:math';
 
 // Raw values live only in primitives and :root tokens
 /* stylelint-disable function-disallowed-list -- token definitions */
@@ -123,6 +124,24 @@ $app-container-md: 44rem;
   font-size: var(--app-font-size-sm);
 }
 
+// Dark values are calculated, as for product themes: the page is Charcoal, a
+// color sits as far above it as it sat below Chalk, and each level is lighter.
+@function app-raised($level) {
+  @return color.adjust($app-charcoal, $lightness: $level * 4%, $space: oklch);
+}
+
+@function app-dark($color, $level: 0) {
+  $base: color.channel($app-charcoal, 'lightness', $space: oklch);
+  $top: color.channel($app-chalk, 'lightness', $space: oklch);
+  $mirrored: $base + $top - color.channel($color, 'lightness', $space: oklch);
+
+  @return color.change(
+    $color,
+    $lightness: math.min(100%, $mirrored + $level * 4%),
+    $space: oklch
+  );
+}
+
 @mixin app-outlined($background: var(--app-color-surface)) {
   background: $background;
   border: 1px solid var(--app-color-border);
@@ -138,6 +157,10 @@ $app-container-md: 44rem;
   --app-color-surface: #{$app-chalk};
   --app-color-surface-raised: #{$app-chalk};
   --app-color-surface-hover: #{$app-mist};
+
+  // The sidebar sits on Oat, so its selected item steps up to Mist.
+  --app-color-sidebar: #{$app-oat};
+  --app-color-sidebar-selected: #{$app-mist};
 
   // The current or chosen item in navigation lists and menus.
   --app-color-selected: #{$app-oat};
@@ -208,10 +231,39 @@ $app-container-md: 44rem;
   --app-motion-duration-instant: 1ms;
   --app-motion-duration-fast: 150ms;
   --app-motion-duration-medium: 220ms;
+  --app-motion-duration-reveal: 450ms;
   --app-motion-duration-drift: 48s;
   --app-motion-duration-drift-slow: 56s;
   --app-motion-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --app-motion-easing-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+// Stronger black shadows, lighter surfaces
+:root[data-color-mode='dark'] {
+  --app-color-page: #{$app-charcoal};
+  --app-color-surface: #{app-raised(1)};
+  --app-color-surface-raised: #{app-raised(1)};
+  --app-color-surface-hover: #{app-dark($app-mist, 1)};
+  --app-color-sidebar: #{app-raised(1)};
+  --app-color-sidebar-selected: #{app-raised(2)};
+  --app-color-selected: #{app-dark($app-oat, 1)};
+  --app-color-accent: #{app-dark($app-charcoal)};
+  --app-color-ink: #{app-dark($app-charcoal)};
+  --app-color-ink-muted: #{app-dark($app-ash, 1)};
+  --app-color-border: #{app-dark($app-oat, 1)};
+  --app-color-border-strong: #{app-dark($app-stone, 1)};
+  --app-color-accent-soft: #{color.change(
+      app-dark($app-charcoal),
+      $alpha: 0.16
+    )};
+  --app-color-on-accent: #{$app-charcoal};
+  --app-color-focus: #{app-dark($app-stone, 1)};
+  --app-color-danger: #{app-dark($app-brick)};
+  --app-shadow-low: 0 1px 2px #{rgb(0 0 0 / 12%)};
+  --app-shadow-panel:
+    0 1px 2px #{rgb(0 0 0 / 10%)}, 0 4px 14px #{rgb(0 0 0 / 12%)};
+
+  color-scheme: dark;
 }
 /* stylelint-enable function-disallowed-list */
 
@@ -320,6 +372,15 @@ p {
   color: var(--app-color-ink-muted);
 }
 
+// In dark mode, the Overview and Foundations sit on the docs page, as in light.
+// Previews and portaled menus keep the theme surface.
+:root[data-color-mode='dark'] {
+  .overview-scope.product-theme-scope,
+  .page-section > .product-theme-scope {
+    background: transparent;
+  }
+}
+
 // Docs prose width must not constrain product components.
 .product-theme-scope {
   --app-prose-max-inline-size: none;
@@ -330,6 +391,28 @@ p {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+
+// Circle reveal: the new color mode grows out of the switch. App.tsx starts the
+// view transition only when motion is allowed, and sets the origin.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: app-reveal var(--app-motion-duration-reveal) ease-in;
+}
+
+@keyframes app-reveal {
+  from {
+    clip-path: circle(0 at var(--app-reveal-x) var(--app-reveal-y));
+  }
+
+  to {
+    clip-path: circle(150% at var(--app-reveal-x) var(--app-reveal-y));
   }
 }
 
@@ -494,6 +577,74 @@ p {
     opacity: 1;
     transform: translateY(0);
     visibility: visible;
+  }
+
+  // Dark mode switch: the thumb slides and its sun turns into the moon
+  .color-switch {
+    @include app-button-reset;
+
+    background: var(--app-color-surface-raised);
+    block-size: var(--app-control-height-sm);
+    border: 1px solid var(--app-color-border-strong);
+    border-radius: var(--app-radius-full);
+    cursor: pointer;
+    inline-size: calc(2 * var(--app-control-height-sm));
+    position: relative;
+
+    &:focus-visible {
+      @include app-focus-ring;
+    }
+
+    &-thumb {
+      @include app-square(calc(var(--app-control-height-sm) - 0.375rem));
+
+      background: var(--app-color-ink);
+      border-radius: var(--app-radius-full);
+      color: var(--app-color-surface);
+      display: grid;
+      inset-block-start: 2px;
+      inset-inline-start: 2px;
+      place-items: center;
+      position: absolute;
+
+      > svg {
+        @include app-square(var(--app-control-icon-size-sm));
+
+        grid-area: 1 / 1;
+      }
+
+      > svg:last-child {
+        opacity: 0;
+        rotate: -90deg;
+        scale: 0.4;
+      }
+    }
+
+    &[aria-checked='true'] > span {
+      background: var(--app-color-surface);
+      color: var(--app-color-ink);
+      translate: var(--app-control-height-sm);
+    }
+
+    &[aria-checked='true'] svg:first-child {
+      opacity: 0;
+      rotate: 60deg;
+      scale: 0.4;
+    }
+
+    &[aria-checked='true'] svg:last-child {
+      opacity: 1;
+      rotate: none;
+      scale: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &-thumb,
+      &-thumb > svg {
+        transition: all var(--app-motion-duration-medium)
+          var(--app-motion-easing-bounce);
+      }
+    }
   }
 
   .btn-group {
@@ -1012,11 +1163,10 @@ p {
 }
 
 .sidebar {
-  // The sidebar sits on Oat, so its selected item steps up to Mist.
-  --app-color-selected: #{$app-mist};
+  --app-color-selected: var(--app-color-sidebar-selected);
 
   align-items: stretch;
-  background: $app-oat;
+  background: var(--app-color-sidebar);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1938,6 +2088,15 @@ p {
     padding: var(--app-space-4);
   }
 
+  // Room for the switch beside the logo and theme picker at 360px
+  .topbar {
+    padding-inline: var(--app-space-3);
+  }
+
+  .brand-logo > svg {
+    block-size: 1.25rem;
+  }
+
   .topbar-actions {
     gap: var(--app-space-2);
   }
@@ -1970,10 +2129,9 @@ p {
     margin: 0;
   }
 
-  // Stacked, the sidebar sits on the Mist page, so its selected item steps
-  // back to Oat.
+  // Stacked, the sidebar sits on the page, so its selected item is the page's.
   .sidebar {
-    --app-color-selected: #{$app-oat};
+    --app-color-selected: inherit;
 
     align-items: stretch;
     background: var(--app-color-page);

@@ -1,5 +1,13 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
+import {
+  useEffect,
+  useInsertionEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from 'react';
+import { flushSync } from 'react-dom';
+import { Check, ChevronDown, Sun, X } from 'lucide-react';
 import { Logo } from './core/Logo';
 import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
@@ -107,6 +115,58 @@ const examples = [
 ].sort((a, b) => a.title.localeCompare(b.title));
 const readHash = () => window.location.hash.slice(1);
 const brandName = 'Fit Check';
+const colorModeKey = 'fit-check:color-mode';
+const darkScheme = '(prefers-color-scheme: dark)';
+const subscribeToScheme = (onChange: () => void) => {
+  const query = window.matchMedia?.(darkScheme);
+  query?.addEventListener('change', onChange);
+  return () => query?.removeEventListener('change', onChange);
+};
+// Follows the system setting until the switch is used
+function useDarkMode() {
+  const systemDark = useSyncExternalStore(
+    subscribeToScheme,
+    () => window.matchMedia?.(darkScheme).matches ?? false,
+  );
+  const [choice, setChoice] = useState(() =>
+    localStorage.getItem(colorModeKey),
+  );
+  const dark = choice ? choice === 'dark' : systemDark;
+
+  // On <html>, so the docs, every themed preview and portals follow. Set before
+  // refs run, so the Foundations pages read the new values.
+  useInsertionEffect(() => {
+    if (dark) document.documentElement.dataset.colorMode = 'dark';
+    else delete document.documentElement.dataset.colorMode;
+  }, [dark]);
+
+  // The new mode spreads from the switch, unless motion is reduced
+  const toggle = (source: HTMLElement) => {
+    const next = dark ? 'light' : 'dark';
+    localStorage.setItem(colorModeKey, next);
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setChoice(next);
+      return;
+    }
+    const { x, y, width, height } = source.getBoundingClientRect();
+    const { style } = document.documentElement;
+    style.setProperty('--app-reveal-x', `${x + width / 2}px`);
+    style.setProperty('--app-reveal-y', `${y + height / 2}px`);
+    document.startViewTransition(() => flushSync(() => setChoice(next)));
+  };
+  return [dark, toggle] as const;
+}
+// Fit Check's own crescent, fatter than the stock moon icon
+function MoonIcon() {
+  return (
+    <svg aria-hidden="true" fill="currentColor" viewBox="0 0 48 48">
+      <path d="M22 6a18 18 0 1 0 20 24 16 16 0 0 1-20-24z" />
+    </svg>
+  );
+}
 // Code panel tabs in display order; the first one opens selected.
 const codePanelTabs = [
   { id: 'usage', label: 'Usage' },
@@ -260,6 +320,7 @@ const verificationTags = {
 
 function App() {
   const [theme, setTheme] = useState<ProductTheme>(productThemes[0]);
+  const [dark, toggleDark] = useDarkMode();
   const [slug, setSlug] = useState(readHash);
   const [exampleReset, setExampleReset] = useState(0);
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
@@ -393,6 +454,19 @@ function App() {
           <Logo title={brandName} />
         </a>
         <div className="topbar-actions">
+          <button
+            aria-checked={dark}
+            aria-label="Dark Mode"
+            className="color-switch"
+            data-tooltip="Dark Mode"
+            onClick={(event) => toggleDark(event.currentTarget)}
+            role="switch"
+            type="button">
+            <span className="color-switch-thumb">
+              <Sun aria-hidden="true" />
+              <MoonIcon />
+            </span>
+          </button>
           <div className="theme-control">
             <span className="theme-control-label">Theme Picker</span>
             <AppDropdown
