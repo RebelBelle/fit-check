@@ -14,7 +14,7 @@ import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
 import {
   ColorsPage,
-  ContrastRow,
+  ContrastIssues,
   MotionPage,
   TypographyPage,
 } from './docs/Foundations';
@@ -566,6 +566,7 @@ function App() {
                   </PlaygroundResetContext>
                 </PlaygroundUsageTargetContext>
                 <WhenToUse slug={active.slug} />
+                <ContrastIssues slug={active.slug} theme={theme} />
                 {accessibilityClaims.length > 0 && (
                   <section
                     className="page-section"
@@ -580,7 +581,6 @@ function App() {
                       accessibility rule, and how it is checked.
                     </p>
                     <dl className="spec-sheet">
-                      <ContrastRow slug={active.slug} theme={theme} />
                       {accessibilityClaims.map((claim) => (
                         <div className="spec-row" key={claim.id}>
                           <dt className="spec-label">{claim.label}</dt>

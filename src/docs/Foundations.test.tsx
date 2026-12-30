@@ -4,13 +4,9 @@ import { createRoot } from 'react-dom/client';
 import { describe, expect, it } from 'vitest';
 import contrastNotes from '../../tokens/build/contrast.json';
 import { productThemes } from '../theming/types';
-import { componentContractsByExampleSlug } from './componentContracts';
 import { ColorsPage } from './Foundations';
 
-const notes = contrastNotes as Record<
-  string,
-  { colors: object; components: object }
->;
+const notes = contrastNotes as Record<string, { colors: object }>;
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -25,14 +21,5 @@ describe('ColorsPage contrast notes', () => {
       Object.keys(notes[theme].colors).length,
     );
     act(() => root.unmount());
-  });
-
-  // The row sits in the Accessibility section, which needs a claim to show
-  it.each(productThemes)('has a section for each row in %s', (theme) => {
-    for (const slug of Object.keys(notes[theme].components)) {
-      expect(
-        componentContractsByExampleSlug[slug]?.a11y?.length,
-      ).toBeGreaterThan(0);
-    }
   });
 });

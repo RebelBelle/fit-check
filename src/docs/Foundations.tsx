@@ -133,8 +133,14 @@ function ContrastFlag({ path, note }: { path: string; note: LowContrast }) {
   );
 }
 
-/** A component page's Accessibility row for the selected theme. */
-export function ContrastRow({
+const issueText: Record<ComponentContrast['part'], string> = {
+  text: 'White text is hard to read',
+  icon: 'Icon is hard to see on white',
+  dot: 'Dot is hard to see on white',
+};
+
+/** A component page's contrast issues in the selected theme. */
+export function ContrastIssues({
   theme,
   slug,
 }: {
@@ -144,22 +150,33 @@ export function ContrastRow({
   const notes = lowContrast[theme]?.components[slug];
   if (!notes) return null;
   return (
-    <div className="spec-row">
-      <dt className="spec-label">Color Contrast</dt>
-      <dd className="spec-value">
-        {notes.map(({ variant, part, ratio }) => (
-          <p key={variant}>
-            {part === 'text'
-              ? `White text on the ${variant} color is hard to read`
-              : `The ${variant} ${part} is hard to see on white`}{' '}
-            ({ratio}:1).
-          </p>
-        ))}
-        <p className="spec-meta">
-          <span className="spec-tag">{getProductThemeLabel(theme)}</span>
-        </p>
-      </dd>
-    </div>
+    <section className="page-section" aria-labelledby={`${slug}-issues`}>
+      <h2 id={`${slug}-issues`} className="section-heading">
+        Accessibility Issues
+      </h2>
+      <p className="spec-intro">
+        Colors in <strong>{getProductThemeLabel(theme)}</strong> that are hard
+        to see.
+      </p>
+      <table className="issue-table">
+        <thead>
+          <tr>
+            <th scope="col">Color</th>
+            <th scope="col">Issue</th>
+            <th scope="col">Contrast</th>
+          </tr>
+        </thead>
+        <tbody>
+          {notes.map(({ variant, part, ratio }) => (
+            <tr key={variant}>
+              <th scope="row">{toTitle(variant)}</th>
+              <td>{issueText[part]}</td>
+              <td>{ratio}:1</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }
 
