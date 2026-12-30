@@ -5,6 +5,12 @@
   syntax: '<color>';
 }
 
+@property --button-fill-middle {
+  inherits: false;
+  initial-value: transparent;
+  syntax: '<color>';
+}
+
 @property --button-fill-end {
   inherits: false;
   initial-value: transparent;
@@ -12,6 +18,8 @@
 }
 
 .button {
+  --button-lift-direction: -1; // 0 holds the button still
+  --button-press-scale: var(--product-button-press-scale);
   --button-shadow: var(--product-button-shadow);
 
   align-items: center;
@@ -33,6 +41,8 @@
       var(--product-motion-easing-spring),
     --button-fill-start var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
+    --button-fill-middle var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring),
     --button-fill-end var(--product-motion-duration-fast)
       var(--product-motion-easing-spring),
     border-color var(--product-motion-duration-fast)
@@ -45,10 +55,18 @@
       var(--product-motion-easing-overshoot);
   white-space: nowrap;
 
+  &:hover:not(:disabled),
+  &.is-hovered:not(:disabled) {
+    transform: translateY(
+      calc(var(--product-button-hover-lift) * var(--button-lift-direction))
+    );
+  }
+
   // Pressing sinks quickly, without overshoot.
   &:active:not(:disabled),
   &.is-active:not(:disabled) {
-    transform: translateY(var(--product-control-press-offset));
+    transform: translateY(var(--product-control-press-offset))
+      scale(var(--button-press-scale));
     transition-duration: var(--product-motion-duration-fast);
     transition-timing-function: var(--product-motion-easing-spring);
   }
@@ -77,11 +95,13 @@
   // A theme with one primary color sets both ends alike, so it reads as solid.
   &.button-primary {
     --button-fill-start: var(--product-button-primary-background);
+    --button-fill-middle: var(--product-button-primary-background-middle);
     --button-fill-end: var(--product-button-primary-background-end);
 
     background: linear-gradient(
         135deg,
         var(--button-fill-start),
+        var(--button-fill-middle),
         var(--button-fill-end)
       )
       border-box;
@@ -90,6 +110,7 @@
     &:hover,
     &.is-hovered {
       --button-fill-start: var(--product-button-primary-hover);
+      --button-fill-middle: var(--product-button-primary-hover-middle);
       --button-fill-end: var(--product-button-primary-hover-end);
     }
   }
@@ -129,6 +150,7 @@
   }
 
   &.button-ghost {
+    --button-lift-direction: 0;
     --button-shadow: 0 0 transparent;
 
     background: transparent;
@@ -210,6 +232,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button {
+    --button-lift-direction: 0 !important;
+    --button-press-scale: 1 !important;
+
     transition: none;
   }
 

@@ -122,7 +122,9 @@ export function Playground({
         data-contract-driven={contractDriven || undefined}>
         <div className="playground-canvas">
           <div className="section-kicker">Preview</div>
-          <ProductThemeScope className="preview-theme-scope" theme={theme}>
+          <ProductThemeScope
+            className="preview-theme-scope product-theme-page"
+            theme={theme}>
             <div
               className={
                 layout === 'centered'

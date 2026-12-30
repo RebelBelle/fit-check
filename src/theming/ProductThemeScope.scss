@@ -5,6 +5,25 @@
   font-weight: var(--product-typography-font-weight-regular);
 }
 
+// The heading font, as in Bootstrap's $headings-font-family
+.product-theme-scope
+  :where(.card-title, .dialog-title, .drawer-title, .form-title),
+.product-theme-page :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--product-typography-title-font-family);
+}
+
+// Opt-in, so menus and tooltips that carry the scope class stay plain
+.product-theme-page {
+  background-image:
+    radial-gradient(at 0% 0%, var(--product-page-wash-start), transparent 55%),
+    radial-gradient(at 100% 10%, var(--product-page-wash-end), transparent 50%),
+    radial-gradient(
+      at 60% 100%,
+      var(--product-page-wash-bottom),
+      transparent 60%
+    );
+}
+
 // :where keeps a component's own background in charge.
 @mixin dark-surface($mode) {
   :where(

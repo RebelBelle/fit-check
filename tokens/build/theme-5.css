@@ -1,0 +1,617 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+.product-theme-scope[data-product-theme='theme-5'] {
+  --product-action-primary-background: oklch(0.5300 0.2200 350.00); /* tokens/semantic.json › action › primary › background → tokens/themes/theme-5.json › color › brand › primary */
+  --product-action-primary-background-end: oklch(0.5700 0.2100 305.00); /* tokens/semantic.json › action › primary › background-end → tokens/themes/theme-5.json › color › brand › primary-end */
+  --product-action-primary-hover: oklch(0.4900 0.2000 350.00); /* tokens/semantic.json › action › primary › hover → tokens/themes/theme-5.json › color › brand › primary-hover */
+  --product-action-primary-hover-end: oklch(0.5200 0.2000 305.00); /* tokens/semantic.json › action › primary › hover-end → tokens/themes/theme-5.json › color › brand › primary-hover-end */
+  --product-action-primary-foreground: oklch(1.0000 0.0000 330.00); /* tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-action-danger-hover: oklch(0.4900 0.1900 15.00); /* tokens/semantic.json › action › danger › hover → tokens/themes/theme-5.json › color › status › danger-hover */
+  --product-action-accent-ink: oklch(0.4200 0.1743 350.00); /* tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-surface-default: oklch(0.9930 0.0060 20.00); /* tokens/themes/theme-5.json › surface › default */
+  --product-surface-hover: oklch(0.9700 0.0022 330.00); /* tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-surface-accent-subtle: oklch(0.9700 0.0140 350.00); /* tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-surface-strong: oklch(0.8000 0.0146 330.00); /* tokens/semantic.json › surface › strong → generated color › neutral › 300 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-surface-emphasis: oklch(0.5000 0.0337 330.00); /* tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-surface-accent-strong: oklch(0.4200 0.1743 350.00); /* tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-text-default: oklch(0.3000 0.0500 330.00); /* tokens/themes/theme-5.json › text › default */
+  --product-text-muted: oklch(0.5000 0.0337 330.00); /* tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-border-default: oklch(0.9200 0.0200 340.00); /* tokens/themes/theme-5.json › border › default */
+  --product-border-strong: oklch(0.8000 0.0146 330.00); /* tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-focus-ring: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › focus › ring */
+  --product-selection-indicator-width: 2px; /* tokens/semantic.json › selection › indicator-width */
+  --product-disabled-surface: oklch(0.9700 0.0022 330.00); /* tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-disabled-text: oklch(0.7200 0.0204 330.00); /* tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-info: oklch(0.8000 0.1100 210.00); /* tokens/semantic.json › info → tokens/themes/theme-5.json › color › status › info */
+  --product-danger: oklch(0.5500 0.2100 15.00); /* tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-success: oklch(0.6000 0.1600 152.00); /* tokens/semantic.json › success → tokens/themes/theme-5.json › color › status › success */
+  --product-warning: oklch(0.6700 0.1900 52.00); /* tokens/semantic.json › warning → tokens/themes/theme-5.json › color › status › warning */
+  --product-radius-sm: 0.375rem; /* tokens/semantic.json › radius › sm → tokens/themes/theme-5.json › border-radius › sm */
+  --product-radius-md: 0.875rem; /* tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-radius-lg: 1.75rem; /* tokens/semantic.json › radius › lg → tokens/themes/theme-5.json › border-radius › lg */
+  --product-radius-full: 9999px; /* tokens/semantic.json › radius › full */
+  --product-motion-duration-fast: 180ms; /* tokens/semantic.json › motion › duration › fast */
+  --product-motion-duration-medium: 300ms; /* tokens/semantic.json › motion › duration › medium */
+  --product-motion-duration-slow: 500ms; /* tokens/semantic.json › motion › duration › slow */
+  --product-motion-duration-loop: 800ms; /* tokens/semantic.json › motion › duration › loop */
+  --product-motion-enter-offset: 0.5rem; /* tokens/semantic.json › motion › enter-offset → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-motion-easing-spring: cubic-bezier(0.16, 1, 0.3, 1); /* tokens/semantic.json › motion › easing › spring */
+  --product-motion-easing-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1); /* tokens/semantic.json › motion › easing › overshoot */
+  --product-control-input-button-border-width: 1px; /* tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-control-input-button-radius: 0.875rem; /* tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-control-input-button-sm-height: 2rem; /* tokens/themes/theme-5.json › control › input-button › sm › height */
+  --product-control-input-button-md-height: 3rem; /* tokens/themes/theme-5.json › control › input-button › md › height */
+  --product-control-input-button-lg-height: 3rem; /* tokens/semantic.json › control › input-button › lg › height → tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-5.json › space › unit */
+  --product-control-background: oklch(0.9521 0.0145 329.20); /* tokens/themes/theme-5.json › control › background */
+  --product-control-foreground: oklch(0.3000 0.0500 330.00); /* tokens/semantic.json › control › foreground → tokens/themes/theme-5.json › text › default */
+  --product-control-placeholder: oklch(0.5000 0.0337 330.00); /* tokens/semantic.json › control › placeholder → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-control-border: oklch(0.9200 0.0200 340.00); /* tokens/themes/theme-5.json › control › border */
+  --product-control-border-hover: oklch(0.8000 0.0200 340.00); /* tokens/themes/theme-5.json › control › border-hover */
+  --product-control-border-invalid: oklch(0.5500 0.2100 15.00); /* tokens/semantic.json › control › border-invalid → tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-control-track-background: oklch(0.6600 0.0248 330.00); /* tokens/semantic.json › control › track › background → generated color › neutral › 500 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-control-track-background-hover: oklch(0.5800 0.0306 330.00); /* tokens/semantic.json › control › track › background-hover → generated color › neutral › 600 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-control-border-width: 1px; /* tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-control-focus-width: 3px; /* tokens/themes/theme-5.json › control › focus-width */
+  --product-control-min-target-size: 1.5rem; /* tokens/semantic.json › control › min-target-size */
+  --product-control-press-offset: 0px; /* tokens/themes/theme-5.json › control › press-offset */
+  --product-control-focus-offset: 3px; /* tokens/semantic.json › control › focus-offset */
+  --product-control-focus: oklch(0.5300 0.2200 350.00); /* tokens/semantic.json › control › focus → tokens/themes/theme-5.json › focus › ring */
+  --product-control-focus-glow-width: 0.25rem; /* tokens/semantic.json › control › focus-glow-width */
+  --product-control-focus-glow-blur: 0px; /* tokens/semantic.json › control › focus-glow-blur */
+  --product-control-focus-ring-strength: 1; /* tokens/themes/theme-5.json › control › focus-ring-strength */
+  --product-control-focus-ring-offset: 3px; /* tokens/semantic.json › control › focus-ring-offset → tokens/semantic.json › control › focus-offset */
+  --product-control-focus-glow-strength: 0.3; /* tokens/semantic.json › control › focus-glow-strength */
+  --product-control-disabled-background: oklch(0.9700 0.0022 330.00); /* tokens/semantic.json › control › disabled › background → tokens/semantic.json › disabled › surface → generated color › neutral › 50 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-control-disabled-foreground: oklch(0.7200 0.0204 330.00); /* tokens/semantic.json › control › disabled › foreground → tokens/semantic.json › disabled › text → generated color › neutral › 400 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-control-disabled-border: oklch(0.9200 0.0200 340.00); /* tokens/semantic.json › control › disabled › border → tokens/themes/theme-5.json › border › default */
+  --product-control-radius: 0.875rem; /* tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-control-gap: 0.5rem; /* tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-control-sm-font-size: 0.75rem; /* tokens/semantic.json › control › sm › font-size → generated font-size › xs from tokens/themes/theme-5.json › font-size › base */
+  --product-control-sm-height: 2rem; /* tokens/semantic.json › control › sm › height → generated size › control › sm from tokens/themes/theme-5.json › space › unit */
+  --product-control-sm-padding-inline: 0.75rem; /* tokens/semantic.json › control › sm › padding-inline → generated space › md from tokens/themes/theme-5.json › space › unit */
+  --product-control-sm-indicator-size: 1rem; /* tokens/semantic.json › control › sm › indicator-size → generated size › indicator › sm from tokens/themes/theme-5.json › space › unit */
+  --product-control-md-font-size: 0.875rem; /* tokens/semantic.json › control › md › font-size → generated font-size › sm from tokens/themes/theme-5.json › font-size › base */
+  --product-control-md-height: 2.5rem; /* tokens/semantic.json › control › md › height → generated size › control › md from tokens/themes/theme-5.json › space › unit */
+  --product-control-md-padding-inline: 1rem; /* tokens/semantic.json › control › md › padding-inline → generated space › lg from tokens/themes/theme-5.json › space › unit */
+  --product-control-md-indicator-size: 1.125rem; /* tokens/semantic.json › control › md › indicator-size → generated size › indicator › md from tokens/themes/theme-5.json › space › unit */
+  --product-control-lg-font-size: 1rem; /* tokens/semantic.json › control › lg › font-size → generated font-size › md from tokens/themes/theme-5.json › font-size › base */
+  --product-control-lg-height: 3rem; /* tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-5.json › space › unit */
+  --product-control-lg-padding-inline: 1.5rem; /* tokens/semantic.json › control › lg › padding-inline → generated space › xl from tokens/themes/theme-5.json › space › unit */
+  --product-control-lg-indicator-size: 1.375rem; /* tokens/semantic.json › control › lg › indicator-size → generated size › indicator › lg from tokens/themes/theme-5.json › space › unit */
+  --product-container-padding: 1.5rem; /* tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-5.json › space › unit */
+  --product-container-margin: 1rem; /* tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-5.json › space › unit */
+  --product-container-max-width-sm: 18.75rem; /* tokens/semantic.json › container › max-width › sm */
+  --product-container-max-width-md: 31.25rem; /* tokens/semantic.json › container › max-width › md */
+  --product-container-max-width-lg: 50rem; /* tokens/semantic.json › container › max-width › lg */
+  --product-media-aspect-ratio: 1.78; /* tokens/semantic.json › media › aspect-ratio */
+  --product-overlay-backdrop: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › overlay › backdrop */
+  --product-overlay-blur: 0rem; /* tokens/themes/theme-5.json › overlay › blur */
+  --product-overlay-opacity: 0.12; /* tokens/themes/theme-5.json › overlay › opacity */
+  --product-menu-min-width: 10rem; /* tokens/semantic.json › menu › min-width */
+  --product-z-index-raised: 1; /* tokens/semantic.json › z-index › raised */
+  --product-z-index-dropdown: 1000; /* tokens/semantic.json › z-index › dropdown */
+  --product-z-index-toast: 1050; /* tokens/semantic.json › z-index › toast */
+  --product-z-index-tooltip: 1080; /* tokens/semantic.json › z-index › tooltip */
+  --product-icon-size-sm: 1rem; /* tokens/semantic.json › icon-size › sm → generated font-size › md from tokens/themes/theme-5.json › font-size › base */
+  --product-icon-size-md: 1.25rem; /* tokens/semantic.json › icon-size › md → generated font-size › lg from tokens/themes/theme-5.json › font-size › base */
+  --product-icon-size-lg: 1.5rem; /* tokens/semantic.json › icon-size › lg → generated font-size › xl from tokens/themes/theme-5.json › font-size › base */
+  --product-layout-gap-sm: 0.5rem; /* tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-layout-gap-md: 0.75rem; /* tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-5.json › space › unit */
+  --product-layout-gap-lg: 1.5rem; /* tokens/semantic.json › layout › gap › lg → generated space › xl from tokens/themes/theme-5.json › space › unit */
+  --product-elevation-md: 0px 4px 10px 0px oklch(0.2600 0.0175 330.00 / 0.14), 0px 2px 4px 0px oklch(0.2600 0.0175 330.00 / 0.08); /* tokens/semantic.json › elevation › md (uses generated color › shadow › 14 from generated color › neutral › 950 from tokens/themes/theme-5.json › color › neutral › seed; generated color › shadow › 8 from generated color › neutral › 950 from tokens/themes/theme-5.json › color › neutral › seed) */
+  --product-elevation-lg: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12), 0px 18px 44px -14px oklch(53% 0.22 350 / 0.12); /* tokens/themes/theme-5.json › elevation › lg */
+  --product-typography-font-family-base: 'Figtree Variable', Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* tokens/semantic.json › typography › font-family › base → tokens/themes/theme-5.json › font-family › sans */
+  --product-typography-font-weight-regular: 400; /* tokens/semantic.json › typography › font-weight › regular */
+  --product-typography-font-weight-strong: 600; /* tokens/semantic.json › typography › font-weight › strong */
+  --product-typography-title-font-family: 'Outfit Variable', Outfit, 'Figtree Variable', Figtree, sans-serif; /* tokens/themes/theme-5.json › typography › title › font-family */
+  --product-typography-title-font-size: 1.28rem; /* tokens/themes/theme-5.json › typography › title › font-size */
+  --product-typography-title-letter-spacing: -0.5px; /* tokens/themes/theme-5.json › typography › title › letter-spacing */
+  --product-typography-title-text-transform: none; /* tokens/semantic.json › typography › title › text-transform */
+  --product-page-wash-start: oklch(0.5300 0.2200 350.00 / 0.14); /* tokens/themes/theme-5.json › page › wash-start */
+  --product-page-wash-end: oklch(0.8000 0.1100 210.00 / 0.22); /* tokens/themes/theme-5.json › page › wash-end */
+  --product-page-wash-bottom: oklch(0.5700 0.2100 305.00 / 0.12); /* tokens/themes/theme-5.json › page › wash-bottom */
+  --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
+  --product-avatar-foreground: oklch(1.0000 0.0000 330.00); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-avatar-border: oklch(0.9200 0.0200 340.00); /* tokens/components/avatar.json › avatar › border → tokens/themes/theme-5.json › border › default */
+  --product-avatar-primary-background: oklch(0.5300 0.2200 350.00); /* tokens/components/avatar.json › avatar › primary › background → tokens/semantic.json › action › primary › background → tokens/themes/theme-5.json › color › brand › primary */
+  --product-avatar-primary-background-end: oklch(0.5700 0.2100 305.00); /* tokens/components/avatar.json › avatar › primary › background-end → tokens/semantic.json › action › primary › background-end → tokens/themes/theme-5.json › color › brand › primary-end */
+  --product-avatar-primary-background-hover: oklch(0.4900 0.2000 350.00); /* tokens/components/avatar.json › avatar › primary › background-hover → tokens/semantic.json › action › primary › hover → tokens/themes/theme-5.json › color › brand › primary-hover */
+  --product-avatar-primary-background-hover-end: oklch(0.5200 0.2000 305.00); /* tokens/components/avatar.json › avatar › primary › background-hover-end → tokens/semantic.json › action › primary › hover-end → tokens/themes/theme-5.json › color › brand › primary-hover-end */
+  --product-avatar-placeholder-background: oklch(0.5000 0.0337 330.00); /* tokens/components/avatar.json › avatar › placeholder › background → tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-avatar-overflow-background: oklch(0.5000 0.0337 330.00); /* tokens/components/avatar.json › avatar › overflow › background → tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-avatar-accent-background: oklch(0.4200 0.1743 350.00); /* tokens/components/avatar.json › avatar › accent › background → tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-avatar-accent-background-end: oklch(0.4200 0.1743 350.00); /* tokens/components/avatar.json › avatar › accent › background-end → tokens/components/avatar.json › avatar › accent › background → tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-badge-border-width: 1px; /* tokens/components/badge.json › badge › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-badge-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/badge.json › badge › foreground → tokens/themes/theme-5.json › text › default */
+  --product-badge-radius: 9999px; /* tokens/components/badge.json › badge › radius → tokens/semantic.json › radius › full */
+  --product-badge-font-size: 0.75rem; /* tokens/components/badge.json › badge › font-size → tokens/semantic.json › control › sm › font-size → generated font-size › xs from tokens/themes/theme-5.json › font-size › base */
+  --product-badge-padding-inline: 0.5rem; /* tokens/components/badge.json › badge › padding-inline → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-badge-min-height: 1.5rem; /* tokens/components/badge.json › badge › min-height → tokens/semantic.json › control › min-target-size */
+  --product-badge-letter-spacing: 0px; /* tokens/components/badge.json › badge › letter-spacing */
+  --product-badge-text-transform: none; /* tokens/components/badge.json › badge › text-transform */
+  --product-badge-neutral-background: oklch(0.9700 0.0022 330.00); /* tokens/components/badge.json › badge › neutral › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-badge-accent-background: oklch(0.9700 0.0140 350.00); /* tokens/components/badge.json › badge › accent › background → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-badge-accent-foreground: oklch(0.4200 0.1743 350.00); /* tokens/components/badge.json › badge › accent › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-badge-accent-border: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/badge.json › badge › accent › border */
+  --product-badge-outline-border: oklch(0.8000 0.0146 330.00); /* tokens/components/badge.json › badge › outline › border → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-primary-background: oklch(0.7000 0.1800 18.00); /* tokens/themes/theme-5.json › button › primary › background */
+  --product-button-primary-background-middle: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › button › primary › background-middle */
+  --product-button-primary-background-end: oklch(0.5700 0.2100 305.00); /* tokens/themes/theme-5.json › button › primary › background-end */
+  --product-button-primary-hover: oklch(0.7000 0.1800 18.00); /* tokens/themes/theme-5.json › button › primary › hover */
+  --product-button-primary-hover-middle: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › button › primary › hover-middle */
+  --product-button-primary-hover-end: oklch(0.5700 0.2100 305.00); /* tokens/themes/theme-5.json › button › primary › hover-end */
+  --product-button-primary-foreground: oklch(1.0000 0.0000 330.00); /* tokens/components/button.json › button › primary › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-danger-background: oklch(0.5500 0.2100 15.00); /* tokens/components/button.json › button › danger › background → tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-button-danger-hover: oklch(0.4900 0.1900 15.00); /* tokens/components/button.json › button › danger › hover → tokens/semantic.json › action › danger › hover → tokens/themes/theme-5.json › color › status › danger-hover */
+  --product-button-danger-foreground: oklch(1.0000 0.0000 330.00); /* tokens/components/button.json › button › danger › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-secondary-background: oklch(0.9930 0.0060 20.00); /* tokens/themes/theme-5.json › button › secondary › background → tokens/themes/theme-5.json › surface › default */
+  --product-button-secondary-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/button.json › button › secondary › foreground → tokens/themes/theme-5.json › text › default */
+  --product-button-secondary-border: oklch(0.9200 0.0200 340.00); /* tokens/themes/theme-5.json › button › secondary › border → tokens/themes/theme-5.json › border › default */
+  --product-button-secondary-hover: oklch(0.9700 0.0140 350.00); /* tokens/themes/theme-5.json › button › secondary › hover → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-button-outline-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/button.json › button › outline › foreground → tokens/themes/theme-5.json › text › default */
+  --product-button-outline-border: oklch(0.8000 0.0146 330.00); /* tokens/components/button.json › button › outline › border → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-outline-hover: oklch(0.9700 0.0140 350.00); /* tokens/components/button.json › button › outline › hover → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-button-ghost-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/button.json › button › ghost › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-ghost-hover: oklch(0.9700 0.0022 330.00); /* tokens/components/button.json › button › ghost › hover → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-button-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/button.json › button › foreground → tokens/themes/theme-5.json › text › default */
+  --product-button-shadow: 0px 1px 2px 0px oklch(53% 0.22 350 / 0.12), 0px 8px 20px -6px oklch(53% 0.22 350 / 0.12); /* tokens/themes/theme-5.json › button › shadow */
+  --product-button-accent-ink: oklch(0.4200 0.1743 350.00); /* tokens/components/button.json › button › accent-ink → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-button-radius: 9999px; /* tokens/themes/theme-5.json › button › radius → tokens/semantic.json › radius › full */
+  --product-button-border-width: 1px; /* tokens/components/button.json › button › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-button-font-weight: 600; /* tokens/components/button.json › button › font-weight → tokens/semantic.json › typography › font-weight › strong */
+  --product-button-icon-size: 3rem; /* tokens/components/button.json › button › icon › size → tokens/components/button.json › button › md › height → tokens/themes/theme-5.json › control › input-button › md › height */
+  --product-button-sm-height: 2rem; /* tokens/components/button.json › button › sm › height → tokens/themes/theme-5.json › control › input-button › sm › height */
+  --product-button-sm-font-size: 0.875rem; /* tokens/themes/theme-5.json › button › sm › font-size */
+  --product-button-sm-radius: 9999px; /* tokens/components/button.json › button › sm › radius → tokens/themes/theme-5.json › button › radius → tokens/semantic.json › radius › full */
+  --product-button-md-height: 3rem; /* tokens/components/button.json › button › md › height → tokens/themes/theme-5.json › control › input-button › md › height */
+  --product-button-md-font-size: 1rem; /* tokens/themes/theme-5.json › button › md › font-size */
+  --product-button-md-radius: 9999px; /* tokens/components/button.json › button › md › radius → tokens/themes/theme-5.json › button › radius → tokens/semantic.json › radius › full */
+  --product-button-lg-height: 3rem; /* tokens/components/button.json › button › lg › height → tokens/semantic.json › control › input-button › lg › height → tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-5.json › space › unit */
+  --product-button-lg-font-size: 1rem; /* tokens/components/button.json › button › lg › font-size → tokens/semantic.json › control › lg › font-size → generated font-size › md from tokens/themes/theme-5.json › font-size › base */
+  --product-button-lg-radius: 9999px; /* tokens/components/button.json › button › lg › radius → tokens/themes/theme-5.json › button › radius → tokens/semantic.json › radius › full */
+  --product-button-hover-lift: 1px; /* tokens/themes/theme-5.json › button › hover-lift */
+  --product-button-press-scale: 0.97; /* tokens/themes/theme-5.json › button › press-scale */
+  --product-callout-border-width: 1px; /* tokens/components/callout.json › callout › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-callout-background: oklch(0.9930 0.0060 20.00); /* tokens/components/callout.json › callout › background → tokens/themes/theme-5.json › surface › default */
+  --product-callout-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/callout.json › callout › foreground → tokens/themes/theme-5.json › text › default */
+  --product-callout-border: oklch(0.9200 0.0200 340.00); /* tokens/components/callout.json › callout › border → tokens/themes/theme-5.json › border › default */
+  --product-callout-accent-width: 0.25rem; /* tokens/themes/theme-5.json › callout › accent-width */
+  --product-callout-radius: 0.875rem; /* tokens/components/callout.json › callout › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-callout-padding: 1.5rem; /* tokens/components/callout.json › callout › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-5.json › space › unit */
+  --product-callout-icon-fill-strength: 0; /* tokens/components/callout.json › callout › icon › fill-strength */
+  --product-callout-title-font-weight: 600; /* tokens/components/callout.json › callout › title › font-weight → tokens/semantic.json › typography › font-weight › strong */
+  --product-callout-info-accent: oklch(0.8000 0.1100 210.00); /* tokens/components/callout.json › callout › info › accent → tokens/semantic.json › info → tokens/themes/theme-5.json › color › status › info */
+  --product-callout-success-accent: oklch(0.6000 0.1600 152.00); /* tokens/components/callout.json › callout › success › accent → tokens/semantic.json › success → tokens/themes/theme-5.json › color › status › success */
+  --product-callout-warning-accent: oklch(0.6700 0.1900 52.00); /* tokens/components/callout.json › callout › warning › accent → tokens/semantic.json › warning → tokens/themes/theme-5.json › color › status › warning */
+  --product-callout-error-accent: oklch(0.5500 0.2100 15.00); /* tokens/components/callout.json › callout › error › accent → tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-callout-gap: 0.5rem; /* tokens/components/callout.json › callout › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-callout-color-mode: light; /* tokens/components/callout.json › callout › color-mode */
+  --product-card-background: oklch(0.9930 0.0060 20.00); /* tokens/components/card.json › card › background → tokens/themes/theme-5.json › surface › default */
+  --product-card-shadow: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12), 0px 18px 44px -14px oklch(53% 0.22 350 / 0.12); /* tokens/themes/theme-5.json › card › shadow */
+  --product-card-radius: 1.75rem; /* tokens/components/card.json › card › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-5.json › border-radius › lg */
+  --product-card-padding: 1.5rem; /* tokens/themes/theme-5.json › card › padding */
+  --product-card-eyebrow-font-size: 0.875rem; /* tokens/components/card.json › card › eyebrow › font-size → tokens/semantic.json › control › md › font-size → generated font-size › sm from tokens/themes/theme-5.json › font-size › base */
+  --product-card-eyebrow-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/card.json › card › eyebrow › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-card-eyebrow-font-weight: 400; /* tokens/components/card.json › card › eyebrow › font-weight → tokens/semantic.json › typography › font-weight › regular */
+  --product-card-eyebrow-letter-spacing: 0px; /* tokens/components/card.json › card › eyebrow › letter-spacing */
+  --product-card-eyebrow-text-transform: none; /* tokens/components/card.json › card › eyebrow › text-transform */
+  --product-card-title-font-size: 1rem; /* tokens/themes/theme-5.json › card › title › font-size */
+  --product-card-title-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/card.json › card › title › foreground → tokens/themes/theme-5.json › text › default */
+  --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image › aspect-ratio → tokens/semantic.json › media › aspect-ratio */
+  --product-card-image-background-1: oklch(0.5300 0.2200 350.00); /* tokens/components/card.json › card › image › background-1 → tokens/semantic.json › action › primary › background → tokens/themes/theme-5.json › color › brand › primary */
+  --product-card-image-background-2: oklch(0.4200 0.1743 350.00); /* tokens/components/card.json › card › image › background-2 → tokens/semantic.json › surface › accent-strong → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-card-image-background-3: oklch(0.9700 0.0140 350.00); /* tokens/components/card.json › card › image › background-3 → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-card-border-width: 1px; /* tokens/themes/theme-5.json › card › border-width */
+  --product-card-border: oklch(0.9200 0.0200 340.00); /* tokens/components/card.json › card › border → tokens/themes/theme-5.json › border › default */
+  --product-chip-radius: 9999px; /* tokens/components/chip.json › chip › radius → tokens/semantic.json › radius › full */
+  --product-chip-background: oklch(0.9521 0.0145 329.20); /* tokens/components/chip.json › chip › background → tokens/themes/theme-5.json › control › background */
+  --product-chip-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/chip.json › chip › foreground → tokens/semantic.json › control › foreground → tokens/themes/theme-5.json › text › default */
+  --product-chip-border: oklch(0.9200 0.0200 340.00); /* tokens/components/chip.json › chip › border → tokens/themes/theme-5.json › control › border */
+  --product-chip-border-hover: oklch(0.8000 0.0200 340.00); /* tokens/components/chip.json › chip › border-hover → tokens/themes/theme-5.json › control › border-hover */
+  --product-chip-selected-background: oklch(0.9700 0.0140 350.00); /* tokens/components/chip.json › chip › selected › background → tokens/semantic.json › surface › accent-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-chip-selected-foreground: oklch(0.4200 0.1743 350.00); /* tokens/components/chip.json › chip › selected › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-chip-selected-border: oklch(0.5300 0.2200 350.00); /* tokens/components/chip.json › chip › selected › border → tokens/semantic.json › action › primary › background → tokens/themes/theme-5.json › color › brand › primary */
+  --product-chip-selected-mark-size: 0.625rem; /* tokens/components/chip.json › chip › selected › mark-size */
+  --product-dialog-viewport-margin: 1rem; /* tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-5.json › space › unit */
+  --product-dialog-padding: 1.5rem; /* tokens/themes/theme-5.json › dialog › padding */
+  --product-dialog-padding-inline: 1.5rem; /* tokens/components/dialog.json › dialog › padding-inline → tokens/themes/theme-5.json › dialog › padding */
+  --product-dialog-gap: 0.5rem; /* tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-dialog-radius: 1.75rem; /* tokens/components/dialog.json › dialog › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-5.json › border-radius › lg */
+  --product-dialog-border-width: 1px; /* tokens/components/dialog.json › dialog › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-dialog-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/dialog.json › dialog › foreground → tokens/themes/theme-5.json › text › default */
+  --product-dialog-shadow: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12), 0px 18px 44px -14px oklch(53% 0.22 350 / 0.12); /* tokens/components/dialog.json › dialog › shadow → tokens/themes/theme-5.json › elevation › lg */
+  --product-dialog-max-width-sm: 18.75rem; /* tokens/components/dialog.json › dialog › max-width › sm → tokens/semantic.json › container › max-width › sm */
+  --product-dialog-max-width-md: 31.25rem; /* tokens/components/dialog.json › dialog › max-width › md → tokens/semantic.json › container › max-width › md */
+  --product-dialog-max-width-lg: 50rem; /* tokens/components/dialog.json › dialog › max-width › lg → tokens/semantic.json › container › max-width › lg */
+  --product-dialog-backdrop-background: oklch(0.5300 0.2200 350.00); /* tokens/components/dialog.json › dialog › backdrop › background → tokens/themes/theme-5.json › overlay › backdrop */
+  --product-dialog-backdrop-blur: 0rem; /* tokens/components/dialog.json › dialog › backdrop › blur → tokens/themes/theme-5.json › overlay › blur */
+  --product-dialog-backdrop-opacity: 0.12; /* tokens/components/dialog.json › dialog › backdrop › opacity → tokens/themes/theme-5.json › overlay › opacity */
+  --product-dialog-border: oklch(0.9200 0.0200 340.00); /* tokens/components/dialog.json › dialog › border → tokens/themes/theme-5.json › border › default */
+  --product-dialog-background: oklch(0.9930 0.0060 20.00); /* tokens/components/dialog.json › dialog › background → tokens/themes/theme-5.json › surface › default */
+  --product-dialog-title-font-size: 1.28rem; /* tokens/components/dialog.json › dialog › title › font-size → tokens/themes/theme-5.json › typography › title › font-size */
+  --product-dialog-title-font-weight: 700; /* tokens/components/dialog.json › dialog › title › font-weight */
+  --product-dialog-title-align: start; /* tokens/components/dialog.json › dialog › title › align */
+  --product-dialog-header-padding-block-end: 0px; /* tokens/components/dialog.json › dialog › header › padding-block-end */
+  --product-dialog-header-padding: 1.5rem; /* tokens/components/dialog.json › dialog › header › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-dialog-header-divider-width: 0px; /* tokens/components/dialog.json › dialog › header › divider-width */
+  --product-dialog-header-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › header › background */
+  --product-dialog-header-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › header › background-end */
+  --product-dialog-header-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/dialog.json › dialog › header › foreground → tokens/components/dialog.json › dialog › foreground → tokens/themes/theme-5.json › text › default */
+  --product-dialog-body-padding: 1.5rem; /* tokens/components/dialog.json › dialog › body › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-dialog-footer-padding-block-start: 0px; /* tokens/components/dialog.json › dialog › footer › padding-block-start */
+  --product-dialog-footer-padding: 1.5rem; /* tokens/components/dialog.json › dialog › footer › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-dialog-footer-divider-width: 0px; /* tokens/components/dialog.json › dialog › footer › divider-width */
+  --product-dialog-footer-align: end; /* tokens/components/dialog.json › dialog › footer › align */
+  --product-dialog-footer-button-grow: 0; /* tokens/components/dialog.json › dialog › footer › button-grow */
+  --product-dialog-footer-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › footer › background */
+  --product-dialog-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › footer › background-end */
+  --product-dialog-divider: oklch(0.9200 0.0200 340.00); /* tokens/components/dialog.json › dialog › divider → tokens/themes/theme-5.json › border › default */
+  --product-dialog-close-inset-block-start: initial; /* tokens/components/dialog.json › dialog › close › inset-block-start */
+  --product-dialog-close-inset-inline-end: initial; /* tokens/components/dialog.json › dialog › close › inset-inline-end */
+  --product-dialog-close-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › close › background */
+  --product-dialog-close-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-dialog-close-outside: 0; /* tokens/components/dialog.json › dialog › close › outside */
+  --product-dialog-close-outside-foreground: oklch(1.0000 0.0000 0.00); /* tokens/components/dialog.json › dialog › close › outside-foreground */
+  --product-drawer-padding-inline: 1.5rem; /* tokens/components/drawer.json › drawer › padding-inline → tokens/components/dialog.json › dialog › padding-inline → tokens/themes/theme-5.json › dialog › padding */
+  --product-drawer-viewport-margin: 1rem; /* tokens/components/drawer.json › drawer › viewport-margin → tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-5.json › space › unit */
+  --product-drawer-gap: 0.5rem; /* tokens/components/drawer.json › drawer › gap → tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-drawer-radius: 1.75rem; /* tokens/components/drawer.json › drawer › radius → tokens/components/dialog.json › dialog › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-5.json › border-radius › lg */
+  --product-drawer-side-radius: 0px; /* tokens/components/drawer.json › drawer › side › radius */
+  --product-drawer-border-width: 1px; /* tokens/components/drawer.json › drawer › border-width → tokens/components/dialog.json › dialog › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-drawer-border: oklch(0.9200 0.0200 340.00); /* tokens/components/drawer.json › drawer › border → tokens/components/dialog.json › dialog › border → tokens/themes/theme-5.json › border › default */
+  --product-drawer-background: oklch(0.9930 0.0060 20.00); /* tokens/components/drawer.json › drawer › background → tokens/components/dialog.json › dialog › background → tokens/themes/theme-5.json › surface › default */
+  --product-drawer-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/drawer.json › drawer › foreground → tokens/components/dialog.json › dialog › foreground → tokens/themes/theme-5.json › text › default */
+  --product-drawer-shadow: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12), 0px 18px 44px -14px oklch(53% 0.22 350 / 0.12); /* tokens/components/drawer.json › drawer › shadow → tokens/components/dialog.json › dialog › shadow → tokens/themes/theme-5.json › elevation › lg */
+  --product-drawer-backdrop-background: oklch(0.5300 0.2200 350.00); /* tokens/components/drawer.json › drawer › backdrop › background → tokens/components/dialog.json › dialog › backdrop › background → tokens/themes/theme-5.json › overlay › backdrop */
+  --product-drawer-backdrop-blur: 0rem; /* tokens/components/drawer.json › drawer › backdrop › blur → tokens/components/dialog.json › dialog › backdrop › blur → tokens/themes/theme-5.json › overlay › blur */
+  --product-drawer-backdrop-opacity: 0.12; /* tokens/components/drawer.json › drawer › backdrop › opacity → tokens/components/dialog.json › dialog › backdrop › opacity → tokens/themes/theme-5.json › overlay › opacity */
+  --product-drawer-title-font-size: 1.28rem; /* tokens/components/drawer.json › drawer › title › font-size → tokens/components/dialog.json › dialog › title › font-size → tokens/themes/theme-5.json › typography › title › font-size */
+  --product-drawer-title-font-weight: 700; /* tokens/components/drawer.json › drawer › title › font-weight → tokens/components/dialog.json › dialog › title › font-weight */
+  --product-drawer-title-align: start; /* tokens/components/drawer.json › drawer › title › align → tokens/components/dialog.json › dialog › title › align */
+  --product-drawer-header-padding-block-end: 0px; /* tokens/components/drawer.json › drawer › header › padding-block-end → tokens/components/dialog.json › dialog › header › padding-block-end */
+  --product-drawer-header-padding: 1.5rem; /* tokens/components/drawer.json › drawer › header › padding → tokens/components/dialog.json › dialog › header › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-drawer-header-divider-width: 0px; /* tokens/components/drawer.json › drawer › header › divider-width → tokens/components/dialog.json › dialog › header › divider-width */
+  --product-drawer-header-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › header › background → tokens/components/dialog.json › dialog › header › background */
+  --product-drawer-header-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › header › background-end → tokens/components/dialog.json › dialog › header › background-end */
+  --product-drawer-header-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/drawer.json › drawer › header › foreground → tokens/components/dialog.json › dialog › header › foreground → tokens/components/dialog.json › dialog › foreground → tokens/themes/theme-5.json › text › default */
+  --product-drawer-body-padding: 1.5rem; /* tokens/components/drawer.json › drawer › body › padding → tokens/components/dialog.json › dialog › body › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-drawer-footer-padding-block-start: 0px; /* tokens/components/drawer.json › drawer › footer › padding-block-start → tokens/components/dialog.json › dialog › footer › padding-block-start */
+  --product-drawer-footer-padding: 1.5rem; /* tokens/components/drawer.json › drawer › footer › padding → tokens/components/dialog.json › dialog › footer › padding → tokens/themes/theme-5.json › dialog › padding */
+  --product-drawer-footer-divider-width: 0px; /* tokens/components/drawer.json › drawer › footer › divider-width → tokens/components/dialog.json › dialog › footer › divider-width */
+  --product-drawer-footer-align: end; /* tokens/components/drawer.json › drawer › footer › align → tokens/components/dialog.json › dialog › footer › align */
+  --product-drawer-footer-button-grow: 0; /* tokens/components/drawer.json › drawer › footer › button-grow → tokens/components/dialog.json › dialog › footer › button-grow */
+  --product-drawer-footer-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › footer › background → tokens/components/dialog.json › dialog › footer › background */
+  --product-drawer-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › footer › background-end → tokens/components/dialog.json › dialog › footer › background-end */
+  --product-drawer-divider: oklch(0.9200 0.0200 340.00); /* tokens/components/drawer.json › drawer › divider → tokens/components/dialog.json › dialog › divider → tokens/themes/theme-5.json › border › default */
+  --product-drawer-close-inset-block-start: initial; /* tokens/components/drawer.json › drawer › close › inset-block-start → tokens/components/dialog.json › dialog › close › inset-block-start */
+  --product-drawer-close-inset-inline-end: initial; /* tokens/components/drawer.json › drawer › close › inset-inline-end → tokens/components/dialog.json › dialog › close › inset-inline-end */
+  --product-drawer-close-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › close › background → tokens/components/dialog.json › dialog › close › background */
+  --product-drawer-close-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/drawer.json › drawer › close › foreground → tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-drawer-width-sm: 18.75rem; /* tokens/components/drawer.json › drawer › width › sm → tokens/semantic.json › container › max-width › sm */
+  --product-drawer-width-md: 31.25rem; /* tokens/components/drawer.json › drawer › width › md → tokens/semantic.json › container › max-width › md */
+  --product-drawer-width-lg: 50rem; /* tokens/components/drawer.json › drawer › width › lg → tokens/semantic.json › container › max-width › lg */
+  --product-dropdown-radius: 1.75rem; /* tokens/components/dropdown.json › dropdown › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-5.json › border-radius › lg */
+  --product-form-choice-radius: 9999px; /* tokens/components/form.json › form › choice › radius → tokens/semantic.json › radius › full */
+  --product-form-choice-border-width: 1px; /* tokens/components/form.json › form › choice › border-width → tokens/components/form.json › form › field › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-form-choice-border-hover: oklch(0.8000 0.0200 340.00); /* tokens/components/form.json › form › choice › border-hover → tokens/themes/theme-5.json › control › border-hover */
+  --product-form-gap: 0.5rem; /* tokens/components/form.json › form › gap → tokens/semantic.json › control › gap → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-form-label-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/form.json › form › label › foreground → tokens/themes/theme-5.json › text › default */
+  --product-form-label-font-weight: 400; /* tokens/components/form.json › form › label › font-weight → tokens/semantic.json › typography › font-weight › regular */
+  --product-form-hint-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/form.json › form › hint › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-form-error-foreground: oklch(0.5500 0.2100 15.00); /* tokens/components/form.json › form › error › foreground → tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-form-title-font-size: 1.28rem; /* tokens/components/form.json › form › title › font-size → tokens/themes/theme-5.json › typography › title › font-size */
+  --product-form-title-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/form.json › form › title › foreground → tokens/themes/theme-5.json › text › default */
+  --product-form-description-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/form.json › form › description › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-form-field-end-element-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/form.json › form › field › end-element › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
+  --product-form-field-gap: 1.5rem; /* tokens/components/form.json › form › field › gap → tokens/semantic.json › layout › gap › lg → generated space › xl from tokens/themes/theme-5.json › space › unit */
+  --product-form-field-border-width: 1px; /* tokens/components/form.json › form › field › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-5.json › border-width › control */
+  --product-form-field-radius: 0.875rem; /* tokens/components/form.json › form › field › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-form-field-sm-height: 2rem; /* tokens/components/form.json › form › field › sm › height → tokens/themes/theme-5.json › control › input-button › sm › height */
+  --product-form-field-sm-radius: 0.875rem; /* tokens/components/form.json › form › field › sm › radius → tokens/components/form.json › form › field › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-form-field-md-height: 3rem; /* tokens/components/form.json › form › field › md › height → tokens/themes/theme-5.json › control › input-button › md › height */
+  --product-form-field-md-radius: 0.875rem; /* tokens/components/form.json › form › field › md › radius → tokens/components/form.json › form › field › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-form-field-lg-height: 3rem; /* tokens/components/form.json › form › field › lg › height → tokens/semantic.json › control › input-button › lg › height → tokens/semantic.json › control › lg › height → generated size › control › lg from tokens/themes/theme-5.json › space › unit */
+  --product-form-field-lg-radius: 0.875rem; /* tokens/components/form.json › form › field › lg › radius → tokens/components/form.json › form › field › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-form-header-gap: 0.5rem; /* tokens/components/form.json › form › header › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-form-actions-gap: 0.75rem; /* tokens/components/form.json › form › actions › gap → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-5.json › space › unit */
+  --product-link-foreground: oklch(0.4200 0.1743 350.00); /* tokens/components/link.json › link › foreground → tokens/semantic.json › action › accent-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
+  --product-link-hover: oklch(0.3000 0.0500 330.00); /* tokens/components/link.json › link › hover → tokens/themes/theme-5.json › text › default */
+  --product-link-underline: 1; /* tokens/components/link.json › link › underline */
+  --product-link-hover-underline: 1; /* tokens/components/link.json › link › hover-underline → tokens/components/link.json › link › underline */
+  --product-segmented-control-background: oklch(0.5300 0.2200 350.00 / 0.1); /* tokens/themes/theme-5.json › segmented-control › background */
+  --product-segmented-control-foreground: oklch(0.3000 0.0500 330.00); /* tokens/themes/theme-5.json › segmented-control › foreground → tokens/themes/theme-5.json › text › default */
+  --product-segmented-control-font-weight: 400; /* tokens/themes/theme-5.json › segmented-control › font-weight → tokens/semantic.json › typography › font-weight › regular */
+  --product-segmented-control-padding: 0.25rem; /* tokens/components/segmented-control.json › segmented-control › padding */
+  --product-segmented-control-radius: 0.875rem; /* tokens/components/segmented-control.json › segmented-control › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-segmented-control-hover-foreground: oklch(0.5300 0.2200 350.00); /* tokens/components/segmented-control.json › segmented-control › hover › foreground → tokens/themes/theme-5.json › segmented-control › selected › foreground → tokens/themes/theme-5.json › color › brand › primary */
+  --product-segmented-control-selected-background: oklch(0.9930 0.0060 20.00); /* tokens/components/segmented-control.json › segmented-control › selected › background → tokens/themes/theme-5.json › surface › default */
+  --product-segmented-control-selected-foreground: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › segmented-control › selected › foreground → tokens/themes/theme-5.json › color › brand › primary */
+  --product-segmented-control-selected-border: oklch(0.0000 0.0000 0.00 / 0); /* tokens/themes/theme-5.json › segmented-control › selected › border */
+  --product-segmented-control-selected-shadow: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12); /* tokens/themes/theme-5.json › segmented-control › selected › shadow */
+  --product-segmented-control-sm-radius: 0.875rem; /* tokens/components/segmented-control.json › segmented-control › sm › radius → tokens/components/segmented-control.json › segmented-control › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-segmented-control-md-radius: 0.875rem; /* tokens/components/segmented-control.json › segmented-control › md › radius → tokens/components/segmented-control.json › segmented-control › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-segmented-control-lg-radius: 0.875rem; /* tokens/components/segmented-control.json › segmented-control › lg › radius → tokens/components/segmented-control.json › segmented-control › radius → tokens/semantic.json › control › input-button › radius → tokens/semantic.json › control › radius → tokens/semantic.json › radius › md → tokens/themes/theme-5.json › border-radius › md */
+  --product-status-indicator-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/status-indicator.json › status-indicator › foreground → tokens/themes/theme-5.json › text › default */
+  --product-status-indicator-info-dot: oklch(0.8000 0.1100 210.00); /* tokens/components/status-indicator.json › status-indicator › info › dot → tokens/semantic.json › info → tokens/themes/theme-5.json › color › status › info */
+  --product-status-indicator-success-dot: oklch(0.6000 0.1600 152.00); /* tokens/components/status-indicator.json › status-indicator › success › dot → tokens/semantic.json › success → tokens/themes/theme-5.json › color › status › success */
+  --product-status-indicator-warning-dot: oklch(0.6700 0.1900 52.00); /* tokens/components/status-indicator.json › status-indicator › warning › dot → tokens/semantic.json › warning → tokens/themes/theme-5.json › color › status › warning */
+  --product-status-indicator-error-dot: oklch(0.5500 0.2100 15.00); /* tokens/components/status-indicator.json › status-indicator › error › dot → tokens/semantic.json › danger → tokens/themes/theme-5.json › color › status › danger */
+  --product-toast-font-weight: 400; /* tokens/components/toast.json › toast › font-weight → tokens/semantic.json › typography › font-weight › regular */
+  --product-toast-max-width: 18.75rem; /* tokens/components/toast.json › toast › max-width → tokens/semantic.json › container › max-width › sm */
+  --product-toast-inset: 1rem; /* tokens/components/toast.json › toast › inset → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-5.json › space › unit */
+  --product-toast-gap: 0.5rem; /* tokens/components/toast.json › toast › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-toast-stack-peek: 0.5rem; /* tokens/components/toast.json › toast › stack-peek → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-toast-close-inset: 0.5rem; /* tokens/components/toast.json › toast › close-inset → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
+  --product-toast-shadow: 0px 1px 3px 0px oklch(53% 0.22 350 / 0.12), 0px 18px 44px -14px oklch(53% 0.22 350 / 0.12); /* tokens/components/toast.json › toast › shadow → tokens/themes/theme-5.json › elevation › lg */
+  --product-toast-z-index: 1050; /* tokens/components/toast.json › toast › z-index → tokens/semantic.json › z-index › toast */
+  --product-toast-color-mode: light; /* tokens/components/toast.json › toast › color-mode */
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'],
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='dark'],
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-5'] {
+  --product-action-danger-hover: oklch(0.7630 0.1425 15.00);
+  --product-action-accent-ink: oklch(0.8330 0.1101 350.00);
+  --product-surface-default: oklch(0.2600 0.0175 330.00);
+  --product-surface-hover: oklch(0.2830 0.0022 330.00);
+  --product-surface-accent-subtle: oklch(0.2830 0.0140 350.00);
+  --product-surface-strong: oklch(0.4530 0.0146 330.00);
+  --product-surface-emphasis: oklch(0.7530 0.0337 330.00);
+  --product-surface-accent-strong: oklch(0.8330 0.1101 350.00);
+  --product-text-default: oklch(0.9530 0.0380 330.00);
+  --product-text-muted: oklch(0.7530 0.0337 330.00);
+  --product-border-default: oklch(0.3330 0.0200 340.00);
+  --product-border-strong: oklch(0.4530 0.0146 330.00);
+  --product-focus-ring: oklch(0.7230 0.2066 350.00);
+  --product-disabled-surface: oklch(0.2830 0.0022 330.00);
+  --product-disabled-text: oklch(0.5330 0.0204 330.00);
+  --product-danger: oklch(0.7280 0.1701 15.00);
+  --product-success: oklch(0.6530 0.1600 152.00);
+  --product-control-background: oklch(0.3009 0.0145 329.20);
+  --product-control-foreground: oklch(0.9530 0.0380 330.00);
+  --product-control-placeholder: oklch(0.7530 0.0337 330.00);
+  --product-control-border: oklch(0.3330 0.0200 340.00);
+  --product-control-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-control-border-invalid: oklch(0.7280 0.1701 15.00);
+  --product-control-track-background: oklch(0.5930 0.0248 330.00);
+  --product-control-track-background-hover: oklch(0.6730 0.0306 330.00);
+  --product-control-focus: oklch(0.7230 0.2066 350.00);
+  --product-control-disabled-background: oklch(0.2830 0.0022 330.00);
+  --product-control-disabled-foreground: oklch(0.5330 0.0204 330.00);
+  --product-control-disabled-border: oklch(0.3330 0.0200 340.00);
+  --product-badge-foreground: oklch(0.9530 0.0380 330.00);
+  --product-badge-neutral-background: oklch(0.2830 0.0022 330.00);
+  --product-badge-accent-background: oklch(0.2830 0.0140 350.00);
+  --product-badge-accent-foreground: oklch(0.8330 0.1101 350.00);
+  --product-badge-outline-border: oklch(0.4530 0.0146 330.00);
+  --product-button-secondary-background: oklch(0.3400 0.0175 330.00);
+  --product-button-secondary-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-secondary-border: oklch(0.3330 0.0200 340.00);
+  --product-button-secondary-hover: oklch(0.2830 0.0140 350.00);
+  --product-button-outline-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-outline-border: oklch(0.4530 0.0146 330.00);
+  --product-button-outline-hover: oklch(0.2830 0.0140 350.00);
+  --product-button-ghost-foreground: oklch(0.7530 0.0337 330.00);
+  --product-button-ghost-hover: oklch(0.2830 0.0022 330.00);
+  --product-button-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-accent-ink: oklch(0.8330 0.1101 350.00);
+  --product-callout-background: oklch(0.2600 0.0060 20.00);
+  --product-callout-foreground: oklch(0.9530 0.0380 330.00);
+  --product-callout-border: oklch(0.3330 0.0200 340.00);
+  --product-callout-success-accent: oklch(0.6530 0.1600 152.00);
+  --product-callout-error-accent: oklch(0.7280 0.1701 15.00);
+  --product-card-background: oklch(0.3000 0.0175 330.00);
+  --product-card-eyebrow-foreground: oklch(0.7530 0.0337 330.00);
+  --product-card-title-foreground: oklch(0.9530 0.0380 330.00);
+  --product-card-image-background-1: oklch(0.7230 0.2066 350.00);
+  --product-card-image-background-2: oklch(0.8330 0.1101 350.00);
+  --product-card-image-background-3: oklch(0.2830 0.0140 350.00);
+  --product-card-border: oklch(0.3330 0.0200 340.00);
+  --product-chip-background: oklch(0.3009 0.0145 329.20);
+  --product-chip-foreground: oklch(0.9530 0.0380 330.00);
+  --product-chip-border: oklch(0.3330 0.0200 340.00);
+  --product-chip-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-chip-selected-background: oklch(0.2830 0.0140 350.00);
+  --product-chip-selected-foreground: oklch(0.8330 0.1101 350.00);
+  --product-chip-selected-border: oklch(0.7230 0.2066 350.00);
+  --product-dialog-foreground: oklch(0.9530 0.0380 330.00);
+  --product-dialog-border: oklch(0.3330 0.0200 340.00);
+  --product-dialog-background: oklch(0.3000 0.0175 330.00);
+  --product-dialog-header-foreground: oklch(0.9530 0.0380 330.00);
+  --product-dialog-divider: oklch(0.3330 0.0200 340.00);
+  --product-dialog-close-foreground: oklch(0.7530 0.0337 330.00);
+  --product-dialog-close-outside-foreground: oklch(0.2530 0.0175 330.00);
+  --product-drawer-border: oklch(0.3330 0.0200 340.00);
+  --product-drawer-background: oklch(0.3000 0.0175 330.00);
+  --product-drawer-foreground: oklch(0.9530 0.0380 330.00);
+  --product-drawer-header-foreground: oklch(0.9530 0.0380 330.00);
+  --product-drawer-divider: oklch(0.3330 0.0200 340.00);
+  --product-drawer-close-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-choice-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-form-label-foreground: oklch(0.9530 0.0380 330.00);
+  --product-form-hint-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-error-foreground: oklch(0.7280 0.1701 15.00);
+  --product-form-title-foreground: oklch(0.9530 0.0380 330.00);
+  --product-form-description-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-field-end-element-foreground: oklch(0.7530 0.0337 330.00);
+  --product-link-foreground: oklch(0.8330 0.1101 350.00);
+  --product-link-hover: oklch(0.9530 0.0380 330.00);
+  --product-segmented-control-foreground: oklch(0.9530 0.0380 330.00);
+  --product-segmented-control-hover-foreground: oklch(0.7230 0.2066 350.00);
+  --product-segmented-control-selected-background: oklch(0.3400 0.0175 330.00);
+  --product-segmented-control-selected-foreground: oklch(0.7230 0.2066 350.00);
+  --product-status-indicator-foreground: oklch(0.9530 0.0380 330.00);
+  --product-status-indicator-success-dot: oklch(0.6530 0.1600 152.00);
+  --product-status-indicator-error-dot: oklch(0.7280 0.1701 15.00);
+  --product-elevation-md: 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-elevation-lg: 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-button-shadow: 0px 1px 2px 0px oklch(0% 0 0 / 0.24), 0px 8px 20px -6px oklch(0% 0 0 / 0.24);
+  --product-card-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-dialog-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-drawer-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-segmented-control-selected-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.24);
+  --product-toast-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'] .toast,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='dark'] .toast,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-5'] .toast,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'].toast,
+.product-theme-scope[data-product-theme='theme-5'] .toast[data-color-mode='dark'] {
+  --product-callout-background: oklch(0.3000 0.0175 330.00);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='dark'] .dropdown-menu,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-5'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'] .dropdown-menu[data-color-mode='dark'] {
+  --product-surface-default: oklch(0.3000 0.0175 330.00);
+  --product-surface-hover: oklch(0.3400 0.0175 330.00);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='dark'] .combobox-popup,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-5'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='dark'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'] .combobox-popup[data-color-mode='dark'] {
+  --product-surface-default: oklch(0.3000 0.0175 330.00);
+  --product-surface-hover: oklch(0.3400 0.0175 330.00);
+}
+
+@media (prefers-color-scheme: dark) {
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'],
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='system'],
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-5'] {
+  --product-action-danger-hover: oklch(0.7630 0.1425 15.00);
+  --product-action-accent-ink: oklch(0.8330 0.1101 350.00);
+  --product-surface-default: oklch(0.2600 0.0175 330.00);
+  --product-surface-hover: oklch(0.2830 0.0022 330.00);
+  --product-surface-accent-subtle: oklch(0.2830 0.0140 350.00);
+  --product-surface-strong: oklch(0.4530 0.0146 330.00);
+  --product-surface-emphasis: oklch(0.7530 0.0337 330.00);
+  --product-surface-accent-strong: oklch(0.8330 0.1101 350.00);
+  --product-text-default: oklch(0.9530 0.0380 330.00);
+  --product-text-muted: oklch(0.7530 0.0337 330.00);
+  --product-border-default: oklch(0.3330 0.0200 340.00);
+  --product-border-strong: oklch(0.4530 0.0146 330.00);
+  --product-focus-ring: oklch(0.7230 0.2066 350.00);
+  --product-disabled-surface: oklch(0.2830 0.0022 330.00);
+  --product-disabled-text: oklch(0.5330 0.0204 330.00);
+  --product-danger: oklch(0.7280 0.1701 15.00);
+  --product-success: oklch(0.6530 0.1600 152.00);
+  --product-control-background: oklch(0.3009 0.0145 329.20);
+  --product-control-foreground: oklch(0.9530 0.0380 330.00);
+  --product-control-placeholder: oklch(0.7530 0.0337 330.00);
+  --product-control-border: oklch(0.3330 0.0200 340.00);
+  --product-control-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-control-border-invalid: oklch(0.7280 0.1701 15.00);
+  --product-control-track-background: oklch(0.5930 0.0248 330.00);
+  --product-control-track-background-hover: oklch(0.6730 0.0306 330.00);
+  --product-control-focus: oklch(0.7230 0.2066 350.00);
+  --product-control-disabled-background: oklch(0.2830 0.0022 330.00);
+  --product-control-disabled-foreground: oklch(0.5330 0.0204 330.00);
+  --product-control-disabled-border: oklch(0.3330 0.0200 340.00);
+  --product-badge-foreground: oklch(0.9530 0.0380 330.00);
+  --product-badge-neutral-background: oklch(0.2830 0.0022 330.00);
+  --product-badge-accent-background: oklch(0.2830 0.0140 350.00);
+  --product-badge-accent-foreground: oklch(0.8330 0.1101 350.00);
+  --product-badge-outline-border: oklch(0.4530 0.0146 330.00);
+  --product-button-secondary-background: oklch(0.3400 0.0175 330.00);
+  --product-button-secondary-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-secondary-border: oklch(0.3330 0.0200 340.00);
+  --product-button-secondary-hover: oklch(0.2830 0.0140 350.00);
+  --product-button-outline-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-outline-border: oklch(0.4530 0.0146 330.00);
+  --product-button-outline-hover: oklch(0.2830 0.0140 350.00);
+  --product-button-ghost-foreground: oklch(0.7530 0.0337 330.00);
+  --product-button-ghost-hover: oklch(0.2830 0.0022 330.00);
+  --product-button-foreground: oklch(0.9530 0.0380 330.00);
+  --product-button-accent-ink: oklch(0.8330 0.1101 350.00);
+  --product-callout-background: oklch(0.2600 0.0060 20.00);
+  --product-callout-foreground: oklch(0.9530 0.0380 330.00);
+  --product-callout-border: oklch(0.3330 0.0200 340.00);
+  --product-callout-success-accent: oklch(0.6530 0.1600 152.00);
+  --product-callout-error-accent: oklch(0.7280 0.1701 15.00);
+  --product-card-background: oklch(0.3000 0.0175 330.00);
+  --product-card-eyebrow-foreground: oklch(0.7530 0.0337 330.00);
+  --product-card-title-foreground: oklch(0.9530 0.0380 330.00);
+  --product-card-image-background-1: oklch(0.7230 0.2066 350.00);
+  --product-card-image-background-2: oklch(0.8330 0.1101 350.00);
+  --product-card-image-background-3: oklch(0.2830 0.0140 350.00);
+  --product-card-border: oklch(0.3330 0.0200 340.00);
+  --product-chip-background: oklch(0.3009 0.0145 329.20);
+  --product-chip-foreground: oklch(0.9530 0.0380 330.00);
+  --product-chip-border: oklch(0.3330 0.0200 340.00);
+  --product-chip-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-chip-selected-background: oklch(0.2830 0.0140 350.00);
+  --product-chip-selected-foreground: oklch(0.8330 0.1101 350.00);
+  --product-chip-selected-border: oklch(0.7230 0.2066 350.00);
+  --product-dialog-foreground: oklch(0.9530 0.0380 330.00);
+  --product-dialog-border: oklch(0.3330 0.0200 340.00);
+  --product-dialog-background: oklch(0.3000 0.0175 330.00);
+  --product-dialog-header-foreground: oklch(0.9530 0.0380 330.00);
+  --product-dialog-divider: oklch(0.3330 0.0200 340.00);
+  --product-dialog-close-foreground: oklch(0.7530 0.0337 330.00);
+  --product-dialog-close-outside-foreground: oklch(0.2530 0.0175 330.00);
+  --product-drawer-border: oklch(0.3330 0.0200 340.00);
+  --product-drawer-background: oklch(0.3000 0.0175 330.00);
+  --product-drawer-foreground: oklch(0.9530 0.0380 330.00);
+  --product-drawer-header-foreground: oklch(0.9530 0.0380 330.00);
+  --product-drawer-divider: oklch(0.3330 0.0200 340.00);
+  --product-drawer-close-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-choice-border-hover: oklch(0.4530 0.0200 340.00);
+  --product-form-label-foreground: oklch(0.9530 0.0380 330.00);
+  --product-form-hint-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-error-foreground: oklch(0.7280 0.1701 15.00);
+  --product-form-title-foreground: oklch(0.9530 0.0380 330.00);
+  --product-form-description-foreground: oklch(0.7530 0.0337 330.00);
+  --product-form-field-end-element-foreground: oklch(0.7530 0.0337 330.00);
+  --product-link-foreground: oklch(0.8330 0.1101 350.00);
+  --product-link-hover: oklch(0.9530 0.0380 330.00);
+  --product-segmented-control-foreground: oklch(0.9530 0.0380 330.00);
+  --product-segmented-control-hover-foreground: oklch(0.7230 0.2066 350.00);
+  --product-segmented-control-selected-background: oklch(0.3400 0.0175 330.00);
+  --product-segmented-control-selected-foreground: oklch(0.7230 0.2066 350.00);
+  --product-status-indicator-foreground: oklch(0.9530 0.0380 330.00);
+  --product-status-indicator-success-dot: oklch(0.6530 0.1600 152.00);
+  --product-status-indicator-error-dot: oklch(0.7280 0.1701 15.00);
+  --product-elevation-md: 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-elevation-lg: 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-button-shadow: 0px 1px 2px 0px oklch(0% 0 0 / 0.24), 0px 8px 20px -6px oklch(0% 0 0 / 0.24);
+  --product-card-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-dialog-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-drawer-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+  --product-segmented-control-selected-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.24);
+  --product-toast-shadow: 0 0 0 1px oklch(0.3330 0.0200 340.00), 0px 1px 3px 0px oklch(0% 0 0 / 0.24), 0px 18px 44px -14px oklch(0% 0 0 / 0.24);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'] .toast,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='system'] .toast,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-5'] .toast,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'].toast,
+.product-theme-scope[data-product-theme='theme-5'] .toast[data-color-mode='system'] {
+  --product-callout-background: oklch(0.3000 0.0175 330.00);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='system'] .dropdown-menu,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-5'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-5'] .dropdown-menu[data-color-mode='system'] {
+  --product-surface-default: oklch(0.3000 0.0175 330.00);
+  --product-surface-hover: oklch(0.3400 0.0175 330.00);
+}
+
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'] [data-color-mode='system'] .combobox-popup,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-5'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'][data-color-mode='system'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-5'] .combobox-popup[data-color-mode='system'] {
+  --product-surface-default: oklch(0.3000 0.0175 330.00);
+  --product-surface-hover: oklch(0.3400 0.0175 330.00);
+}
+}
