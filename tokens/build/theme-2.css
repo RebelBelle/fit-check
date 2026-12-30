@@ -341,7 +341,8 @@
 }
 
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'],
-.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='dark'] {
+.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='dark'],
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-2'] {
   --product-action-danger-hover: oklch(0.7400 0.1584 27.00);
   --product-action-accent-ink: oklch(0.8400 0.0814 172.00);
   --product-surface-default: oklch(0.2600 0.0014 260.00);
@@ -358,15 +359,15 @@
   --product-disabled-surface: oklch(0.2900 0.0014 260.00);
   --product-disabled-text: oklch(0.5400 0.0019 260.00);
   --product-info: oklch(0.7100 0.1500 250.00);
-  --product-danger: oklch(0.6800 0.2083 27.00);
+  --product-danger: oklch(0.7300 0.1663 27.00);
   --product-success: oklch(0.7100 0.1500 150.00);
-  --product-warning: oklch(0.6600 0.1481 65.00);
+  --product-warning: oklch(0.6900 0.1481 65.00);
   --product-control-background: oklch(0.2600 0.0014 260.00);
   --product-control-foreground: oklch(1.0000 0.0000 260.00);
   --product-control-placeholder: oklch(0.7600 0.0027 260.00);
   --product-control-border: oklch(0.6000 0.0023 260.00);
   --product-control-border-hover: oklch(0.7600 0.0027 260.00);
-  --product-control-border-invalid: oklch(0.6800 0.2083 27.00);
+  --product-control-border-invalid: oklch(0.7300 0.1663 27.00);
   --product-control-track-background: oklch(0.6000 0.0023 260.00);
   --product-control-track-background-hover: oklch(0.6800 0.0028 260.00);
   --product-control-focus: oklch(0.6800 0.1125 172.00);
@@ -393,8 +394,8 @@
   --product-callout-border: oklch(0.3800 0.0014 260.00);
   --product-callout-info-accent: oklch(0.7100 0.1500 250.00);
   --product-callout-success-accent: oklch(0.7100 0.1500 150.00);
-  --product-callout-warning-accent: oklch(0.6600 0.1481 65.00);
-  --product-callout-error-accent: oklch(0.6800 0.2083 27.00);
+  --product-callout-warning-accent: oklch(0.6900 0.1481 65.00);
+  --product-callout-error-accent: oklch(0.7300 0.1663 27.00);
   --product-card-background: oklch(0.3000 0.0014 260.00);
   --product-card-eyebrow-foreground: oklch(0.7600 0.0027 260.00);
   --product-card-title-foreground: oklch(1.0000 0.0000 260.00);
@@ -424,7 +425,7 @@
   --product-form-choice-border-hover: oklch(0.7600 0.0027 260.00);
   --product-form-label-foreground: oklch(1.0000 0.0000 260.00);
   --product-form-hint-foreground: oklch(0.7600 0.0027 260.00);
-  --product-form-error-foreground: oklch(0.6800 0.2083 27.00);
+  --product-form-error-foreground: oklch(0.7300 0.1663 27.00);
   --product-form-title-foreground: oklch(1.0000 0.0000 260.00);
   --product-form-description-foreground: oklch(0.7600 0.0027 260.00);
   --product-form-field-end-element-foreground: oklch(0.7600 0.0027 260.00);
@@ -439,8 +440,8 @@
   --product-status-indicator-foreground: oklch(1.0000 0.0000 260.00);
   --product-status-indicator-info-dot: oklch(0.7100 0.1500 250.00);
   --product-status-indicator-success-dot: oklch(0.7100 0.1500 150.00);
-  --product-status-indicator-warning-dot: oklch(0.6600 0.1481 65.00);
-  --product-status-indicator-error-dot: oklch(0.6800 0.2083 27.00);
+  --product-status-indicator-warning-dot: oklch(0.6900 0.1481 65.00);
+  --product-status-indicator-error-dot: oklch(0.7300 0.1663 27.00);
   --product-elevation-md: 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
   --product-elevation-lg: 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
   --product-card-shadow: 0 0 0 1px oklch(0.3800 0.0014 260.00), 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
@@ -452,6 +453,7 @@
 
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'] .toast,
 .product-theme-scope[data-product-theme='theme-2'] [data-color-mode='dark'] .toast,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-2'] .toast,
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'].toast,
 .product-theme-scope[data-product-theme='theme-2'] .toast[data-color-mode='dark'] {
   --product-callout-background: oklch(0.3000 0.0014 260.00);
@@ -459,6 +461,7 @@
 
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'] .dropdown-menu,
 .product-theme-scope[data-product-theme='theme-2'] [data-color-mode='dark'] .dropdown-menu,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-2'] .dropdown-menu,
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'].dropdown-menu,
 .product-theme-scope[data-product-theme='theme-2'] .dropdown-menu[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0014 260.00);
@@ -467,8 +470,148 @@
 
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'] .combobox-popup,
 .product-theme-scope[data-product-theme='theme-2'] [data-color-mode='dark'] .combobox-popup,
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-2'] .combobox-popup,
 .product-theme-scope[data-product-theme='theme-2'][data-color-mode='dark'].combobox-popup,
 .product-theme-scope[data-product-theme='theme-2'] .combobox-popup[data-color-mode='dark'] {
   --product-surface-default: oklch(0.3000 0.0014 260.00);
   --product-surface-hover: oklch(0.3400 0.0014 260.00);
+}
+
+@media (prefers-color-scheme: dark) {
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'],
+.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='system'],
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-2'] {
+  --product-action-danger-hover: oklch(0.7400 0.1584 27.00);
+  --product-action-accent-ink: oklch(0.8400 0.0814 172.00);
+  --product-surface-default: oklch(0.2600 0.0014 260.00);
+  --product-surface-hover: oklch(0.2900 0.0014 260.00);
+  --product-surface-accent-subtle: oklch(0.2900 0.0273 172.00);
+  --product-surface-strong: oklch(0.4600 0.0013 260.00);
+  --product-surface-emphasis: oklch(0.7600 0.0027 260.00);
+  --product-surface-accent-strong: oklch(0.8400 0.0814 172.00);
+  --product-text-default: oklch(1.0000 0.0000 260.00);
+  --product-text-muted: oklch(0.7600 0.0027 260.00);
+  --product-border-default: oklch(0.3800 0.0014 260.00);
+  --product-border-strong: oklch(0.4600 0.0013 260.00);
+  --product-focus-ring: oklch(0.6800 0.1125 172.00);
+  --product-disabled-surface: oklch(0.2900 0.0014 260.00);
+  --product-disabled-text: oklch(0.5400 0.0019 260.00);
+  --product-info: oklch(0.7100 0.1500 250.00);
+  --product-danger: oklch(0.7300 0.1663 27.00);
+  --product-success: oklch(0.7100 0.1500 150.00);
+  --product-warning: oklch(0.6900 0.1481 65.00);
+  --product-control-background: oklch(0.2600 0.0014 260.00);
+  --product-control-foreground: oklch(1.0000 0.0000 260.00);
+  --product-control-placeholder: oklch(0.7600 0.0027 260.00);
+  --product-control-border: oklch(0.6000 0.0023 260.00);
+  --product-control-border-hover: oklch(0.7600 0.0027 260.00);
+  --product-control-border-invalid: oklch(0.7300 0.1663 27.00);
+  --product-control-track-background: oklch(0.6000 0.0023 260.00);
+  --product-control-track-background-hover: oklch(0.6800 0.0028 260.00);
+  --product-control-focus: oklch(0.6800 0.1125 172.00);
+  --product-control-disabled-background: oklch(0.2900 0.0014 260.00);
+  --product-control-disabled-foreground: oklch(0.5400 0.0019 260.00);
+  --product-control-disabled-border: oklch(0.3800 0.0014 260.00);
+  --product-badge-foreground: oklch(1.0000 0.0000 260.00);
+  --product-badge-neutral-background: oklch(0.2900 0.0014 260.00);
+  --product-badge-accent-background: oklch(0.2900 0.0273 172.00);
+  --product-badge-accent-foreground: oklch(0.8400 0.0814 172.00);
+  --product-badge-outline-border: oklch(0.4600 0.0013 260.00);
+  --product-button-secondary-background: oklch(0.2900 0.0014 260.00);
+  --product-button-secondary-foreground: oklch(1.0000 0.0000 260.00);
+  --product-button-secondary-hover: oklch(0.3800 0.0014 260.00);
+  --product-button-outline-foreground: oklch(1.0000 0.0000 260.00);
+  --product-button-outline-border: oklch(0.4600 0.0013 260.00);
+  --product-button-outline-hover: oklch(0.2900 0.0273 172.00);
+  --product-button-ghost-foreground: oklch(0.7600 0.0027 260.00);
+  --product-button-ghost-hover: oklch(0.2900 0.0014 260.00);
+  --product-button-foreground: oklch(1.0000 0.0000 260.00);
+  --product-button-accent-ink: oklch(0.8400 0.0814 172.00);
+  --product-callout-background: oklch(0.2600 0.0014 260.00);
+  --product-callout-foreground: oklch(1.0000 0.0000 260.00);
+  --product-callout-border: oklch(0.3800 0.0014 260.00);
+  --product-callout-info-accent: oklch(0.7100 0.1500 250.00);
+  --product-callout-success-accent: oklch(0.7100 0.1500 150.00);
+  --product-callout-warning-accent: oklch(0.6900 0.1481 65.00);
+  --product-callout-error-accent: oklch(0.7300 0.1663 27.00);
+  --product-card-background: oklch(0.3000 0.0014 260.00);
+  --product-card-eyebrow-foreground: oklch(0.7600 0.0027 260.00);
+  --product-card-title-foreground: oklch(1.0000 0.0000 260.00);
+  --product-card-image-background-1: oklch(0.7150 0.1057 172.00);
+  --product-card-image-background-2: oklch(0.8400 0.0814 172.00);
+  --product-card-image-background-3: oklch(0.2900 0.0273 172.00);
+  --product-chip-background: oklch(0.2600 0.0014 260.00);
+  --product-chip-foreground: oklch(1.0000 0.0000 260.00);
+  --product-chip-border: oklch(0.6000 0.0023 260.00);
+  --product-chip-border-hover: oklch(0.7600 0.0027 260.00);
+  --product-chip-selected-background: oklch(0.2900 0.0273 172.00);
+  --product-chip-selected-foreground: oklch(0.8400 0.0814 172.00);
+  --product-chip-selected-border: oklch(0.7150 0.1057 172.00);
+  --product-dialog-foreground: oklch(1.0000 0.0000 260.00);
+  --product-dialog-border: oklch(0.3800 0.0014 260.00);
+  --product-dialog-background: oklch(0.3000 0.0014 260.00);
+  --product-dialog-header-foreground: oklch(1.0000 0.0000 260.00);
+  --product-dialog-divider: oklch(0.3800 0.0014 260.00);
+  --product-dialog-close-foreground: oklch(0.7600 0.0027 260.00);
+  --product-dialog-close-outside-foreground: oklch(0.2600 0.0014 260.00);
+  --product-drawer-border: oklch(0.3800 0.0014 260.00);
+  --product-drawer-background: oklch(0.3000 0.0014 260.00);
+  --product-drawer-foreground: oklch(1.0000 0.0000 260.00);
+  --product-drawer-header-foreground: oklch(1.0000 0.0000 260.00);
+  --product-drawer-divider: oklch(0.3800 0.0014 260.00);
+  --product-drawer-close-foreground: oklch(0.7600 0.0027 260.00);
+  --product-form-choice-border-hover: oklch(0.7600 0.0027 260.00);
+  --product-form-label-foreground: oklch(1.0000 0.0000 260.00);
+  --product-form-hint-foreground: oklch(0.7600 0.0027 260.00);
+  --product-form-error-foreground: oklch(0.7300 0.1663 27.00);
+  --product-form-title-foreground: oklch(1.0000 0.0000 260.00);
+  --product-form-description-foreground: oklch(0.7600 0.0027 260.00);
+  --product-form-field-end-element-foreground: oklch(0.7600 0.0027 260.00);
+  --product-link-foreground: oklch(0.8400 0.0814 172.00);
+  --product-link-hover: oklch(1.0000 0.0000 260.00);
+  --product-segmented-control-background: oklch(0.2900 0.0014 260.00);
+  --product-segmented-control-foreground: oklch(0.7600 0.0027 260.00);
+  --product-segmented-control-hover-foreground: oklch(1.0000 0.0000 260.00);
+  --product-segmented-control-selected-background: oklch(0.3400 0.0014 260.00);
+  --product-segmented-control-selected-foreground: oklch(1.0000 0.0000 260.00);
+  --product-segmented-control-selected-border: oklch(0.6800 0.0028 260.00);
+  --product-status-indicator-foreground: oklch(1.0000 0.0000 260.00);
+  --product-status-indicator-info-dot: oklch(0.7100 0.1500 250.00);
+  --product-status-indicator-success-dot: oklch(0.7100 0.1500 150.00);
+  --product-status-indicator-warning-dot: oklch(0.6900 0.1481 65.00);
+  --product-status-indicator-error-dot: oklch(0.7300 0.1663 27.00);
+  --product-elevation-md: 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-elevation-lg: 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
+  --product-card-shadow: 0 0 0 1px oklch(0.3800 0.0014 260.00), 0px 4px 10px 0px oklch(0% 0 0 / 0.28), 0px 2px 4px 0px oklch(0% 0 0 / 0.16);
+  --product-dialog-shadow: 0 0 0 1px oklch(0.3800 0.0014 260.00), 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
+  --product-drawer-shadow: 0 0 0 1px oklch(0.3800 0.0014 260.00), 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
+  --product-segmented-control-selected-shadow: 0px 1px 3px 0px oklch(0% 0 0 / 0.3);
+  --product-toast-shadow: 0 0 0 1px oklch(0.3800 0.0014 260.00), 0px 12px 24px 0px oklch(0% 0 0 / 0.32), 0px 4px 8px 0px oklch(0% 0 0 / 0.2);
+}
+
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'] .toast,
+.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='system'] .toast,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-2'] .toast,
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'].toast,
+.product-theme-scope[data-product-theme='theme-2'] .toast[data-color-mode='system'] {
+  --product-callout-background: oklch(0.3000 0.0014 260.00);
+}
+
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='system'] .dropdown-menu,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-2'] .dropdown-menu,
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'].dropdown-menu,
+.product-theme-scope[data-product-theme='theme-2'] .dropdown-menu[data-color-mode='system'] {
+  --product-surface-default: oklch(0.3000 0.0014 260.00);
+  --product-surface-hover: oklch(0.3400 0.0014 260.00);
+}
+
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-2'] [data-color-mode='system'] .combobox-popup,
+[data-color-mode='system'] .product-theme-scope[data-product-theme='theme-2'] .combobox-popup,
+.product-theme-scope[data-product-theme='theme-2'][data-color-mode='system'].combobox-popup,
+.product-theme-scope[data-product-theme='theme-2'] .combobox-popup[data-color-mode='system'] {
+  --product-surface-default: oklch(0.3000 0.0014 260.00);
+  --product-surface-hover: oklch(0.3400 0.0014 260.00);
+}
 }
