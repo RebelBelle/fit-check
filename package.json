@@ -34,7 +34,7 @@
   },
   "overrides": {
     "glob": "^14.0.9",
-    "minimatch": "^11.0.12"
+    "minimatch": "^11.0.25"
   },
   "dependencies": {
     "@fontsource-variable/albert-sans": "^5.3.1",
