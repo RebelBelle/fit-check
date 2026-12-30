@@ -3,7 +3,7 @@ import { Play, Square, TriangleAlert } from 'lucide-react';
 import contrastNotes from '../../tokens/build/contrast.json';
 import semanticTokens from '../../tokens/semantic.json';
 import { Tooltip } from '../components/tooltip/Tooltip';
-import type { ProductTheme } from '../theming/types';
+import { getProductThemeLabel, type ProductTheme } from '../theming/types';
 import { ProductThemeScope } from '../theming/ProductThemeScope';
 
 // Foundations pages list the semantic tokens and render each one through its
@@ -87,9 +87,17 @@ function Section({
 
 // The token build finds the low colors; this says what that means on screen
 type LowContrast = { use: 'text' | 'icon' | 'focus'; ratio: number };
+type ComponentContrast = {
+  variant: string;
+  part: 'text' | 'icon' | 'dot';
+  ratio: number;
+};
 const lowContrast = contrastNotes as Record<
   string,
-  Record<string, LowContrast>
+  {
+    colors: Record<string, LowContrast>;
+    components: Record<string, ComponentContrast[]>;
+  }
 >;
 const contrastMessages: Record<LowContrast['use'], string> = {
   text: 'White text on this color is hard to read',
@@ -113,13 +121,43 @@ function ContrastAlert({ path, note }: { path: string; note: LowContrast }) {
   );
 }
 
+/** A component page's Accessibility row for the selected theme. */
+export function ContrastRow({
+  theme,
+  slug,
+}: {
+  theme: ProductTheme;
+  slug: string;
+}) {
+  const notes = lowContrast[theme]?.components[slug];
+  if (!notes) return null;
+  return (
+    <div className="spec-row">
+      <dt className="spec-label">Color Contrast</dt>
+      <dd className="spec-value">
+        {notes.map(({ variant, part, ratio }) => (
+          <p key={variant}>
+            {part === 'text'
+              ? `White text on the ${variant} color is hard to read`
+              : `The ${variant} ${part} is hard to see on white`}{' '}
+            ({ratio}:1).
+          </p>
+        ))}
+        <p className="spec-meta">
+          <span className="spec-tag">{getProductThemeLabel(theme)}</span>
+        </p>
+      </dd>
+    </div>
+  );
+}
+
 export function ColorsPage({ theme }: { theme: ProductTheme }) {
   const groups = new Map<string, Token[]>();
   for (const token of ofType('color')) {
     const group = token.path.split('.')[0];
     groups.set(group, [...(groups.get(group) ?? []), token]);
   }
-  const notes = lowContrast[theme] ?? {};
+  const notes = lowContrast[theme]?.colors ?? {};
   // A theme's own button or focus color has no semantic token, so add a swatch
   const extras = Object.keys(notes)
     .filter((path) => !tokens.some((token) => token.path === path))

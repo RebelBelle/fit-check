@@ -12,7 +12,12 @@ import { Logo } from './core/Logo';
 import { Composition, WhenToUse } from './docs/ComponentGuidance';
 import { componentContractsByExampleSlug } from './docs/componentContracts';
 import { DocumentationNavigation } from './docs/DocumentationNavigation';
-import { ColorsPage, MotionPage, TypographyPage } from './docs/Foundations';
+import {
+  ColorsPage,
+  ContrastRow,
+  MotionPage,
+  TypographyPage,
+} from './docs/Foundations';
 import { OverviewPage } from './docs/OverviewPage';
 import { requirementsById } from './docs/requirements';
 import { RequirementsPanel } from './docs/RequirementsPanel';
@@ -575,6 +580,7 @@ function App() {
                       accessibility rule, and how it is checked.
                     </p>
                     <dl className="spec-sheet">
+                      <ContrastRow slug={active.slug} theme={theme} />
                       {accessibilityClaims.map((claim) => (
                         <div className="spec-row" key={claim.id}>
                           <dt className="spec-label">{claim.label}</dt>
