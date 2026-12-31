@@ -19,12 +19,30 @@
     background: var(--product-card-image-background-3);
   }
 
+  // Each facet's share and boost count only when the theme has a second color
+  &-art-primary,
+  &-art-ink {
+    --card-art-strength: var(--product-card-image-accent-strength);
+    --card-art-mix: calc(
+      var(--card-art-share) * var(--card-art-strength) * 100%
+    );
+
+    fill: color-mix(
+      in oklch,
+      var(--product-card-image-accent) var(--card-art-mix),
+      var(--card-art-tone)
+    );
+    fill-opacity: calc(
+      var(--card-art-opacity) + var(--card-art-boost) * var(--card-art-strength)
+    );
+  }
+
   &-art-primary {
-    fill: var(--product-card-image-background-1);
+    --card-art-tone: var(--product-card-image-background-1);
   }
 
   &-art-ink {
-    fill: var(--product-card-image-background-2);
+    --card-art-tone: var(--product-card-image-background-2);
   }
 
   &-eyebrow {

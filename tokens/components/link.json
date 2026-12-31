@@ -2,7 +2,7 @@
   "link": {
     "foreground": {
       "$type": "color",
-      "$value": "{action.accent-ink}"
+      "$value": "{action.primary-ink}"
     },
     "hover": {
       "$type": "color",
