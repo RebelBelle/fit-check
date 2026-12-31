@@ -90,6 +90,7 @@
   --product-container-max-width-md: 31.25rem; /* tokens/semantic.json › container › max-width › md */
   --product-container-max-width-lg: 50rem; /* tokens/semantic.json › container › max-width › lg */
   --product-media-aspect-ratio: 1.78; /* tokens/semantic.json › media › aspect-ratio */
+  --product-media-max-height: 12rem; /* tokens/semantic.json › media › max-height */
   --product-overlay-backdrop: oklch(0.5300 0.2200 350.00); /* tokens/themes/theme-5.json › overlay › backdrop */
   --product-overlay-blur: 0rem; /* tokens/themes/theme-5.json › overlay › blur */
   --product-overlay-opacity: 0.12; /* tokens/themes/theme-5.json › overlay › opacity */
@@ -210,6 +211,7 @@
   --product-card-title-font-size: 1rem; /* tokens/themes/theme-5.json › card › title › font-size */
   --product-card-title-foreground: oklch(0.3000 0.0500 330.00); /* tokens/components/card.json › card › title › foreground → tokens/themes/theme-5.json › text › default */
   --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image › aspect-ratio → tokens/semantic.json › media › aspect-ratio */
+  --product-card-image-max-height: 12rem; /* tokens/components/card.json › card › image › max-height → tokens/semantic.json › media › max-height */
   --product-card-image-background-1: oklch(0.5300 0.2200 350.00); /* tokens/components/card.json › card › image › background-1 → tokens/semantic.json › action › primary › background → tokens/themes/theme-5.json › color › brand › primary */
   --product-card-image-background-2: oklch(0.4200 0.1743 350.00); /* tokens/components/card.json › card › image › background-2 → tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-5.json › color › brand › seed */
   --product-card-image-background-3: oklch(0.9700 0.0140 350.00); /* tokens/components/card.json › card › image › background-3 → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-5.json › color › brand › seed */

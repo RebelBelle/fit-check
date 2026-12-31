@@ -90,6 +90,7 @@
   --product-container-max-width-md: 31.25rem; /* tokens/semantic.json › container › max-width › md */
   --product-container-max-width-lg: 50rem; /* tokens/semantic.json › container › max-width › lg */
   --product-media-aspect-ratio: 1.78; /* tokens/semantic.json › media › aspect-ratio */
+  --product-media-max-height: 12rem; /* tokens/semantic.json › media › max-height */
   --product-overlay-backdrop: oklch(0.2600 0.0014 260.00); /* tokens/semantic.json › overlay › backdrop → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-overlay-blur: 0.25rem; /* tokens/semantic.json › overlay › blur */
   --product-overlay-opacity: 0.5; /* tokens/semantic.json › overlay › opacity */
@@ -210,6 +211,7 @@
   --product-card-title-font-size: 1.25rem; /* tokens/components/card.json › card › title › font-size → tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-1.json › font-size › base */
   --product-card-title-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/card.json › card › title › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-card-image-aspect-ratio: 1.78; /* tokens/components/card.json › card › image › aspect-ratio → tokens/semantic.json › media › aspect-ratio */
+  --product-card-image-max-height: 12rem; /* tokens/components/card.json › card › image › max-height → tokens/semantic.json › media › max-height */
   --product-card-image-background-1: oklch(0.5850 0.2371 295.00); /* tokens/components/card.json › card › image › background-1 → tokens/semantic.json › action › primary › background → tokens/themes/theme-1.json › color › brand › primary */
   --product-card-image-background-2: oklch(0.4200 0.1738 295.00); /* tokens/components/card.json › card › image › background-2 → tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-card-image-background-3: oklch(0.9700 0.0158 295.00); /* tokens/components/card.json › card › image › background-3 → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */

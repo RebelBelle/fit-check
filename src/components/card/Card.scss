@@ -44,6 +44,11 @@
     object-fit: cover;
   }
 
+  // A wide card would otherwise push its body out of view
+  &-vertical > &-image {
+    max-block-size: var(--product-card-image-max-height);
+  }
+
   &-image-art {
     background: var(--product-card-image-background-3);
   }

@@ -467,6 +467,13 @@
     "aspect-ratio": {
       "$type": "number",
       "$value": 1.78
+    },
+    "max-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      }
     }
   },
   "overlay": {

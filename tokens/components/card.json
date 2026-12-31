@@ -57,6 +57,10 @@
         "$type": "number",
         "$value": "{media.aspect-ratio}"
       },
+      "max-height": {
+        "$type": "dimension",
+        "$value": "{media.max-height}"
+      },
       "background-1": {
         "$type": "color",
         "$value": "{action.primary.background}"
