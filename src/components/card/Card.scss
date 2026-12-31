@@ -8,6 +8,35 @@
   overflow: hidden; // clips image to card radius
   text-align: start;
 
+  // Parts that sit on the fill take its text color
+  &-gradient {
+    --product-button-ghost-foreground: var(--product-gradient-fill-foreground);
+    --product-button-ghost-hover: color-mix(
+      in oklch,
+      var(--product-gradient-fill-foreground) 16%,
+      transparent
+    );
+    --product-card-eyebrow-foreground: var(--product-gradient-fill-foreground);
+    --product-card-title-foreground: var(--product-gradient-fill-foreground);
+    --product-control-focus: var(--product-gradient-fill-foreground);
+    --product-link-foreground: var(--product-gradient-fill-foreground);
+    --product-link-hover: var(--product-gradient-fill-foreground);
+    --product-link-underline: 1;
+    --product-text-muted: var(--product-gradient-fill-foreground);
+
+    background: linear-gradient(
+      to right,
+      var(--product-gradient-fill-background),
+      var(--product-gradient-fill-background-end)
+    );
+    color: var(--product-gradient-fill-foreground);
+
+    // Forced colors keep gradients, which would sit behind system-colored text
+    @media (forced-colors: active) {
+      background: none;
+    }
+  }
+
   &-image {
     aspect-ratio: var(--product-card-image-aspect-ratio);
     display: block;

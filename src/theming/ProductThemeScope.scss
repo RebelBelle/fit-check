@@ -12,6 +12,23 @@
   font-family: var(--product-typography-title-font-family);
 }
 
+// Opt-in gradient words, for a heading or a part of one
+.product-theme-scope .product-text-gradient {
+  background-clip: text;
+  background-image: linear-gradient(
+    to right,
+    var(--product-gradient-text-start),
+    var(--product-gradient-text-end)
+  );
+  box-decoration-break: clone;
+  color: transparent;
+
+  @media (forced-colors: active), print {
+    background-image: none;
+    color: inherit;
+  }
+}
+
 // Opt-in, so menus and tooltips that carry the scope class stay plain
 .product-theme-page {
   background-image:

@@ -697,5 +697,32 @@
         "alpha": 0
       }
     }
+  },
+  "gradient": {
+    "$description": "Opt-in gradient headings and cards",
+    "fill": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.brand.primary}"
+      },
+      "background-end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-end}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "text": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.brand.primary}"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.brand.primary-end}"
+      }
+    }
   }
 }

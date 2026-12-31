@@ -103,6 +103,7 @@ export type CardInstance = {
   component: 'card';
   props: {
     orientation?: 'vertical' | 'horizontal';
+    variant?: 'default' | 'gradient';
     headingLevel?: 2 | 3 | 4 | 5 | 6;
   };
   slots: {

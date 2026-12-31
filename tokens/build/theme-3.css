@@ -116,6 +116,11 @@
   --product-page-wash-start: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-start */
   --product-page-wash-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-end */
   --product-page-wash-bottom: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-bottom */
+  --product-gradient-fill-background: oklch(0.6464 0.1888 33.31); /* tokens/semantic.json › gradient › fill › background → tokens/themes/theme-3.json › color › brand › primary */
+  --product-gradient-fill-background-end: oklch(0.6196 0.2171 356.08); /* tokens/semantic.json › gradient › fill › background-end → tokens/themes/theme-3.json › color › brand › primary-end */
+  --product-gradient-fill-foreground: oklch(1.0000 0.0000 310.91); /* tokens/semantic.json › gradient › fill › foreground → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
+  --product-gradient-text-start: oklch(0.6464 0.1888 33.31); /* tokens/semantic.json › gradient › text › start → tokens/themes/theme-3.json › color › brand › primary */
+  --product-gradient-text-end: oklch(0.6196 0.2171 356.08); /* tokens/semantic.json › gradient › text › end → tokens/themes/theme-3.json › color › brand › primary-end */
   --product-avatar-radius: 9999px; /* tokens/components/avatar.json › avatar › radius → tokens/semantic.json › radius › full */
   --product-avatar-foreground: oklch(1.0000 0.0000 310.91); /* tokens/components/avatar.json › avatar › foreground → tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-avatar-border-width: 1px; /* tokens/components/avatar.json › avatar › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-3.json › border-width › control */
@@ -386,6 +391,7 @@
   --product-control-disabled-background: oklch(0.2900 0.0022 310.91);
   --product-control-disabled-foreground: oklch(0.5400 0.0208 310.91);
   --product-control-disabled-border: oklch(0.3808 0.0207 265.60);
+  --product-gradient-text-end: oklch(0.6404 0.2171 356.08);
   --product-badge-foreground: oklch(0.8348 0.0427 310.91);
   --product-badge-neutral-background: oklch(0.2900 0.0022 310.91);
   --product-badge-accent-background: oklch(0.2900 0.0149 33.31);
@@ -507,6 +513,7 @@
   --product-control-disabled-background: oklch(0.2900 0.0022 310.91);
   --product-control-disabled-foreground: oklch(0.5400 0.0208 310.91);
   --product-control-disabled-border: oklch(0.3808 0.0207 265.60);
+  --product-gradient-text-end: oklch(0.6404 0.2171 356.08);
   --product-badge-foreground: oklch(0.8348 0.0427 310.91);
   --product-badge-neutral-background: oklch(0.2900 0.0022 310.91);
   --product-badge-accent-background: oklch(0.2900 0.0149 33.31);

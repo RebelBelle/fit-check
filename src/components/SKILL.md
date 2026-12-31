@@ -395,10 +395,12 @@ Props coverage: `selected`
 Variants:
 
 - `orientation`: vertical | horizontal (default: `vertical`)
+- `variant`: default | gradient (default: `default`)
 
 Props:
 
 - `orientation` (enum: vertical | horizontal; optional; default: "vertical") — Selects the card arrangement.
+- `variant` (enum: default | gradient; optional; default: "default") — gradient fills the card with the theme gradient, for a banner that should stand out.
 - `headingLevel` (number (integer; range 2–6); optional; default: 3) — Heading level of the title (h2 to h6), chosen to fit the page outline.
 
 Slots:
@@ -415,6 +417,7 @@ Behavior:
 - Shows the eyebrow above the title, outside the heading element, and in vertical cards centers title actions on it; plain text is small and muted, themes can set its weight, letter spacing and case, and a Badge keeps its own style.
 - Shows a heading row when eyebrow, title, or titleActions is provided; titleActions can appear without a title.
 - When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.
+- The gradient variant fills the card with the theme gradient and colors its text, links and title actions to match; footer actions become a ghost and a secondary button.
 - CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.
 - CardImage renders generated decorative artwork when src is omitted or empty.
 
@@ -437,6 +440,7 @@ Rules:
 - The props list is selected; content slots, callbacks, className, and standard div attributes are documented separately or forwarded by the implementation.
 - States describe supported content configurations; orientation choices are documented as variants.
 - Card has no size prop or size variants.
+- Use the gradient variant sparingly, and use secondary or ghost buttons inside it.
 
 States: `withMedia`, `withTitle`, `titleActionsOnly`, `withFooterActions`
 
@@ -448,7 +452,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.background`, `card.border-width`, `card.border`, `card.shadow`, `card.radius`, `card.padding`, `card.image.accent`, `card.image.accent-strength`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`, `typography.title.letter-spacing`, `typography.title.text-transform`
+Tokens: `card.background`, `card.border-width`, `card.border`, `card.shadow`, `card.radius`, `card.padding`, `card.image.accent`, `card.image.accent-strength`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `gradient.fill.background`, `gradient.fill.background-end`, `gradient.fill.foreground`, `control.md.height`, `text.muted`, `typography.title.letter-spacing`, `typography.title.text-transform`
 
 ### Checkbox
 

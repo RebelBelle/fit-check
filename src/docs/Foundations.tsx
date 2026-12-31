@@ -193,6 +193,15 @@ export function TypographyPage({ theme }: { theme: ProductTheme }) {
           </ul>
         </Section>
       ))}
+      <Section title="Gradient Heading">
+        <p>
+          Add <code>product-text-gradient</code> to a heading, or a part of one.
+        </p>
+        <p className="token-specimen">
+          <span className="product-text-gradient">The quick brown fox</span>{' '}
+          jumps over the lazy dog
+        </p>
+      </Section>
     </ProductThemeScope>
   );
 }
