@@ -459,7 +459,7 @@ function App() {
             aria-checked={dark}
             aria-label="Dark Mode"
             className="color-switch"
-            data-tooltip={`Turn ${dark ? 'off' : 'on'} dark mode`}
+            data-tooltip={`Switch to ${dark ? 'Light' : 'Dark'} Mode`}
             onClick={(event) => toggleDark(event.currentTarget)}
             role="switch"
             type="button">

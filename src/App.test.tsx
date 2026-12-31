@@ -205,9 +205,9 @@ describe('navigation groups', () => {
     const toggle = () =>
       container.querySelector<HTMLButtonElement>('[aria-label="Dark Mode"]')!;
     await renderAt('');
-    expect(toggle().dataset.tooltip).toBe('Turn on dark mode');
+    expect(toggle().dataset.tooltip).toBe('Switch to Dark Mode');
     await act(async () => toggle().click());
-    expect(toggle().dataset.tooltip).toBe('Turn off dark mode');
+    expect(toggle().dataset.tooltip).toBe('Switch to Light Mode');
     expect(document.documentElement.dataset.colorMode).toBe('dark');
     await act(async () => root.unmount());
 
