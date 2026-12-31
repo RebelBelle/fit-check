@@ -310,7 +310,7 @@ export type LinkInstance = {
 
 export type ListInstance = {
   component: 'list';
-  props: Record<string, never>;
+  props: { variant?: 'default' | 'feature' };
   slots: { items: ListListItemInstance | ListListItemInstance[] };
 };
 

@@ -58,7 +58,8 @@
     gap: var(--product-control-gap);
     justify-content: space-between;
     min-block-size: var(--product-control-md-height);
-    padding: var(--product-control-gap) var(--product-control-md-padding-inline);
+    padding: var(--product-control-gap)
+      var(--product-dropdown-item-padding-inline);
   }
 
   &-empty {
@@ -66,14 +67,14 @@
   }
 
   &-option {
-    border-radius: var(--product-control-radius);
+    border-radius: var(--product-dropdown-item-radius);
     cursor: pointer;
     transition: background-color var(--product-motion-duration-fast)
       var(--product-motion-easing-spring);
 
     &:hover,
     &[data-active] {
-      background: var(--product-surface-hover);
+      background: var(--product-dropdown-item-hover-background);
     }
 
     // Focus stays in the input, so the highlighted option draws its own ring.

@@ -82,6 +82,15 @@
           "components": [0.4252, 0.0427, 310.91]
         }
       }
+    },
+    "accent": {
+      "seed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6196, 0.2171, 356.08]
+        }
+      }
     }
   },
   "border-radius": {
@@ -304,6 +313,10 @@
     "font-weight": {
       "$type": "fontWeight",
       "$value": 600
+    },
+    "color-mode": {
+      "$type": "keyword",
+      "$value": "dark"
     }
   },
   "button": {
@@ -694,6 +707,65 @@
       "align": {
         "$type": "keyword",
         "$value": "start"
+      }
+    }
+  },
+  "page": {
+    "wash-start": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.9796, 0.0158, 73.68]
+      }
+    },
+    "wash-end": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.9714, 0.0141, 343.2]
+      }
+    },
+    "wash-bottom": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.9768, 0.0142, 308.3]
+      }
+    }
+  },
+  "list": {
+    "divider": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "item": {
+      "padding-block": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      }
+    },
+    "highlight": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.9307, 0.0384, 173.93]
+        }
       }
     }
   }

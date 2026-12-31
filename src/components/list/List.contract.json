@@ -7,7 +7,13 @@
     "Use Dropdown for a menu of actions.",
     "Use Breadcrumb for the pages above the current one."
   ],
-  "variants": [],
+  "variants": [
+    {
+      "prop": "variant",
+      "values": ["default", "feature"],
+      "default": "default"
+    }
+  ],
   "slots": [
     {
       "name": "items",
@@ -61,12 +67,23 @@
     }
   ],
   "propsCoverage": "selected",
-  "props": [],
+  "props": [
+    {
+      "name": "variant",
+      "description": "feature is the bold list for a homepage or marketing page.",
+      "required": false,
+      "type": {
+        "enum": ["default", "feature"]
+      },
+      "default": "default"
+    }
+  ],
   "states": [],
   "behaviour": [
     "Renders one list item per entry, in the order given.",
     "A highlighted entry gets a tinted background.",
-    "Rows are not interactive; put links and buttons in start or end."
+    "Rows are not interactive; put links and buttons in start or end.",
+    "The feature variant shows each entry as a large card and puts an icon in start on a tile."
   ],
   "layout": [
     "Stacks rows at full width.",
@@ -107,16 +124,40 @@
     "list.highlight.background",
     "list.highlight.foreground",
     "list.highlight.border",
+    "list.feature.gap",
+    "list.feature.item.background",
+    "list.feature.item.background-end",
+    "list.feature.item.border-width",
+    "list.feature.item.border",
+    "list.feature.item.radius",
+    "list.feature.item.shadow",
+    "list.feature.item.padding",
+    "list.feature.title.font-size",
+    "list.feature.start.background",
+    "list.feature.start.background-end",
+    "list.feature.start.foreground",
+    "list.feature.highlight.background",
+    "list.feature.highlight.background-end",
+    "list.feature.highlight.foreground",
+    "list.feature.highlight.border",
+    "list.feature.highlight.start-background",
+    "list.feature.highlight.start-foreground",
     "control.gap",
     "control.sm.font-size",
-    "text.muted"
+    "text.muted",
+    "layout.gap.lg",
+    "layout.gap.md",
+    "radius.md",
+    "typography.title.font-family",
+    "typography.font-weight.strong"
   ],
   "composition": [
     "List has no container of its own; place it in a Card or on the page.",
     "Content in start and end brings its own component, such as Status Indicator or Dropdown."
   ],
   "rules": [
-    "List has no variants; a theme changes the row style through list tokens.",
+    "Use the feature variant for a few selling points on a homepage or marketing page, not for app data.",
+    "Dropdown and Combobox rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.",
     "The props list is selected; other ul attributes, including aria-label, are forwarded.",
     "Color must not be the only sign of a highlight; the row's content must say why it stands out."
   ]

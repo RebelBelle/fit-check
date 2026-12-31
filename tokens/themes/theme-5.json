@@ -82,6 +82,15 @@
           "components": [0.52, 0.035, 330]
         }
       }
+    },
+    "accent": {
+      "seed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.57, 0.21, 305]
+        }
+      }
     }
   },
   "border-radius": {
@@ -666,6 +675,79 @@
         "colorSpace": "oklch",
         "components": [0.57, 0.21, 305],
         "alpha": 0.12
+      }
+    }
+  },
+  "list": {
+    "feature": {
+      "item": {
+        "background": {
+          "$type": "color",
+          "$value": "{surface.default}"
+        },
+        "border-width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "shadow": {
+          "$type": "shadow",
+          "$value": "{elevation.md}"
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.5,
+            "unit": "rem"
+          }
+        }
+      },
+      "title": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1.625,
+            "unit": "rem"
+          }
+        }
+      },
+      "start": {
+        "background": {
+          "$type": "color",
+          "$value": "{gradient.fill.background}"
+        },
+        "background-end": {
+          "$type": "color",
+          "$value": "{gradient.fill.background-end}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{gradient.fill.foreground}"
+        }
+      },
+      "highlight": {
+        "background": {
+          "$type": "color",
+          "$value": "{gradient.fill.background}"
+        },
+        "background-end": {
+          "$type": "color",
+          "$value": "{gradient.fill.background-end}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{gradient.fill.foreground}"
+        },
+        "start-background": {
+          "$type": "color",
+          "$value": "{surface.default}"
+        },
+        "start-foreground": {
+          "$type": "color",
+          "$value": "{action.primary-ink}"
+        }
       }
     }
   }

@@ -2,7 +2,10 @@
   "list": {
     "gap": {
       "$type": "dimension",
-      "$value": { "value": 0, "unit": "px" }
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
     },
     "divider": {
       "width": {
@@ -25,7 +28,10 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": { "value": 0, "unit": "px" }
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
       },
       "border": {
         "$type": "color",
@@ -56,6 +62,113 @@
       "border": {
         "$type": "color",
         "$value": "{border.default}"
+      }
+    },
+    "feature": {
+      "$description": "The bold homepage list; rows follow list.item until a theme sets these",
+      "gap": {
+        "$type": "dimension",
+        "$value": "{layout.gap.md}"
+      },
+      "item": {
+        "background": {
+          "$type": "color",
+          "$value": "{list.item.background}"
+        },
+        "background-end": {
+          "$type": "color",
+          "$value": "{list.feature.item.background}"
+        },
+        "border-width": {
+          "$type": "dimension",
+          "$value": "{control.border-width}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border.default}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{list.item.radius}"
+        },
+        "shadow": {
+          "$type": "shadow",
+          "$value": [
+            {
+              "color": {
+                "colorSpace": "oklch",
+                "components": [0, 0, 0],
+                "alpha": 0
+              },
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 0,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 0,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          ]
+        },
+        "padding": {
+          "$type": "dimension",
+          "$value": "{layout.gap.lg}"
+        }
+      },
+      "title": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{typography.title.font-size}"
+        }
+      },
+      "start": {
+        "background": {
+          "$type": "color",
+          "$value": "{surface.primary-subtle}"
+        },
+        "background-end": {
+          "$type": "color",
+          "$value": "{list.feature.start.background}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{action.primary-ink}"
+        }
+      },
+      "highlight": {
+        "background": {
+          "$type": "color",
+          "$value": "{surface.primary-subtle}"
+        },
+        "background-end": {
+          "$type": "color",
+          "$value": "{list.feature.highlight.background}"
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{text.default}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{action.primary.background}"
+        },
+        "start-background": {
+          "$type": "color",
+          "$value": "{surface.default}"
+        },
+        "start-foreground": {
+          "$type": "color",
+          "$value": "{list.feature.start.foreground}"
+        }
       }
     }
   }

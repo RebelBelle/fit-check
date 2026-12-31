@@ -3,6 +3,21 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.lg}"
+    },
+    "item": {
+      "$description": "Menu rows follow List rows",
+      "radius": {
+        "$type": "dimension",
+        "$value": "{list.item.radius}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{list.item.padding-inline}"
+      },
+      "hover-background": {
+        "$type": "color",
+        "$value": "{list.highlight.background}"
+      }
     }
   }
 }

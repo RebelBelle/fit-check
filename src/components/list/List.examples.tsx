@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import listContractData from './List.contract.json';
-import { Utensils } from 'lucide-react';
+import { CloudUpload, Images, ShieldCheck, Utensils } from 'lucide-react';
 import { List, type ListItem, type ListProps } from './index';
 import { Icon } from '../icon';
 import { StatusIndicator } from '../status-indicator';
@@ -39,16 +39,40 @@ const items: ListItem[] = [
   },
 ];
 
+const featureItems: ListItem[] = [
+  {
+    id: 'backup',
+    title: 'Automatic Backup',
+    description: 'Every photo is saved the moment you take it',
+    start: <Icon icon={CloudUpload} size="lg" />,
+  },
+  {
+    id: 'albums',
+    title: 'Shared Albums',
+    description: 'Collect the whole trip in one place, from everyone',
+    start: <Icon icon={Images} size="lg" />,
+  },
+  {
+    id: 'privacy',
+    title: 'Private by Default',
+    description: 'Only the people you invite can see your pictures',
+    start: <Icon icon={ShieldCheck} size="lg" />,
+  },
+];
+
+const itemsFor = ({ variant }: Readonly<Record<string, unknown>>) =>
+  variant === 'feature' ? featureItems : items;
+
 const playground: ContractPlaygroundOptions = {
-  values: { items },
+  values: (values) => ({ items: itemsFor(values) }),
   contentStates: {
     highlight: {
       legend: 'Highlighted Row',
-      props: {
-        items: items.map((item, index) =>
+      props: (values) => ({
+        items: itemsFor(values).map((item, index) =>
           index === 0 ? { ...item, highlighted: true } : item,
         ),
-      },
+      }),
     },
   },
 };

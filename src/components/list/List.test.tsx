@@ -49,4 +49,12 @@ describe('List conformance', () => {
     expect(marked).toHaveLength(1);
     expect(marked[0]).toBe(list.firstElementChild);
   });
+
+  it('wraps start content only in the feature variant', () => {
+    const plain = render(<List items={items} />);
+    expect(plain.querySelector('.list-start')).toBeNull();
+    const feature = render(<List items={items} variant="feature" />);
+    expect(feature.classList.contains('list-feature')).toBe(true);
+    expect(feature.querySelector('.list-start')?.textContent).toBe('start');
+  });
 });
