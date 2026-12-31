@@ -10,6 +10,11 @@
       "prop": "orientation",
       "values": ["vertical", "horizontal"],
       "default": "vertical"
+    },
+    {
+      "prop": "variant",
+      "values": ["default", "gradient"],
+      "default": "default"
     }
   ],
   "slots": [
@@ -51,6 +56,15 @@
       "default": "vertical"
     },
     {
+      "name": "variant",
+      "description": "gradient fills the card with the theme gradient, for a banner that should stand out.",
+      "required": false,
+      "type": {
+        "enum": ["default", "gradient"]
+      },
+      "default": "default"
+    },
+    {
       "name": "headingLevel",
       "description": "Heading level of the title (h2 to h6), chosen to fit the page outline.",
       "required": false,
@@ -70,13 +84,15 @@
     "Shows the eyebrow above the title, outside the heading element, and in vertical cards centers title actions on it; plain text is small and muted, themes can set its weight, letter spacing and case, and a Badge keeps its own style.",
     "Shows a heading row when eyebrow, title, or titleActions is provided; titleActions can appear without a title.",
     "When either optional callback is provided, renders two buttons, labeled Cancel and Save unless cancelLabel and saveLabel replace them; each button calls its matching callback when provided.",
+    "The gradient variant fills the card with the theme gradient and colors its text, links and title actions to match; footer actions become a ghost and a secondary button.",
     "CardImage renders a supplied image for a non-empty src; the API requires alt whenever src is supplied.",
     "CardImage renders generated decorative artwork when src is omitted or empty."
   ],
   "layout": [
     "Vertical orientation stacks media, body, and footer; horizontal orientation arranges content side by side.",
     "Text content aligns to the start edge of the card.",
-    "Provided images fill and crop to the media area."
+    "Provided images fill and crop to the media area.",
+    "In vertical cards, a CardImage stops growing at a maximum height and crops instead."
   ],
   "a11y": [
     {
@@ -130,6 +146,7 @@
     "card.image.accent",
     "card.image.accent-strength",
     "card.image.aspect-ratio",
+    "card.image.max-height",
     "card.image.background-1",
     "card.image.background-2",
     "card.image.background-3",
@@ -140,6 +157,9 @@
     "card.eyebrow.text-transform",
     "card.title.font-size",
     "card.title.foreground",
+    "gradient.fill.background",
+    "gradient.fill.background-end",
+    "gradient.fill.foreground",
     "control.md.height",
     "text.muted",
     "typography.title.letter-spacing",
@@ -154,6 +174,7 @@
     "This contract covers Card and its CardImage helper.",
     "The props list is selected; content slots, callbacks, className, and standard div attributes are documented separately or forwarded by the implementation.",
     "States describe supported content configurations; orientation choices are documented as variants.",
-    "Card has no size prop or size variants."
+    "Card has no size prop or size variants.",
+    "Use the gradient variant sparingly, and use secondary or ghost buttons inside it."
   ]
 }

@@ -13,6 +13,8 @@ type CardBaseProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   /** Short text or a Badge above the title. */
   eyebrow?: ReactNode;
   image?: ReactNode;
+  /** `gradient` fills the card with the theme gradient, as for a banner. */
+  variant?: 'default' | 'gradient';
   title?: ReactNode;
   titleActions?: ReactNode;
 };
@@ -145,6 +147,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       image,
       orientation = 'vertical',
       headingLevel = 3,
+      variant = 'default',
       eyebrow,
       title,
       titleActions,
@@ -163,11 +166,15 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={
-          className
-            ? `card card-${orientation}${titleActions ? ' card-has-title-actions' : ''} ${className}`
-            : `card card-${orientation}${titleActions ? ' card-has-title-actions' : ''}`
-        }
+        className={[
+          'card',
+          `card-${orientation}`,
+          variant === 'gradient' && 'card-gradient',
+          titleActions && 'card-has-title-actions',
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ')}
         {...props}>
         {image}
         <div className="card-body">
@@ -185,10 +192,15 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         </div>
         {orientation === 'vertical' && (onCancel || onSave) && (
           <div className="card-footer">
-            <Button variant="secondary" onClick={onCancel}>
+            {/* A primary button would vanish into the gradient */}
+            <Button
+              variant={variant === 'gradient' ? 'ghost' : 'secondary'}
+              onClick={onCancel}>
               {cancelLabel}
             </Button>
-            <Button variant="primary" onClick={onSave}>
+            <Button
+              variant={variant === 'gradient' ? 'secondary' : 'primary'}
+              onClick={onSave}>
               {saveLabel}
             </Button>
           </div>

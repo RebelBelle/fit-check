@@ -399,7 +399,8 @@ const darkSurfaceStep = 950;
 // Brand and status colors, never made darker
 const vividChroma = 0.08;
 // Fills with text on them don't change
-const fillTokens = /^(action\.primary|button\.(primary|danger)|avatar)\./;
+const fillTokens =
+  /^(action\.primary|button\.(primary|danger)|avatar|gradient\.fill)\./;
 const scrimTokens = /(backdrop|close-outside)/;
 const shadowBoost = 2;
 // Lightness added per raised level

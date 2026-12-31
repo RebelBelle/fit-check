@@ -231,5 +231,5 @@ Non-goal: syncing from Figma to code.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
 - Let a theme override the calculated dark colors, for a brand whose dark mode is already established. Not a priority.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
-  - Gradients beyond the primary button, Dialog header and footer, and Avatar, and a Toast countdown bar and icon block.
+  - Gradients beyond the primary button, Dialog header and footer, Avatar, gradient cards and gradient heading words, and a Toast countdown bar and icon block.
   - Components: rating buttons, and a button or icon inside a field.
