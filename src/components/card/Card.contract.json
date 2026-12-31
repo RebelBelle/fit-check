@@ -127,6 +127,8 @@
     "card.shadow",
     "card.radius",
     "card.padding",
+    "card.image.accent",
+    "card.image.accent-strength",
     "card.image.aspect-ratio",
     "card.image.background-1",
     "card.image.background-2",

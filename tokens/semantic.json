@@ -37,6 +37,17 @@
       "$value": "{color.accent.800}"
     }
   },
+  "accent": {
+    "$description": "The second color itself, for art; strength is 0 in a theme with no accent",
+    "color": {
+      "$type": "color",
+      "$value": "{color.accent.main}"
+    },
+    "strength": {
+      "$type": "number",
+      "$value": "{color.accent.strength}"
+    }
+  },
   "surface": {
     "default": {
       "$type": "color",

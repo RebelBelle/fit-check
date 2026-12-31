@@ -63,11 +63,19 @@
       },
       "background-2": {
         "$type": "color",
-        "$value": "{surface.accent-strong}"
+        "$value": "{action.primary-ink}"
       },
       "background-3": {
         "$type": "color",
-        "$value": "{surface.accent-subtle}"
+        "$value": "{surface.primary-subtle}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{accent.color}"
+      },
+      "accent-strength": {
+        "$type": "number",
+        "$value": "{accent.strength}"
       }
     },
     "border-width": {

@@ -1,4 +1,9 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  forwardRef,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { Button } from '../button';
 import './Card.scss';
 
@@ -100,7 +105,18 @@ const artFacets = artRows
         : t < 0.67
           ? ['primary', 0.4 + jitter * 0.3]
           : ['ink', 0.6 + jitter * 0.35];
-    return { points: pts.map((p) => p.join(',')).join(' '), tone, opacity };
+    // how much of the second color a facet takes, fading out down the sweep
+    const share = Math.min(1, Math.max(0, (0.75 - t) / 0.5));
+    const boost = t < 0.34 ? 0.12 : 0;
+    return {
+      points: pts.map((p) => p.join(',')).join(' '),
+      tone,
+      style: {
+        '--card-art-boost': boost,
+        '--card-art-opacity': opacity,
+        '--card-art-share': share.toFixed(3),
+      } as CSSProperties,
+    };
   });
 
 export const CardImage = ({ src, alt }: CardImageProps) =>
@@ -117,7 +133,7 @@ export const CardImage = ({ src, alt }: CardImageProps) =>
           key={f.points}
           className={`card-art-${f.tone}`}
           points={f.points}
-          fillOpacity={f.opacity}
+          style={f.style}
         />
       ))}
     </svg>

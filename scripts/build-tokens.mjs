@@ -315,7 +315,25 @@ StyleDictionary.registerPreprocessor({
 StyleDictionary.registerPreprocessor({
   name: 'color-scales/from-seeds',
   preprocessor: (tokens) => {
-    if (tokens.color?.brand) tokens.color.accent ??= {};
+    if (tokens.color?.brand) {
+      const { brand, accent = {} } = tokens.color;
+      const from = accent.seed ? 'accent' : 'brand';
+      const source = accent.seed ?? brand.seed;
+      const derived = ($type, $value) => ({
+        $type,
+        $value,
+        filePath: source.filePath,
+        isSource: true,
+      });
+      tokens.color.accent = {
+        ...accent,
+        main: {
+          ...derived('color', source.$value),
+          $extensions: generatedFrom(`color.${from}.seed`),
+        },
+        strength: derived('number', accent.seed ? 1 : 0),
+      };
+    }
     for (const [name, scale] of Object.entries(tokens.color ?? {})) {
       const from = name === 'accent' && !scale.seed ? 'brand' : name;
       const seed = tokens.color[from].seed;

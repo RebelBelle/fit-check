@@ -448,7 +448,7 @@ Layout:
 
 Requirements: `A11Y-14`, `A11Y-15`, `A11Y-16` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `card.background`, `card.border-width`, `card.border`, `card.shadow`, `card.radius`, `card.padding`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`, `typography.title.letter-spacing`, `typography.title.text-transform`
+Tokens: `card.background`, `card.border-width`, `card.border`, `card.shadow`, `card.radius`, `card.padding`, `card.image.accent`, `card.image.accent-strength`, `card.image.aspect-ratio`, `card.image.background-1`, `card.image.background-2`, `card.image.background-3`, `card.eyebrow.font-size`, `card.eyebrow.foreground`, `card.eyebrow.font-weight`, `card.eyebrow.letter-spacing`, `card.eyebrow.text-transform`, `card.title.font-size`, `card.title.foreground`, `control.md.height`, `text.muted`, `typography.title.letter-spacing`, `typography.title.text-transform`
 
 ### Checkbox
 
