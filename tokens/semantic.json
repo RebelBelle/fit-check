@@ -28,9 +28,13 @@
         "$value": "{color.status.danger-hover}"
       }
     },
-    "accent-ink": {
+    "primary-ink": {
       "$type": "color",
       "$value": "{color.brand.800}"
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "{color.accent.800}"
     }
   },
   "surface": {
@@ -42,9 +46,13 @@
       "$type": "color",
       "$value": "{color.neutral.50}"
     },
-    "accent-subtle": {
+    "primary-subtle": {
       "$type": "color",
       "$value": "{color.brand.50}"
+    },
+    "accent-subtle": {
+      "$type": "color",
+      "$value": "{color.accent.50}"
     },
     "strong": {
       "$type": "color",
@@ -56,7 +64,7 @@
     },
     "accent-strong": {
       "$type": "color",
-      "$value": "{color.brand.800}"
+      "$value": "{color.accent.800}"
     }
   },
   "text": {

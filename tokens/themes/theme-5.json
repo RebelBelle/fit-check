@@ -430,7 +430,7 @@
       },
       "hover": {
         "$type": "color",
-        "$value": "{surface.accent-subtle}"
+        "$value": "{surface.primary-subtle}"
       }
     },
     "primary": {
