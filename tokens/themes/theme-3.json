@@ -314,6 +314,13 @@
       "$type": "fontWeight",
       "$value": 600
     },
+    "countdown-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
     "color-mode": {
       "$type": "keyword",
       "$value": "dark"

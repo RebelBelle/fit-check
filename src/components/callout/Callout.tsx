@@ -12,6 +12,8 @@ export type CalloutProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   title?: ReactNode;
   /** The message. */
   children: ReactNode;
+  /** Shown in place of the status icon. */
+  icon?: ReactNode;
 };
 
 // Shape and name carry the status, so it never relies on color alone.
@@ -26,8 +28,8 @@ const variantIcons: Record<
 };
 
 export const Callout = forwardRef<HTMLDivElement, CalloutProps>(
-  ({ variant = 'info', title, children, className, ...props }, ref) => {
-    const { icon, label } = variantIcons[variant];
+  ({ variant = 'info', title, children, icon, className, ...props }, ref) => {
+    const status = variantIcons[variant];
     return (
       <div
         ref={ref}
@@ -38,7 +40,13 @@ export const Callout = forwardRef<HTMLDivElement, CalloutProps>(
             : `callout callout-${variant}`
         }
         {...props}>
-        <Icon className="callout-icon" icon={icon} label={label} />
+        {icon ?? (
+          <Icon
+            className="callout-icon"
+            icon={status.icon}
+            label={status.label}
+          />
+        )}
         <div className="callout-content">
           {title && <p className="callout-title">{title}</p>}
           {children}

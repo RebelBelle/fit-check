@@ -24,6 +24,11 @@
       "description": "The message.",
       "required": true,
       "contentType": "mixed"
+    },
+    {
+      "name": "icon",
+      "description": "Shown in place of the status icon, such as Toast's loading spinner. It needs its own accessible name.",
+      "contentType": "component"
     }
   ],
   "propsCoverage": "selected",

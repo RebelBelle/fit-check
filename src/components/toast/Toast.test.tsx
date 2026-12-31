@@ -113,6 +113,33 @@ describe('Toast conformance', () => {
     expect(isLeaving()).toBe(false);
   });
 
+  it('waits while loading, then times the result', () => {
+    render({ loading: true });
+    expect(toast().querySelector('[role="img"]')?.ariaLabel).toBe('Loading');
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1);
+    wait(60000);
+    expect(isLeaving()).toBe(false);
+    expect(toast().querySelector('.toast-countdown')).toBeNull();
+
+    render({ variant: 'success' });
+    expect(toast().querySelector('[role="img"]')?.ariaLabel).toBe('Success');
+    expect(toast().querySelector('.toast-countdown')).not.toBeNull();
+    wait(5000);
+    expect(isLeaving()).toBe(true);
+  });
+
+  it('resumes the time left after a pause', () => {
+    render();
+    wait(3000);
+    act(() => dismissButton().focus());
+    wait(60000);
+    act(() => dismissButton().blur());
+    wait(1999);
+    expect(isLeaving()).toBe(false);
+    wait(1);
+    expect(isLeaving()).toBe(true);
+  });
+
   it('keeps focus in place after dismissal', () => {
     const opener = document.body.appendChild(document.createElement('button'));
     render();
