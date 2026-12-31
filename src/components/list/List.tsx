@@ -1,5 +1,6 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 import './List.scss';
+import '../focus.scss';
 
 export type ListItem = {
   /** Stable key of the entry. */
@@ -14,6 +15,10 @@ export type ListItem = {
   end?: ReactNode;
   /** Tints the row to draw the eye to it. */
   highlighted?: boolean;
+  /** Makes the whole row a link to this destination. */
+  href?: string;
+  /** Makes the whole row a button, or observes a row link's click. */
+  onClick?: MouseEventHandler<HTMLElement>;
 };
 
 export type ListProps = HTMLAttributes<HTMLUListElement> & {
@@ -22,6 +27,30 @@ export type ListProps = HTMLAttributes<HTMLUListElement> & {
   /** `feature` is the bold list for a homepage or marketing page. */
   variant?: 'default' | 'feature';
 };
+
+// Only the title is the control; CSS stretches it over the row
+function ListTitle({ title, href, onClick }: ListItem) {
+  if (href !== undefined) {
+    return (
+      <a className="list-title list-action" href={href} onClick={onClick}>
+        {title}
+      </a>
+    );
+  }
+
+  if (onClick) {
+    return (
+      <button
+        className="list-title list-action"
+        onClick={onClick}
+        type="button">
+        {title}
+      </button>
+    );
+  }
+
+  return <span className="list-title">{title}</span>;
+}
 
 export function List({
   items,
@@ -51,7 +80,7 @@ export function List({
             item.start
           )}
           <div className="list-text">
-            <span className="list-title">{item.title}</span>
+            <ListTitle {...item} />
             {item.description && (
               <span className="list-description">{item.description}</span>
             )}

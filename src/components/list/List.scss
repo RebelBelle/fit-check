@@ -49,6 +49,54 @@
   overflow-wrap: anywhere;
 }
 
+.list-action {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: start;
+  text-decoration: none;
+
+  // Stretches the click and focus area over the whole row
+  &::after {
+    border-radius: var(--product-list-item-radius);
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  // The row draws the focus ring
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.list-item:has(.list-action) {
+  transition: background-color var(--product-motion-duration-fast)
+    var(--product-motion-easing-spring);
+
+  // Menus and buttons in the row stay clickable above the stretched area
+  :where(a, button, input, label, select):not(.list-action) {
+    position: relative;
+    z-index: var(--product-z-index-raised);
+  }
+}
+
+.list-item:not(.list-item-highlighted):has(
+    .list-action:hover,
+    .list-action:focus-visible
+  ) {
+  background-color: var(--product-list-item-hover-background);
+}
+
+// A tinted or gradient row hides the hover color, so the title underlines
+.list-item-highlighted .list-action:hover,
+.list-feature .list-action:hover {
+  text-decoration: underline;
+}
+
 .list-description {
   color: var(--product-text-muted);
   font-size: var(--product-control-sm-font-size);
@@ -99,6 +147,10 @@
 
   .list-description {
     font-size: inherit;
+  }
+
+  .list-action::after {
+    border-radius: var(--product-list-feature-item-radius);
   }
 
   // Only an icon gets the tile; an Avatar keeps its own shape

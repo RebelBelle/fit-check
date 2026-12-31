@@ -1,8 +1,16 @@
 /* eslint-disable react-refresh/only-export-components -- Example modules export a component together with metadata for the Vite glob registry. */
 import listContractData from './List.contract.json';
-import { CloudUpload, Images, ShieldCheck, Utensils } from 'lucide-react';
+import {
+  CloudUpload,
+  Images,
+  Pencil,
+  ShieldCheck,
+  Trash2,
+  Utensils,
+} from 'lucide-react';
 import { List, type ListItem, type ListProps } from './index';
 import { Icon } from '../icon';
+import { Dropdown, type DropdownItem } from '../dropdown';
 import { StatusIndicator } from '../status-indicator';
 import { validateComponentContract } from '../contracts.types';
 import {
@@ -60,11 +68,21 @@ const featureItems: ListItem[] = [
   },
 ];
 
-const itemsFor = ({ variant }: Readonly<Record<string, unknown>>) =>
-  variant === 'feature' ? featureItems : items;
+const itemsFor = (values: Readonly<Record<string, unknown>>): ListItem[] =>
+  (values.items as ListItem[] | undefined) ??
+  (values.variant === 'feature' ? featureItems : items);
+
+// Example destinations stay on this page
+const rowLink = '#list';
+
+const rowActions: DropdownItem[] = [
+  { label: 'Edit', icon: <Icon icon={Pencil} /> },
+  { label: 'Delete', icon: <Icon icon={Trash2} />, variant: 'danger' },
+];
 
 const playground: ContractPlaygroundOptions = {
   values: (values) => ({ items: itemsFor(values) }),
+  initial: { clickable: false },
   contentStates: {
     highlight: {
       legend: 'Highlighted Row',
@@ -72,6 +90,26 @@ const playground: ContractPlaygroundOptions = {
         items: itemsFor(values).map((item, index) =>
           index === 0 ? { ...item, highlighted: true } : item,
         ),
+      }),
+    },
+    clickable: {
+      legend: 'Clickable Rows',
+      props: (values) => ({
+        items: itemsFor(values).map((item) => ({
+          ...item,
+          href: rowLink,
+          // A menu beside the row link, on the plain list only
+          end: item.end && (
+            <>
+              {item.end}
+              <Dropdown
+                items={rowActions}
+                label={`Actions for ${item.title}`}
+                trigger="icon"
+              />
+            </>
+          ),
+        })),
       }),
     },
   },

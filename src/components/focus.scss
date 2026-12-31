@@ -14,7 +14,8 @@
 .form-group.is-focused .form-chips label,
 .tabs-panel:focus-visible,
 .tabs-tab:focus-visible,
-.dropdown-item:focus-visible {
+.dropdown-item:focus-visible,
+.list-action:focus-visible::after {
   --focus-tone: var(--focus-color, var(--product-control-focus));
   --focus-ring: var(--product-control-focus-ring-strength);
   --focus-line: calc(var(--product-control-focus-width) / 2);
@@ -77,6 +78,7 @@
 // it would cross the field's border, so it turns inward.
 .tabs-tab:focus-visible,
 .dropdown-item:focus-visible,
+.list-action:focus-visible::after,
 .form-input-end .button:focus-visible {
   box-shadow: inset 0 0 var(--product-control-focus-glow-blur)
     calc(var(--product-control-focus-glow-width) + var(--focus-line))
