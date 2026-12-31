@@ -696,7 +696,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-05`, `A11Y-07`, `A11Y-09`, `A11Y-11`, `A11Y-13`, `A11Y-17`, `BEH-02`, `BEH-03`, `BEH-04`, `BEH-05`, `BEH-08`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `motion.duration.medium`, `motion.easing.spring`, `surface.default`, `dropdown.radius`, `elevation.lg`, `text.default`, `control.md.height`, `control.gap`, `z-index.dropdown`, `control.md.padding-inline`, `control.placeholder`, `control.radius`, `motion.duration.fast`, `surface.hover`, `control.focus-width`, `control.focus`, `control.disabled.foreground`, `motion.enter-offset`
+Tokens: `control.sm.font-size`, `control.md.font-size`, `control.lg.font-size`, `motion.duration.medium`, `motion.easing.spring`, `surface.default`, `dropdown.radius`, `dropdown.item.radius`, `dropdown.item.padding-inline`, `dropdown.item.hover-background`, `elevation.lg`, `text.default`, `control.md.height`, `control.gap`, `z-index.dropdown`, `control.placeholder`, `motion.duration.fast`, `control.focus-width`, `control.focus`, `control.disabled.foreground`, `motion.enter-offset`
 
 ### Dialog
 
@@ -1302,7 +1302,7 @@ Composition:
 Rules:
 
 - Use the feature variant for a few selling points on a homepage or marketing page, not for app data.
-- Dropdown rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.
+- Dropdown and Combobox rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.
 - The props list is selected; other ul attributes, including aria-label, are forwarded.
 - Color must not be the only sign of a highlight; the row's content must say why it stands out.
 
