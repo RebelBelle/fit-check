@@ -472,7 +472,7 @@ export type CheckboxGroupCheckboxInstance = {
 
 export type ListListItemInstance = {
   component: 'listItem';
-  props: { id: string; highlighted?: boolean };
+  props: { id: string; highlighted?: boolean; href?: string };
   slots: {
     title: string;
     description?: string;

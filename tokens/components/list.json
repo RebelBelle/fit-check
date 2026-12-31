@@ -26,6 +26,10 @@
           "alpha": 0
         }
       },
+      "hover-background": {
+        "$type": "color",
+        "$value": "{list.highlight.background}"
+      },
       "border-width": {
         "$type": "dimension",
         "$value": {

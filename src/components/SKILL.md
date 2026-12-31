@@ -1277,6 +1277,7 @@ Slots:
     Props:
     - `id` (string; required) — Stable key of the entry.
     - `highlighted` (boolean; optional; default: false) — Tints the row to draw the eye to it.
+    - `href` (string; optional) — Makes the whole row a link to this destination.
       Slots:
     - `title` (required; text) — Name of the entry.
     - `description` (optional; text) — Second line, such as a date.
@@ -1287,12 +1288,15 @@ Behavior:
 
 - Renders one list item per entry, in the order given.
 - A highlighted entry gets a tinted background.
-- Rows are not interactive; put links and buttons in start or end.
+- A row with href is a link and a row with only onClick is a button; the title names it and the whole row is its target.
+- Controls in start or end stay separate from the row action.
+- A row without href or onClick is not interactive.
 - The feature variant shows each entry as a large card and puts an icon in start on a tile.
 
 Accessibility:
 
 - List Semantics: Renders a ul with one li per entry and keeps the list role when bullets are removed. Meets `A11Y-01`; verified by test `src/components/list/List.test.tsx › List conformance › renders a list with one item per entry`.
+- Row Action: A clickable row is one native link or button named by its title, with no control nested inside another. Meets `A11Y-01`, `A11Y-03`; verified by test `src/components/list/List.test.tsx › List conformance › makes the title a link or button and keeps end controls outside it`.
 - Text Contrast: Title and description meet 4.5:1 against the row and highlight backgrounds in every theme. Meets `A11Y-04`; verified by manual check.
 
 Composition:
@@ -1303,8 +1307,9 @@ Composition:
 Rules:
 
 - Use the feature variant for a few selling points on a homepage or marketing page, not for app data.
-- Dropdown and Combobox rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.
+- Dropdown and Combobox rows follow the list row radius, side padding, and hover color; a theme can set dropdown.item tokens to differ.
 - The props list is selected; other ul attributes, including aria-label, are forwarded.
+- Use href to go somewhere and onClick to act in place; never put onClick on your own wrapper.
 - Color must not be the only sign of a highlight; the row's content must say why it stands out.
 
 Layout:
@@ -1312,9 +1317,9 @@ Layout:
 - Stacks rows at full width.
 - Each row holds start, then the title over the description, then end; long text wraps.
 
-Requirements: `A11Y-01`, `A11Y-04` (see Authored requirements in `src/components/AGENTS.md`)
+Requirements: `A11Y-01`, `A11Y-03`, `A11Y-04` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `list.gap`, `list.divider.width`, `list.divider.color`, `list.item.background`, `list.item.border-width`, `list.item.border`, `list.item.radius`, `list.item.padding-block`, `list.item.padding-inline`, `list.highlight.background`, `list.highlight.foreground`, `list.highlight.border`, `list.feature.gap`, `list.feature.item.background`, `list.feature.item.background-end`, `list.feature.item.border-width`, `list.feature.item.border`, `list.feature.item.radius`, `list.feature.item.shadow`, `list.feature.item.padding`, `list.feature.title.font-size`, `list.feature.start.background`, `list.feature.start.background-end`, `list.feature.start.foreground`, `list.feature.highlight.background`, `list.feature.highlight.background-end`, `list.feature.highlight.foreground`, `list.feature.highlight.border`, `list.feature.highlight.start-background`, `list.feature.highlight.start-foreground`, `control.gap`, `control.sm.font-size`, `text.muted`, `layout.gap.lg`, `layout.gap.md`, `radius.md`, `typography.title.font-family`, `typography.font-weight.strong`
+Tokens: `list.gap`, `list.divider.width`, `list.divider.color`, `list.item.background`, `list.item.hover-background`, `list.item.border-width`, `list.item.border`, `list.item.radius`, `list.item.padding-block`, `list.item.padding-inline`, `list.highlight.background`, `list.highlight.foreground`, `list.highlight.border`, `list.feature.gap`, `list.feature.item.background`, `list.feature.item.background-end`, `list.feature.item.border-width`, `list.feature.item.border`, `list.feature.item.radius`, `list.feature.item.shadow`, `list.feature.item.padding`, `list.feature.title.font-size`, `list.feature.start.background`, `list.feature.start.background-end`, `list.feature.start.foreground`, `list.feature.highlight.background`, `list.feature.highlight.background-end`, `list.feature.highlight.foreground`, `list.feature.highlight.border`, `list.feature.highlight.start-background`, `list.feature.highlight.start-foreground`, `control.gap`, `control.sm.font-size`, `text.muted`, `layout.gap.lg`, `layout.gap.md`, `motion.duration.fast`, `motion.easing.spring`, `z-index.raised`, `radius.md`, `typography.title.font-family`, `typography.font-weight.strong`
 
 ### Radio Group
 

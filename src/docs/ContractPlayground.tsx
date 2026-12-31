@@ -471,14 +471,18 @@ export function ContractPlayground({
     ),
   );
   const fixedValues = resolve(options.values, controlValues);
-  const contentValues: Values = Object.assign(
-    {},
-    ...Object.entries(contentStates)
-      .filter(
-        ([state, { when }]) => values[state] && (when?.(controlValues) ?? true),
-      )
-      .map(([, { props }]) => resolve(props, controlValues)),
-  );
+  // In order, so a later state can build on an earlier one's props
+  const contentValues = Object.entries(contentStates)
+    .filter(
+      ([state, { when }]) => values[state] && (when?.(controlValues) ?? true),
+    )
+    .reduce<Values>(
+      (done, [, { props }]) => ({
+        ...done,
+        ...resolve(props, { ...controlValues, ...done }),
+      }),
+      {},
+    );
   const [state, setState] = useState(stateOptions[0] ?? 'default');
   const preview = getStatePreview(contract, state, options.states);
   // Boolean props the State control drives stay defined as false, so

@@ -57,4 +57,25 @@ describe('List conformance', () => {
     expect(feature.classList.contains('list-feature')).toBe(true);
     expect(feature.querySelector('.list-start')?.textContent).toBe('start');
   });
+
+  it('makes the title a link or button and keeps end controls outside it', () => {
+    const list = render(
+      <List
+        items={[
+          { id: '1', title: 'Open', href: '/open', end: <button>More</button> },
+          { id: '2', title: 'Pick', onClick: () => {} },
+          { id: '3', title: 'Plain' },
+        ]}
+      />,
+    );
+    const [link, button, plain] = [...list.children];
+    const action = link.querySelector('a.list-action');
+    expect(action?.getAttribute('href')).toBe('/open');
+    expect(action?.textContent).toBe('Open');
+    expect(action?.querySelector('button')).toBeNull();
+    expect(
+      button.querySelector('button.list-action')?.getAttribute('type'),
+    ).toBe('button');
+    expect(plain.querySelector('a, button')).toBeNull();
+  });
 });
