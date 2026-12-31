@@ -48,8 +48,16 @@ const copy: Record<
   },
 };
 
-const copyFor = (values: Readonly<Record<string, unknown>>) =>
+const loadingCopy = {
+  title: 'Saving Changes',
+  message: 'Your profile is updating…',
+};
+const loadingTime = 2000;
+
+const resultFor = (values: Readonly<Record<string, unknown>>) =>
   copy[(values.variant as ToastVariant | undefined) ?? 'info'];
+const copyFor = (values: Readonly<Record<string, unknown>>) =>
+  values.loading ? { ...resultFor(values), ...loadingCopy } : resultFor(values);
 
 const playground: ContractPlaygroundOptions = {
   values: { onDismiss: noop },
@@ -79,9 +87,26 @@ const playground: ContractPlaygroundOptions = {
 // A still copy to inspect, and a button that sends a live one to the corner.
 function ToastPreview(props: Omit<ToastProps, 'children' | 'onDismiss'>) {
   const [replay, setReplay] = useState(0);
-  const [toasts, setToasts] = useState<number[]>([]);
+  const [toasts, setToasts] = useState<{ id: number; done?: boolean }[]>([]);
   const nextId = useRef(0);
   const { message } = copyFor(props);
+
+  // A loading toast turns into the result, as a finished save would
+  const send = () => {
+    const id = nextId.current++;
+    setToasts((current) => [...current, { id }]);
+    if (props.loading) {
+      setTimeout(
+        () =>
+          setToasts((current) =>
+            current.map((item) =>
+              item.id === id ? { ...item, done: true } : item,
+            ),
+          ),
+        loadingTime,
+      );
+    }
+  };
 
   return (
     <>
@@ -93,25 +118,27 @@ function ToastPreview(props: Omit<ToastProps, 'children' | 'onDismiss'>) {
           onDismiss={() => setReplay((current) => current + 1)}>
           {message}
         </Toast>
-        <Button
-          variant="secondary"
-          onClick={() =>
-            setToasts((current) => [...current, nextId.current++])
-          }>
+        <Button variant="secondary" onClick={send}>
           Show Toast
         </Button>
       </Flex>
       <ToastRegion>
-        {toasts.map((id) => (
-          <Toast
-            {...props}
-            key={id}
-            onDismiss={() =>
-              setToasts((current) => current.filter((item) => item !== id))
-            }>
-            {message}
-          </Toast>
-        ))}
+        {toasts.map(({ id, done }) => {
+          const loading = props.loading && !done;
+          const text = copyFor({ ...props, loading });
+          return (
+            <Toast
+              {...props}
+              key={id}
+              loading={loading}
+              title={props.title && text.title}
+              onDismiss={() =>
+                setToasts((current) => current.filter((item) => item.id !== id))
+              }>
+              {text.message}
+            </Toast>
+          );
+        })}
       </ToastRegion>
     </>
   );

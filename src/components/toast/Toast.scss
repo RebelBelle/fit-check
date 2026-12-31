@@ -85,6 +85,35 @@
     margin-block-start: var(--product-toast-gap);
   }
 
+  &-spinner {
+    color: var(--callout-accent);
+    flex: none;
+    margin-block: calc((1lh - var(--product-icon-size-md)) / 2);
+  }
+
+  // Clips the bar to the callout's corners
+  &-countdown {
+    border-radius: var(--product-callout-radius);
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+
+    &-bar {
+      animation: toast-countdown linear forwards;
+      background: var(--callout-accent);
+      block-size: var(--product-toast-countdown-height);
+      inset-block-end: 0;
+      inset-inline: 0;
+      position: absolute;
+      transform-origin: left;
+
+      &:dir(rtl) {
+        transform-origin: right;
+      }
+    }
+  }
+
   // Centered on the first line of text, whatever the padding and sizes
   &-close {
     display: flex;
@@ -111,6 +140,12 @@
   from {
     opacity: 0;
     transform: translateY(100%);
+  }
+}
+
+@keyframes toast-countdown {
+  to {
+    transform: scaleX(0);
   }
 }
 
@@ -147,7 +182,8 @@
     }
 
     .callout > *,
-    .toast-close {
+    .toast-close,
+    .toast-countdown {
       opacity: 0;
       pointer-events: none;
     }
@@ -185,6 +221,10 @@
 
   .toast-leaving {
     animation-name: toast-fade-out;
+  }
+
+  .toast-countdown {
+    display: none;
   }
 
   @keyframes toast-fade-in {
