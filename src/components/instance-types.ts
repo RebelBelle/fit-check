@@ -97,7 +97,11 @@ export type ButtonIconInstance = {
 export type CalloutInstance = {
   component: 'callout';
   props: { variant?: 'info' | 'success' | 'warning' | 'error' };
-  slots: { title?: string; children: InstanceContent };
+  slots: {
+    title?: string;
+    children: InstanceContent;
+    icon?: ComponentInstance | ComponentInstance[];
+  };
 };
 
 export type CardInstance = {
@@ -426,6 +430,7 @@ export type ToastInstance = {
   props: {
     variant?: 'info' | 'success' | 'warning' | 'error';
     duration?: number;
+    loading?: boolean;
   };
   slots: {
     title?: string;

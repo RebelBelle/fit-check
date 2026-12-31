@@ -351,6 +351,7 @@ Slots:
 
 - `title` (optional; text; multiple) — Optional short summary shown in bold above the message.
 - `children` (required; mixed; multiple) — The message.
+- `icon` (optional; component; multiple) — Shown in place of the status icon, such as Toast's loading spinner. It needs its own accessible name.
 
 Behavior:
 
@@ -1890,6 +1891,7 @@ Props:
 
 - `variant` (enum: info | success | warning | error; optional; default: "info") — Selects the status the message conveys.
 - `duration` (number; optional; default: 5000) — Milliseconds before the toast dismisses itself. Ignored for errors and toasts with an action.
+- `loading` (boolean; optional; default: false) — Shows a spinner and keeps the toast until loading ends. Set it false on the same toast to report the result.
 
 Slots:
 
@@ -1900,8 +1902,10 @@ Slots:
 Behavior:
 
 - Renders a Callout with a Dismiss button, plus the action below the message.
-- Dismisses itself after duration. An error toast, a toast with an action, and duration={Infinity} stay until dismissed.
-- In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the full duration restarts afterward.
+- Dismisses itself after duration. A loading toast, an error toast, a toast with an action, and duration={Infinity} stay until dismissed.
+- A loading toast shows a spinner in place of the status icon. When the same toast stops loading, the new message is announced and the timer starts.
+- A theme can show a countdown bar along the bottom of a toast that times out. It is hidden with reduced motion preferred.
+- In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the time left resumes afterward.
 - Swiping toward the end edge also dismisses the toast.
 - In a ToastRegion, toasts stack with the newest in front, and hovering, focusing or tapping the stack expands it.
 - A ToastRegion shows up to limit toasts (3 by default); older ones wait, with their timers paused, until there is room.
@@ -1921,6 +1925,7 @@ Accessibility:
 Composition:
 
 - Toast wraps Callout, which styles the surface, icon, title, and message.
+- The loading state puts a Spinner in Callout's icon slot.
 - The dismiss action is a Button Icon; the action slot holds a Button.
 - ToastRegion, exported with Toast, positions and announces the toasts.
 
@@ -1939,7 +1944,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-06`, `A11Y-12`, `A11Y-13`, `A11Y-14`, `A11Y-17`, `BEH-05` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.stack-peek`, `toast.shadow`, `toast.z-index`, `callout.padding`, `callout.radius`, `callout.border-width`, `button.icon.size`, `control.min-target-size`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
+Tokens: `toast.max-width`, `toast.inset`, `toast.gap`, `toast.close-inset`, `toast.stack-peek`, `toast.countdown-height`, `icon-size.md`, `toast.shadow`, `toast.z-index`, `callout.padding`, `callout.radius`, `callout.border-width`, `button.icon.size`, `control.min-target-size`, `motion.duration.medium`, `motion.duration.fast`, `motion.easing.spring`, `toast.font-weight`
 
 ### Tooltip
 

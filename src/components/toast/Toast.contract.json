@@ -49,13 +49,22 @@
       "required": false,
       "type": "number",
       "default": 5000
+    },
+    {
+      "name": "loading",
+      "description": "Shows a spinner and keeps the toast until loading ends. Set it false on the same toast to report the result.",
+      "required": false,
+      "type": "boolean",
+      "default": false
     }
   ],
   "states": ["withTitle", "withAction"],
   "behaviour": [
     "Renders a Callout with a Dismiss button, plus the action below the message.",
-    "Dismisses itself after duration. An error toast, a toast with an action, and duration={Infinity} stay until dismissed.",
-    "In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the full duration restarts afterward.",
+    "Dismisses itself after duration. A loading toast, an error toast, a toast with an action, and duration={Infinity} stay until dismissed.",
+    "A loading toast shows a spinner in place of the status icon. When the same toast stops loading, the new message is announced and the timer starts.",
+    "A theme can show a countdown bar along the bottom of a toast that times out. It is hidden with reduced motion preferred.",
+    "In a ToastRegion, hovering or focusing any toast, or hiding the browser tab, pauses every timer; the time left resumes afterward.",
     "Swiping toward the end edge also dismisses the toast.",
     "In a ToastRegion, toasts stack with the newest in front, and hovering, focusing or tapping the stack expands it.",
     "A ToastRegion shows up to limit toasts (3 by default); older ones wait, with their timers paused, until there is room.",
@@ -151,6 +160,8 @@
     "toast.gap",
     "toast.close-inset",
     "toast.stack-peek",
+    "toast.countdown-height",
+    "icon-size.md",
     "toast.shadow",
     "toast.z-index",
     "callout.padding",
@@ -165,6 +176,7 @@
   ],
   "composition": [
     "Toast wraps Callout, which styles the surface, icon, title, and message.",
+    "The loading state puts a Spinner in Callout's icon slot.",
     "The dismiss action is a Button Icon; the action slot holds a Button.",
     "ToastRegion, exported with Toast, positions and announces the toasts."
   ],

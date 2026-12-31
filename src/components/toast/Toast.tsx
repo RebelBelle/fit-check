@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type FocusEvent,
   type HTMLAttributes,
   type PointerEvent,
@@ -16,15 +17,18 @@ import { X } from 'lucide-react';
 import { ButtonIcon } from '../button';
 import { Callout, type CalloutProps, type CalloutVariant } from '../callout';
 import { Icon } from '../icon';
+import { Spinner } from '../spinner';
 import './Toast.scss';
 
 export type ToastVariant = CalloutVariant;
 
-export type ToastProps = Omit<CalloutProps, 'onChange' | 'role'> & {
+export type ToastProps = Omit<CalloutProps, 'icon' | 'onChange' | 'role'> & {
   /** One follow-up action, normally a small outline Button. */
   action?: ReactNode;
   /** Milliseconds before the toast dismisses itself. */
   duration?: number;
+  /** Shows a spinner and keeps the toast until loading ends. */
+  loading?: boolean;
   /** Called once the toast has left; remove it from the region here. */
   onDismiss: () => void;
 };
@@ -161,6 +165,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
       children,
       action,
       duration = 5000,
+      loading = false,
       onDismiss,
       className,
       ...props
@@ -170,9 +175,14 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
     const { paused, overLimit, release } = useContext(ToastRegionContext);
     const rootRef = useRef<HTMLDivElement | null>(null);
     const [leaving, setLeaving] = useState(false);
-    // An error or an action must not vanish before people can use it.
+    // Unfinished work, an error or an action must not vanish on its own
     const persistent =
-      variant === 'error' || Boolean(action) || !Number.isFinite(duration);
+      loading ||
+      variant === 'error' ||
+      Boolean(action) ||
+      !Number.isFinite(duration);
+    const running = !paused && !overLimit && !leaving;
+    const remaining = useRef(duration);
 
     const dismiss = () => {
       const toast = rootRef.current!;
@@ -182,10 +192,19 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
     };
 
     useEffect(() => {
-      if (persistent || paused || overLimit || leaving) return;
-      const timer = setTimeout(() => setLeaving(true), duration);
-      return () => clearTimeout(timer);
-    }, [duration, leaving, overLimit, paused, persistent]);
+      remaining.current = duration;
+    }, [duration]);
+
+    // A pause keeps the time left, in step with the countdown bar
+    useEffect(() => {
+      if (persistent || !running) return;
+      const start = Date.now();
+      const timer = setTimeout(() => setLeaving(true), remaining.current);
+      return () => {
+        clearTimeout(timer);
+        remaining.current -= Date.now() - start;
+      };
+    }, [duration, persistent, running]);
 
     // A swipe toward the end edge, the way a toast leaves, dismisses it
     const swipe = useRef<{ x: number; distance: number } | null>(null);
@@ -249,7 +268,16 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
         }}>
         <div className="toast-clip">
           {/* The region announces the toast, so Callout drops its own role. */}
-          <Callout role={undefined} title={title} variant={variant}>
+          <Callout
+            icon={
+              loading ? (
+                // The region announces it, so Spinner drops its own role
+                <Spinner className="toast-spinner" role={undefined} />
+              ) : undefined
+            }
+            role={undefined}
+            title={title}
+            variant={variant}>
             {children}
             {action && <div className="toast-action">{action}</div>}
           </Callout>
@@ -258,6 +286,20 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
               <Icon icon={X} />
             </ButtonIcon>
           </div>
+          {!persistent && (
+            <div aria-hidden="true" className="toast-countdown">
+              <span
+                key={duration}
+                className={`toast-countdown-bar callout-${variant}`}
+                style={
+                  {
+                    animationDuration: `${duration}ms`,
+                    animationPlayState: running ? 'running' : 'paused',
+                  } as CSSProperties
+                }
+              />
+            </div>
+          )}
         </div>
       </div>
     );

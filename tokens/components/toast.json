@@ -33,6 +33,11 @@
       "$type": "number",
       "$value": "{z-index.toast}"
     },
+    "countdown-height": {
+      "$description": "Height of the bar showing the time left; 0 (default) hides it",
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
     "color-mode": {
       "$type": "keyword",
       "$value": "light",
