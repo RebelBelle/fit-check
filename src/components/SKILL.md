@@ -1307,7 +1307,7 @@ Composition:
 Rules:
 
 - Use the feature variant for a few selling points on a homepage or marketing page, not for app data.
-- Dropdown and Combobox rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.
+- Dropdown and Combobox rows follow the list row radius, side padding, and hover color; a theme can set dropdown.item tokens to differ.
 - The props list is selected; other ul attributes, including aria-label, are forwarded.
 - Use href to go somewhere and onClick to act in place; never put onClick on your own wrapper.
 - Color must not be the only sign of a highlight; the row's content must say why it stands out.

@@ -76,12 +76,18 @@
 .list-item:has(.list-action) {
   transition: background-color var(--product-motion-duration-fast)
     var(--product-motion-easing-spring);
+}
 
-  // Menus and buttons in the row stay clickable above the stretched area
-  :where(a, button, input, label, select):not(.list-action) {
-    position: relative;
-    z-index: var(--product-z-index-raised);
-  }
+// Keeps menus and controls in the row clickable above the stretched area.
+// No specificity, so a control's own positioning wins
+:where(
+  .list-item:has(.list-action)
+    :is(a, button, input, label, select, textarea, summary, [tabindex]):not(
+      .list-action
+    )
+) {
+  position: relative;
+  z-index: var(--product-z-index-raised);
 }
 
 .list-item:not(.list-item-highlighted):has(
