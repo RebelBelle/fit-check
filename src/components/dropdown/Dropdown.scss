@@ -54,21 +54,23 @@
   &-separator {
     border-top: var(--product-control-border-width) solid
       var(--product-border-default);
-    margin: var(--product-control-gap) var(--product-control-md-padding-inline);
+    margin: var(--product-control-gap)
+      var(--product-dropdown-item-padding-inline);
   }
 
   &-item {
     align-items: center;
     background: transparent;
     border: 0;
-    border-radius: var(--product-control-radius);
+    border-radius: var(--product-dropdown-item-radius);
     color: var(--product-text-default);
     cursor: pointer;
     display: flex;
     font: inherit;
     gap: var(--product-control-gap);
     min-block-size: var(--dropdown-item-height);
-    padding: var(--product-control-gap) var(--product-control-md-padding-inline);
+    padding: var(--product-control-gap)
+      var(--product-dropdown-item-padding-inline);
     text-align: left;
     transition: background-color var(--product-motion-duration-fast)
       var(--product-motion-easing-spring);
@@ -76,10 +78,11 @@
 
     &:hover,
     &:focus-visible {
-      background: var(--product-surface-hover);
+      background: var(--product-dropdown-item-hover-background);
     }
 
     &:disabled {
+      background: transparent;
       color: var(--product-control-disabled-foreground);
       cursor: not-allowed;
     }

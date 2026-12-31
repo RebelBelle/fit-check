@@ -898,7 +898,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-07`, `A11Y-11`, `A11Y-13`, `A11Y-14`, `BEH-02`, `BEH-04`, `BEH-05`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `border.default`, `control.md.padding-inline`, `control.radius`, `text.default`, `surface.hover`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`, `dropdown.radius`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+Tokens: `elevation.lg`, `menu.min-width`, `z-index.dropdown`, `radius.full`, `control.md.height`, `control.border-width`, `control.focus-width`, `control.focus`, `control.gap`, `motion.duration.fast`, `motion.easing.spring`, `surface.default`, `border.default`, `text.default`, `control.disabled.foreground`, `danger`, `icon-size.sm`, `motion.enter-offset`, `motion.duration.medium`, `control.press-offset`, `motion.easing.overshoot`, `dropdown.radius`, `dropdown.item.radius`, `dropdown.item.padding-inline`, `dropdown.item.hover-background`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
 ### Flex
 
@@ -1263,11 +1263,11 @@ Props coverage: `selected`
 
 Variants:
 
-- None declared.
+- `variant`: default | feature (default: `default`)
 
 Props:
 
-- None declared.
+- `variant` (enum: default | feature; optional; default: "default") — feature is the bold list for a homepage or marketing page.
 
 Slots:
 
@@ -1287,6 +1287,7 @@ Behavior:
 - Renders one list item per entry, in the order given.
 - A highlighted entry gets a tinted background.
 - Rows are not interactive; put links and buttons in start or end.
+- The feature variant shows each entry as a large card and puts an icon in start on a tile.
 
 Accessibility:
 
@@ -1300,7 +1301,8 @@ Composition:
 
 Rules:
 
-- List has no variants; a theme changes the row style through list tokens.
+- Use the feature variant for a few selling points on a homepage or marketing page, not for app data.
+- Dropdown rows follow the list row radius, side padding, and highlight color; a theme can set dropdown.item tokens to differ.
 - The props list is selected; other ul attributes, including aria-label, are forwarded.
 - Color must not be the only sign of a highlight; the row's content must say why it stands out.
 
@@ -1311,7 +1313,7 @@ Layout:
 
 Requirements: `A11Y-01`, `A11Y-04` (see Authored requirements in `src/components/AGENTS.md`)
 
-Tokens: `list.gap`, `list.divider.width`, `list.divider.color`, `list.item.background`, `list.item.border-width`, `list.item.border`, `list.item.radius`, `list.item.padding-block`, `list.item.padding-inline`, `list.highlight.background`, `list.highlight.foreground`, `list.highlight.border`, `control.gap`, `control.sm.font-size`, `text.muted`
+Tokens: `list.gap`, `list.divider.width`, `list.divider.color`, `list.item.background`, `list.item.border-width`, `list.item.border`, `list.item.radius`, `list.item.padding-block`, `list.item.padding-inline`, `list.highlight.background`, `list.highlight.foreground`, `list.highlight.border`, `list.feature.gap`, `list.feature.item.background`, `list.feature.item.background-end`, `list.feature.item.border-width`, `list.feature.item.border`, `list.feature.item.radius`, `list.feature.item.shadow`, `list.feature.item.padding`, `list.feature.title.font-size`, `list.feature.start.background`, `list.feature.start.background-end`, `list.feature.start.foreground`, `list.feature.highlight.background`, `list.feature.highlight.background-end`, `list.feature.highlight.foreground`, `list.feature.highlight.border`, `list.feature.highlight.start-background`, `list.feature.highlight.start-foreground`, `control.gap`, `control.sm.font-size`, `text.muted`, `layout.gap.lg`, `layout.gap.md`, `radius.md`, `typography.title.font-family`, `typography.font-weight.strong`
 
 ### Radio Group
 

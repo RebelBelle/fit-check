@@ -19,14 +19,25 @@ export type ListItem = {
 export type ListProps = HTMLAttributes<HTMLUListElement> & {
   /** Entries in the order they are shown. */
   items: readonly ListItem[];
+  /** `feature` is the bold list for a homepage or marketing page. */
+  variant?: 'default' | 'feature';
 };
 
-export function List({ items, className, ...props }: ListProps) {
+export function List({
+  items,
+  variant = 'default',
+  className,
+  ...props
+}: ListProps) {
+  const feature = variant === 'feature';
+
   return (
     // Safari drops list semantics once bullets are removed
     <ul
       {...props}
-      className={className ? `list ${className}` : 'list'}
+      className={['list', feature && 'list-feature', className]
+        .filter(Boolean)
+        .join(' ')}
       role="list">
       {items.map((item) => (
         <li
@@ -34,9 +45,13 @@ export function List({ items, className, ...props }: ListProps) {
             item.highlighted ? 'list-item list-item-highlighted' : 'list-item'
           }
           key={item.id}>
-          {item.start}
+          {feature && item.start ? (
+            <span className="list-start">{item.start}</span>
+          ) : (
+            item.start
+          )}
           <div className="list-text">
-            <span>{item.title}</span>
+            <span className="list-title">{item.title}</span>
             {item.description && (
               <span className="list-description">{item.description}</span>
             )}

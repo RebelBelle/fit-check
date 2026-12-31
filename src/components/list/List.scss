@@ -53,3 +53,75 @@
   color: var(--product-text-muted);
   font-size: var(--product-control-sm-font-size);
 }
+
+// The bold homepage list
+.list-feature {
+  gap: var(--product-list-feature-gap);
+
+  .list-item {
+    background: linear-gradient(
+      135deg,
+      var(--product-list-feature-item-background),
+      var(--product-list-feature-item-background-end)
+    );
+    border: var(--product-list-feature-item-border-width) solid
+      var(--product-list-feature-item-border);
+    border-radius: var(--product-list-feature-item-radius);
+    box-shadow: var(--product-list-feature-item-shadow);
+    gap: var(--product-layout-gap-lg);
+    padding: var(--product-list-feature-item-padding);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .list-item-highlighted {
+    background: linear-gradient(
+      135deg,
+      var(--product-list-feature-highlight-background),
+      var(--product-list-feature-highlight-background-end)
+    );
+    border-color: var(--product-list-feature-highlight-border);
+    color: var(--product-list-feature-highlight-foreground);
+
+    .list-start:has(> svg) {
+      background: var(--product-list-feature-highlight-start-background);
+      color: var(--product-list-feature-highlight-start-foreground);
+    }
+  }
+
+  .list-title {
+    font-family: var(--product-typography-title-font-family);
+    font-size: var(--product-list-feature-title-font-size);
+    font-weight: var(--product-typography-font-weight-strong);
+  }
+
+  .list-description {
+    font-size: inherit;
+  }
+
+  // Only an icon gets the tile; an Avatar keeps its own shape
+  .list-start {
+    display: inline-flex;
+
+    &:has(> svg) {
+      background: linear-gradient(
+        135deg,
+        var(--product-list-feature-start-background),
+        var(--product-list-feature-start-background-end)
+      );
+      border-radius: var(--product-radius-md);
+      color: var(--product-list-feature-start-foreground);
+      padding: var(--product-layout-gap-md);
+    }
+  }
+}
+
+// Gradients would sit behind system-colored text
+@media (forced-colors: active) {
+  .list-feature .list-item,
+  .list-feature .list-start {
+    background-image: none;
+  }
+}

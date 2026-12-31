@@ -240,7 +240,10 @@ test('token tiers reference only the tier below and themes share one shape', () 
     }
   }
   // A component built from another one's parts inherits its settings
-  const builtFrom: Record<string, string> = { drawer: 'dialog' };
+  const builtFrom: Record<string, string> = {
+    drawer: 'dialog',
+    dropdown: 'list',
+  };
   for (const file of componentFiles) {
     for (const [path, value] of readTokens(file)) {
       const component = path.split('.')[0];

@@ -307,6 +307,9 @@
   --product-drawer-width-md: 31.25rem; /* tokens/components/drawer.json › drawer › width › md → tokens/semantic.json › container › max-width › md */
   --product-drawer-width-lg: 50rem; /* tokens/components/drawer.json › drawer › width › lg → tokens/semantic.json › container › max-width › lg */
   --product-dropdown-radius: 1.5rem; /* tokens/components/dropdown.json › dropdown › radius → tokens/semantic.json › radius › lg → tokens/themes/theme-1.json › border-radius › lg */
+  --product-dropdown-item-radius: 0.5rem; /* tokens/components/dropdown.json › dropdown › item › radius → tokens/components/list.json › list › item › radius → tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
+  --product-dropdown-item-padding-inline: 0.75rem; /* tokens/components/dropdown.json › dropdown › item › padding-inline → tokens/components/list.json › list › item › padding-inline → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-1.json › space › unit */
+  --product-dropdown-item-hover-background: oklch(0.9700 0.0106 195.00); /* tokens/components/dropdown.json › dropdown › item › hover-background → tokens/components/list.json › list › highlight › background → tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-1.json › color › accent › seed */
   --product-form-choice-radius: 9999px; /* tokens/components/form.json › form › choice › radius → tokens/semantic.json › radius › full */
   --product-form-choice-border-width: 1px; /* tokens/components/form.json › form › choice › border-width → tokens/components/form.json › form › field › border-width → tokens/semantic.json › control › input-button › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-1.json › border-width › control */
   --product-form-choice-border-hover: oklch(0.5000 0.0027 260.00); /* tokens/components/form.json › form › choice › border-hover → tokens/semantic.json › control › border-hover → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
@@ -346,6 +349,24 @@
   --product-list-highlight-background: oklch(0.9700 0.0106 195.00); /* tokens/components/list.json › list › highlight › background → tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-1.json › color › accent › seed */
   --product-list-highlight-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/list.json › list › highlight › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-list-highlight-border: oklch(0.8800 0.0008 260.00); /* tokens/components/list.json › list › highlight › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-list-feature-gap: 0.75rem; /* tokens/components/list.json › list › feature › gap → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-1.json › space › unit */
+  --product-list-feature-item-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/list.json › list › feature › item › background → tokens/components/list.json › list › item › background */
+  --product-list-feature-item-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/list.json › list › feature › item › background-end → tokens/components/list.json › list › feature › item › background → tokens/components/list.json › list › item › background */
+  --product-list-feature-item-border-width: 1px; /* tokens/components/list.json › list › feature › item › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-1.json › border-width › control */
+  --product-list-feature-item-border: oklch(0.8800 0.0008 260.00); /* tokens/components/list.json › list › feature › item › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-list-feature-item-radius: 0.5rem; /* tokens/components/list.json › list › feature › item › radius → tokens/components/list.json › list › item › radius → tokens/semantic.json › radius › md → tokens/themes/theme-1.json › border-radius › md */
+  --product-list-feature-item-shadow: 0px 0px 0px 0px oklch(0% 0 0 / 0); /* tokens/components/list.json › list › feature › item › shadow */
+  --product-list-feature-item-padding: 1.5rem; /* tokens/components/list.json › list › feature › item › padding → tokens/semantic.json › layout › gap › lg → generated space › xl from tokens/themes/theme-1.json › space › unit */
+  --product-list-feature-title-font-size: 1.25rem; /* tokens/components/list.json › list › feature › title › font-size → tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-1.json › font-size › base */
+  --product-list-feature-start-background: oklch(0.9700 0.0158 295.00); /* tokens/components/list.json › list › feature › start › background → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-list-feature-start-background-end: oklch(0.9700 0.0158 295.00); /* tokens/components/list.json › list › feature › start › background-end → tokens/components/list.json › list › feature › start › background → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-list-feature-start-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/list.json › list › feature › start › foreground → tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-list-feature-highlight-background: oklch(0.9700 0.0158 295.00); /* tokens/components/list.json › list › feature › highlight › background → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-list-feature-highlight-background-end: oklch(0.9700 0.0158 295.00); /* tokens/components/list.json › list › feature › highlight › background-end → tokens/components/list.json › list › feature › highlight › background → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-1.json › color › brand › seed */
+  --product-list-feature-highlight-foreground: oklch(0.2600 0.0014 260.00); /* tokens/components/list.json › list › feature › highlight › foreground → tokens/semantic.json › text › default → generated color › neutral › 950 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-list-feature-highlight-border: oklch(0.5850 0.2371 295.00); /* tokens/components/list.json › list › feature › highlight › border → tokens/semantic.json › action › primary › background → tokens/themes/theme-1.json › color › brand › primary */
+  --product-list-feature-highlight-start-background: oklch(1.0000 0.0000 260.00); /* tokens/components/list.json › list › feature › highlight › start-background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-1.json › color › neutral › seed */
+  --product-list-feature-highlight-start-foreground: oklch(0.4200 0.1738 295.00); /* tokens/components/list.json › list › feature › highlight › start-foreground → tokens/components/list.json › list › feature › start › foreground → tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-1.json › color › brand › seed */
   --product-segmented-control-background: oklch(0.9700 0.0002 260.00); /* tokens/components/segmented-control.json › segmented-control › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-segmented-control-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/segmented-control.json › segmented-control › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-1.json › color › neutral › seed */
   --product-segmented-control-font-weight: 400; /* tokens/components/segmented-control.json › segmented-control › font-weight → tokens/semantic.json › typography › font-weight › regular */
@@ -462,6 +483,7 @@
   --product-drawer-header-foreground: oklch(1.0000 0.0000 260.00);
   --product-drawer-divider: oklch(0.3800 0.0014 260.00);
   --product-drawer-close-foreground: oklch(0.7600 0.0027 260.00);
+  --product-dropdown-item-hover-background: oklch(0.2900 0.0106 195.00);
   --product-form-choice-border-hover: oklch(0.7600 0.0027 260.00);
   --product-form-label-foreground: oklch(1.0000 0.0000 260.00);
   --product-form-hint-foreground: oklch(0.7600 0.0027 260.00);
@@ -476,6 +498,16 @@
   --product-list-highlight-background: oklch(0.2900 0.0106 195.00);
   --product-list-highlight-foreground: oklch(1.0000 0.0000 260.00);
   --product-list-highlight-border: oklch(0.3800 0.0014 260.00);
+  --product-list-feature-item-border: oklch(0.3800 0.0014 260.00);
+  --product-list-feature-start-background: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-start-background-end: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-start-foreground: oklch(0.8400 0.0888 295.00);
+  --product-list-feature-highlight-background: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-highlight-background-end: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-highlight-foreground: oklch(1.0000 0.0000 260.00);
+  --product-list-feature-highlight-border: oklch(0.6750 0.1933 295.00);
+  --product-list-feature-highlight-start-background: oklch(0.2600 0.0014 260.00);
+  --product-list-feature-highlight-start-foreground: oklch(0.8400 0.0888 295.00);
   --product-segmented-control-background: oklch(0.2900 0.0014 260.00);
   --product-segmented-control-foreground: oklch(0.7600 0.0027 260.00);
   --product-segmented-control-hover-foreground: oklch(1.0000 0.0000 260.00);
@@ -610,6 +642,7 @@
   --product-drawer-header-foreground: oklch(1.0000 0.0000 260.00);
   --product-drawer-divider: oklch(0.3800 0.0014 260.00);
   --product-drawer-close-foreground: oklch(0.7600 0.0027 260.00);
+  --product-dropdown-item-hover-background: oklch(0.2900 0.0106 195.00);
   --product-form-choice-border-hover: oklch(0.7600 0.0027 260.00);
   --product-form-label-foreground: oklch(1.0000 0.0000 260.00);
   --product-form-hint-foreground: oklch(0.7600 0.0027 260.00);
@@ -624,6 +657,16 @@
   --product-list-highlight-background: oklch(0.2900 0.0106 195.00);
   --product-list-highlight-foreground: oklch(1.0000 0.0000 260.00);
   --product-list-highlight-border: oklch(0.3800 0.0014 260.00);
+  --product-list-feature-item-border: oklch(0.3800 0.0014 260.00);
+  --product-list-feature-start-background: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-start-background-end: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-start-foreground: oklch(0.8400 0.0888 295.00);
+  --product-list-feature-highlight-background: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-highlight-background-end: oklch(0.2900 0.0158 295.00);
+  --product-list-feature-highlight-foreground: oklch(1.0000 0.0000 260.00);
+  --product-list-feature-highlight-border: oklch(0.6750 0.1933 295.00);
+  --product-list-feature-highlight-start-background: oklch(0.2600 0.0014 260.00);
+  --product-list-feature-highlight-start-foreground: oklch(0.8400 0.0888 295.00);
   --product-segmented-control-background: oklch(0.2900 0.0014 260.00);
   --product-segmented-control-foreground: oklch(0.7600 0.0027 260.00);
   --product-segmented-control-hover-foreground: oklch(1.0000 0.0000 260.00);
