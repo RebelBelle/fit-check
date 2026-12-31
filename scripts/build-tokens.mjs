@@ -174,17 +174,19 @@ const warnLowContrast = (theme, css) => {
       .split(' ')
       .map(Number);
   const white = color('action-primary-foreground');
-  // Button colors a theme sets apart from the action colors
-  const buttonTargets = overrides
+  // Button and avatar colors a theme sets apart from the action colors
+  const fillTargets = overrides
     .map(([path]) => path)
     .filter((path) =>
-      /^button\.primary\.(background|hover)(-middle|-end)?$/.test(path),
+      /^(button|avatar)\.primary\.(background|hover|background-hover)(-middle|-end)?$/.test(
+        path,
+      ),
     )
     .map((path) => [path, 4.5]);
   const low = {};
   for (const [path, target] of [
     ...Object.entries(contrastTargets),
-    ...buttonTargets,
+    ...fillTargets,
   ]) {
     const name = path.replaceAll('.', '-');
     const ratio = contrast(white, color(name));
@@ -284,16 +286,23 @@ const midpoint = (first, second) => {
   };
 };
 
-// A button gradient with no middle color of its own reads as two colors
+// A button or avatar gradient with no middle color of its own reads as two
+// colors
 const fillGradientMiddles = (tokens) => {
-  const primary = tokens.button?.primary;
-  if (!primary) return;
-  for (const [middle, start, end] of [
-    ['background-middle', 'background', 'background-end'],
-    ['hover-middle', 'hover', 'hover-end'],
+  for (const [component, middle, start, end] of [
+    ['button', 'background-middle', 'background', 'background-end'],
+    ['button', 'hover-middle', 'hover', 'hover-end'],
+    ['avatar', 'background-middle', 'background', 'background-end'],
+    [
+      'avatar',
+      'background-hover-middle',
+      'background-hover',
+      'background-hover-end',
+    ],
   ]) {
-    const path = `button.primary.${middle}`;
-    if (overrides.some(([override]) => override === path)) continue;
+    const primary = tokens[component]?.primary;
+    const path = `${component}.primary.${middle}`;
+    if (!primary || overrides.some(([override]) => override === path)) continue;
     primary[middle].$value = midpoint(
       resolved(tokens, primary[start].$value),
       resolved(tokens, primary[end].$value),
@@ -417,6 +426,7 @@ const raisedTokens = [
 const raisedByShadow = {
   'button.secondary.background': 'button.shadow',
   'segmented-control.selected.background': 'segmented-control.selected.shadow',
+  'tooltip.background': 'tooltip.shadow',
 };
 // Raised parts that share a variable with flat ones
 const raisedParts = {

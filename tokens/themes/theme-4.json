@@ -326,6 +326,13 @@
           "value": 0.875,
           "unit": "rem"
         }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.4375,
+          "unit": "rem"
+        }
       }
     }
   },
@@ -378,6 +385,10 @@
         "value": 0.15,
         "unit": "rem"
       }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": 500
     }
   },
   "card": {
@@ -415,6 +426,30 @@
       "$value": {
         "value": 2,
         "unit": "rem"
+      }
+    }
+  },
+  "typography": {
+    "title": {
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      }
+    }
+  },
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.3808, 0.0103, 340]
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
       }
     }
   }

@@ -50,6 +50,10 @@
       "foreground": {
         "$type": "color",
         "$value": "{text.default}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.title.font-weight}"
       }
     },
     "image": {

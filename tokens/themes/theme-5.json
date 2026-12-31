@@ -217,6 +217,10 @@
           "Figtree",
           "sans-serif"
         ]
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     }
   },
@@ -278,6 +282,14 @@
       "$value": {
         "value": 0,
         "unit": "px"
+      }
+    },
+    "background-invalid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.55, 0.21, 15],
+        "alpha": 0.1
       }
     }
   },
@@ -417,6 +429,10 @@
           "value": 0.875,
           "unit": "rem"
         }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.lg}"
       }
     },
     "md": {
@@ -426,6 +442,10 @@
           "value": 1,
           "unit": "rem"
         }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.xl}"
       }
     },
     "secondary": {
@@ -580,6 +600,28 @@
       "$value": {
         "value": 1.5,
         "unit": "rem"
+      }
+    },
+    "max-width": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 26.25,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 26.25,
+          "unit": "rem"
+        }
+      }
+    },
+    "footer": {
+      "button-grow": {
+        "$type": "number",
+        "$value": 1
       }
     }
   },
@@ -747,6 +789,76 @@
         "start-foreground": {
           "$type": "color",
           "$value": "{action.primary-ink}"
+        }
+      }
+    }
+  },
+  "badge": {
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.strong}"
+    }
+  },
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.lg}"
+    }
+  },
+  "dropdown": {
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    }
+  },
+  "drawer": {
+    "footer": {
+      "button-grow": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  },
+  "avatar": {
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.7, 0.18, 18]
+        }
+      },
+      "background-middle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.53, 0.22, 350]
+        }
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.7, 0.18, 18]
+        }
+      },
+      "background-hover-middle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.53, 0.22, 350]
         }
       }
     }

@@ -1,0 +1,44 @@
+{
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": "{control.foreground}"
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "{control.background}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}

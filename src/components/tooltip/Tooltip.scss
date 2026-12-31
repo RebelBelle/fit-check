@@ -9,9 +9,10 @@
 
   animation: tooltip-enter var(--product-motion-duration-fast)
     var(--product-motion-easing-overshoot) both;
-  background: var(--product-control-foreground);
-  border-radius: var(--product-control-radius);
-  color: var(--product-control-background);
+  background: var(--product-tooltip-background);
+  border-radius: var(--product-tooltip-radius);
+  box-shadow: var(--product-tooltip-shadow);
+  color: var(--product-tooltip-foreground);
   font-size: var(--product-control-sm-font-size);
   max-width: calc(
     100vw - var(--product-control-md-height) - var(--product-control-md-height)
@@ -22,7 +23,7 @@
   z-index: var(--product-z-index-tooltip);
 
   &::after {
-    background: var(--product-control-foreground);
+    background: var(--product-tooltip-background);
     border-radius: var(--product-control-border-width);
     content: '';
     height: var(--product-control-gap);

@@ -26,7 +26,8 @@
     animation: combobox-open var(--product-motion-duration-medium)
       var(--product-motion-easing-spring);
     background: var(--product-surface-default);
-    border: 0;
+    border: var(--product-dropdown-border-width) solid
+      var(--product-dropdown-border);
     border-radius: var(--product-dropdown-radius);
     box-shadow: var(--product-elevation-lg);
     box-sizing: border-box;

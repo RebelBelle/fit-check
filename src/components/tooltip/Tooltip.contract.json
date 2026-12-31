@@ -142,9 +142,6 @@
   ],
   "tokens": [
     "motion.duration.fast",
-    "control.foreground",
-    "control.radius",
-    "control.background",
     "control.sm.font-size",
     "control.md.height",
     "control.gap",
@@ -152,7 +149,11 @@
     "control.border-width",
     "z-index.tooltip",
     "motion.easing.overshoot",
-    "motion.enter-offset"
+    "motion.enter-offset",
+    "tooltip.background",
+    "tooltip.foreground",
+    "tooltip.radius",
+    "tooltip.shadow"
   ],
   "composition": [
     "Wraps and clones its trigger element, then renders tooltip content through a body portal.",

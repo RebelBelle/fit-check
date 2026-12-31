@@ -33,13 +33,14 @@ Toast has shipped a first version and is not finished. Still missing:
 - Other placements.
 - Showing above an open modal Dialog.
 - A keyboard shortcut to reach the toasts.
-- A loading state that turns into success or error.
 - A neutral variant, with no status.
-- Timers that resume with the time left instead of restarting.
 - Auto-dismiss time: a playground control to try it, and a decision on the default. Today it is the `duration` prop, 5 seconds.
 
 Lower priority, not yet ordered:
 
+- Empty State: say that there is nothing to show yet, and what to do next.
+- Stat Tile: show one figure and what it measures, so it can be read at a glance.
+- Top Bar: app-wide identity, navigation and account actions on every page.
 - Popover: non-modal surface for interactive content.
 - Pagination: split long data sets into pages; goes with Table.
 - Side Navigation: a navigation menu for an app's side panel.
@@ -216,7 +217,6 @@ Non-goal: syncing from Figma to code.
 ## Later
 
 - An easier way to bring components into an app than copying files by hand.
-- More theme choices: heading font weight.
 - Let the second accent color also paint selected states, such as a chosen Chip, so they stand out. A theme can already do this one component at a time.
 - Show `requirements/selection.md` in the docs site, so people get the guidance agents already have: a "When to Use" section on each component page first, then a searchable "Which Component?" page. Both read from the existing files, with no second copy.
 - Visual Contract Editor (shelved 2026-12-18): a dev-only New Component page that edits a contract and scaffolds it. Revisit only with a way to finish the look, such as an agent handoff or visual styling controls.
@@ -230,5 +230,5 @@ Non-goal: syncing from Figma to code.
 - Contribution intake: GitHub issue templates for new component, enhancement, and bug. A proposal states purpose, checks existing contracts' `useInstead`, lists variants and states, and cites requirements.
 - Let a theme override the calculated dark colors, for a brand whose dark mode is already established. Not a priority.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
-  - Gradients beyond the primary button, Dialog header and footer, Avatar, gradient cards and gradient heading words, and a Toast countdown bar and icon block.
-  - Components: rating buttons, and a button or icon inside a field.
+  - Gradients beyond the primary button, Dialog header and footer, Avatar, gradient cards and gradient heading words, and a Toast icon block.
+  - Components: rating buttons.

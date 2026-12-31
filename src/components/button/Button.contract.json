@@ -266,11 +266,8 @@
     "control.disabled.background",
     "control.disabled.foreground",
     "button.sm.font-size",
-    "control.sm.padding-inline",
     "button.md.font-size",
-    "control.md.padding-inline",
     "button.lg.font-size",
-    "control.lg.padding-inline",
     "motion.duration.fast",
     "control.focus-width",
     "control.press-offset",
@@ -298,7 +295,10 @@
     "control.focus-ring-offset",
     "control.focus-glow-width",
     "control.focus-glow-blur",
-    "control.focus-glow-strength"
+    "control.focus-glow-strength",
+    "button.sm.padding-inline",
+    "button.md.padding-inline",
+    "button.lg.padding-inline"
   ],
   "composition": [
     "ButtonIcon composes Button with an icon and an accessible label.",

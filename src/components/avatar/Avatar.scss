@@ -1,6 +1,7 @@
 .avatar {
   // A theme with one color per tone sets both ends alike, so it reads as solid.
   --avatar-fill-start: var(--product-avatar-primary-background);
+  --avatar-fill-middle: var(--product-avatar-primary-background-middle);
   --avatar-fill-end: var(--product-avatar-primary-background-end);
 
   align-items: center;
@@ -8,6 +9,7 @@
   background: linear-gradient(
     135deg,
     var(--avatar-fill-start),
+    var(--avatar-fill-middle),
     var(--avatar-fill-end)
   );
   border-radius: var(--product-avatar-radius);
@@ -25,11 +27,17 @@
 
   &[data-tone='1'] {
     --avatar-fill-start: var(--product-avatar-primary-background-hover);
+    --avatar-fill-middle: var(--product-avatar-primary-background-hover-middle);
     --avatar-fill-end: var(--product-avatar-primary-background-hover-end);
   }
 
   &[data-tone='2'] {
     --avatar-fill-start: var(--product-avatar-accent-background);
+    --avatar-fill-middle: color-mix(
+      in oklab,
+      var(--product-avatar-accent-background),
+      var(--product-avatar-accent-background-end)
+    );
     --avatar-fill-end: var(--product-avatar-accent-background-end);
   }
 

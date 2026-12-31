@@ -80,8 +80,10 @@ describe('Avatar accessibility', () => {
     // Initials show on the three name-based tones; the placeholder shows an icon.
     const tones = [
       'primary-background',
+      'primary-background-middle',
       'primary-background-end',
       'primary-background-hover',
+      'primary-background-hover-middle',
       'primary-background-hover-end',
       'accent-background',
       'accent-background-end',
@@ -105,13 +107,17 @@ describe('Avatar accessibility', () => {
         expect(value, `${theme} defines ${name}`).toBeDefined();
         return value!;
       };
-      // Like buttons, a theme's own primary color is kept as set: the token
-      // build warns when white text on it is low contrast
+      // Like buttons, a theme's own primary and button colors are kept as set:
+      // the token build warns when white text on one is low contrast
       const brand = [
         'action-primary-background',
         'action-primary-background-end',
         'action-primary-hover',
         'action-primary-hover-end',
+        'button-primary-background',
+        'button-primary-background-middle',
+        'button-primary-hover',
+        'button-primary-hover-middle',
       ].map(color);
       const initials = color('avatar-foreground');
       const onBrand = initials === color('action-primary-foreground');

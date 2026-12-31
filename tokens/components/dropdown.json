@@ -18,6 +18,17 @@
         "$type": "color",
         "$value": "{list.item.hover-background}"
       }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}"
     }
   }
 }
