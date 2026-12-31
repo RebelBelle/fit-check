@@ -17,6 +17,7 @@ import formContractData from './form/Form.contract.json';
 import gridContractData from './grid/Grid.contract.json';
 import inputContractData from './input/Input.contract.json';
 import linkContractData from './link/Link.contract.json';
+import listContractData from './list/List.contract.json';
 import radioGroupContractData from './radio-group/RadioGroup.contract.json';
 import segmentedControlContractData from './segmented-control/SegmentedControl.contract.json';
 import selectContractData from './select/Select.contract.json';
@@ -51,6 +52,7 @@ export const instanceContracts = {
   grid: validateComponentContract(gridContractData),
   input: validateComponentContract(inputContractData),
   link: validateComponentContract(linkContractData),
+  list: validateComponentContract(listContractData),
   radioGroup: validateComponentContract(radioGroupContractData),
   segmentedControl: validateComponentContract(segmentedControlContractData),
   select: validateComponentContract(selectContractData),

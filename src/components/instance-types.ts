@@ -19,6 +19,7 @@ export type ComponentInstance =
   | GridInstance
   | InputInstance
   | LinkInstance
+  | ListInstance
   | RadioGroupInstance
   | SegmentedControlInstance
   | SelectInstance
@@ -307,6 +308,12 @@ export type LinkInstance = {
   slots: { children: string };
 };
 
+export type ListInstance = {
+  component: 'list';
+  props: Record<string, never>;
+  slots: { items: ListListItemInstance | ListListItemInstance[] };
+};
+
 export type RadioGroupInstance = {
   component: 'radioGroup';
   props: {
@@ -456,6 +463,17 @@ export type CheckboxGroupCheckboxInstance = {
     className?: string;
   };
   slots: { label: string; hint?: string; error?: string };
+};
+
+export type ListListItemInstance = {
+  component: 'listItem';
+  props: { id: string; highlighted?: boolean };
+  slots: {
+    title: string;
+    description?: string;
+    start?: InstanceContent;
+    end?: InstanceContent;
+  };
 };
 
 export type RadioGroupRadioInstance = {

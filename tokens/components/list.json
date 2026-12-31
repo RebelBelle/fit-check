@@ -1,0 +1,62 @@
+{
+  "list": {
+    "gap": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    },
+    "divider": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{control.border-width}"
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{border.default}"
+      }
+    },
+    "item": {
+      "background": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.default}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{layout.gap.md}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{layout.gap.md}"
+      }
+    },
+    "highlight": {
+      "background": {
+        "$type": "color",
+        "$value": "{surface.accent-subtle}"
+      },
+      "foreground": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.default}"
+      }
+    }
+  }
+}

@@ -1255,6 +1255,64 @@ Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-14` (see Authore
 
 Tokens: `link.foreground`, `link.hover`, `link.underline`, `link.hover-underline`, `control.focus-width`, `control.focus`, `control.gap`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
 
+### List
+
+Source: `src/components/list/List.contract.json`\
+Purpose: Shows repeated entries, such as items in a log, one row each.
+Props coverage: `selected`
+
+Variants:
+
+- None declared.
+
+Props:
+
+- None declared.
+
+Slots:
+
+- `items` (required; component; multiple) — Entries in the order they are shown.
+  - **List item** (key `listItem`)
+    Props:
+    - `id` (string; required) — Stable key of the entry.
+    - `highlighted` (boolean; optional; default: false) — Tints the row to draw the eye to it.
+      Slots:
+    - `title` (required; text) — Name of the entry.
+    - `description` (optional; text) — Second line, such as a date.
+    - `start` (optional; mixed) — Content before the text, such as an Icon or Avatar.
+    - `end` (optional; mixed) — Content after the text, such as a Status Indicator or Dropdown.
+
+Behavior:
+
+- Renders one list item per entry, in the order given.
+- A highlighted entry gets a tinted background.
+- Rows are not interactive; put links and buttons in start or end.
+
+Accessibility:
+
+- List Semantics: Renders a ul with one li per entry and keeps the list role when bullets are removed. Meets `A11Y-01`; verified by test `src/components/list/List.test.tsx › List conformance › renders a list with one item per entry`.
+- Text Contrast: Title and description meet 4.5:1 against the row and highlight backgrounds in every theme. Meets `A11Y-04`; verified by manual check.
+
+Composition:
+
+- List has no container of its own; place it in a Card or on the page.
+- Content in start and end brings its own component, such as Status Indicator or Dropdown.
+
+Rules:
+
+- List has no variants; a theme changes the row style through list tokens.
+- The props list is selected; other ul attributes, including aria-label, are forwarded.
+- Color must not be the only sign of a highlight; the row's content must say why it stands out.
+
+Layout:
+
+- Stacks rows at full width.
+- Each row holds start, then the title over the description, then end; long text wraps.
+
+Requirements: `A11Y-01`, `A11Y-04` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `list.gap`, `list.divider.width`, `list.divider.color`, `list.item.background`, `list.item.border-width`, `list.item.border`, `list.item.radius`, `list.item.padding-block`, `list.item.padding-inline`, `list.highlight.background`, `list.highlight.foreground`, `list.highlight.border`, `control.gap`, `control.sm.font-size`, `text.muted`
+
 ### Radio Group
 
 Source: `src/components/radio-group/RadioGroup.contract.json`\

@@ -17,6 +17,7 @@ import { Form } from './form';
 import { Grid } from './grid';
 import { Input } from './input';
 import { Link } from './link';
+import { List } from './list';
 import { Radio } from './radio';
 import { RadioGroup } from './radio-group';
 import { SegmentedControl } from './segmented-control';
@@ -86,6 +87,8 @@ export const generatedReactRenderers = {
     createElement(Input, props as unknown as ComponentProps<typeof Input>),
   link: (props) =>
     createElement(Link, props as unknown as ComponentProps<typeof Link>),
+  list: (props) =>
+    createElement(List, props as unknown as ComponentProps<typeof List>),
   radio: (props) =>
     createElement(Radio, props as unknown as ComponentProps<typeof Radio>),
   radioGroup: (props) =>
