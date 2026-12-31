@@ -23,11 +23,11 @@
     "selected": {
       "background": {
         "$type": "color",
-        "$value": "{surface.accent-subtle}"
+        "$value": "{surface.primary-subtle}"
       },
       "foreground": {
         "$type": "color",
-        "$value": "{action.accent-ink}"
+        "$value": "{action.primary-ink}"
       },
       "border": {
         "$type": "color",

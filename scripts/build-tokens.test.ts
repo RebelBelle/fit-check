@@ -203,7 +203,8 @@ test('token tiers reference only the tier below and themes share one shape', () 
   const themeShapes = themeFiles.map((file) =>
     readTokens(file)
       .map(([path]) => path)
-      .filter(foundation)
+      // The accent seed, a second color, is optional
+      .filter((path) => foundation(path) && path !== 'color.accent.seed')
       .sort()
       .join('\n'),
   );
@@ -603,3 +604,40 @@ test('raised surfaces are lighter and shadows stronger in dark mode', () => {
     expect(strongest(dark), file).toBeCloseTo(strongest(light) * 2);
   }
 });
+
+test('an accent seed recolors highlights and leaves actions on the brand color', () => {
+  const dir = copyTokens();
+  try {
+    const before = buildIn(dir)['tokens/build/theme-1.css'];
+    const themeFile = resolve(dir, 'tokens/themes/theme-1.json');
+    const theme = JSON.parse(readFileSync(themeFile, 'utf8'));
+    theme.color.accent = {
+      seed: {
+        $type: 'color',
+        $value: { colorSpace: 'oklch', components: [0.6, 0.15, 200] },
+      },
+    };
+    writeFileSync(themeFile, JSON.stringify(theme));
+    const after = buildIn(dir)['tokens/build/theme-1.css'];
+    const changed = (name: string) =>
+      after.get(name)?.value !== before.get(name)?.value;
+
+    for (const name of [
+      '--product-badge-accent-background',
+      '--product-badge-accent-foreground',
+      '--product-avatar-accent-background',
+    ]) {
+      expect(changed(name), name).toBe(true);
+    }
+    for (const name of [
+      '--product-link-foreground',
+      '--product-chip-selected-background',
+      '--product-button-outline-hover',
+      '--product-button-primary-background',
+    ]) {
+      expect(changed(name), name).toBe(false);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 60_000);

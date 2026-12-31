@@ -37,6 +37,15 @@
         }
       }
     },
+    "accent": {
+      "seed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.66, 0.12, 195]
+        }
+      }
+    },
     "status": {
       "info": {
         "$type": "color",

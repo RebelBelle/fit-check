@@ -68,6 +68,7 @@ StyleDictionary.registerTransform({
 // Each theme file defines one seed per color scale. The build expands every
 // seed into the same even lightness steps, so themes never hand-tune a step.
 // Chroma peaks at the seed's lightness and tapers to zero at black and white.
+// A theme without an accent seed, its second color, uses the brand seed.
 const scaleSteps = {
   0: 1,
   50: 0.97,
@@ -314,10 +315,30 @@ StyleDictionary.registerPreprocessor({
 StyleDictionary.registerPreprocessor({
   name: 'color-scales/from-seeds',
   preprocessor: (tokens) => {
+    if (tokens.color?.brand) {
+      const { brand, accent = {} } = tokens.color;
+      const from = accent.seed ? 'accent' : 'brand';
+      const source = accent.seed ?? brand.seed;
+      const derived = ($type, $value) => ({
+        $type,
+        $value,
+        filePath: source.filePath,
+        isSource: true,
+      });
+      tokens.color.accent = {
+        ...accent,
+        main: {
+          ...derived('color', source.$value),
+          $extensions: generatedFrom(`color.${from}.seed`),
+        },
+        strength: derived('number', accent.seed ? 1 : 0),
+      };
+    }
     for (const [name, scale] of Object.entries(tokens.color ?? {})) {
-      const seed = scale.seed;
+      const from = name === 'accent' && !scale.seed ? 'brand' : name;
+      const seed = tokens.color[from].seed;
       if (!seed?.$value) continue;
-      const seedPath = `color.${name}.seed`;
+      const seedPath = `color.${from}.seed`;
       const steps = Object.entries(scaleSteps).map(([step, lightness]) => [
         step,
         scaleStep(seed.$value.components, lightness),
