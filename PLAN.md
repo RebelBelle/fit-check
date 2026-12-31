@@ -215,7 +215,6 @@ Non-goal: syncing from Figma to code.
 
 ## Later
 
-- A list row component, for repeated entries such as items in a log.
 - An easier way to bring components into an app than copying files by hand.
 - More theme choices: heading font weight.
 - Let the second accent color also paint selected states, such as a chosen Chip, so they stand out. A theme can already do this one component at a time.

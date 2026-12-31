@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "name": "List",
+  "purpose": "Shows repeated entries, such as items in a log, one row each.",
+  "useInstead": [
+    "Use Card for a single block of related content.",
+    "Use Dropdown for a menu of actions.",
+    "Use Breadcrumb for the pages above the current one."
+  ],
+  "variants": [],
+  "slots": [
+    {
+      "name": "items",
+      "description": "Entries in the order they are shown.",
+      "required": true,
+      "contentType": "component",
+      "components": [
+        {
+          "key": "listItem",
+          "name": "List item",
+          "props": [
+            {
+              "name": "id",
+              "description": "Stable key of the entry.",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "highlighted",
+              "description": "Tints the row to draw the eye to it.",
+              "required": false,
+              "type": "boolean",
+              "default": false
+            }
+          ],
+          "slots": [
+            {
+              "name": "title",
+              "description": "Name of the entry.",
+              "required": true,
+              "contentType": "text"
+            },
+            {
+              "name": "description",
+              "description": "Second line, such as a date.",
+              "contentType": "text"
+            },
+            {
+              "name": "start",
+              "description": "Content before the text, such as an Icon or Avatar.",
+              "contentType": "mixed"
+            },
+            {
+              "name": "end",
+              "description": "Content after the text, such as a Status Indicator or Dropdown.",
+              "contentType": "mixed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "propsCoverage": "selected",
+  "props": [],
+  "states": [],
+  "behaviour": [
+    "Renders one list item per entry, in the order given.",
+    "A highlighted entry gets a tinted background.",
+    "Rows are not interactive; put links and buttons in start or end."
+  ],
+  "layout": [
+    "Stacks rows at full width.",
+    "Each row holds start, then the title over the description, then end; long text wraps."
+  ],
+  "a11y": [
+    {
+      "id": "list-semantics",
+      "label": "List Semantics",
+      "claim": "Renders a ul with one li per entry and keeps the list role when bullets are removed.",
+      "meets": ["A11Y-01"],
+      "verifiedBy": {
+        "type": "test",
+        "ref": "src/components/list/List.test.tsx › List conformance › renders a list with one item per entry"
+      }
+    },
+    {
+      "id": "text-contrast",
+      "label": "Text Contrast",
+      "claim": "Title and description meet 4.5:1 against the row and highlight backgrounds in every theme.",
+      "meets": ["A11Y-04"],
+      "verifiedBy": {
+        "type": "manual"
+      }
+    }
+  ],
+  "requirements": ["A11Y-01", "A11Y-04"],
+  "tokens": [
+    "list.gap",
+    "list.divider.width",
+    "list.divider.color",
+    "list.item.background",
+    "list.item.border-width",
+    "list.item.border",
+    "list.item.radius",
+    "list.item.padding-block",
+    "list.item.padding-inline",
+    "list.highlight.background",
+    "list.highlight.foreground",
+    "list.highlight.border",
+    "control.gap",
+    "control.sm.font-size",
+    "text.muted"
+  ],
+  "composition": [
+    "List has no container of its own; place it in a Card or on the page.",
+    "Content in start and end brings its own component, such as Status Indicator or Dropdown."
+  ],
+  "rules": [
+    "List has no variants; a theme changes the row style through list tokens.",
+    "The props list is selected; other ul attributes, including aria-label, are forwarded.",
+    "Color must not be the only sign of a highlight; the row's content must say why it stands out."
+  ]
+}

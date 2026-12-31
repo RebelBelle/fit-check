@@ -48,6 +48,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
 | Go to another page or destination          | Link               | none                                  | `href`                               |
 | Show where a page sits in the hierarchy    | Breadcrumb         | `chevron`, `slash`                    | `items`                              |
+| Repeated entries, such as items in a log   | List               | none                                  | `items`                              |
 | Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |

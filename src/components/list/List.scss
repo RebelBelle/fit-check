@@ -1,0 +1,55 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-list-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+.list-item {
+  align-items: center;
+  background: var(--product-list-item-background);
+  border: var(--product-list-item-border-width) solid
+    var(--product-list-item-border);
+  border-radius: var(--product-list-item-radius);
+  display: flex;
+  gap: var(--product-control-gap);
+  padding: var(--product-list-item-padding-block)
+    var(--product-list-item-padding-inline);
+  position: relative;
+
+  // Drawn apart from the row border so it stays straight beside rounded rows
+  & + &::before {
+    border-block-start: var(--product-list-divider-width) solid
+      var(--product-list-divider-color);
+    content: '';
+    inset-block-start: 0;
+    inset-inline: var(--product-list-item-padding-inline);
+    position: absolute;
+  }
+}
+
+.list-item-highlighted {
+  background: var(--product-list-highlight-background);
+  border-color: var(--product-list-highlight-border);
+  color: var(--product-list-highlight-foreground);
+
+  .list-description {
+    color: inherit;
+  }
+}
+
+.list-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.list-description {
+  color: var(--product-text-muted);
+  font-size: var(--product-control-sm-font-size);
+}

@@ -190,6 +190,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
 | Go to another page or destination          | Link               | none                                  | `href`                               |
 | Show where a page sits in the hierarchy    | Breadcrumb         | `chevron`, `slash`                    | `items`                              |
+| Repeated entries, such as items in a log   | List               | none                                  | `items`                              |
 | Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
 | Text that must stay visible                | Field `hint` prop  | none                                  | `hint`                               |
 | A field error                              | Field `error` prop | none                                  | `error`                              |
@@ -311,6 +312,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Icon              | `src/components/icon/Icon.contract.json`                          | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                         |
 | Input             | `src/components/input/Input.contract.json`                        | Provides a labeled native input with optional hint and error content.                                                  |
 | Link              | `src/components/link/Link.contract.json`                          | Navigates to another page or destination with a native anchor.                                                         |
+| List              | `src/components/list/List.contract.json`                          | Shows repeated entries, such as items in a log, one row each.                                                          |
 | Radio Group       | `src/components/radio-group/RadioGroup.contract.json`             | Collects one selection from a labeled set of radio options.                                                            |
 | Segmented Control | `src/components/segmented-control/SegmentedControl.contract.json` | Picks one of a few short options from a joined row, and applies the choice at once.                                    |
 | Select            | `src/components/select/Select.contract.json`                      | Provides a labeled native choice field with optional hint and error content.                                           |
