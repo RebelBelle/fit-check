@@ -203,7 +203,8 @@ test('token tiers reference only the tier below and themes share one shape', () 
   const themeShapes = themeFiles.map((file) =>
     readTokens(file)
       .map(([path]) => path)
-      .filter(foundation)
+      // The accent seed, a second color, is optional
+      .filter((path) => foundation(path) && path !== 'color.accent.seed')
       .sort()
       .join('\n'),
   );
