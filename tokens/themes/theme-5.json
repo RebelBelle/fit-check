@@ -82,6 +82,15 @@
           "components": [0.52, 0.035, 330]
         }
       }
+    },
+    "accent": {
+      "seed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.57, 0.21, 305]
+        }
+      }
     }
   },
   "border-radius": {

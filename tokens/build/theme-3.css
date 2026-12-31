@@ -10,16 +10,16 @@
   --product-action-primary-foreground: oklch(1.0000 0.0000 310.91); /* tokens/semantic.json › action › primary › foreground → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-action-danger-hover: oklch(0.5584 0.1821 25.40); /* tokens/semantic.json › action › danger › hover → tokens/themes/theme-3.json › color › status › danger-hover */
   --product-action-primary-ink: oklch(0.4200 0.1227 33.31); /* tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-3.json › color › brand › seed */
-  --product-action-accent-ink: oklch(0.4200 0.1227 33.31); /* tokens/semantic.json › action › accent-ink → generated color › accent › 800 from tokens/themes/theme-3.json › color › brand › seed */
-  --product-accent-color: oklch(0.6464 0.1888 33.31); /* tokens/semantic.json › accent › color → generated color › accent › main from tokens/themes/theme-3.json › color › brand › seed */
-  --product-accent-strength: 0; /* tokens/semantic.json › accent › strength → tokens/themes/theme-3.json › color › accent › strength */
+  --product-action-accent-ink: oklch(0.4200 0.1472 356.08); /* tokens/semantic.json › action › accent-ink → generated color › accent › 800 from tokens/themes/theme-3.json › color › accent › seed */
+  --product-accent-color: oklch(0.6196 0.2171 356.08); /* tokens/semantic.json › accent › color → generated color › accent › main from tokens/themes/theme-3.json › color › accent › seed */
+  --product-accent-strength: 1; /* tokens/semantic.json › accent › strength → tokens/themes/theme-3.json › color › accent › strength */
   --product-surface-default: oklch(1.0000 0.0000 310.91); /* tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-surface-hover: oklch(0.9700 0.0022 310.91); /* tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-surface-primary-subtle: oklch(0.9700 0.0149 33.31); /* tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-3.json › color › brand › seed */
-  --product-surface-accent-subtle: oklch(0.9700 0.0149 33.31); /* tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-3.json › color › brand › seed */
+  --product-surface-accent-subtle: oklch(0.9700 0.0163 356.08); /* tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-3.json › color › accent › seed */
   --product-surface-strong: oklch(0.8000 0.0149 310.91); /* tokens/semantic.json › surface › strong → generated color › neutral › 300 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-surface-emphasis: oklch(0.5000 0.0371 310.91); /* tokens/semantic.json › surface › emphasis → generated color › neutral › 700 from tokens/themes/theme-3.json › color › neutral › seed */
-  --product-surface-accent-strong: oklch(0.4200 0.1227 33.31); /* tokens/semantic.json › surface › accent-strong → generated color › accent › 800 from tokens/themes/theme-3.json › color › brand › seed */
+  --product-surface-accent-strong: oklch(0.4200 0.1472 356.08); /* tokens/semantic.json › surface › accent-strong → generated color › accent › 800 from tokens/themes/theme-3.json › color › accent › seed */
   --product-text-default: oklch(0.4252 0.0427 310.91); /* tokens/themes/theme-3.json › text › default → tokens/themes/theme-3.json › color › neutral › seed */
   --product-text-muted: oklch(0.5000 0.0371 310.91); /* tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-border-default: oklch(0.8792 0.0207 265.60); /* tokens/themes/theme-3.json › border › default */
@@ -114,9 +114,9 @@
   --product-typography-title-font-size: 1.25rem; /* tokens/semantic.json › typography › title › font-size → generated font-size › lg from tokens/themes/theme-3.json › font-size › base */
   --product-typography-title-letter-spacing: 0px; /* tokens/semantic.json › typography › title › letter-spacing */
   --product-typography-title-text-transform: none; /* tokens/semantic.json › typography › title › text-transform */
-  --product-page-wash-start: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-start */
-  --product-page-wash-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-end */
-  --product-page-wash-bottom: oklch(0.0000 0.0000 0.00 / 0); /* tokens/semantic.json › page › wash-bottom */
+  --product-page-wash-start: oklch(0.9796 0.0158 73.68); /* tokens/themes/theme-3.json › page › wash-start */
+  --product-page-wash-end: oklch(0.9714 0.0141 343.20); /* tokens/themes/theme-3.json › page › wash-end */
+  --product-page-wash-bottom: oklch(0.9768 0.0142 308.30); /* tokens/themes/theme-3.json › page › wash-bottom */
   --product-gradient-fill-background: oklch(0.6464 0.1888 33.31); /* tokens/semantic.json › gradient › fill › background → tokens/themes/theme-3.json › color › brand › primary */
   --product-gradient-fill-background-end: oklch(0.6196 0.2171 356.08); /* tokens/semantic.json › gradient › fill › background-end → tokens/themes/theme-3.json › color › brand › primary-end */
   --product-gradient-fill-foreground: oklch(1.0000 0.0000 310.91); /* tokens/semantic.json › gradient › fill › foreground → generated color › neutral › 0 from tokens/themes/theme-3.json › color › neutral › seed */
@@ -143,8 +143,8 @@
   --product-badge-letter-spacing: 0px; /* tokens/components/badge.json › badge › letter-spacing */
   --product-badge-text-transform: none; /* tokens/components/badge.json › badge › text-transform */
   --product-badge-neutral-background: oklch(0.9700 0.0022 310.91); /* tokens/components/badge.json › badge › neutral › background → tokens/semantic.json › surface › hover → generated color › neutral › 50 from tokens/themes/theme-3.json › color › neutral › seed */
-  --product-badge-accent-background: oklch(0.9700 0.0149 33.31); /* tokens/components/badge.json › badge › accent › background → tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-3.json › color › brand › seed */
-  --product-badge-accent-foreground: oklch(0.4200 0.1227 33.31); /* tokens/components/badge.json › badge › accent › foreground → tokens/semantic.json › action › accent-ink → generated color › accent › 800 from tokens/themes/theme-3.json › color › brand › seed */
+  --product-badge-accent-background: oklch(0.9700 0.0163 356.08); /* tokens/components/badge.json › badge › accent › background → tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-3.json › color › accent › seed */
+  --product-badge-accent-foreground: oklch(0.4200 0.1472 356.08); /* tokens/components/badge.json › badge › accent › foreground → tokens/semantic.json › action › accent-ink → generated color › accent › 800 from tokens/themes/theme-3.json › color › accent › seed */
   --product-badge-accent-border: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/badge.json › badge › accent › border */
   --product-badge-outline-border: oklch(0.8000 0.0149 310.91); /* tokens/components/badge.json › badge › outline › border → tokens/semantic.json › border › strong → generated color › neutral › 300 from tokens/themes/theme-3.json › color › neutral › seed */
   --product-button-primary-background: oklch(0.6464 0.1888 33.31); /* tokens/components/button.json › button › primary › background → tokens/semantic.json › action › primary › background → tokens/themes/theme-3.json › color › brand › primary */
@@ -215,8 +215,8 @@
   --product-card-image-background-1: oklch(0.6464 0.1888 33.31); /* tokens/components/card.json › card › image › background-1 → tokens/semantic.json › action › primary › background → tokens/themes/theme-3.json › color › brand › primary */
   --product-card-image-background-2: oklch(0.4200 0.1227 33.31); /* tokens/components/card.json › card › image › background-2 → tokens/semantic.json › action › primary-ink → generated color › brand › 800 from tokens/themes/theme-3.json › color › brand › seed */
   --product-card-image-background-3: oklch(0.9700 0.0149 33.31); /* tokens/components/card.json › card › image › background-3 → tokens/semantic.json › surface › primary-subtle → generated color › brand › 50 from tokens/themes/theme-3.json › color › brand › seed */
-  --product-card-image-accent: oklch(0.6464 0.1888 33.31); /* tokens/components/card.json › card › image › accent → tokens/semantic.json › accent › color → generated color › accent › main from tokens/themes/theme-3.json › color › brand › seed */
-  --product-card-image-accent-strength: 0; /* tokens/components/card.json › card › image › accent-strength → tokens/semantic.json › accent › strength → tokens/themes/theme-3.json › color › accent › strength */
+  --product-card-image-accent: oklch(0.6196 0.2171 356.08); /* tokens/components/card.json › card › image › accent → tokens/semantic.json › accent › color → generated color › accent › main from tokens/themes/theme-3.json › color › accent › seed */
+  --product-card-image-accent-strength: 1; /* tokens/components/card.json › card › image › accent-strength → tokens/semantic.json › accent › strength → tokens/themes/theme-3.json › color › accent › strength */
   --product-card-border-width: 0px; /* tokens/components/card.json › card › border-width */
   --product-card-border: oklch(0.8792 0.0207 265.60); /* tokens/components/card.json › card › border → tokens/themes/theme-3.json › border › default */
   --product-chip-radius: 9999px; /* tokens/components/chip.json › chip › radius → tokens/semantic.json › radius › full */
@@ -335,15 +335,15 @@
   --product-link-underline: 0; /* tokens/themes/theme-3.json › link › underline */
   --product-link-hover-underline: 0; /* tokens/components/link.json › link › hover-underline → tokens/themes/theme-3.json › link › underline */
   --product-list-gap: 0px; /* tokens/components/list.json › list › gap */
-  --product-list-divider-width: 1px; /* tokens/components/list.json › list › divider › width → tokens/semantic.json › control › border-width → tokens/themes/theme-3.json › border-width › control */
+  --product-list-divider-width: 0px; /* tokens/themes/theme-3.json › list › divider › width */
   --product-list-divider-color: oklch(0.8792 0.0207 265.60); /* tokens/components/list.json › list › divider › color → tokens/themes/theme-3.json › border › default */
   --product-list-item-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/list.json › list › item › background */
   --product-list-item-border-width: 0px; /* tokens/components/list.json › list › item › border-width */
   --product-list-item-border: oklch(0.8792 0.0207 265.60); /* tokens/components/list.json › list › item › border → tokens/themes/theme-3.json › border › default */
   --product-list-item-radius: 0.75rem; /* tokens/components/list.json › list › item › radius → tokens/semantic.json › radius › md → tokens/themes/theme-3.json › border-radius › md */
-  --product-list-item-padding-block: 0.75rem; /* tokens/components/list.json › list › item › padding-block → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-3.json › space › unit */
-  --product-list-item-padding-inline: 0.75rem; /* tokens/components/list.json › list › item › padding-inline → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-3.json › space › unit */
-  --product-list-highlight-background: oklch(0.9700 0.0149 33.31); /* tokens/components/list.json › list › highlight › background → tokens/semantic.json › surface › accent-subtle → generated color › accent › 50 from tokens/themes/theme-3.json › color › brand › seed */
+  --product-list-item-padding-block: 0.875rem; /* tokens/themes/theme-3.json › list › item › padding-block */
+  --product-list-item-padding-inline: 0.875rem; /* tokens/themes/theme-3.json › list › item › padding-inline */
+  --product-list-highlight-background: oklch(0.9307 0.0384 173.93); /* tokens/themes/theme-3.json › list › highlight › background */
   --product-list-highlight-foreground: oklch(0.4252 0.0427 310.91); /* tokens/components/list.json › list › highlight › foreground → tokens/themes/theme-3.json › text › default → tokens/themes/theme-3.json › color › neutral › seed */
   --product-list-highlight-border: oklch(0.8792 0.0207 265.60); /* tokens/components/list.json › list › highlight › border → tokens/themes/theme-3.json › border › default */
   --product-segmented-control-background: oklch(0.9466 0.0035 308.40); /* tokens/themes/theme-3.json › segmented-control › background → tokens/themes/theme-3.json › control › border */
@@ -372,22 +372,24 @@
   --product-toast-close-inset: 0.5rem; /* tokens/components/toast.json › toast › close-inset → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-3.json › space › unit */
   --product-toast-shadow: 0px 12px 24px 0px oklch(0.2600 0.0261 310.91 / 0.16), 0px 4px 8px 0px oklch(0.2600 0.0261 310.91 / 0.1); /* tokens/components/toast.json › toast › shadow → tokens/semantic.json › elevation › lg (uses generated color › shadow › 16 from generated color › neutral › 950 from tokens/themes/theme-3.json › color › neutral › seed; generated color › shadow › 10 from generated color › neutral › 950 from tokens/themes/theme-3.json › color › neutral › seed) */
   --product-toast-z-index: 1050; /* tokens/components/toast.json › toast › z-index → tokens/semantic.json › z-index › toast */
-  --product-toast-color-mode: light; /* tokens/components/toast.json › toast › color-mode */
+  --product-toast-color-mode: dark; /* tokens/themes/theme-3.json › toast › color-mode */
 }
 
 .product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'],
 .product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'],
-[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-3'] {
+[data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-3'],
+.product-theme-scope[data-product-theme='theme-3'] .toast {
   --product-action-danger-hover: oklch(0.7016 0.1821 25.40);
   --product-action-primary-ink: oklch(0.8400 0.0891 33.31);
-  --product-action-accent-ink: oklch(0.8400 0.0891 33.31);
+  --product-action-accent-ink: oklch(0.8400 0.0986 356.08);
+  --product-accent-color: oklch(0.6404 0.2171 356.08);
   --product-surface-default: oklch(0.2600 0.0261 310.91);
   --product-surface-hover: oklch(0.2900 0.0022 310.91);
   --product-surface-primary-subtle: oklch(0.2900 0.0149 33.31);
-  --product-surface-accent-subtle: oklch(0.2900 0.0149 33.31);
+  --product-surface-accent-subtle: oklch(0.2900 0.0163 356.08);
   --product-surface-strong: oklch(0.4600 0.0149 310.91);
   --product-surface-emphasis: oklch(0.7600 0.0371 310.91);
-  --product-surface-accent-strong: oklch(0.8400 0.0891 33.31);
+  --product-surface-accent-strong: oklch(0.8400 0.0986 356.08);
   --product-text-default: oklch(0.8348 0.0427 310.91);
   --product-text-muted: oklch(0.7600 0.0371 310.91);
   --product-border-default: oklch(0.3808 0.0207 265.60);
@@ -405,11 +407,14 @@
   --product-control-disabled-background: oklch(0.2900 0.0022 310.91);
   --product-control-disabled-foreground: oklch(0.5400 0.0208 310.91);
   --product-control-disabled-border: oklch(0.3808 0.0207 265.60);
+  --product-page-wash-start: oklch(0.2804 0.0158 73.68);
+  --product-page-wash-end: oklch(0.2886 0.0141 343.20);
+  --product-page-wash-bottom: oklch(0.2832 0.0142 308.30);
   --product-gradient-text-end: oklch(0.6404 0.2171 356.08);
   --product-badge-foreground: oklch(0.8348 0.0427 310.91);
   --product-badge-neutral-background: oklch(0.2900 0.0022 310.91);
-  --product-badge-accent-background: oklch(0.2900 0.0149 33.31);
-  --product-badge-accent-foreground: oklch(0.8400 0.0891 33.31);
+  --product-badge-accent-background: oklch(0.2900 0.0163 356.08);
+  --product-badge-accent-foreground: oklch(0.8400 0.0986 356.08);
   --product-badge-outline-border: oklch(0.4600 0.0149 310.91);
   --product-button-secondary-background: oklch(0.3400 0.0261 310.91);
   --product-button-secondary-hover: oklch(0.3200 0.0045 310.91);
@@ -428,6 +433,7 @@
   --product-card-title-foreground: oklch(0.8348 0.0427 310.91);
   --product-card-image-background-2: oklch(0.8400 0.0891 33.31);
   --product-card-image-background-3: oklch(0.2900 0.0149 33.31);
+  --product-card-image-accent: oklch(0.6404 0.2171 356.08);
   --product-card-border: oklch(0.3808 0.0207 265.60);
   --product-chip-background: oklch(0.2600 0.0261 310.91);
   --product-chip-foreground: oklch(0.8348 0.0427 310.91);
@@ -452,7 +458,7 @@
   --product-link-hover: oklch(0.7109 0.1573 33.33);
   --product-list-divider-color: oklch(0.3808 0.0207 265.60);
   --product-list-item-border: oklch(0.3808 0.0207 265.60);
-  --product-list-highlight-background: oklch(0.2900 0.0149 33.31);
+  --product-list-highlight-background: oklch(0.3293 0.0384 173.93);
   --product-list-highlight-foreground: oklch(0.8348 0.0427 310.91);
   --product-list-highlight-border: oklch(0.3808 0.0207 265.60);
   --product-segmented-control-background: oklch(0.3134 0.0035 308.40);
@@ -479,7 +485,8 @@
 .product-theme-scope[data-product-theme='theme-3'] [data-color-mode='dark'] .toast,
 [data-color-mode='dark'] .product-theme-scope[data-product-theme='theme-3'] .toast,
 .product-theme-scope[data-product-theme='theme-3'][data-color-mode='dark'].toast,
-.product-theme-scope[data-product-theme='theme-3'] .toast[data-color-mode='dark'] {
+.product-theme-scope[data-product-theme='theme-3'] .toast[data-color-mode='dark'],
+.product-theme-scope[data-product-theme='theme-3'] .toast {
   --product-callout-background: oklch(0.3000 0.0261 310.91);
 }
 
@@ -507,14 +514,15 @@
 [data-color-mode='system'] .product-theme-scope[data-product-theme='theme-3'] {
   --product-action-danger-hover: oklch(0.7016 0.1821 25.40);
   --product-action-primary-ink: oklch(0.8400 0.0891 33.31);
-  --product-action-accent-ink: oklch(0.8400 0.0891 33.31);
+  --product-action-accent-ink: oklch(0.8400 0.0986 356.08);
+  --product-accent-color: oklch(0.6404 0.2171 356.08);
   --product-surface-default: oklch(0.2600 0.0261 310.91);
   --product-surface-hover: oklch(0.2900 0.0022 310.91);
   --product-surface-primary-subtle: oklch(0.2900 0.0149 33.31);
-  --product-surface-accent-subtle: oklch(0.2900 0.0149 33.31);
+  --product-surface-accent-subtle: oklch(0.2900 0.0163 356.08);
   --product-surface-strong: oklch(0.4600 0.0149 310.91);
   --product-surface-emphasis: oklch(0.7600 0.0371 310.91);
-  --product-surface-accent-strong: oklch(0.8400 0.0891 33.31);
+  --product-surface-accent-strong: oklch(0.8400 0.0986 356.08);
   --product-text-default: oklch(0.8348 0.0427 310.91);
   --product-text-muted: oklch(0.7600 0.0371 310.91);
   --product-border-default: oklch(0.3808 0.0207 265.60);
@@ -532,11 +540,14 @@
   --product-control-disabled-background: oklch(0.2900 0.0022 310.91);
   --product-control-disabled-foreground: oklch(0.5400 0.0208 310.91);
   --product-control-disabled-border: oklch(0.3808 0.0207 265.60);
+  --product-page-wash-start: oklch(0.2804 0.0158 73.68);
+  --product-page-wash-end: oklch(0.2886 0.0141 343.20);
+  --product-page-wash-bottom: oklch(0.2832 0.0142 308.30);
   --product-gradient-text-end: oklch(0.6404 0.2171 356.08);
   --product-badge-foreground: oklch(0.8348 0.0427 310.91);
   --product-badge-neutral-background: oklch(0.2900 0.0022 310.91);
-  --product-badge-accent-background: oklch(0.2900 0.0149 33.31);
-  --product-badge-accent-foreground: oklch(0.8400 0.0891 33.31);
+  --product-badge-accent-background: oklch(0.2900 0.0163 356.08);
+  --product-badge-accent-foreground: oklch(0.8400 0.0986 356.08);
   --product-badge-outline-border: oklch(0.4600 0.0149 310.91);
   --product-button-secondary-background: oklch(0.3400 0.0261 310.91);
   --product-button-secondary-hover: oklch(0.3200 0.0045 310.91);
@@ -555,6 +566,7 @@
   --product-card-title-foreground: oklch(0.8348 0.0427 310.91);
   --product-card-image-background-2: oklch(0.8400 0.0891 33.31);
   --product-card-image-background-3: oklch(0.2900 0.0149 33.31);
+  --product-card-image-accent: oklch(0.6404 0.2171 356.08);
   --product-card-border: oklch(0.3808 0.0207 265.60);
   --product-chip-background: oklch(0.2600 0.0261 310.91);
   --product-chip-foreground: oklch(0.8348 0.0427 310.91);
@@ -579,7 +591,7 @@
   --product-link-hover: oklch(0.7109 0.1573 33.33);
   --product-list-divider-color: oklch(0.3808 0.0207 265.60);
   --product-list-item-border: oklch(0.3808 0.0207 265.60);
-  --product-list-highlight-background: oklch(0.2900 0.0149 33.31);
+  --product-list-highlight-background: oklch(0.3293 0.0384 173.93);
   --product-list-highlight-foreground: oklch(0.8348 0.0427 310.91);
   --product-list-highlight-border: oklch(0.3808 0.0207 265.60);
   --product-segmented-control-background: oklch(0.3134 0.0035 308.40);
