@@ -22,6 +22,8 @@ export type HeaderLink = {
 
 export type HeaderBrandPosition = 'start' | 'center';
 
+export type HeaderLinksPosition = 'start' | 'center' | 'end';
+
 export type HeaderProps = HTMLAttributes<HTMLElement> & {
   /** The product's name or logo, usually a link to the home page. */
   brand: ReactNode;
@@ -31,6 +33,8 @@ export type HeaderProps = HTMLAttributes<HTMLElement> & {
   actions?: ReactNode;
   /** Places the brand at the start or in the middle. */
   brandPosition?: HeaderBrandPosition;
+  /** Places the links after the brand, in the middle of the remaining space, or at the end. */
+  linksPosition?: HeaderLinksPosition;
   /** Names the navigation landmark for assistive technology. */
   label?: string;
 };
@@ -40,6 +44,7 @@ export function Header({
   links = [],
   actions,
   brandPosition = 'start',
+  linksPosition = 'end',
   label = 'Main',
   className,
   ...props
@@ -52,6 +57,7 @@ export function Header({
     <header
       {...props}
       data-brand-position={brandPosition}
+      data-links-position={linksPosition}
       className={className ? `header ${className}` : 'header'}>
       <div className="header-brand">{brand}</div>
       <div className="header-end">
@@ -91,7 +97,7 @@ export function Header({
             </ul>
           </nav>
         )}
-        {actions}
+        {actions && <div className="header-actions">{actions}</div>}
       </div>
     </header>
   );

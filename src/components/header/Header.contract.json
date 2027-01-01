@@ -11,6 +11,11 @@
       "prop": "brandPosition",
       "values": ["start", "center"],
       "default": "start"
+    },
+    {
+      "prop": "linksPosition",
+      "values": ["start", "center", "end"],
+      "default": "end"
     }
   ],
   "slots": [
@@ -76,6 +81,15 @@
       "default": "start"
     },
     {
+      "name": "linksPosition",
+      "description": "Places the links after the brand, in the middle of the remaining space, or at the end.",
+      "required": false,
+      "type": {
+        "enum": ["start", "center", "end"]
+      },
+      "default": "end"
+    },
+    {
       "name": "label",
       "description": "Names the navigation landmark for assistive technology.",
       "required": false,
@@ -90,8 +104,8 @@
     "The link marked current has aria-current=\"page\"."
   ],
   "layout": [
-    "Renders one row: the brand at the start, then the links and actions at the end.",
-    "With brandPosition center, the brand sits in the middle and the links and actions stay at the end.",
+    "Renders one row: the brand, the links, then the actions at the end. linksPosition sets where the links sit; they are at the end by default.",
+    "With brandPosition center, the brand sits in the middle; linksPosition start puts the links before it, and center behaves like end.",
     "Without links there is no navigation and no Menu button."
   ],
   "a11y": [

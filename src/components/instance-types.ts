@@ -292,7 +292,11 @@ export type GridInstance = {
 
 export type HeaderInstance = {
   component: 'header';
-  props: { brandPosition?: 'start' | 'center'; label?: string };
+  props: {
+    brandPosition?: 'start' | 'center';
+    linksPosition?: 'start' | 'center' | 'end';
+    label?: string;
+  };
   slots: {
     brand: ComponentInstance;
     links?: HeaderHeaderLinkInstance | HeaderHeaderLinkInstance[];

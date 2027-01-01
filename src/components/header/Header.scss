@@ -13,12 +13,43 @@
   position: sticky;
   z-index: var(--product-z-index-sticky);
 
+  &[data-links-position='start'] .header-nav {
+    margin-inline-end: auto;
+  }
+
+  &[data-links-position='center'] .header-nav {
+    margin-inline: auto;
+  }
+
   &[data-brand-position='center'] {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
 
     .header-brand {
       grid-column: 2;
+    }
+
+    // Links before a centered brand take the first column
+    &[data-links-position='start'] {
+      .header-end {
+        display: contents;
+      }
+
+      .header-nav {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+      }
+
+      .header-brand {
+        grid-row: 1;
+      }
+
+      .header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+      }
     }
   }
 
@@ -39,9 +70,15 @@
   &-end {
     align-items: center;
     display: flex;
+    flex: 1;
     gap: var(--product-layout-gap-md);
     justify-content: flex-end;
-    margin-inline-start: auto;
+  }
+
+  &-actions {
+    align-items: center;
+    display: flex;
+    gap: var(--product-control-gap);
   }
 
   &-toggle {
@@ -83,6 +120,11 @@
   .header {
     &-end {
       gap: var(--product-control-gap);
+    }
+
+    // The Menu button stays by the actions, except before a centered brand
+    &:not([data-brand-position='center']) .header-nav {
+      margin-inline: auto 0;
     }
 
     &-toggle {

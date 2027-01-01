@@ -1077,10 +1077,12 @@ Props coverage: `selected`
 Variants:
 
 - `brandPosition`: start | center (default: `start`)
+- `linksPosition`: start | center | end (default: `end`)
 
 Props:
 
 - `brandPosition` (enum: start | center; optional; default: "start") — Places the brand at the start or in the middle.
+- `linksPosition` (enum: start | center | end; optional; default: "end") — Places the links after the brand, in the middle of the remaining space, or at the end.
 - `label` (string; optional; default: "Main") — Names the navigation landmark for assistive technology.
 
 Slots:
@@ -1122,8 +1124,8 @@ Rules:
 
 Layout:
 
-- Renders one row: the brand at the start, then the links and actions at the end.
-- With brandPosition center, the brand sits in the middle and the links and actions stay at the end.
+- Renders one row: the brand, the links, then the actions at the end. linksPosition sets where the links sit; they are at the end by default.
+- With brandPosition center, the brand sits in the middle; linksPosition start puts the links before it, and center behaves like end.
 - Without links there is no navigation and no Menu button.
 
 Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-05`, `A11Y-14`, `BEH-04`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
