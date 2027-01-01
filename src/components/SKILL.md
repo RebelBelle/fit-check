@@ -1100,7 +1100,7 @@ Slots:
 Behavior:
 
 - Stays at the top of its scroll container while the page scrolls.
-- Below the tablet breakpoint, a Menu button shows and hides the links under the bar; Escape hides them and returns focus to the button, and following a link hides them.
+- Below the tablet breakpoint, a Menu button shows and hides the links under the bar; Escape hides them and returns focus to the button, and following a link hides them. A list longer than the screen scrolls.
 - The link marked current has aria-current="page".
 
 Accessibility:

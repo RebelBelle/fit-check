@@ -9,6 +9,12 @@ import type {
 export type ReactRenderer = (props: Record<string, unknown>) => ReactNode;
 export type ReactRendererRegistry = Readonly<Record<string, ReactRenderer>>;
 
+// Slots whose entries the React component takes as an array of plain objects
+const itemSlots: Readonly<Record<string, string>> = {
+  header: 'links',
+  tabs: 'items',
+};
+
 // Renderers come from the contracts; overrides supply what JSON cannot hold.
 export const reactRendererRegistry = {
   ...generatedReactRenderers,
@@ -60,24 +66,34 @@ function renderNormalizedInstance(
       renderPropValue(value, renderers),
     ]),
   );
-  const slots: Record<string, unknown> = Object.fromEntries(
-    Object.entries(instance.slots)
-      .filter(([name]) => instance.component !== 'tabs' || name !== 'items')
-      .map(([name, content]) => [name, renderContent(content, renderers)]),
+  const itemSlot = itemSlots[instance.component];
+  const slots = Object.fromEntries(
+    Object.entries(instance.slots).map(([name, content]) => [
+      name,
+      name === itemSlot
+        ? renderItems(content, renderers)
+        : renderContent(content, renderers),
+    ]),
   );
-  if (instance.component === 'tabs') {
-    const entries = instance.slots.items;
-    const items = Array.isArray(entries) ? entries : [entries];
-    slots.items = items.map((item) => {
-      const tab = item as NormalizedComponentInstance;
-      return {
-        ...tab.props,
-        label: renderContent(tab.slots.label, renderers),
-        content: renderContent(tab.slots.content, renderers),
-      };
-    });
-  }
   return render({ ...props, ...slots });
+}
+
+function renderItems(
+  entries: NormalizedContent,
+  renderers: ReactRendererRegistry,
+) {
+  return (isContentArray(entries) ? entries : [entries]).map((entry) => {
+    const item = entry as NormalizedComponentInstance;
+    return {
+      ...item.props,
+      ...Object.fromEntries(
+        Object.entries(item.slots).map(([name, content]) => [
+          name,
+          renderContent(content, renderers),
+        ]),
+      ),
+    };
+  });
 }
 
 function renderPropValue(

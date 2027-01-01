@@ -113,6 +113,13 @@
       border-color: currentcolor;
       font-weight: var(--product-typography-font-weight-strong);
     }
+
+    // Forced-colors mode paints transparent borders, which would underline every link
+    @media (forced-colors: active) {
+      &:not([aria-current='page']) {
+        border-color: Canvas;
+      }
+    }
   }
 }
 
@@ -137,10 +144,16 @@
       border-block-end: var(--product-header-border-width) solid
         var(--product-header-border);
       box-shadow: var(--product-elevation-md);
-      flex-direction: column;
+
+      // A long list scrolls on a short screen, since the header stays in place
+      box-sizing: border-box;
+      flex-flow: column nowrap;
       gap: var(--product-layout-gap-sm);
       inset-block-start: 100%;
       inset-inline: 0;
+      justify-content: flex-start;
+      max-block-size: calc(100dvh - 100%);
+      overflow-y: auto;
       padding: var(--product-layout-gap-md);
       position: absolute;
 
