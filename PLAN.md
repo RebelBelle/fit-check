@@ -232,3 +232,4 @@ Non-goal: syncing from Figma to code.
 - Theme gaps to weigh, not a to-do list. A difference can be a flaw in the app being themed, not a gap in Fit-Check:
   - Gradients beyond the primary button, Dialog header and footer, Avatar, gradient cards and gradient heading words, and a Toast icon block.
   - Components: rating buttons.
+- Let a theme justify footer buttons in small confirm or error dialogs only. `dialog.footer.button-grow` covers every dialog, including large ones with a lot of content, and a dialog can't opt out.
