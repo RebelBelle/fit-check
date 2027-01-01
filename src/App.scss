@@ -1524,6 +1524,11 @@ p {
     justify-content: stretch;
     overflow: hidden;
     position: relative;
+
+    // Lets the Header's phone menu hang below the preview
+    &:has(.header-links[data-open='true']) {
+      overflow: visible;
+    }
   }
 
   &-canvas,

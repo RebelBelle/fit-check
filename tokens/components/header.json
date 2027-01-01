@@ -1,0 +1,14 @@
+{
+  "header": {
+    "background": { "$type": "color", "$value": "{surface.default}" },
+    "foreground": { "$type": "color", "$value": "{text.default}" },
+    "border": { "$type": "color", "$value": "{border.default}" },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
+    "link": {
+      "foreground": { "$type": "color", "$value": "{text.muted}" }
+    }
+  }
+}

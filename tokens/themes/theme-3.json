@@ -574,6 +574,12 @@
       }
     }
   },
+  "header": {
+    "border-width": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" }
+    }
+  },
   "avatar": {
     "accent": {
       "background": {

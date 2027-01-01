@@ -96,6 +96,7 @@
   --product-overlay-opacity: 0.7; /* tokens/themes/theme-4.json › overlay › opacity */
   --product-menu-min-width: 10rem; /* tokens/semantic.json › menu › min-width */
   --product-z-index-raised: 1; /* tokens/semantic.json › z-index › raised */
+  --product-z-index-sticky: 100; /* tokens/semantic.json › z-index › sticky */
   --product-z-index-dropdown: 1000; /* tokens/semantic.json › z-index › dropdown */
   --product-z-index-toast: 1050; /* tokens/semantic.json › z-index › toast */
   --product-z-index-tooltip: 1080; /* tokens/semantic.json › z-index › tooltip */
@@ -333,6 +334,11 @@
   --product-form-field-lg-radius: 0px; /* tokens/components/form.json › form › field › lg › radius → tokens/components/form.json › form › field › radius → tokens/themes/theme-4.json › control › input-button › radius */
   --product-form-header-gap: 0.5rem; /* tokens/components/form.json › form › header › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-4.json › space › unit */
   --product-form-actions-gap: 0.75rem; /* tokens/components/form.json › form › actions › gap → tokens/semantic.json › layout › gap › md → generated space › md from tokens/themes/theme-4.json › space › unit */
+  --product-header-background: oklch(1.0000 0.0000 341.60); /* tokens/components/header.json › header › background → tokens/semantic.json › surface › default → generated color › neutral › 0 from tokens/themes/theme-4.json › color › neutral › seed */
+  --product-header-foreground: oklch(0.4625 0.0130 339.70); /* tokens/components/header.json › header › foreground → tokens/themes/theme-4.json › text › default */
+  --product-header-border: oklch(0.8800 0.0059 341.60); /* tokens/components/header.json › header › border → tokens/semantic.json › border › default → generated color › neutral › 200 from tokens/themes/theme-4.json › color › neutral › seed */
+  --product-header-border-width: 1px; /* tokens/components/header.json › header › border-width → tokens/semantic.json › control › border-width → tokens/themes/theme-4.json › border-width › control */
+  --product-header-link-foreground: oklch(0.5000 0.0136 341.60); /* tokens/components/header.json › header › link › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-4.json › color › neutral › seed */
   --product-link-foreground: oklch(0.5320 0.2128 352.90); /* tokens/themes/theme-4.json › link › foreground → tokens/semantic.json › action › primary › background → tokens/themes/theme-4.json › color › brand › primary */
   --product-link-hover: oklch(0.4314 0.1709 352.50); /* tokens/themes/theme-4.json › link › hover */
   --product-link-underline: 1; /* tokens/components/link.json › link › underline */
@@ -492,6 +498,10 @@
   --product-form-title-foreground: oklch(0.7975 0.0130 339.70);
   --product-form-description-foreground: oklch(0.7600 0.0136 341.60);
   --product-form-field-end-element-foreground: oklch(0.7600 0.0136 341.60);
+  --product-header-background: oklch(0.2600 0.0071 341.60);
+  --product-header-foreground: oklch(0.7975 0.0130 339.70);
+  --product-header-border: oklch(0.3800 0.0059 341.60);
+  --product-header-link-foreground: oklch(0.7600 0.0136 341.60);
   --product-link-foreground: oklch(0.7280 0.1955 352.90);
   --product-link-hover: oklch(0.8286 0.1105 352.50);
   --product-list-divider-color: oklch(0.3800 0.0059 341.60);
@@ -651,6 +661,10 @@
   --product-form-title-foreground: oklch(0.7975 0.0130 339.70);
   --product-form-description-foreground: oklch(0.7600 0.0136 341.60);
   --product-form-field-end-element-foreground: oklch(0.7600 0.0136 341.60);
+  --product-header-background: oklch(0.2600 0.0071 341.60);
+  --product-header-foreground: oklch(0.7975 0.0130 339.70);
+  --product-header-border: oklch(0.3800 0.0059 341.60);
+  --product-header-link-foreground: oklch(0.7600 0.0136 341.60);
   --product-link-foreground: oklch(0.7280 0.1955 352.90);
   --product-link-hover: oklch(0.8286 0.1105 352.50);
   --product-list-divider-color: oklch(0.3800 0.0059 341.60);

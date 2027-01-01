@@ -189,6 +189,7 @@ Numbers appear only where a contract or requirement already sets them.
 | Related content not submitted              | Card               | `orientation`                         | `title`                              |
 | Sections of one page, one shown at a time  | Tabs               | `indicator`                           | `items`                              |
 | Go to another page or destination          | Link               | none                                  | `href`                               |
+| Brand and main links at the top of a page  | Header             | `brandPosition`                       | `brand`                              |
 | Show where a page sits in the hierarchy    | Breadcrumb         | `chevron`, `slash`                    | `items`                              |
 | Repeated entries, such as items in a log   | List               | none                                  | `items`                              |
 | Short extra text on hover or focus         | Tooltip            | `placement`                           | `content`                            |
@@ -267,6 +268,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Raw `<select>`                                                   | Select            |
 | A lone `<input type="checkbox">`, copy such as "I agree"         | Checkbox          |
 | Several checkboxes under one heading                             | Checkbox Group    |
+| A site `<header>`, `.navbar`, `.topbar`                          | Header            |
 | `<input type="radio">`                                           | Radio Group       |
 | `.btn-group` of radios, one active                               | Segmented Control |
 | `role="switch"`, `.toggle`, copy such as "Turn on"               | Switch            |
@@ -282,7 +284,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 
 1. Loading: Spinner covers waits of unknown length. Skeleton, progress, and wait-time thresholds (how long before a Spinner shows, and when to switch to progress) are still undecided.
 2. Radio Group or Select: no option count is decided for when to switch.
-3. Navigation: Link covers single links and Breadcrumb covers page hierarchy. Navigation menus are still undecided.
+3. Navigation: Link covers single links, Header the main links, and Breadcrumb page hierarchy. Side and nested navigation menus are still undecided.
 4. Status feedback: Callout covers inline messages and Toast floating ones. A page-wide banner is still undecided.
 5. Non-modal surface: Callout covers messages. Other non-modal surfaces are still undecided.
 6. Combobox or Select: no option count is decided for when to add typing.
@@ -309,6 +311,7 @@ If no row fits, say so and name the 2 closest components. Do not force one, and 
 | Flex              | `src/components/flex/Flex.contract.json`                          | Arranges content along one axis with consistent spacing and alignment.                                                 |
 | Form              | `src/components/form/Form.contract.json`                          | Groups related form fields with an optional title, description, and an end-aligned row of submit and cancel actions.   |
 | Grid              | `src/components/grid/Grid.contract.json`                          | Arranges content in responsive columns with consistent gaps and item alignment.                                        |
+| Header            | `src/components/header/Header.contract.json`                      | Sits at the top of a page with the brand, the main navigation links and account actions.                               |
 | Icon              | `src/components/icon/Icon.contract.json`                          | Renders an SVG icon at a token-defined size, decorative by default, in the current text color.                         |
 | Input             | `src/components/input/Input.contract.json`                        | Provides a labeled native input with optional hint and error content.                                                  |
 | Link              | `src/components/link/Link.contract.json`                          | Navigates to another page or destination with a native anchor.                                                         |

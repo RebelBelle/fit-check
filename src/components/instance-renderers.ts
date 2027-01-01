@@ -15,6 +15,7 @@ import { Dropdown } from './dropdown';
 import { Flex } from './flex';
 import { Form } from './form';
 import { Grid } from './grid';
+import { Header } from './header';
 import { Input } from './input';
 import { Link } from './link';
 import { List } from './list';
@@ -83,6 +84,8 @@ export const generatedReactRenderers = {
     createElement(Form, props as unknown as ComponentProps<typeof Form>),
   grid: (props) =>
     createElement(Grid, props as unknown as ComponentProps<typeof Grid>),
+  header: (props) =>
+    createElement(Header, props as unknown as ComponentProps<typeof Header>),
   input: (props) =>
     createElement(Input, props as unknown as ComponentProps<typeof Input>),
   link: (props) =>

@@ -15,6 +15,7 @@ import dropdownContractData from './dropdown/Dropdown.contract.json';
 import flexContractData from './flex/Flex.contract.json';
 import formContractData from './form/Form.contract.json';
 import gridContractData from './grid/Grid.contract.json';
+import headerContractData from './header/Header.contract.json';
 import inputContractData from './input/Input.contract.json';
 import linkContractData from './link/Link.contract.json';
 import listContractData from './list/List.contract.json';
@@ -50,6 +51,7 @@ export const instanceContracts = {
   flex: validateComponentContract(flexContractData),
   form: validateComponentContract(formContractData),
   grid: validateComponentContract(gridContractData),
+  header: validateComponentContract(headerContractData),
   input: validateComponentContract(inputContractData),
   link: validateComponentContract(linkContractData),
   list: validateComponentContract(listContractData),

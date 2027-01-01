@@ -17,6 +17,7 @@ export type ComponentInstance =
   | FlexInstance
   | FormInstance
   | GridInstance
+  | HeaderInstance
   | InputInstance
   | LinkInstance
   | ListInstance
@@ -288,6 +289,16 @@ export type GridInstance = {
   slots: { children?: InstanceContent };
 };
 
+export type HeaderInstance = {
+  component: 'header';
+  props: { brandPosition?: 'start' | 'center'; label?: string };
+  slots: {
+    brand: ComponentInstance;
+    links?: HeaderHeaderLinkInstance | HeaderHeaderLinkInstance[];
+    actions?: ComponentInstance | ComponentInstance[];
+  };
+};
+
 export type InputInstance = {
   component: 'input';
   props: {
@@ -468,6 +479,12 @@ export type CheckboxGroupCheckboxInstance = {
     className?: string;
   };
   slots: { label: string; hint?: string; error?: string };
+};
+
+export type HeaderHeaderLinkInstance = {
+  component: 'headerLink';
+  props: { href: string; current?: boolean };
+  slots: { label: string };
 };
 
 export type ListListItemInstance = {
