@@ -277,7 +277,6 @@
   --product-dialog-close-foreground: oklch(0.5000 0.0027 260.00); /* tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-2.json › color › neutral › seed */
   --product-dialog-close-outside: 0; /* tokens/components/dialog.json › dialog › close › outside */
   --product-dialog-close-outside-foreground: oklch(1.0000 0.0000 0.00); /* tokens/components/dialog.json › dialog › close › outside-foreground */
-  --product-dialog-sm-footer-button-grow: 0; /* tokens/components/dialog.json › dialog › sm › footer › button-grow → tokens/components/dialog.json › dialog › footer › button-grow */
   --product-drawer-padding-inline: 1.5rem; /* tokens/components/drawer.json › drawer › padding-inline → tokens/components/dialog.json › dialog › padding-inline → tokens/components/dialog.json › dialog › padding → tokens/semantic.json › container › padding → generated space › xl from tokens/themes/theme-2.json › space › unit */
   --product-drawer-viewport-margin: 1rem; /* tokens/components/drawer.json › drawer › viewport-margin → tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-2.json › space › unit */
   --product-drawer-gap: 0.5rem; /* tokens/components/drawer.json › drawer › gap → tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-2.json › space › unit */

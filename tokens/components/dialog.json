@@ -211,15 +211,6 @@
           "components": [1, 0, 0]
         }
       }
-    },
-    "sm": {
-      "footer": {
-        "button-grow": {
-          "$type": "number",
-          "$value": "{dialog.footer.button-grow}",
-          "$description": "Small dialogs, including confirm"
-        }
-      }
     }
   }
 }
