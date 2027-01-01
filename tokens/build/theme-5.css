@@ -267,7 +267,7 @@
   --product-dialog-footer-padding: 1.5rem; /* tokens/components/dialog.json › dialog › footer › padding → tokens/themes/theme-5.json › dialog › padding */
   --product-dialog-footer-divider-width: 0px; /* tokens/components/dialog.json › dialog › footer › divider-width */
   --product-dialog-footer-align: end; /* tokens/components/dialog.json › dialog › footer › align */
-  --product-dialog-footer-button-grow: 1; /* tokens/themes/theme-5.json › dialog › footer › button-grow */
+  --product-dialog-footer-button-grow: 0; /* tokens/components/dialog.json › dialog › footer › button-grow */
   --product-dialog-footer-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › footer › background */
   --product-dialog-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/dialog.json › dialog › footer › background-end */
   --product-dialog-divider: oklch(0.9200 0.0200 340.00); /* tokens/components/dialog.json › dialog › divider → tokens/themes/theme-5.json › border › default */
@@ -277,6 +277,7 @@
   --product-dialog-close-foreground: oklch(0.5000 0.0337 330.00); /* tokens/components/dialog.json › dialog › close › foreground → tokens/semantic.json › text › muted → generated color › neutral › 700 from tokens/themes/theme-5.json › color › neutral › seed */
   --product-dialog-close-outside: 0; /* tokens/components/dialog.json › dialog › close › outside */
   --product-dialog-close-outside-foreground: oklch(1.0000 0.0000 0.00); /* tokens/components/dialog.json › dialog › close › outside-foreground */
+  --product-dialog-sm-footer-button-grow: 1; /* tokens/themes/theme-5.json › dialog › sm › footer › button-grow */
   --product-drawer-padding-inline: 1.5rem; /* tokens/components/drawer.json › drawer › padding-inline → tokens/components/dialog.json › dialog › padding-inline → tokens/themes/theme-5.json › dialog › padding */
   --product-drawer-viewport-margin: 1rem; /* tokens/components/drawer.json › drawer › viewport-margin → tokens/components/dialog.json › dialog › viewport-margin → tokens/semantic.json › container › margin → generated space › lg from tokens/themes/theme-5.json › space › unit */
   --product-drawer-gap: 0.5rem; /* tokens/components/drawer.json › drawer › gap → tokens/components/dialog.json › dialog › gap → tokens/semantic.json › layout › gap › sm → generated space › sm from tokens/themes/theme-5.json › space › unit */
@@ -304,7 +305,7 @@
   --product-drawer-footer-padding: 1.5rem; /* tokens/components/drawer.json › drawer › footer › padding → tokens/components/dialog.json › dialog › footer › padding → tokens/themes/theme-5.json › dialog › padding */
   --product-drawer-footer-divider-width: 0px; /* tokens/components/drawer.json › drawer › footer › divider-width → tokens/components/dialog.json › dialog › footer › divider-width */
   --product-drawer-footer-align: end; /* tokens/components/drawer.json › drawer › footer › align → tokens/components/dialog.json › dialog › footer › align */
-  --product-drawer-footer-button-grow: 0; /* tokens/themes/theme-5.json › drawer › footer › button-grow */
+  --product-drawer-footer-button-grow: 0; /* tokens/components/drawer.json › drawer › footer › button-grow → tokens/components/dialog.json › dialog › footer › button-grow */
   --product-drawer-footer-background: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › footer › background → tokens/components/dialog.json › dialog › footer › background */
   --product-drawer-footer-background-end: oklch(0.0000 0.0000 0.00 / 0); /* tokens/components/drawer.json › drawer › footer › background-end → tokens/components/dialog.json › dialog › footer › background-end */
   --product-drawer-divider: oklch(0.9200 0.0200 340.00); /* tokens/components/drawer.json › drawer › divider → tokens/components/dialog.json › dialog › divider → tokens/themes/theme-5.json › border › default */

@@ -140,6 +140,8 @@
 
   &-sm {
     max-inline-size: var(--product-dialog-max-width-sm);
+
+    --modal-footer-button-grow: var(--product-dialog-sm-footer-button-grow);
   }
 
   &-md {

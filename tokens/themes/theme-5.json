@@ -618,10 +618,12 @@
         }
       }
     },
-    "footer": {
-      "button-grow": {
-        "$type": "number",
-        "$value": 1
+    "sm": {
+      "footer": {
+        "button-grow": {
+          "$type": "number",
+          "$value": 1
+        }
       }
     }
   },
@@ -821,14 +823,6 @@
     "border-width": {
       "$type": "dimension",
       "$value": "{control.border-width}"
-    }
-  },
-  "drawer": {
-    "footer": {
-      "button-grow": {
-        "$type": "number",
-        "$value": 0
-      }
     }
   },
   "avatar": {

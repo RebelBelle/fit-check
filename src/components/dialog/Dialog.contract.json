@@ -202,6 +202,7 @@
     "dialog.footer.divider-width",
     "dialog.footer.align",
     "dialog.footer.button-grow",
+    "dialog.sm.footer.button-grow",
     "dialog.divider",
     "dialog.header.background",
     "dialog.header.background-end",
