@@ -40,7 +40,6 @@ Lower priority, not yet ordered:
 
 - Empty State: say that there is nothing to show yet, and what to do next.
 - Stat Tile: show one figure and what it measures, so it can be read at a glance.
-- Header: app-wide identity, navigation and account actions on every page.
 - Popover: non-modal surface for interactive content.
 - Pagination: split long data sets into pages; goes with Table.
 - Side Navigation: a navigation menu for an app's side panel.
