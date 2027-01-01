@@ -32,6 +32,15 @@
       "background-hover-end": {
         "$type": "color",
         "$value": "{action.primary.hover-end}"
+      },
+      "background-middle": {
+        "$type": "color",
+        "$value": "{avatar.primary.background}",
+        "$description": "Unset, it is the middle of the two ends"
+      },
+      "background-hover-middle": {
+        "$type": "color",
+        "$value": "{avatar.primary.background-hover}"
       }
     },
     "placeholder": {

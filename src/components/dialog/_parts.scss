@@ -116,5 +116,11 @@
     > * {
       flex-grow: var(--modal-footer-button-grow);
     }
+
+    // Starting from zero, stretched buttons end up equally wide. One that
+    // doesn't stretch stops at its label
+    > .button:not(.button-icon) {
+      flex-basis: 0;
+    }
   }
 }

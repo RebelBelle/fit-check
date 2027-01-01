@@ -12,6 +12,7 @@ type DialogBaseProps = {
   onClose: () => void;
   children?: ReactNode;
   footer?: ReactNode;
+  justified?: boolean;
 };
 
 export type DialogProps =
@@ -34,6 +35,7 @@ export function Dialog({
   variant = 'default',
   children,
   footer,
+  justified,
 }: DialogProps) {
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -57,7 +59,7 @@ export function Dialog({
     <dialog
       aria-describedby={variant === 'confirm' ? bodyId : undefined}
       aria-labelledby={titleId}
-      className={`dialog dialog-${resolvedSize}`}
+      className={`dialog dialog-${resolvedSize}${justified ? ' dialog-justified' : ''}`}
       {...dialogProps}
       role={variant === 'confirm' ? 'alertdialog' : undefined}>
       <DialogHeader

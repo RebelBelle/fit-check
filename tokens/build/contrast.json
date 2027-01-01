@@ -115,9 +115,24 @@
       "button.primary.hover": {
         "use": "text",
         "ratio": 2.9
+      },
+      "avatar.primary.background": {
+        "use": "text",
+        "ratio": 2.9
+      },
+      "avatar.primary.background-hover": {
+        "use": "text",
+        "ratio": 2.9
       }
     },
     "components": {
+      "avatar": [
+        {
+          "variant": "primary",
+          "part": "text",
+          "ratio": 2.9
+        }
+      ],
       "button": [
         {
           "variant": "primary",

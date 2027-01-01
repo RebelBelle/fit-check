@@ -165,6 +165,10 @@ fieldset.form-group {
     // The border is already red at rest, so focus also thickens it.
     --focus-edge: 1;
   }
+
+  &[aria-invalid='true']:not(:disabled) {
+    background: var(--product-control-background-invalid);
+  }
 }
 
 // A start icon or end element sits over the field. The field keeps its own

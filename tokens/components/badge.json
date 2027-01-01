@@ -62,6 +62,10 @@
         "$type": "color",
         "$value": "{border.strong}"
       }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.regular}"
     }
   }
 }

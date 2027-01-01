@@ -150,6 +150,10 @@
     max-inline-size: var(--product-dialog-max-width-lg);
   }
 
+  &-justified {
+    --modal-footer-button-grow: 1;
+  }
+
   &-title {
     font-weight: var(--product-dialog-title-font-weight);
   }
