@@ -1387,3 +1387,31 @@ describe('framework-independent instance core', () => {
     );
   });
 });
+
+describe('Header instances', () => {
+  it('renders link instances as the header links', () => {
+    const instance = normalizeInstance(
+      {
+        component: 'header',
+        props: {},
+        slots: {
+          brand: {
+            component: 'link',
+            props: { href: '#' },
+            slots: { children: 'Acme' },
+          },
+          links: {
+            component: 'headerLink',
+            props: { href: '#work', current: true },
+            slots: { label: 'Work' },
+          },
+        },
+      },
+      instanceContracts,
+    );
+    const markup = renderToStaticMarkup(renderComponentInstance(instance));
+    expect(markup).toContain(
+      '<a aria-current="page" class="header-link" href="#work">Work</a>',
+    );
+  });
+});

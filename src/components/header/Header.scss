@@ -1,0 +1,171 @@
+@use '../../../tokens/build/breakpoints' as *;
+
+.header {
+  align-items: center;
+  background: var(--product-header-background);
+  border-block-end: var(--product-header-border-width) solid
+    var(--product-header-border);
+  color: var(--product-header-foreground);
+  display: flex;
+  gap: var(--product-layout-gap-lg);
+  inset-block-start: 0;
+  padding: var(--product-layout-gap-sm) var(--product-layout-gap-md);
+  position: sticky;
+  z-index: var(--product-z-index-sticky);
+
+  &[data-links-position='start'] .header-nav {
+    margin-inline-end: auto;
+  }
+
+  &[data-links-position='center'] .header-nav {
+    margin-inline: auto;
+  }
+
+  &[data-brand-position='center'] {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    .header-brand {
+      grid-column: 2;
+    }
+
+    // Links before a centered brand take the first column
+    &[data-links-position='start'] {
+      .header-end {
+        display: contents;
+      }
+
+      .header-nav {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+      }
+
+      .header-brand {
+        grid-row: 1;
+      }
+
+      .header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+      }
+    }
+  }
+
+  &-brand {
+    align-items: center;
+    display: flex;
+    font-weight: var(--product-typography-font-weight-strong);
+    gap: var(--product-control-gap);
+    min-block-size: var(--product-control-md-height);
+    min-width: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  &-end {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    gap: var(--product-layout-gap-md);
+    justify-content: flex-end;
+  }
+
+  &-actions {
+    align-items: center;
+    display: flex;
+    gap: var(--product-control-gap);
+  }
+
+  &-toggle {
+    display: none;
+  }
+
+  &-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--product-layout-gap-md);
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &-link {
+    border-block-end: var(--product-selection-indicator-width) solid transparent;
+    color: var(--product-header-link-foreground);
+    display: inline-block;
+    padding-block: var(--product-control-gap);
+    text-decoration: none;
+    transition: color var(--product-motion-duration-fast)
+      var(--product-motion-easing-spring);
+
+    &:hover,
+    &[aria-current='page'] {
+      color: var(--product-header-foreground);
+    }
+
+    &[aria-current='page'] {
+      border-color: currentcolor;
+      font-weight: var(--product-typography-font-weight-strong);
+    }
+
+    // Forced-colors mode paints transparent borders, which would underline every link
+    @media (forced-colors: active) {
+      &:not([aria-current='page']) {
+        border-color: Canvas;
+      }
+    }
+  }
+}
+
+@media (width < $product-breakpoint-tablet) {
+  .header {
+    &-end {
+      gap: var(--product-control-gap);
+    }
+
+    // The Menu button stays by the actions, except before a centered brand
+    &:not([data-brand-position='center']) .header-nav {
+      margin-inline: auto 0;
+    }
+
+    &-toggle {
+      display: inline-flex;
+    }
+
+    &-links {
+      align-items: flex-start;
+      background: var(--product-header-background);
+      border-block-end: var(--product-header-border-width) solid
+        var(--product-header-border);
+      box-shadow: var(--product-elevation-md);
+
+      // A long list scrolls on a short screen, since the header stays in place
+      box-sizing: border-box;
+      flex-flow: column nowrap;
+      gap: var(--product-layout-gap-sm);
+      inset-block-start: 100%;
+      inset-inline: 0;
+      justify-content: flex-start;
+      max-block-size: calc(100dvh - 100%);
+      overflow-y: auto;
+      padding: var(--product-layout-gap-md);
+      position: absolute;
+
+      &[data-open='false'] {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-link {
+    transition: none;
+  }
+}

@@ -1068,6 +1068,70 @@ Requirements: `A11Y-01`, `A11Y-19` (see Authored requirements in `src/components
 
 Tokens: `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`
 
+### Header
+
+Source: `src/components/header/Header.contract.json`\
+Purpose: Sits at the top of a page with the brand, the main navigation links and account actions.
+Props coverage: `selected`
+
+Variants:
+
+- `brandPosition`: start | center (default: `start`)
+- `linksPosition`: start | center | end (default: `end`)
+
+Props:
+
+- `brandPosition` (enum: start | center; optional; default: "start") — Places the brand at the start or in the middle.
+- `linksPosition` (enum: start | center | end; optional; default: "end") — Places the links after the brand, in the middle of the remaining space, or at the end.
+- `label` (string; optional; default: "Main") — Names the navigation landmark for assistive technology.
+
+Slots:
+
+- `brand` (required; component; single) — The product's name or logo, usually a link to the home page.
+- `links` (optional; component; multiple) — Main destinations, in order.
+  - **Header link** (key `headerLink`)
+    Props:
+    - `href` (string; required) — Destination URL.
+    - `current` (boolean; optional; default: false) — Marks the link for the current page.
+      Slots:
+    - `label` (required; text) — The destination's name.
+- `actions` (optional; component; multiple) — Account menu, sign-in button or other controls at the end.
+
+Behavior:
+
+- Stays at the top of its scroll container while the page scrolls.
+- Below the tablet breakpoint, a Menu button shows and hides the links under the bar; Escape hides them and returns focus to the button, and following a link hides them. A list longer than the screen scrolls.
+- The link marked current has aria-current="page".
+
+Accessibility:
+
+- Landmarks: Renders a header element, and a nav element named by the label prop that holds the links as native anchors. Meets `A11Y-01`, `A11Y-14`; verified by test `src/components/header/Header.test.tsx › Header conformance › renders a header with a named navigation and marks the current page`.
+- Menu Button: The Menu button is a named native button that reports whether the links are shown with aria-expanded. Meets `A11Y-02`; verified by test `src/components/header/Header.test.tsx › Header conformance › shows and hides the links, and closes on Escape with focus back on the button`.
+- Escape: Escape hides the shown links and returns focus to the Menu button. Meets `BEH-04`; verified by test `src/components/header/Header.test.tsx › Header conformance › shows and hides the links, and closes on Escape with focus back on the button`.
+- Focus Indicator: Links show the shared focus edge and soft glow on :focus-visible; a theme can swap both for a ring. Meets `A11Y-03`; verified by manual check.
+- Current Page: The current link has an underline and stronger weight, not color alone, and the underline meets 3:1. Meets `A11Y-05`; verified by manual check.
+- Text Contrast: Menu and brand text meet 4.5:1 against the header background in every theme. Meets `A11Y-04`; verified by manual check.
+
+Composition:
+
+- Header composes ButtonIcon and Icon for the Menu button. The brand and actions are supplied by the page, such as a Link, and a Dropdown with an Avatar.
+
+Rules:
+
+- The props list is selected; className is forwarded to the header element.
+- Write link names in Title Case.
+- Use one Header per page.
+
+Layout:
+
+- Renders one row: the brand, the links, then the actions at the end. linksPosition sets where the links sit; they are at the end by default.
+- With brandPosition center, the brand sits in the middle; linksPosition start puts the links before it, and center behaves like end.
+- Without links there is no navigation and no Menu button.
+
+Requirements: `A11Y-01`, `A11Y-02`, `A11Y-03`, `A11Y-04`, `A11Y-05`, `A11Y-14`, `BEH-04`, `BEH-09` (see Authored requirements in `src/components/AGENTS.md`)
+
+Tokens: `header.background`, `header.border-width`, `header.border`, `header.foreground`, `header.link.foreground`, `layout.gap.sm`, `layout.gap.md`, `layout.gap.lg`, `z-index.sticky`, `typography.font-weight.strong`, `control.gap`, `control.md.height`, `selection.indicator-width`, `motion.duration.fast`, `motion.easing.spring`, `elevation.md`, `control.focus`, `control.focus-width`, `control.focus-ring-strength`, `control.focus-ring-offset`, `control.focus-glow-width`, `control.focus-glow-blur`, `control.focus-glow-strength`
+
 ### Icon
 
 Source: `src/components/icon/Icon.contract.json`\

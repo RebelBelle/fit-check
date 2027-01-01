@@ -511,6 +511,10 @@
       "$type": "number",
       "$value": 1
     },
+    "sticky": {
+      "$type": "number",
+      "$value": 100
+    },
     "dropdown": {
       "$type": "number",
       "$value": 1000

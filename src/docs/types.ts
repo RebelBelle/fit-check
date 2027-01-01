@@ -77,7 +77,7 @@ export const componentGroups: readonly {
       'Tooltip',
     ],
   },
-  { label: 'Navigation', titles: ['Breadcrumb', 'Tabs'] },
+  { label: 'Navigation', titles: ['Breadcrumb', 'Header', 'Tabs'] },
   {
     label: 'Data Display',
     titles: ['Avatar', 'Badge', 'Card', 'Icon', 'List'],
