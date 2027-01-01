@@ -37,6 +37,8 @@
     animation: dropdown-open var(--product-motion-duration-medium)
       var(--product-motion-easing-spring) both;
     background: var(--product-surface-default);
+    border: var(--product-dropdown-border-width) solid
+      var(--product-dropdown-border);
     border-radius: var(--product-dropdown-radius);
     box-shadow: var(--product-elevation-lg);
     max-height: calc(100vh - var(--product-control-gap) * 2);

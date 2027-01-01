@@ -280,7 +280,9 @@
     "control.focus-width",
     "control.focus",
     "control.disabled.foreground",
-    "motion.enter-offset"
+    "motion.enter-offset",
+    "dropdown.border-width",
+    "dropdown.border"
   ],
   "composition": [
     "Built from Input, with a Button Icon in its endElement and Icon for the chevron and checkmark."

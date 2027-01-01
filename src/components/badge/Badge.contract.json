@@ -77,7 +77,8 @@
     "badge.border-width",
     "badge.letter-spacing",
     "badge.text-transform",
-    "badge.accent.border"
+    "badge.accent.border",
+    "badge.font-weight"
   ],
   "composition": [
     "Badge can sit in a Card title, a heading, or beside a table cell value."

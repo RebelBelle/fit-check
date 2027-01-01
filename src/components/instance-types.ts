@@ -182,6 +182,7 @@ export type DialogInstance = {
     open: boolean;
     variant?: 'default' | 'confirm';
     size?: 'sm' | 'md' | 'lg';
+    justified?: boolean;
   };
   slots: {
     title?: string;

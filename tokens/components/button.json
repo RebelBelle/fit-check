@@ -158,6 +158,10 @@
       "radius": {
         "$type": "dimension",
         "$value": "{button.radius}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{control.sm.padding-inline}"
       }
     },
     "md": {
@@ -172,6 +176,10 @@
       "radius": {
         "$type": "dimension",
         "$value": "{button.radius}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{control.md.padding-inline}"
       }
     },
     "lg": {
@@ -186,6 +194,10 @@
       "radius": {
         "$type": "dimension",
         "$value": "{button.radius}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{control.lg.padding-inline}"
       }
     },
     "hover-lift": {

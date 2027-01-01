@@ -224,6 +224,10 @@
           "value": 1.5,
           "unit": "rem"
         }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.xl}"
       }
     },
     "lg": {
@@ -780,6 +784,32 @@
           "components": [0.9307, 0.0384, 173.93]
         }
       }
+    }
+  },
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{typography.font-weight.strong}"
+    }
+  },
+  "dropdown": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "item": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
     }
   }
 }

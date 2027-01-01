@@ -428,6 +428,10 @@
         "$type": "dimension",
         "$value": "{size.indicator.lg}"
       }
+    },
+    "background-invalid": {
+      "$type": "color",
+      "$value": "{control.background}"
     }
   },
   "container": {
@@ -679,6 +683,10 @@
         "$type": "keyword",
         "$value": "none",
         "$description": "none or uppercase"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": 700
       }
     }
   },

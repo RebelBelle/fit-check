@@ -75,21 +75,21 @@
     border-radius: var(--product-button-sm-radius);
     font-size: var(--product-button-sm-font-size);
     min-height: var(--product-button-sm-height);
-    padding: 0 var(--product-control-sm-padding-inline);
+    padding: 0 var(--product-button-sm-padding-inline);
   }
 
   &.button-md {
     border-radius: var(--product-button-md-radius);
     font-size: var(--product-button-md-font-size);
     min-height: var(--product-button-md-height);
-    padding: 0 var(--product-control-md-padding-inline);
+    padding: 0 var(--product-button-md-padding-inline);
   }
 
   &.button-lg {
     border-radius: var(--product-button-lg-radius);
     font-size: var(--product-button-lg-font-size);
     min-height: var(--product-button-lg-height);
-    padding: 0 var(--product-control-lg-padding-inline);
+    padding: 0 var(--product-button-lg-padding-inline);
   }
 
   // A theme with one primary color sets both ends alike, so it reads as solid.

@@ -157,7 +157,9 @@
     "avatar.border",
     "typography.font-weight.strong",
     "motion.easing.spring",
-    "motion.duration.slow"
+    "motion.duration.slow",
+    "avatar.primary.background-middle",
+    "avatar.primary.background-hover-middle"
   ],
   "composition": [
     "AvatarGroup composes Avatar items into an overlapping collection and supplies group labeling.",

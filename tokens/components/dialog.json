@@ -76,7 +76,7 @@
       },
       "font-weight": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": "{typography.title.font-weight}"
       },
       "align": {
         "$type": "keyword",
@@ -96,10 +96,7 @@
       },
       "divider-width": {
         "$type": "dimension",
-        "$value": {
-          "value": 0,
-          "unit": "px"
-        }
+        "$value": { "value": 0, "unit": "px" }
       },
       "background": {
         "$type": "color",
@@ -131,7 +128,10 @@
     "footer": {
       "padding-block-start": {
         "$type": "dimension",
-        "$value": { "value": 0, "unit": "px" },
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
         "$description": "Padding on the body side. The build sets it to the footer padding when the footer has a divider or a color"
       },
       "padding": {

@@ -285,7 +285,9 @@
     "control.focus-ring-offset",
     "control.focus-glow-width",
     "control.focus-glow-blur",
-    "control.focus-glow-strength"
+    "control.focus-glow-strength",
+    "dropdown.border-width",
+    "dropdown.border"
   ],
   "composition": [
     "Uses Button or ButtonIcon for the default triggers; triggerContent can provide custom content such as an Avatar.",

@@ -69,6 +69,13 @@
         "values": ["sm"],
         "default": "sm"
       }
+    },
+    {
+      "name": "justified",
+      "description": "Stretches the footer buttons to equal widths across the dialog. A theme can do this for every dialog with dialog.footer.button-grow.",
+      "required": false,
+      "type": "boolean",
+      "default": false
     }
   ],
   "states": ["closed", "open"],
