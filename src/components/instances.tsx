@@ -11,7 +11,9 @@ export type ReactRendererRegistry = Readonly<Record<string, ReactRenderer>>;
 
 // Slots whose entries the React component takes as an array of plain objects
 const itemSlots: Readonly<Record<string, string>> = {
+  breadcrumb: 'items',
   header: 'links',
+  list: 'items',
   tabs: 'items',
 };
 

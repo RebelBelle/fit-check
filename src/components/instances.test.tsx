@@ -1415,3 +1415,43 @@ describe('Header instances', () => {
     );
   });
 });
+
+describe('Breadcrumb and List instances', () => {
+  const render = (component: string, items: object[]) =>
+    renderToStaticMarkup(
+      renderComponentInstance(
+        normalizeInstance(
+          { component, props: {}, slots: { items } },
+          instanceContracts,
+        ),
+      ),
+    );
+
+  it('renders item instances as breadcrumb pages', () => {
+    const markup = render('breadcrumb', [
+      {
+        component: 'breadcrumbItem',
+        props: { href: '#work' },
+        slots: { label: 'Work' },
+      },
+      { component: 'breadcrumbItem', props: {}, slots: { label: 'Project' } },
+    ]);
+    expect(markup).toContain('href="#work">Work</a>');
+    expect(markup).toContain('aria-current="page">Project</span>');
+  });
+
+  it('renders item instances as list rows, with nested content', () => {
+    const markup = render('list', [
+      {
+        component: 'listItem',
+        props: { id: 'a', href: '#a' },
+        slots: {
+          title: 'Breakfast',
+          end: { component: 'badge', props: {}, slots: { children: 'New' } },
+        },
+      },
+    ]);
+    expect(markup).toContain('href="#a">Breakfast</a>');
+    expect(markup).toContain('New');
+  });
+});
